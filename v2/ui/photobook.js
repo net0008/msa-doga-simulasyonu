@@ -284,7 +284,13 @@ export function createPhotobook({
     for (const k of ['long', 'short']) { el.dataset.tabs = k; if (tabsEl.scrollWidth <= tabsEl.clientWidth + 1) break; }
   }
   function draw(dir = 0) {
-    if (!built) return;
+    if (!built?.length) {
+      tabsEl.innerHTML = '';
+      spread.innerHTML = '<div class="lb-page one"><div class="lb-body" style="display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><p class="pb-cap" style="max-width:340px;line-height:1.5">Salda Gölü fotoğraf galerisi için henüz kayıtlı görsel bulunmuyor. Seyir sırasında <b>P</b> tuşu veya <b>Fotoğraf</b> düğmesi ile kendi karelerinizi yakalayabilirsiniz.</p></div></div>';
+      el.dataset.section = 'empty'; el.dataset.page = '0';
+      live.textContent = 'Galeri boş';
+      return;
+    }
     sec = Math.max(0, Math.min(sec, built.length - 1)); pg = Math.max(0, Math.min(pg, built[sec].pages.length - 1));
     spread.innerHTML = pageHtml();
     spread.setAttribute('aria-labelledby', `pb-tab-${built[sec].id}`);
@@ -298,11 +304,12 @@ export function createPhotobook({
   // ---- turning ----
   function go(si, pi, dir = 0) { sec = si; pg = pi; draw(dir); }
   function step(d) {   // Tab: through the whole book, a tab at a time
+    if (!built?.length) return;
     let si = sec, pi = pg + d;
     if (pi >= built[si].pages.length) { si = (si + 1) % built.length; pi = 0; } else if (pi < 0) { si = (si - 1 + built.length) % built.length; pi = built[si].pages.length - 1; }
     go(si, pi, d);
   }
-  function stepIn(d) { const pi = pg + d; if (pi < 0 || pi >= built[sec].pages.length) return; go(sec, pi, d); }
+  function stepIn(d) { if (!built?.length) return; const pi = pg + d; if (pi < 0 || pi >= built[sec].pages.length) return; go(sec, pi, d); }
   function toTab(id) { const si = tabs.findIndex((t) => t.id === id); if (si >= 0 && si !== sec) go(si, 0, si > sec ? 1 : -1); }
 
   // ---- the full-screen view ----
@@ -432,7 +439,7 @@ export function createPhotobook({
     offKeys = () => { removeEventListener('keydown', onKey, true); removeEventListener('keydown', onEsc, true); offOutside(); };
   }
   let rz = 0;
-  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (state === 'closed') { lay = null; return; } if (layout()) { const id = built[sec].id; build(); sec = Math.max(0, built.findIndex((b) => b.id === id)); pg = Math.min(pg, built[sec].pages.length - 1); draw(0); } }); };
+  const onResize = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (state === 'closed') { lay = null; return; } if (layout()) { if (!built?.length) { draw(0); return; } const id = built[sec].id; build(); sec = Math.max(0, built.findIndex((b) => b.id === id)); pg = Math.min(pg, built[sec].pages.length - 1); draw(0); } }); };
   addEventListener('resize', onResize);
 
   // ---- open, close ----

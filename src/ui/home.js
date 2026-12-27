@@ -152,7 +152,7 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
     if (settings) for (const b of qa('.opt[data-r^="edgeInst:"]')) b.setAttribute('aria-checked', String(b.dataset.r.slice(9) === settings.get('edgeInstruments')));
     if (settings) for (const b of qa('.opt[data-r^="tips:"]')) b.setAttribute('aria-checked', String((b.dataset.r.slice(5) === 'on') === settings.get('tips')));
     for (const b of qa('.opt[data-r^="rate:"]')) { const [, k, n] = b.dataset.r.split(':'); b.setAttribute('aria-checked', String(rated[k] === +n)); }
-    const qn = q('[data-qnow]'); if (qn) { const a = (quality?.active?.() ?? '').replace(/^auto: /, ''); qn.textContent = a ? `Now: ${a}` : ''; }
+    const qn = q('[data-qnow]'); if (qn) { const a = (quality?.active?.() ?? '').replace(/^(?:auto|otomatik): /, ''); qn.textContent = a ? `Şu an: ${a}` : ''; }
     const inMenu = state() === 'menu', gm = inMenu ? P.plan : selected();
     const gw = typeof goWord === 'function' ? goWord({ mode: gm, menu: inMenu, changed: inMenu && openedWith != null && P.plan !== openedWith }) : inMenu ? null : goWord;
     const go1 = q('.lk-go .pq'); if (go1 && go1.textContent !== (gw ?? 'Resume')) go1.textContent = gw ?? 'Resume';

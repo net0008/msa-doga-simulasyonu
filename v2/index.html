@@ -1413,6 +1413,10 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
   </style>
   <!-- lk-turn -->
   <style id="msa-panel-override">
+    #lk-load, #lk-load .lk-card {
+      --lk-amber: 14 165 233 !important;
+      --lk-amber-hex: #0ea5e9 !important;
+    }
     #lk-load .lk-card {
       --navy: #f1f5f9 !important;
       --navy2: #ffffff !important;
@@ -1519,6 +1523,35 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       background-color: transparent !important;
       border-color: transparent !important;
     }
+    /* Yüksek öncelikli (specificity) sarı kutu kaldırma & ikon parlaklığı */
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger :is(.vb,.lk-craft,.lk-pick)[aria-checked=true] .vg .s {
+      fill: #0284c7 !important;
+    }
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger :is(.vb,.lk-craft,.lk-pick)[aria-checked=true] .vg .g {
+      stroke: #ffffff !important;
+    }
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft)[aria-checked=true] {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+      border-color: #38bdf8 !important;
+    }
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft):not([aria-checked=true]) {
+      color: #e2e8f0 !important;
+      background: rgba(30, 41, 59, 0.78) !important;
+      border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    }
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft):not([aria-checked=true]) svg.op,
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft):not([aria-checked=true]) svg :is(path,circle,ellipse,line,rect,polyline,polygon) {
+      color: #cbd5e1 !important;
+      stroke: #cbd5e1 !important;
+      opacity: 0.95 !important;
+    }
+    html:root:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-card .lk-links .lk-link.lk-go {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0284c7, #06b6d4) !important;
+      border: 1.5px solid #38bdf8 !important;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35) !important;
+    }
     #lk-sea {
       display: block !important;
       bottom: 20px !important;
@@ -1592,6 +1625,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         ['Now: Battery', 'Şu an: Pil Tasarrufu'],
         ['Now: Low', 'Şu an: Düşük'],
         ['Now: Medium', 'Şu an: Orta'],
+        ['Now:', 'Şu an:'],
         ['Battery', 'Pil Tasarrufu'],
         ['High', 'Yüksek'],
         ['Medium', 'Orta'],

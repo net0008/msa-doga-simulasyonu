@@ -19,6 +19,53 @@
 //   const book = createLogBook({ entries: () => core.entries, chart, track: () => pts, ... });
 //   book.open() / book.close() / book.toggle() / book.show('places') / book.update() each frame
 import { BOOK_CSS } from './bookCss.js';
+import { CURRENT_WATERS } from '../../src/sim/waters/current.js';
+const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
+
+const ENTRY_NAME_TR = Object.freeze({
+  island: 'Doğal Adacık', waterfall: 'Kıyı Şelalesi', house: 'Tarihî Taş Yapı', narrows: 'Dar Boğaz',
+  harbour: 'Sığ Kıyı Yanaşma Alanı', light: 'Seyir Feneri', ruin: 'Gözlem Noktası',
+  gust: 'İlk rüzgâr hamlesi', tack: 'İlk tramola', round: 'Çanak çevresi turu', sunset: 'Gün batımı seyri',
+  anchor: 'Demir atma', aground: 'Karaya oturma', milkyway: 'Gece gökyüzü', sail: 'Karşı yelkenli',
+  fireworks: 'Gece ışık gösterisi', kayak: 'Kıyı karşılaşması',
+});
+const SKILL_NAME_TR = Object.freeze({
+  steering: 'Dümen hâkimiyeti', trim: 'Yelken ayarı', nogo: 'Ölü bölge (rüzgâra karşı)', tacking: 'Tramola atma',
+  gybing: 'Kavança atma', gusts: 'Rüzgâr hamlelerini okuma', groove: 'En iyi hız açısı', heavy: 'Sert rüzgârda denge',
+  shifts: 'Rüzgâr dönüşlerine uyum', surfing: 'Dalga üstü sörf',
+});
+const CHALLENGE_NAME_TR = Object.freeze({
+  round: 'Çanak turu', beat: 'Rüzgâra karşı çıkış', narrows: 'Dar geçit geçişi', surf: 'En hızlı rüzgâr altı seyri',
+  sloop: 'Yelkenli yarışı', moor: 'Temiz yanaşma',
+});
+const WORD_TR = Object.freeze({
+  gust: { term: 'Hamle (Sağanak)', gloss: 'ani kuvvetlenen rüzgâr', why: 'Suyun üzerindeki koyu lekelerden fark edilir.' },
+  gybe: { term: 'Kavança', gloss: 'pupayı rüzgârdan geçirme', why: 'Rüzgâr altı dönüşlerde bumbaya dikkat edilir.' },
+  tack: { term: 'Tramola', gloss: 'pruvayı rüzgârdan geçirme', why: 'Rüzgâra karşı zikzak çizerek ilerlemeyi sağlar.' },
+  trim: { term: 'Yelken ayarı', gloss: 'yelkeni rüzgâr açısına uydurma', why: 'İpliklerin düz akışı verimli çekişi gösterir.' },
+  'bear-away': { term: 'Kafayı açmak', gloss: 'rüzgâr altına dönmek', why: 'Rüzgâra çok yakın kalınca hız kazanmak için yapılır.' },
+  luff: { term: 'Pırpır etmek', gloss: 'yelkenin dalgalanıp güç kaybetmesi', why: 'Rüzgâra fazla dönüldüğünde veya ıskota gevşekken olur.' },
+  heel: { term: 'Yatış (Meyil)', gloss: 'teknenin rüzgârla yana yatması', why: 'Aşırı yatışta yelkeni boşaltmak veya camadan vurmak gerekir.' },
+  reef: { term: 'Camadan', gloss: 'yelken alanını küçültme', why: 'Sert rüzgârda tekneyi dengede tutmak için kullanılır.' },
+  leeward: { term: 'Rüzgâr altı', gloss: 'rüzgârın estiği taraf', why: 'Diğer teknelere göre rüzgârdan uzak olan taraftır.' },
+  windward: { term: 'Rüzgâr üstü', gloss: 'rüzgârın geldiği taraf', why: 'Yüksek yatışta ağırlığın verildiği taraftır.' },
+  traveller: { term: 'Iskota arabası', gloss: 'ana yelken alt rayı', why: 'Yelken açısını burkma değiştirmeden kaydırır.' },
+  backstay: { term: 'Kısaltaç', gloss: 'direği arkadan gergin tutan halat', why: 'Sert havada ana yelkeni düzleştirir.' },
+  twist: { term: 'Yelken burkma', gloss: 'üst ve alt açı farkı', why: 'Üst rüzgârı kontrollü tahliye etmeye yarar.' },
+  'jib-lead': { term: 'Flok kılavuzu', gloss: 'flok ıskotasının döndüğü nokta', why: 'Öne alınınca yakayı sıkılaştırır, arkada açar.' },
+  header: { term: 'Baş yeme', gloss: 'rüzgârın pruvaya doğru dönmesi', why: 'Tramola zamanının geldiğini işaret eder.' },
+  lift: { term: 'Açılma', gloss: 'rüzgârın pupaya doğru dönmesi', why: 'Hedefe daha dik tırmanmaya imkân verir.' },
+});
+const SALDA_FACTS = Object.freeze([
+  'Salda Gölü, Burdur’un Yeşilova ilçesinde yer alan kapalı havzalı bir göldür.',
+  'En derin noktası yaklaşık 184 metre ile Türkiye’nin en derin gölleri arasındadır.',
+  'Tektonik çöküntü ve karstik erime süreçlerinin birlikte şekillendirdiği bir çanakta bulunur.',
+  'Beyaz kıyıları, magnezyumca zengin sularda oluşan hidromanyezit mineralleri ve stromatolitlerden meydana gelir.',
+  'Bu benzersiz mineral yapısı nedeniyle Mars’taki Jezero Krateri’ne en çok benzeyen yeryüzü örneklerinden biridir.',
+  'Berrak ve hafif alkali suları, kıyıdaki beyazlık nedeniyle turkuaz renkte algılanır.',
+]);
+const trPlace = (p) => (!IS_TURKIYE || !p) ? p : String(p).replace(/off Fannette Island/gi, 'Salda Gölü açığı').replace(/Emerald Bay/gi, 'Salda Gölü').replace(/South Lake/gi, 'Güney Kıyı').replace(/The narrows/gi, 'Dar Boğaz').replace(/Lakeside Marina/gi, 'Kıyı Yanaşma Alanı').replace(/Vikingsholm/gi, 'Kıyı').replace(/Eagle Falls/gi, 'Şelale').replace(/Eagle Point/gi, 'Burun');
+const trRemark = (rm) => (!IS_TURKIYE || !rm) ? rm : String(rm).replace(/^Cast off\.$/i, 'Halatlar çözüldü.').replace(/^Gybed\.$/i, 'Kavança atıldı.').replace(/^Tacked\.$/i, 'Tramola atıldı.').replace(/^Anchored\.$/i, 'Demir atıldı.').replace(/^Under way\.$/i, 'Seyir başladı.').replace(/^Reefed\.$/i, 'Camadan vuruldu.');
 import { SIL } from '../../src/ui/logbook.js';
 import { MARGIN, SIGN } from '../../src/ui/skipper.js';
 import { SKILLS } from '../../src/sail/skills.js';
@@ -125,7 +172,7 @@ function stampHtml(e, { date, picture = false }) {
   const when = got ? `${e.kind === 'place' ? 'ulaşıldı' : 'keşfedildi'} ${day}${Number.isFinite(e.hour) ? `, ${timeOf(e.hour)}` : ''}` : (e.kind === 'place' ? 'henüz ulaşılmadı' : 'henüz değil');
   const pic = picture && got && e.image ? `<img alt="" src="${e.image}">` : '';
   return `<div class="lb-st${got ? '' : ' no'}" role="listitem"><div class="lb-stamp"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="${SIL[e.id] ?? SIL.island}"/></svg>${pic}${got ? `<span class="lb-cancel" aria-hidden="true"><b>${esc(dd)}</b>${esc((mon ?? '').toUpperCase())}</span>` : ''}</div>`
-    + `<div class="lb-stx"><div class="n">${esc(e.name)}</div>${(e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id] ? `<div class="w">${esc((e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id])}</div>` : ''}<div class="s${got ? '' : ' lb-hand'}">${esc(when)}</div>${got && e.sound ? `<span class="lb-snd"><span aria-hidden="true">♪</span> ${esc(e.sound)}</span>` : ''}</div></div>`;
+    + `<div class="lb-stx"><div class="n">${esc((IS_TURKIYE && ENTRY_NAME_TR[e.id]) || e.name)}</div>${(e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id] ? `<div class="w">${esc((e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id])}</div>` : ''}<div class="s${got ? '' : ' lb-hand'}">${esc(when)}</div>${got && e.sound ? `<span class="lb-snd"><span aria-hidden="true">♪</span> ${esc(e.sound)}</span>` : ''}</div></div>`;
 }
 
 // ---- plain words for a newcomer: where each place is, how each moment comes, what each skill and challenge asks ----
@@ -176,7 +223,7 @@ export function createLogBook({
   // ---- the sources, read afresh at each build ----
   const allEntries = () => { try { return entries() ?? []; } catch { return []; } };
   const seaState = () => { try { return seamanship?.state?.() ?? {}; } catch { return {}; } };
-  const cornerPages = () => { try { return corners?.() ?? []; } catch { return []; } };
+  const cornerPages = () => { if (IS_TURKIYE) return []; try { return corners?.() ?? []; } catch { return []; } };
   const tessieViews = () => { try { return tessie?.views?.() ?? []; } catch { return []; } };
   const voyageList = () => { try { return voyages?.list?.() ?? null; } catch { return null; } };
   const nowTrack = () => { try { return (track() ?? []).map((p) => [p.x, p.z, p.v ?? 0]); } catch { return []; } };
@@ -215,14 +262,14 @@ export function createLogBook({
       const rows = v.rows ?? [], parts = chunk(rows, C.table), vday = dayOf(v.date ?? date()) || day;
       const pages = parts.map((part, pi) => {
         const filler = Math.max(0, C.table - part.length - (rows.length ? 0 : 1));
-        const tr = part.map((r) => `<tr><td>${esc(timeOf(r.h))}</td><td>${esc(r.place)}</td><td>${Number.isFinite(r.kn) ? `${esc(r.from ?? '')} ${Math.round(r.kn)}` : ''}</td><td>${Number.isFinite(r.course) ? `${String(Math.round(r.course) % 360).padStart(3, '0')}°` : '—'}</td><td class="rm">${esc(r.rm ?? '')}</td></tr>`).join('')
+        const tr = part.map((r) => `<tr><td>${esc(timeOf(r.h))}</td><td>${esc(trPlace(r.place))}</td><td>${Number.isFinite(r.kn) ? `${esc(r.from ?? '')} ${Math.round(r.kn)}` : ''}</td><td>${Number.isFinite(r.course) ? `${String(Math.round(r.course) % 360).padStart(3, '0')}°` : '—'}</td><td class="rm">${esc(trRemark(r.rm ?? ''))}</td></tr>`).join('')
           + (rows.length ? '' : `<tr><td colspan="5" class="rm">${v.today ? 'Yelken açtıkça günlük kendiliğinden yazılır.' : 'Kayıt yok.'}</td></tr>`)
           + '<tr aria-hidden="true"><td></td><td></td><td></td><td></td><td class="rm"></td></tr>'.repeat(filler);
         const hd = pi === 0 ? scriptHead(`Seyir ${v.n} · ${esc(vday)}`) : `<span class="lb-sc" style="margin-left:0">Seyir ${v.n} · devam</span>`;
         return { head: hd, body: `<table class="lb-log"><caption class="lb-sr">Seyir ${v.n}</caption><colgroup><col class="c-t"><col class="c-p"><col class="c-w"><col class="c-c"><col></colgroup><thead><tr><th scope="col">Saat</th><th scope="col">Konum</th><th scope="col" abbr="Rüzgâr">Rüzgâr <span class="u">kn</span></th><th scope="col" abbr="Rota"><span class="lg">Rota</span><span class="sh">Rt.</span></th><th scope="col">Notlar</th></tr></thead><tbody>${tr}</tbody></table>`, foot: v.today ? '' : summaryLine(v) };   // no voyage yet: no numbers
       });
       // the facing page: the day's chart in ink, the line dashed in blue, the skipper's margin note
-      const note = mastered.length ? MARGIN[mastered[(v.n - 1) % mastered.length]] : null;
+      const note = !IS_TURKIYE && mastered.length ? MARGIN[mastered[(v.n - 1) % mastered.length]] : (IS_TURKIYE && mastered.length ? 'Dengeli seyir. Rüzgârı okumaya devam edin.' : null);
       const lines = [];
       if (v.today) { const lt = lastTrack(); if (lt?.length > 1) lines.push({ pts: lt.map(([x, z]) => [x, z]), cls: 'old' }); }
       lines.push({ pts: v.track ?? [] });
@@ -250,8 +297,9 @@ export function createLogBook({
   }
   function seaPages(C) {
     const s = seaState(), m = s.mastered ?? {}, b = s.bests ?? {};
-    const one = (k, isCh) => { const got = isCh ? b[k.id] != null : !!m[k.id], note = !isCh && got ? MARGIN[k.id] : null;
-      return `<div class="lb-sk${got ? '' : ' no'}" role="listitem"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="${k.sil ?? SIL.island}"/></svg><div><span class="n">${esc(k.name)}</span>${isCh && got ? `<span class="lb-chip">${esc(b[k.id])}</span>` : ''}`
+    const one = (k, isCh) => { const got = isCh ? b[k.id] != null : !!m[k.id], note = !IS_TURKIYE && !isCh && got ? MARGIN[k.id] : null;
+      const nm = IS_TURKIYE ? ((isCh ? CHALLENGE_NAME_TR : SKILL_NAME_TR)[k.id] ?? k.name) : k.name;
+      return `<div class="lb-sk${got ? '' : ' no'}" role="listitem"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="${k.sil ?? SIL.island}"/></svg><div><span class="n">${esc(nm)}</span>${isCh && got ? `<span class="lb-chip">${esc(b[k.id])}</span>` : ''}`
         + `${note ? `<span class="lb-hand">${esc(note)}<span class="sg">${esc(SIGN)}</span></span>` : `<span class="w">${esc((isCh ? CHALLENGE_GLOSS : SKILL_GLOSS)[k.id] ?? '')}${got ? '' : ' · henüz değil'}</span>`}</div></div>`; };
     const units = [];
     for (const [label, list, isCh] of [['Beceriler', seamanship?.skills ?? SKILLS, false], ['Görevler', seamanship?.challenges ?? CHALLENGES, true]]) {
@@ -268,7 +316,7 @@ export function createLogBook({
     const more = met.length < (words.total ?? met.length) ? '<p class="lb-hand lb-none">Seyrettikçe yeni terimler ve anlamları burada görünür.</p>' : '';
     const wp = chunk(met, C.words);
     return [[...wp.map((part, pi) => ({ head: pi === 0 ? head('Denizcilik Terimleri', meta) : '',
-      body: `<div class="lb-rows" role="list">${part.map((t) => { const w = words.gloss(t.id) ?? {}; return `<div class="lb-w" role="listitem"><span class="t">${esc(w.term ?? t.id)}</span><span class="g">${esc(w.gloss ?? '')}</span><span class="y lb-hand">${esc(w.why ?? '')}</span></div>`; }).join('')}</div>${pi === wp.length - 1 && part.length < C.words ? more : ''}`, foot: '' }))]];
+      body: `<div class="lb-rows" role="list">${part.map((t) => { const w = (IS_TURKIYE && WORD_TR[t.id]) ? WORD_TR[t.id] : (words.gloss(t.id) ?? {}); return `<div class="lb-w" role="listitem"><span class="t">${esc(w.term ?? t.id)}</span><span class="g">${esc(w.gloss ?? '')}</span><span class="y lb-hand">${esc(w.why ?? '')}</span></div>`; }).join('')}</div>${pi === wp.length - 1 && part.length < C.words ? more : ''}`, foot: '' }))]];
   }
   function cornerPagesHtml(C) {
     const hs = cornerPages();
@@ -283,8 +331,9 @@ export function createLogBook({
     if (lt?.length > 1) lines.push({ pts: lt.map(([x, z]) => [x, z]), cls: 'old' });
     const t = nowTrack(); if (t.length > 1) lines.push({ pts: t.map(([x, z]) => [x, z]) });
     const svg = sketchSvg({ chart, lines, names, places: chart?.places, found: (id) => allEntries().some((e) => e.id === id && e.foundAt) });
-    const out = [{ head: head('Göl', 'tüm rotalarınız', 'ortak'), body: `<div class="lb-sketch" role="img" aria-label="tüm rotalarınızın çizildiği harita" style="height:${Math.round(C.sketchH)}px">${svg}</div>${lines.length ? '' : '<p class="lb-hand lb-none">Seyir yaptıktan sonra rotalarınız burada görünür.</p>'}<p class="lb-hand" style="margin-top:10px">${esc(facts[0] ?? '')}</p>`, foot: 'tüm seyirler' }];
-    chunk(facts.slice(1), C.facts).forEach((part, pi) => out.push({ head: pi === 0 ? head('Göl Hakkında', 'bilgiler') : '', body: `<div class="lb-rows" role="list">${part.map((f) => `<div class="lb-fact lb-hand" role="listitem">${esc(f)}</div>`).join('')}</div>`, foot: '' }));
+    const lakeFacts = IS_TURKIYE ? SALDA_FACTS : facts;
+    const out = [{ head: head('Göl', 'tüm rotalarınız', 'ortak'), body: `<div class="lb-sketch" role="img" aria-label="tüm rotalarınızın çizildiği harita" style="height:${Math.round(C.sketchH)}px">${svg}</div>${lines.length ? '' : '<p class="lb-hand lb-none">Seyir yaptıktan sonra rotalarınız burada görünür.</p>'}<p class="lb-hand" style="margin-top:10px">${esc(lakeFacts[0] ?? '')}</p>`, foot: 'tüm seyirler' }];
+    chunk(lakeFacts.slice(1), C.facts).forEach((part, pi) => out.push({ head: pi === 0 ? head('Salda Gölü Hakkında', 'bilgiler') : '', body: `<div class="lb-rows" role="list">${part.map((f) => `<div class="lb-fact lb-hand" role="listitem">${esc(f)}</div>`).join('')}</div>`, foot: '' }));
     return [out];
   }
   // one Boats entry: the side sketch, the lines, a cancel stamp once met; unseen is a dashed outline with the timetable hint only

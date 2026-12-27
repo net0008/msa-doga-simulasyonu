@@ -182,7 +182,7 @@ export function createPerfHud({ read, quality = null, hz = PERF_HUD.hz, doc = gl
       for (const b of Q.btns) { const c = b.dataset.q === k; b.setAttribute('aria-checked', String(c)); b.tabIndex = c ? 0 : -1; }
       if (!Q.btns.some((b) => b.tabIndex === 0) && Q.btns[0]) Q.btns[0].tabIndex = 0;
     }
-    const a = quality.now?.() ?? '', t = a ? `Now: ${a}` : '';
+    const a = quality.now?.() ?? '', t = a ? `Şu an: ${a}` : '';
     if (t !== Q.nowText) { Q.nowText = t; Q.now.textContent = t; }
   }
   function pick(k) { quality?.set?.(k); paintQuality(); due = 0; }   // the "Now:" line follows at the next frame
