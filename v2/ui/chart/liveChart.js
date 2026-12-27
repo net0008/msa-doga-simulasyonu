@@ -637,6 +637,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   // the soundings to set: the bay's, then each loaded detail sheet's (the numerals as strings), rebuilt only when a sheet comes in
   let sndKey = null, sndList = [];
   function soundingList() {
+    if (IS_TURKIYE) return [];
     const lazy = Object.values(SHEETS).filter((S) => S.lazy && sheetOf(S.id)), key = lazy.map((S) => S.id).join(',');
     if (key !== sndKey) { sndKey = key; sndList = [...GROUND_BAKE.soundings, ...lazy.flatMap((S) => SHEET_BAKE[S.id]?.soundings ?? [])].map(([x, z, d]) => [x, z, String(d)]); }
     return sndList;

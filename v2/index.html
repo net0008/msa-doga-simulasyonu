@@ -1436,6 +1436,12 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       border-color: rgba(148, 163, 184, 0.34) !important;
     }
     #lk-load .lk-card .lk-ledger .vb b { font-size: 10.5px !important; letter-spacing: .04em !important; }
+    #lk-load .lk-card .lk-ledger .vb i { display: none !important; }
+    #lk-load .lk-card .lk-pick:not([aria-checked="true"]),
+    #lk-load .lk-card .lk-pick:not([aria-checked="true"]) * {
+      color: #e2e8f0 !important;
+      background-color: rgba(30, 41, 59, 0.78) !important;
+    }
     /* Seçili / aktif düğmeler: koyu yazı + parlak amber/beyaz zemin */
     #lk-load .lk-card :is(
       button[aria-checked="true"],
@@ -1483,6 +1489,13 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         ['The kayaks · launching', 'Keşif sahnesi hazırlanıyor'],
         ['Emerald Bay · Lake Tahoe', 'Salda Gölü · Burdur / Yeşilova'],
         ['38°57′ N 120°06′ W', '37°33′ K · 29°40′ D'],
+        ['Now: Balanced, more after a reload', 'Şu an: Dengeli (yenilemede artar)'],
+        ['Now: Balanced', 'Şu an: Dengeli'],
+        ['Now: Light', 'Şu an: Hafif'],
+        ['more after a reload', 'yenilemede artar'],
+        ['baking its scattering tables', 'atmosfer ışığı hesaplanıyor'],
+        ['Your GPU', 'Grafik birimi'],
+        ['quality L', 'seviye S'],
         ['Waking the GPU', '3B ortam başlatılıyor'],
         ['Checking the wind…', 'Rüzgâr ölçülüyor…'],
         ['Tuning the wing', 'Kanat ayarlanıyor'],
@@ -1578,9 +1591,61 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         ['May', 'May'], ['Jun', 'Haz'], ['Jul', 'Tem'], ['Aug', 'Ağu'],
         ['Sep', 'Eyl'], ['Oct', 'Eki'], ['Nov', 'Kas'], ['Dec', 'Ara'],
       ];
+      const EXACT_TR = {
+        'steer': 'Dümen',
+        'main': 'Ana Yelken',
+        'jib': 'Flok',
+        'sails up': 'Yelken Aç',
+        'tack/gybe': 'Tramola',
+        'view': 'Kamera',
+        'throttle': 'Gaz',
+        'nav': 'Rota',
+        'anchor': 'Demir At',
+        'moor': 'Bağlan',
+        'target': 'Hedef',
+        'move': 'Hareket',
+        'zoom': 'Yakınlaş',
+        'lower': 'İndir',
+        'rng': 'Mesafe',
+        'quality': 'Görüntü Kalitesi',
+        'fps': 'Kare/sn',
+        'frame': 'Kare Süresi',
+        'worst': 'En Yavaş',
+        'level': 'Seviye',
+        'draws': 'Çizim',
+        'triangles': 'Üçgen',
+        'memory': 'Bellek',
+        'device': 'Cihaz',
+        'auto': 'Otomatik',
+        'high': 'Yüksek',
+        'battery': 'Pil Tasarrufu',
+        'medium': 'Orta',
+        'low': 'Düşük',
+        'light': 'Hafif',
+        'balanced': 'Dengeli',
+        'menu': 'Menü',
+        'help': 'Yardım',
+        'keys': 'Tuşlar',
+        'setup': 'Ayarlar',
+        'photobook': 'Galeri',
+        'logbook': 'Keşif Günlüğü',
+        'credits': 'Katkılar',
+        'about': 'Hakkında',
+        'resume': 'Devam Et',
+        'start cruise': 'Geziyi Başlat',
+        'set sail': 'Yola Çık',
+        'just sail': 'Serbest keşif',
+        'cruise': 'Otomatik Gezi',
+        'regatta': 'Yarış',
+        'full': 'Tam Ekran',
+        'photo': 'Fotoğraf',
+        'chase': 'Takip',
+      };
       function trText(s) {
         if (!s || typeof s !== 'string') return s;
-        if (s.trim().toLowerCase() === 'quality') return 'GÖRÜNTÜ KALİTESİ';
+        const trimmed = s.trim();
+        const exact = EXACT_TR[trimmed.toLowerCase()];
+        if (exact) return s.replace(trimmed, exact);
         let out = s;
         for (const [en, tr] of REPLACEMENTS) {
           if (out.includes(en)) out = out.split(en).join(tr);
