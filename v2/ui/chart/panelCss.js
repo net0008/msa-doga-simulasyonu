@@ -25,12 +25,14 @@ ${P} .lk-card{--cw:var(--lk-panel);--F:calc(var(--lk-panel) / 23.5);left:0;top:0
 ${P}[data-state=menu]:has(> .lk-livechart:not([hidden])) .lk-veil{z-index:0}
 /* The canvas already spans the left inset. A single wash on the chart keeps the relief
    registered as it moves. Leave ordinary paper when there is no map behind the type. */
-${P} .lk-livechart:not([hidden]) ~ .lk-card{background:rgba(11,17,32,.92);border-right:1px solid rgba(148,163,184,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+${P} .lk-livechart:not([hidden]) ~ .lk-card{--navy:#f1f5f9;--navy2:#ffffff;--ink3:241 245 249;--onink:#0f172a;--paper:#0f172a;--pan:15 23 42;background:rgba(11,17,32,.94);border-right:1px solid rgba(148,163,184,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 ${P} .lk-livechart::after{display:none}
 ${P} .lk-livechart:not([hidden]) ~ .lk-card::after{display:none}
 ${P} .lk-card .lk-word{color:#f8fafc}
 ${P} .lk-card .lk-hero .hs2{color:#7dd3fc;opacity:1}
-${P} .lk-card .lk-link,${P} .lk-card .lk-ledger .lr,${P} .lk-card .lk-foot a,${P} .lk-card .lk-foot button{color:#e2e8f0!important}
+${P} .lk-card .lk-link,${P} .lk-card .lk-ledger .lr,${P} .lk-card .lk-ledger .vb,${P} .lk-card .lk-ledger .vb b,${P} .lk-card .lk-ledger .vb i,${P} .lk-card .lk-pick{color:#e2e8f0!important}
+${P} .lk-card .lk-pick[aria-checked=true]{color:#0f172a!important;background:#f59e0b!important}
+${P} .lk-card .lk-link.lk-go{color:#0f172a!important;background:#f59e0b!important;border-color:#f59e0b!important}
 ${P} .lk-card .lk-foot{display:none!important}
 @keyframes lk-panelin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 ${P}[data-state=menu] .lk-card{animation:none;transform:translateX(-24px);transition:opacity .4s var(--lk-ease),transform .4s cubic-bezier(.2,0,0,1)}
