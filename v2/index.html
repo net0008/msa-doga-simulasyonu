@@ -1412,6 +1412,46 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
     @keyframes lk-v2-sloop { 0%{transform:translateX(0%)}0.75%{transform:translateX(1.81%)}1.5%{transform:translateX(3.48%)}2.5%{transform:translateX(5.53%)}3.75%{transform:translateX(7.82%)}5%{transform:translateX(9.84%)}7.5%{transform:translateX(13.19%)}10%{transform:translateX(15.8%)}15%{transform:translateX(19.42%)}20%{transform:translateX(21.62%)}30%{transform:translateX(23.76%)}40%{transform:translateX(24.54%)}60%{transform:translateX(24.94%)}80%{transform:translateX(24.99%)}100%{transform:translateX(25%)} }
   </style>
   <!-- lk-turn -->
+  <style id="msa-panel-override">
+    #lk-load .lk-card {
+      --navy: #f1f5f9 !important;
+      --navy2: #ffffff !important;
+      --ink3: 241 245 249 !important;
+      --onink: #0f172a !important;
+      --paper: #0b1120 !important;
+      --pan: 11 17 32 !important;
+      background: rgba(11, 17, 32, 0.95) !important;
+      color: #f1f5f9 !important;
+    }
+    #lk-load .lk-card .lk-word { color: #38bdf8 !important; }
+    #lk-load .lk-card .lk-hero .hs2 { color: #cbd5e1 !important; opacity: 1 !important; }
+    #lk-load .lk-card .lk-ledger .vb,
+    #lk-load .lk-card .lk-ledger .vb b,
+    #lk-load .lk-card .lk-ledger .vb i,
+    #lk-load .lk-card .lk-ledger .lr,
+    #lk-load .lk-card .lk-ledger .lr .v,
+    #lk-load .lk-card .lk-pick,
+    #lk-load .lk-card .lk-link {
+      color: #e2e8f0 !important;
+      text-shadow: none !important;
+    }
+    #lk-load .lk-card .lk-ledger .vb b { font-size: 10.5px !important; letter-spacing: .04em !important; }
+    #lk-load .lk-card .lk-ledger .sl button[aria-checked="true"],
+    #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"] {
+      color: #0f172a !important;
+      background: rgba(241, 245, 249, 0.95) !important;
+    }
+    #lk-load .lk-card .lk-pick[aria-checked="true"] {
+      color: #0f172a !important;
+      background: #f59e0b !important;
+    }
+    #lk-load .lk-card .lk-link.lk-go {
+      color: #0f172a !important;
+      background: #f59e0b !important;
+      border-color: #f59e0b !important;
+    }
+    #lk-load .lk-card .lk-foot { display: none !important; }
+  </style>
 </head>
 <body>
   <canvas id="c"></canvas>

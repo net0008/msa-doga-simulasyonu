@@ -23,7 +23,7 @@ export const GROUND = Object.freeze({
   // the ground's frame in world metres (x east, z south)
   box: Object.freeze(IS_TURKIYE ? { x0: -6000, z0: -6000, x1: 6000, z1: 6000 } : { x0: -2400, z0: -3000, x1: 4000, z1: 1400 }),
   shipW: 1024,          // px: the phones' WebP (1024 × 704, 6.25 m a pixel)
-  liveMpp: IS_TURKIYE ? 12 : 3.2, // m a pixel: live bake (Salda 1000×1000, Tahoe 2000×1375)
+  liveMpp: IS_TURKIYE ? 24 : 3.2, // m a pixel: live bake (Salda 500×500 fast, Tahoe 2000×1375)
   contours: Object.freeze([3, 10, 30]),   // m of depth: the faint contours
   landContourM: 100,    // m: the faint land contours
   treelineM: 1000,      // m over the lake (the waters file's treeline 2,900 m less the 1,898 m surface)

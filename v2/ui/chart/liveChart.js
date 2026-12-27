@@ -223,7 +223,13 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     img = im; im.onload = () => { dirty = true; };
   }
   function bakeLive() {
-    if (live || baking || (!IS_TURKIYE && !ground?.live) || !ground.heightAt || !(ground.ready?.() ?? true)) return;
+    if (live || baking || !ground?.heightAt) return;
+    if (IS_TURKIYE) {
+      const probe = ground.heightAt(0, 0);
+      if (!Number.isFinite(probe) || probe === 0) return;
+    } else if (!ground.live || !(ground.ready?.() ?? true)) {
+      return;
+    }
     const { w, h } = groundSize(GROUND.liveMpp), c = canvas2d(w, h), g = c.getContext('2d'), id = g.createImageData(w, h);
     const it = groundSteps({ heightAt: ground.heightAt, mpp: GROUND.liveMpp, palette: PALETTE, out: id.data, rowsPerStep: 4 });
     const t0 = now();
@@ -528,7 +534,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     drawn.stateLine = farLine;
     if (kind === 'none' && sheets.length) kind = 'sheet';
     drawn.ground = kind;
-    if (kind === 'none') { g.font = `400 15px ${UI}`; g.textAlign = 'center'; g.fillStyle = rgba(NAVY, 0.8); g.fillText('charting…', w / 2, h / 2); }
+    if (kind === 'none') { g.font = `400 15px ${UI}`; g.textAlign = 'center'; g.fillStyle = rgba(NAVY, 0.8); g.fillText(IS_TURKIYE ? 'Salda Gölü haritası çiziliyor…' : 'charting…', w / 2, h / 2); }
   }
   // the ground layer, kept: the rasters are drawn into a layer GROUND_MARGIN css px wider than the view on every side and
   // copied 1:1 (at whole device pixels), so a follow or a drag inside the margin moves the copy and draws no raster. They are
