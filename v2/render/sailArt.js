@@ -37,7 +37,7 @@ export const LAYOUT = Object.freeze({ roseX: 0.80, roseY: 5.65, roseD: 1.44, mar
 export const ATLAS = Object.freeze({ w: 1024, h: 512, mips: 8, rose: [0, 0, 512], mark: [512, 0, 256, 200], glyph: [512, 256, 64, 128, 7, 24, 0.5] });
 const GLYPH_W = 100, CAP = 160, WEIGHT = 25, TRACK = 14, SPACE = 56;
 // glyph codes: 0-9 the digits, 10 U, 11 S, 12 A, 13 V, 14 a space, 15 the end
-const GLYPH_CODES = Object.freeze({ U: 10, S: 11, A: 12, V: 13, ' ': 14 });
+const GLYPH_CODES = Object.freeze({ M: 9, T: 10, S: 11, A: 12, R: 13, ' ': 14 });
 const GLYPHS = {
   '0': (g) => { g.ellipse(50, 80, 37, 67, 0, 0, Math.PI * 2); },
   '1': (g) => { g.moveTo(28, 36); g.lineTo(58, 13); g.lineTo(58, 147); },
@@ -49,12 +49,11 @@ const GLYPHS = {
   '7': (g) => { g.moveTo(12, 13); g.lineTo(88, 13); g.lineTo(38, 147); },
   '8': (g) => { g.moveTo(82, 44); g.arc(50, 44, 32, 0, Math.PI * 2); g.moveTo(87, 112); g.arc(50, 112, 37, 0, Math.PI * 2); },
   '9': (g) => { g.moveTo(22, 144); g.quadraticCurveTo(86, 108, 88, 52); g.moveTo(88, 53); g.arc(49, 53, 39, 0, Math.PI * 2); },
-  U: (g) => { g.moveTo(14, 13); g.lineTo(14, 104); g.arc(50, 104, 36, Math.PI, 0, true); g.lineTo(86, 13); },
-  S: (g) => { g.arc(50, 46, 33, -0.45, Math.PI / 2, true); g.arc(50, 113, 34, -Math.PI / 2, Math.PI - 0.45); },
-  A: (g) => { g.moveTo(10, 147); g.lineTo(50, 13); g.lineTo(90, 147); g.moveTo(25, 104); g.lineTo(75, 104); },
-  V: (g) => { g.moveTo(10, 13); g.lineTo(50, 147); g.lineTo(90, 13); },
+  T: (g) => { g.moveTo(10, 13); g.lineTo(90, 13); g.moveTo(50, 13); g.lineTo(50, 147); },
+  R: (g) => { g.moveTo(18, 147); g.lineTo(18, 13); g.lineTo(56, 13); g.arc(56, 48, 35, -Math.PI / 2, Math.PI / 2); g.lineTo(18, 83); g.moveTo(52, 83); g.lineTo(88, 147); },
+  M: (g) => { g.moveTo(12, 147); g.lineTo(12, 13); g.lineTo(50, 96); g.lineTo(88, 13); g.lineTo(88, 147); },
 };
-const GLYPH_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'U', 'S', 'A', 'V'];
+const GLYPH_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', '8', 'M', 'T', 'S', 'A', 'R'];
 // the line's width in units (the shader's loop, the same sums)
 export const textUnits = (s) => [...s].reduce((w, ch, i) => w + (ch === ' ' ? SPACE : GLYPH_W) + (i ? TRACK : 0), 0);
 // the Velia mark (brand/velia-mark-mono.svg, made by tools/brand/gen_brand_mark.py)
@@ -67,14 +66,14 @@ export const RIVAL_CLOTH = Object.freeze({ wren: 'tan', tern: 'white', kestrel: 
 const FALLBACK = [['tan', '#1f2c4a'], ['white', '#8a2a24'], ['white', '#2f5a3c'], ['grey', '#3d6f9e'], ['black', '#b9842c']];
 const dark = (cloth) => cloth === 'grey' || cloth === 'black';
 export function boatArt(i, number) {
-  if (!i) return { number: number ?? 'USA 28', cloth: 'silver', inkA: INK.navy, inkB: INK.gold, roseAlpha: 0.72 };   // the race look: silver laminate, navy numbers, the rose in the compass gold
+  if (!i) return { number: number ?? 'TR MSA', cloth: 'silver', inkA: INK.navy, inkB: INK.gold, roseAlpha: 0.72 };   // the race look: silver laminate, navy numbers, the rose in the compass gold
   const [cloth, badge] = FALLBACK[(i - 1) % FALLBACK.length];
-  return { number: number ?? `USA ${i}`, cloth, inkA: dark(cloth) ? INK.white : INK.navy, inkB: badge, roseAlpha: 0.85 };
+  return { number: number ?? `TR ${i}`, cloth, inkA: dark(cloth) ? INK.white : INK.navy, inkB: badge, roseAlpha: 0.85 };
 }
 // a FLEET entry ({ id, sail, hull }) as her sail: the same rival, the same sail in every race
 export function rivalArt(f, i = 1) {
   const cloth = RIVAL_CLOTH[f.id] ?? FALLBACK[(i - 1) % FALLBACK.length][0];
-  return { number: `USA ${f.sail}`, cloth, inkA: dark(cloth) ? INK.white : INK.navy, inkB: f.hull ?? INK.navy, roseAlpha: 0.85 };
+  return { number: `TR ${f.sail}`, cloth, inkA: dark(cloth) ? INK.white : INK.navy, inkB: f.hull ?? INK.navy, roseAlpha: 0.85 };
 }
 // a colour packed for a record (1 + the sRGB bytes; 0: none)
 const packInk = (hex) => 1 + (parseInt(hex.replace('#', ''), 16) & 0xffffff);

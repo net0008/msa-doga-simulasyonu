@@ -820,7 +820,7 @@ export function createBoat({ device, reg, frameBGL, frameBG, U, frameStruct = wg
   const atlas = sailArtAtlas(device);
   const artView = atlas.view, artSmp = atlas.sampler;
   // each boat's record (0 the player; 1-5 the near rivals' FLEET order, their numbers from setRivalArt): FLEET's numbers by default
-  const artR = [0, 1, 2, 3, 4, 5].map((i) => packArt(boatArt(i, i ? undefined : 'USA 28')));
+  const artR = [0, 1, 2, 3, 4, 5].map((i) => packArt(boatArt(i, i ? undefined : 'TR MSA')));
   const R0 = [0, 0, 0, 0];
   const RIVAL_R = [0, 0, 0, 1];   // the models' r.w: 1 leaves the transom's name out (render/boatModels.js KIND.name)
   const playerTint = packTint(PLAYER_HULL);   // the race livery: the player's navy topsides

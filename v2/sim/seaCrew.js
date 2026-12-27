@@ -164,8 +164,8 @@ export function createCrew({ B, sea, depthAt = () => 10, balls, hulls = () => []
   // the bottom under the bow and round her swing → { ok, why, id, line, depth, scope, rodeM, spot (the good depth named) }
   function senseBottom(s) {
     const [bx, bz] = sea.tackle.bow(s), d = depthAt(bx, bz), w = windKn(s);
-    if (!(d >= AN.dropDepth[0])) { const spot = goodSpot(bx, bz); return { ok: false, why: 'shallow', id: 'anchorShallow', spot, depth: d, line: spotWords(s, spot, `Too shallow to anchor here (${metres(Math.max(0, d))} m). Deeper water`) }; }
-    if (d > deepest) { const spot = goodSpot(bx, bz); return { ok: false, why: 'deep', id: 'anchorDeep', spot, depth: d, line: spotWords(s, spot, `Too deep to anchor here (${metres(d)} m). Try nearer shore`) }; }
+    if (!(d >= AN.dropDepth[0])) { const spot = goodSpot(bx, bz); return { ok: false, why: 'shallow', id: 'anchorShallow', spot, depth: d, line: spotWords(s, spot, `Demir atmak için çok sığ (${metres(Math.max(0, d))} m). Daha derin suya geçin`) }; }
+    if (d > deepest) { const spot = goodSpot(bx, bz); return { ok: false, why: 'deep', id: 'anchorDeep', spot, depth: d, line: spotWords(s, spot, `Demir atmak için çok derin (${metres(d)} m, en fazla 20 m). Kıyıya yaklaşın`) }; }
     const want = K.scopeByKn.find(([kn]) => w >= kn)[1], scope = Math.max(minScope, Math.min(want, AN.rodeM / (d + AN.bowY)));
     const rode = Math.min(AN.rodeM, scope * (d + AN.bowY)), h = d + AN.bowY, R = Math.sqrt(Math.max(0, rode * rode - h * h)) + HULL.loa;
     // her swing: the shore on 16 bearings at half and all of it (the wind may swing her any way); a drop-off where she lies, downwind
@@ -178,8 +178,8 @@ export function createCrew({ B, sea, depthAt = () => 10, balls, hulls = () => []
       else if (q > Math.max(deepest, d + K.dropM) && (down == null || Math.abs(Math.atan2(Math.sin(a - down), Math.cos(a - down))) <= K.dropDeg * DEG)) steep = true;
     }
     const chain = `${Math.round(rode)} m of chain`;
-    if (shoreAt < Infinity) return { ok: false, why: 'shore', id: 'anchorRoom', line: `Too close to shore to swing on ${chain}. Move ${Math.ceil((R - shoreAt + 5) / 10) * 10} m out and try again` };
-    if (steep) { const spot = goodSpot(bx, bz); return { ok: false, why: 'steep', id: 'anchorSteep', spot, depth: d, line: spotWords(s, spot, 'The bottom drops away here: she would drag off into the deep. Try') }; }
+    if (shoreAt < Infinity) return { ok: false, why: 'shore', id: 'anchorRoom', line: 'Kıyıya çok yakınsınız; biraz açılıp tekrar deneyin' };
+    if (steep) { const spot = goodSpot(bx, bz); return { ok: false, why: 'steep', id: 'anchorSteep', spot, depth: d, line: spotWords(s, spot, 'Göl tabanı burada dik iniyor; daha düz bir kıyı sığlığı deneyin') }; }
     const hullsIn = hulls(bx, bz, R + 20).filter((o) => Math.hypot(o.x - bx, o.z - bz) < R + o.r + 2);
     if (hullsIn.length) return { ok: false, why: 'boats', id: 'anchorRoom', line: `No room to swing clear of the boats here on ${chain}. Find a clear patch` };
     const ballsIn = balls.near(bx, bz, R, scratch);
@@ -189,7 +189,7 @@ export function createCrew({ B, sea, depthAt = () => 10, balls, hulls = () => []
     }
     const breeze = w >= 15 ? `, ${scope.toFixed(0)} to 1 for the breeze` : '';
     const fast = (s.sog ?? 0) > AN.dropMs;
-    return { ok: true, scope, rodeM: rode, depth: d, line: fast ? `Rounding up to anchor in ${metres(d)} m: ${chain}${breeze}` : `Letting go in ${metres(d)} m: ${chain}${breeze}` };
+    return { ok: true, scope, rodeM: rode, depth: d, line: fast ? `${metres(d)} m derinlikte demir atılıyor…` : `${metres(d)} m derinlikte demir bırakılıyor…` };
   }
   function anchor() {
     if (sea.tackle.mode === 'docked') { say('tied'); return 'tied'; }
@@ -205,8 +205,8 @@ export function createCrew({ B, sea, depthAt = () => 10, balls, hulls = () => []
   function refuse(why, depth) {
     const s = st(), [bx, bz] = sea.tackle.bow(s);
     if (why === 'fast') { say('anchorMiss'); return; }
-    if (why === 'shallow') say('anchorShallow', spotWords(s, goodSpot(bx, bz), `Too shallow to anchor here (${metres(Math.max(0, depth))} m). Deeper water`));
-    else say('anchorDeep', spotWords(s, goodSpot(bx, bz), `Too deep to anchor here (${metres(depth)} m). Try nearer shore`));
+    if (why === 'shallow') say('anchorShallow', spotWords(s, goodSpot(bx, bz), `Demir atmak için çok sığ (${metres(Math.max(0, depth))} m). Daha derin suya geçin`));
+    else say('anchorDeep', spotWords(s, goodSpot(bx, bz), `Demir atmak için çok derin (${metres(depth)} m, en fazla 20 m). Kıyıya yaklaşın`));
   }
 
   return {
