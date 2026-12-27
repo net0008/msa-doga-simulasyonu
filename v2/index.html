@@ -1475,8 +1475,14 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
     (function () {
       const REPLACEMENTS = [
         // Yükleme ekranı (teknik/motor jargonu tamamen yasak — Kural 20)
+        ['Your browser · checking WebGPU', 'Tarayıcı hazırlanıyor'],
+        ['checking WebGPU', '3B ortam kontrol ediliyor'],
         ['The shaders', '3B sahne hazırlanıyor'],
         ['compiled', 'tamamlandı'],
+        ['bed · uploading', 'tabanı yükleniyor'],
+        ['The kayaks · launching', 'Keşif sahnesi hazırlanıyor'],
+        ['Emerald Bay · Lake Tahoe', 'Salda Gölü · Burdur / Yeşilova'],
+        ['38°57′ N 120°06′ W', '37°33′ K · 29°40′ D'],
         ['Waking the GPU', '3B ortam başlatılıyor'],
         ['Checking the wind…', 'Rüzgâr ölçülüyor…'],
         ['Tuning the wing', 'Kanat ayarlanıyor'],
@@ -1574,6 +1580,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       ];
       function trText(s) {
         if (!s || typeof s !== 'string') return s;
+        if (s.trim().toLowerCase() === 'quality') return 'GÖRÜNTÜ KALİTESİ';
         let out = s;
         for (const [en, tr] of REPLACEMENTS) {
           if (out.includes(en)) out = out.split(en).join(tr);
