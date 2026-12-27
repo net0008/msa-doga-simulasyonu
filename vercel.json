@@ -1,0 +1,24 @@
+{
+  "buildCommand": "npm run build:v2 && node -e \"const fs=require('fs'); for (const p of ['dist-v2/brand','dist-v2/audio/music','dist-v2/photo']) fs.rmSync(p,{recursive:true,force:true});\"",
+  "outputDirectory": "dist-v2",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://modernsoruatlasi.com.tr https://*.modernsoruatlasi.com.tr http://localhost:3000"
+        }
+      ]
+    },
+    {
+      "source": "/terrain/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

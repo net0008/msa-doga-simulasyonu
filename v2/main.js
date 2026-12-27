@@ -1,4 +1,4 @@
-// Velia v2, M3: boot the engine, build every pipeline (compute and render), bake the sky's two fixed LUTs, load the
+﻿// Velia v2, M3: boot the engine, build every pipeline (compute and render), bake the sky's two fixed LUTs, load the
 // terrain's first grids (≈ 1.4 MB), then run the frame: the boat's shadow map → the water's FFT (compute) → the sky-view
 // LUT → the aerial perspective's froxels → the scene (the terrain and the lake bed through the water, the boat, then the
 // water surface blended over both, then the sky where nothing is) → tonemap. The rest of the terrain streams after the
@@ -141,6 +141,7 @@ import { createTownStream } from './towns/streamSets.js';
 import { createUnderSites } from './render/underSites.js';
 import { startStandOf } from './towns/format.js';   // the south shore's piers: their own file, loaded on a start or a move into the south
 import { createLandmarks } from './render/landmarks.js';   // the ruin, Vikingsholm, the waterfall and the lawn's flag (render/landmarks.js)
+import { createTurkiyeEmptyTowns, createTurkiyeEmptyHarbour, createTurkiyeEmptyLandmarks, createTurkiyeEmptyMoored } from './render/turkiyeEmpty.js';
 import { createSeamanship, piersOf, hullToWorld } from './sim/seamanship.js';
 import { createSailOut, SAIL_OUT } from './sim/sailOut.js';   // the marina's way out: the harbour pilot motors her out to open water (src/core/features.js sailOut)
 import { createSailHome } from './sim/sailHome.js';   // the harbour pilot home: Sail here to the marina brings her in (slim docking)
@@ -516,7 +517,8 @@ async function boot() {
   // --- towns plug-in: the piers and breakwaters round the lake (one pipeline, instanced), and the ground's marks (the ski
   // runs, Hwy 89's asphalt and cut: the terrain's paint, the forest's keep-out); streamed after the first frame (a capture:
   // before it) ---
-  const towns = inGroup('towns', () => createTowns({ device, reg, graph, frameBGL, frameBG, U, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, terrain, forest, mirror: shoreMirror, errors,
+  const isTurkiye = CURRENT_WATERS.id !== 'tahoe-emerald';
+  const towns = isTurkiye ? createTurkiyeEmptyTowns() : inGroup('towns', () => createTowns({ device, reg, graph, frameBGL, frameBG, U, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, terrain, forest, mirror: shoreMirror, errors,
     phone: feature('townsTier').tier === 'lite',   // src/core/features.js: a phone, a tablet or L2–L3 (?terrain=phone)
     far: feature('farTowns').on }));   //: a phone loads the bay's set (no ski runs, no far towns' decks)
   tshadow.addCaster(towns.shadowCaster);   // #41: the decks and breakwaters cast into the terrain's sun shadow
@@ -525,12 +527,12 @@ async function boot() {
   // boats are drawn (the boats at anchor's slip rows: a desktop and a tablet)
   // the forest's yard trees: the buildings', the harbour's (its shore's pines), Vikingsholm's (render/forest.js setYard)
   const yards = { b: [], h: [], l: [] }, pushYard = () => forest?.setYard?.([...yards.b, ...yards.h, ...yards.l]);
-  const harbourR = inGroup('towns', () => createHarbour({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, errors, tier: feature('harbourDetail').tier, phone: !feature('farTowns').on,
+  const harbourR = isTurkiye ? createTurkiyeEmptyHarbour() : inGroup('towns', () => createHarbour({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, errors, tier: feature('harbourDetail').tier, phone: !feature('farTowns').on,
     neighbours: feature('anchoredBoats').on ? ANCHORED_BOATS.filter((r) => r.slip).map((r) => r.slip) : [], ready: () => reg.ready('towns'), onYard: (cell) => { yards.h = [cell]; pushYard(); } }));
   tshadow.addCaster(harbourR.shadowCaster);
   // the moored fleet (render/mooredCraft.js, v2/sim/mooredFleet.js): one pipeline, an instanced draw per kind and LOD near the eye;
   // they ride the drawn water, the buoy boats lie to the wind
-  const moored = inGroup('towns', () => createMooredCraft({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat,
+  const moored = isTurkiye ? createTurkiyeEmptyMoored() : inGroup('towns', () => createMooredCraft({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat,
     tier: feature('buildings').on ? 'full' : 'lite', rows: mooredRows(MOORED_FLEET), ready: () => reg.ready('towns'), groundAt: (x, z) => terrain.field.height(x, z), under: underOn }));   // groundAt: each boat's bed shade
   const mooredBodies = createMooredBodies(moored.fleet, { onBump: (e) => beds?.cue('thud', { v: e.speed, mat: e.kind === 'ball' ? 'sand' : 'wood' }) });   // a bump: the hull's thud (a ball's softer)
   const worldBalls = createBallRegistry().lay(flags.moored ? mooredBodies.balls : []);   // the only index of balls: the fleet's live empty buoys, the Boat Camp's below
@@ -539,14 +541,14 @@ async function boot() {
   // the landmarks (the ruin, Vikingsholm, the waterfall) and the lawn's flag flown from the local wind; two pipelines declared
   // now, the data after the first frame (a capture: before it); a race cuts the flag with the towns (the landmarks stay). A phone
   // draws Vikingsholm without fine detail (features.js landmarkDetail); its trees join the forest's yard
-  const landmarks = inGroup('towns', () => createLandmarks({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, errors, seed: P.seed,
+  const landmarks = isTurkiye ? createTurkiyeEmptyLandmarks() : inGroup('towns', () => createLandmarks({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, errors, seed: P.seed,
     lite: feature('landmarkDetail').tier === 'lite', onTrees: (cell) => { yards.l = [cell]; pushYard(); } }));
   let landmarksLoad = null;
   // the buildings (desktop and tablet: src/core/features.js buildings): OSM's footprints, the Stateline towers, the gondola and the
   // marina's boats, one instanced draw grounded on the drawn terrain by a compute pass; their sets load after the first frame (a
   // capture: before it), the south's only for a start or a move inside its box (the owner's rule: a birthplace outside the bay
   // loads its region's detail only when it is picked), with the south's own night lights
-  const buildings = feature('buildings').on ? inGroup('towns', () => createBuildings({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, terrain, hdrTarget, msaa: P.msaa, depthFormat, errors, lite: feature('buildingsTier').tier === 'lite', onYard: (cells) => { yards.b = cells; pushYard(); } })) : null;
+  const buildings = !isTurkiye && feature('buildings').on ? inGroup('towns', () => createBuildings({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, terrain, hdrTarget, msaa: P.msaa, depthFormat, errors, lite: feature('buildingsTier').tier === 'lite', onYard: (cells) => { yards.b = cells; pushYard(); } })) : null;
   let buildingsLoad = null;
   const { load: loadBuildings, approach } = createTownStream({ buildings, towns, night });
   const lakeBoth = feature('lakeHalf').tier === 'both';
@@ -560,7 +562,7 @@ async function boot() {
   // Fannette Island's tea house (owner, 2026-11-18: desktop only; src/core/features.js teaHouse): its mesh is its own chunk, fetched
   // after the landmarks (a live page: after the first frame, behind the home card; a capture: before its first frame) and drawn by
   // the landmarks' own pipeline in place of v1's ruin; a phone and a tablet never fetch it
-  const teaOn = feature('teaHouse').on;
+  const teaOn = !isTurkiye && feature('teaHouse').on;
   if (!teaOn) landmarks.hideRuin();   // owner, 2026-11-18: no box-and-gable ruin on a phone or a tablet
   // the Rubicon Point light and a level's granite boulders (Sand Harbor) load the same way: render/places/placeParts.js
   const { granite, load: teaHouseLoad } = createPlaceParts({ levelKey, teaOn, landmarks, hook, errors, makeGranite: (make) => inGroup('towns', () => make({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, hdrTarget, msaa: P.msaa, depthFormat, errors })) });

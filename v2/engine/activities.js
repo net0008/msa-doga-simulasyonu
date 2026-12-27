@@ -27,12 +27,12 @@
 import { loadAirPack } from '../living/airPack.js';   // the glider's chunk: the air pack, its import retried on a dropped line
 
 const ROWS = [
-  { id: 'sail', label: 'Sail', sub: 'a 28 ft sloop', glyph: 'vessel', go: 'Set sail', feature: null, chunk: null, played: 'boat',
+  { id: 'sail', label: 'Yelken', sub: 'gözlem teknesi', glyph: 'vessel', go: 'Yola çık', feature: null, chunk: null, played: 'boat',
     dials: { left: 'chart', right: 'coach' }, chart: 'sail', modes: ['sail', 'cruise', 'regatta'], pipes: [], home: true },
-  { id: 'tessie', label: 'Tessie', sub: 'the lake monster', caption: 'Swims in water 10\u00a0m deep or more.', glyph: 'tessie', go: 'Dive in', feature: 'playTessie', chunk: () => import('../living/tessiePlay.js'), played: 'tessie',
-    keys: { Digit1: 'dash', Digit2: 'sonar', Digit3: 'lure', Digit4: 'nimble', Digit5: 'pounce' },   // her skills' slots (sim/tessieSkills.js)
+  { id: 'tessie', label: 'Dalgıç', sub: 'su altı batimetri keşfi', caption: '10\u00a0m ve üzeri derinlikte göl çanağını incele.', glyph: 'tessie', go: 'Dalışa geç', feature: 'playTessie', chunk: () => import('../living/tessiePlay.js'), played: 'tessie',
+    keys: { Digit1: 'dash', Digit2: 'sonar', Digit3: 'lure', Digit4: 'nimble', Digit5: 'pounce' },
     dials: { left: 'sonar', right: 'depth' }, chart: 'tessie', modes: [], under: 'sail', pipes: [] },
-  { id: 'glider', label: 'Glider', sub: 'silent flight over the lake', caption: 'Launches over the hills near your start.', glyph: 'glider', go: 'Launch', feature: 'playGlider', chunk: () => loadAirPack(), played: 'glider',
+  { id: 'glider', label: 'Yamaç Paraşütü', sub: 'göl üzerinde termal uçuş', caption: 'Yamaçtan havalanıp termal hava akımlarıyla süzül.', glyph: 'glider', go: 'Uçuşa geç', feature: 'playGlider', chunk: () => loadAirPack(), played: 'glider',
     dials: { left: 'chart', right: null }, chart: 'glider', modes: [], under: 'sail', pipes: ['glider'], veiled: true },
 ];
 const KEYS = new Set(['id', 'label', 'sub', 'caption', 'art', 'glyph', 'go', 'feature', 'chunk', 'played', 'keys', 'dials', 'chart', 'modes', 'under', 'pipes', 'home', 'veiled']);

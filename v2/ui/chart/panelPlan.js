@@ -53,8 +53,8 @@ const compass8 = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) %
 const ART = '/brand/card/card-art-navy-1.webp';
 const ART_MIN_GAP = 64;   // px: under this the lighthouse coast stays away (a short window)
 // each sub-mode's one plain line (the pill cell's title, shown on a long press, and its aria-description; Just sail needs none)
-export const SUB_LINES = Object.freeze({ cruise: 'Autopilot and music. Just watch.', regatta: 'Race other boats.', school: 'Learn to sail, step by step.' });
-export const PILL_WORDS = Object.freeze({ sail: 'Just sail' });   // the pill's words in the panel (the shell keeps Sail)
+export const SUB_LINES = Object.freeze({ cruise: 'Otomatik gezi ve keşif.', regatta: 'Diğer teknelerle yarış.', school: 'Adım adım yelken öğren.' });
+export const PILL_WORDS = Object.freeze({ sail: 'Serbest keşif' });   // the pill's words in the panel (the shell keeps Sail)
 // the legend folds into two columns from this many activities on: one planned reflow, before the row outgrows the card (four columns
 // would cut Helicopter's name on the 300 px panel; two columns of 8 are about 200 px)
 export const FOLD_AT = 4;

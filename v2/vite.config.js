@@ -3,6 +3,7 @@
 // lake profile) by relative path; Vite serves them from the workspace root. Nothing from three.js: v2/tests/no-three
 // walks the import graph, and the build check below greps the bundle for three's signatures.
 import { resolve, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync, statSync } from 'node:fs';
 import { shippedFiles, shoreFiles, packedFiles, packName } from './terrain/levels.js';
 import { gunzipSync } from 'node:zlib';
@@ -14,7 +15,7 @@ import { packGlb, BOAT_MODELS } from '../tools/build/glb-pack.mjs';
 import { LOAD_STILLS } from './ui/loadStills.js';   // the loading stills in the turn
 import { turnKit, earlyTurn } from './ui/landscape.js';   // phones are landscape-only: the first paint's turn, inline   // M3b: v1's boat models, quantized + gzipped
 
-const ROOT = resolve(new URL('..', import.meta.url).pathname);
+const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 // the stills served and copied: the loading turn's and the Photobook's prints (every stillRows row; a load: false row is a print only)
 const SHIP_STILLS = [...new Set([...LOAD_STILLS, ...JSON.parse(readFileSync(resolve(ROOT, 'src/waters/tahoe-emerald.json'), 'utf8')).stillRows.map((r) => r.id)])];
 const IGNORE = ['/.worktrees/', '/.claude/', '/renders/', '/third_party/', '/node_modules/.vite', '/dist/', '/dist-v2/'];
@@ -51,7 +52,16 @@ function landscapeTurn() {
 const TERRAIN = resolve(ROOT, 'terrain');
 const manifests = () => ['tahoe.json', 'tahoe-phone.json'].map((f) => JSON.parse(readFileSync(resolve(TERRAIN, f), 'utf8')));
 // the living lake: the island's and the bay's shore-distance grids (v2/sim/lake.js: the kayaks' routes and minds)
-const terrainFiles = () => ['tahoe.json', 'tahoe-phone.json', ...shippedFiles(...manifests()), ...shoreFiles(manifests()[0])];
+const TURKIYE_TERRAIN_FILES = [
+  'salda-golu/salda-golu.json',
+  'salda-golu/salda-golu-phone.json',
+  'salda-golu/basin-h.lsz', 'salda-golu/basin-c.lsz', 'salda-golu/basin-d.lsz',
+  'salda-golu/bay-h.lsz', 'salda-golu/bay-c.lsz', 'salda-golu/bay-d.lsz',
+  'salda-golu/island-h.lsz', 'salda-golu/island-d.lsz',
+  'salda-golu/lake-h.lsz', 'salda-golu/lake-c.lsz', 'salda-golu/lake-d.lsz',
+  'salda-golu/ring-d.lsz',
+];
+const terrainFiles = () => ['tahoe.json', 'tahoe-phone.json', ...shippedFiles(...manifests()), ...shoreFiles(manifests()[0]), ...TURKIYE_TERRAIN_FILES];
 // the regions' detail levels (src/waters/*.json regions[].level: terrain/south/ …): every file of each, served and shipped under its
 // folder; a page fetches them only for a start in that region (v2/terrain/region.js)
 const watersFiles = () => readdirSync(resolve(ROOT, 'src/waters')).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(resolve(ROOT, 'src/waters', f), 'utf8')));
@@ -90,8 +100,8 @@ function terrainGrids() {
         const lsz = rel.endsWith('.lsz') ? lszFiles().get(rel) : null;
         if (lsz) { const body = lszOf(lsz); res.setHeader('Content-Type', 'application/octet-stream'); res.setHeader('Content-Length', body.length); return res.end(body); }
         const ground = url.startsWith('/ground/') && GROUND_FILES.includes(name);
-        if (!ground && !allowed.has(name)) return next();
-        const file = ground ? resolve(TERRAIN, 'ground', name) : resolve(TERRAIN, name);
+        if (!ground && !allowed.has(name) && !allowed.has(rel)) return next();
+        const file = ground ? resolve(TERRAIN, 'ground', name) : resolve(TERRAIN, allowed.has(rel) ? rel : name);
         res.setHeader('Content-Type', name.endsWith('.json') ? 'application/json' : name.endsWith('.webp') ? 'image/webp' : 'application/octet-stream');
         res.setHeader('Content-Length', statSync(file).size);
         res.end(readFileSync(file));
@@ -102,7 +112,12 @@ function terrainGrids() {
       const out = resolve(ROOT, 'dist-v2');
       if (!existsSync(out)) return;
       mkdirSync(resolve(out, 'terrain'), { recursive: true });
-      for (const f of terrainFiles()) copyFileSync(resolve(TERRAIN, f), resolve(out, 'terrain', f));
+      for (const f of terrainFiles()) {
+        const source = resolve(TERRAIN, f);
+        if (!existsSync(source)) continue;
+        mkdirSync(resolve(out, 'terrain', f, '..'), { recursive: true });
+        copyFileSync(source, resolve(out, 'terrain', f));
+      }
       for (const [name, P] of lszFiles()) { mkdirSync(resolve(out, 'terrain', name, '..'), { recursive: true }); writeFileSync(resolve(out, 'terrain', name), lszOf(P)); }
       for (const f of regionFiles()) { mkdirSync(resolve(out, 'terrain', f, '..'), { recursive: true }); copyFileSync(resolve(TERRAIN, f), resolve(out, 'terrain', f)); }
       // M5c: the detail strips and the photo tiles (v2/photo: cut by tools/v2-photo-tiles.mjs; served from v2's root in dev)

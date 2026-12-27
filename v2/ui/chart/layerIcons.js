@@ -44,15 +44,10 @@ const SEEN = '<path d="M1.8 10Q10 2.6 18.2 10 10 17.4 1.8 10Z"/><circle cx="10" 
 //   lenses           the lens ids that show it
 //   regatta          true: only in Regatta
 export const LAYERS = Object.freeze([
-  { id: 'birthplaces', word: 'Starts', hint: 'where you can set sail', icon: START, kind: 'choice', kinds: ['birthplace'], opensCard: 'start', lenses: ['boat'] },
-  { id: 'anchorages', word: 'Anchorages', hint: 'sheltered spots to drop anchor', icon: ANCHOR, kind: 'choice', kinds: ['anchorage'], opensCard: 'start', lenses: ['boat'] },
-  { id: 'races', word: 'Races', hint: 'where each race starts', icon: RACES, kind: 'choice', kinds: ['racePin'], opensCard: 'race', lenses: ['boat'], regatta: true },
-  { id: 'dive', word: 'Dive spots', hint: 'spots 10 m or deeper', icon: DIVE, kind: 'choice', kinds: ['birthplace'], opensCard: 'start', lenses: ['tessie'] },
-  { id: 'seen', word: 'Sightings', hint: 'where Tessie was seen', icon: SEEN, kind: 'choice', kinds: [], opensCard: false, lenses: ['tessie'] },   // her sightings are notes on the chart, not points
-  { id: 'depth', word: 'Depth', hint: 'contours and soundings', icon: DEPTH, kind: 'toggle', kinds: [], default: true, lenses: ['boat', 'tessie', 'glider'] },
-  { id: 'marks', word: 'Marks', hint: 'buoys, rocks and the 5 mph line', icon: MARKS, kind: 'toggle', kinds: [], default: true, lenses: ['boat'] },
-  { id: 'wind', word: 'Wind', hint: 'the wind at the four lake buoys', icon: WIND, kind: 'toggle', kinds: [], default: true, lenses: ['boat'] },
-  { id: 'services', word: 'Services', hint: 'marinas, fuel and ramps', icon: SERVICES, kind: 'toggle', kinds: [], default: false, lenses: ['boat'] },   // services.js: off until turned on
+  { id: 'birthplaces', word: 'Başlangıç', hint: 'yola çıkış noktaları', icon: START, kind: 'choice', kinds: ['birthplace'], opensCard: 'start', lenses: ['boat'] },
+  { id: 'dive', word: 'Dalış Noktaları', hint: '10 m ve daha derin çanak noktaları', icon: DIVE, kind: 'choice', kinds: ['birthplace'], opensCard: 'start', lenses: ['tessie'] },
+  { id: 'depth', word: 'Derinlik', hint: 'batimetri ve derinlik tonları', icon: DEPTH, kind: 'toggle', kinds: [], default: true, lenses: ['boat', 'tessie', 'glider'] },
+  { id: 'wind', word: 'Rüzgâr', hint: 'göl üzerindeki rüzgâr akışları', icon: WIND, kind: 'toggle', kinds: [], default: true, lenses: ['boat'] },
 ].map((l) => Object.freeze(l)));
 const ROW = Object.fromEntries(LAYERS.map((l) => [l.id, l]));
 export const layerRow = (id) => ROW[id] ?? null;

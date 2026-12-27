@@ -3,6 +3,7 @@ import { reducedNow } from '../../sim/steadyCamera.js';
 import { DEG } from '../../engine/math.js';
 import { KIND_DIMS } from '../../sim/mooredFleet.js';
 import { createTrail } from '../../sim/trail.js';
+import { CURRENT_WATERS } from '../../../src/sim/waters/current.js';
 
 // the moored fleet and the balls as Tessie sees them (v2/sim/tessieHits.js 'still': never a target, held off near the surface, passed
 // under when deep): the hulls from v2/sim/mooredBodies.js near, the balls from the world's ball registry (v2/sim/ballRegistry.js)
@@ -88,8 +89,8 @@ export const TESSIE = {
   },
   at: {
     'compute.water': (t, c, pass, cc) => { if (c.PG.tessie) t.runWater(pass, cc); },   // her creature map after the wake's
-    'scene.solid': (t, c, pass, cc) => { if (c.L.tessie && c.PG.tessie) { t.draw(pass, cc); t.drawFx(pass, cc); } },   // opaque (under the surface: the column's tint); her shadow on the bed, her drops
-    'scene.mirror': (t, c, pass, cc, s) => { if (c.L.tessie && c.PG.tessie && !s.uw) { t.drawMirror(pass, cc); t.drawMist(pass, cc); } },   // her mirror (its Fresnel share), the mist of her big splashes
+    'scene.solid': (t, c, pass, cc) => { if (c.L.tessie && c.PG.tessie) { if (CURRENT_WATERS.id === 'tahoe-emerald') t.draw(pass, cc); t.drawFx(pass, cc); } },   // Türkiye göllerinde canavar gövdesi gizlenir, yalnızca dalgıç kabarcık ve su altı kamerası çalışır
+    'scene.mirror': (t, c, pass, cc, s) => { if (c.L.tessie && c.PG.tessie && !s.uw) { if (CURRENT_WATERS.id === 'tahoe-emerald') t.drawMirror(pass, cc); t.drawMist(pass, cc); } },
     'fill.living': (t, c, f) => t.fill(c.PG.tessie && c.L.tessie, f.eye, f.focal),   // nothing written while she is not in the water
     attach: (t, c) => {
       const { B } = c;

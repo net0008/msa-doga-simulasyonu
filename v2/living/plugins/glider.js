@@ -54,7 +54,10 @@ function makeRender(c, side) {
   side.smoke = c.inGroup('glider', () => side.mod.createWingSmoke({ device: c.device, reg: c.reg, frameBGL: c.frameBGL, frameStruct: c.frameStruct, sky: c.sky, hdrTarget: c.hdrTarget,
     msaa: c.P.msaa, depthFormat: c.depthFormat }));
   if (!c.pipesDefer) { side.ready = true; return; }
-  c.reg.release('glider').then(() => { side.ready = true; }, (e) => c.errors.push(`glider pipelines: ${e?.message ?? e}`));
+  c.reg.release('glider').then(
+    () => { side.ready = true; },
+    (e) => { c.errors.push(`glider pipelines: ${e?.message ?? e}`); side.ready = true; },
+  );
 }
 function courseList() {
   const st = pageSettings(), { craft, course } = flightSelection(st), bests = st.get('gliderBests') ?? {};
@@ -120,7 +123,7 @@ export const GLIDER = {
         c.towns?.loadLand();   // the air pack's land-use map (the towns' streets, paving and roofs; render/towns.js)
         if (!g.render) makeRender(c, g);
         // the hill launches' props (render/launchSite.js), added once to the landmarks' drawing; they stay for the page's life
-        g.launch ??= c.landmarks ? mod.createLaunchProps({ landmarks: c.landmarks, height: (x, z) => c.terrain.field.height(x, z), ramps: sites.hills.flatMap((h) => h.ramps), wind: c.windField }) : null;
+        g.launch ??= c.landmarks && (sites.hills?.length ?? 0) > 0 ? mod.createLaunchProps({ landmarks: c.landmarks, height: (x, z) => c.terrain.field.height(x, z), ramps: sites.hills.flatMap((h) => h.ramps ?? []), wind: c.windField }) : null;
         g.play = mod.createGliderPlayer({ B: c.B, storm: c.storm?.air, height: (x, z) => c.terrain.field.height(x, z), windField: c.windField, windT: () => c.B?.t ?? c.clock.t,
           aloft: () => c.weatherWind?.aloft ?? null, wave: () => c.weatherWind?.wave ?? 0, waveDay: () => !!c.weatherWind?.waveDay, hour: () => c.clock.hour, glideHour: (h, s) => c.clock.glide(h, s), sunAt: (h) => sun.sunAt(h), towns, sites, seed: c.P.seed,
           render: () => (g.ready ? g.render : null), veil: (op, s) => c.sea?.hooks?.veil?.(op, s), dark: () => !!c.sea?.hooks?.dark?.(), services: () => c.m4?.ui?.services ?? null, reduced: () => reducedNow(),

@@ -48,6 +48,8 @@
 //   chart.show(on), chart.setMode(mode), chart.setInsets(insets), chart.resize()
 //   chart.state, chart.stats(last), chart.toClient(x, z), chart.marks() (the shown names' and points' boxes, client px), chart.destroy()
 import { TOKENS, UI, ensureTokens } from '../../../src/ui/tokens.js';
+import { CURRENT_WATERS } from '../../../src/sim/waters/current.js';
+const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
 import { GROUND, SHEETS, PALETTE, GROUND_INK, EXTENT, WIDE, FAR, groundSteps, groundSize, groundLum, inkFor } from './ground.js';
 import { createNameGround, createCtlKeep, rimOf, routeLinePx, sameGround } from './nameRoom.js';
 import { createGroundPix } from './groundPix.js';   // a name's ground (its ink, an even spot) and the controls' room
@@ -216,12 +218,12 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   const bakeMs = { ms: 0, slices: 0, maxSliceMs: 0 };
   let baking = false, destroyed = false;
   function loadImg() {
-    if (img || typeof Image === 'undefined') return;
+    if (IS_TURKIYE || img || typeof Image === 'undefined') return;
     const im = new Image(); im.decoding = 'async'; im.src = GROUND_URL;
     img = im; im.onload = () => { dirty = true; };
   }
   function bakeLive() {
-    if (live || baking || !ground?.live || !ground.heightAt || !(ground.ready?.() ?? true)) return;
+    if (live || baking || (!IS_TURKIYE && !ground?.live) || !ground.heightAt || !(ground.ready?.() ?? true)) return;
     const { w, h } = groundSize(GROUND.liveMpp), c = canvas2d(w, h), g = c.getContext('2d'), id = g.createImageData(w, h);
     const it = groundSteps({ heightAt: ground.heightAt, mpp: GROUND.liveMpp, palette: PALETTE, out: id.data, rowsPerStep: 4 });
     const t0 = now();
@@ -240,7 +242,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   // the sheets: { [id]: image }, each fetched once (a lazy sheet only when wanted)
   const sheetImgs = Object.fromEntries(Object.keys(SHEETS).map((id) => [id, null]));
   function loadSheet(id) {
-    if (sheetImgs[id] || typeof Image === 'undefined') return;
+    if (IS_TURKIYE || sheetImgs[id] || typeof Image === 'undefined') return;
     const im = new Image(); im.decoding = 'async'; im.src = chartAsset(SHEETS[id].asset);
     sheetImgs[id] = im; if (id === 'north') fl.adopt(im); else im.onload = () => { dirty = true; };   // the north sheet fades in once decoded
   }
@@ -415,9 +417,9 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   let nameKey = '', nameList = [];
   function names() {
     const vv = visView(), overview = size !== 'play' && vv.mpp > OVERVIEW_MPP, sw = sailor.want(vv.mpp), tessie = lens.id === 'tessie';
-    const near = farNamesOn() ? namesNear(FAR_NAMES, vv, W, H) : [];
-    const rbox = wideOf() && wideBake?.box ? fullGround(wideBake.box, wideTier === 'lite' ? WIDE.fadeM : FAR.fadeM) : EXTENT.box;
-    const resorts = namesNear(resortLabels(PISTE_BAKE, vv.mpp, { box: rbox, fs: fontSize({ cls: 'A' }) }), vv, W, H);   // a tick on each spot
+    const near = !IS_TURKIYE && farNamesOn() ? namesNear(FAR_NAMES, vv, W, H) : [];
+    const rbox = !IS_TURKIYE && wideOf() && wideBake?.box ? fullGround(wideBake.box, wideTier === 'lite' ? WIDE.fadeM : FAR.fadeM) : EXTENT.box;
+    const resorts = !IS_TURKIYE ? namesNear(resortLabels(PISTE_BAKE, vv.mpp, { box: rbox, fs: fontSize({ cls: 'A' }) }), vv, W, H) : [];   // a tick on each spot
     const deepest = !!sw?.levels.length && vv.mpp <= DEEPEST.mpp, ids = (l) => l.map((n) => n.id).join();
     const key = `${rowsVer}|${vv.mpp}|${overview}|${lens.id}|${curMode}|${touchNow}|${islandVer}|${inkVer}|${deepest}|${notesVer}|${ids(near)}|${ids(resorts)}`;
     if (key === nameKey) return nameList;
@@ -490,16 +492,16 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
       return true;
     };
     // past the extent: the far ground, muted and faded into the paper (baked so), under everything and outside the extent's clip
-    const wi = wideOf(), lo = fl.low(), fa = wi ? fl.fade(wi) : 0;   // the small copy stands under the full one until that has faded in
+    const wi = IS_TURKIYE ? null : wideOf(), lo = IS_TURKIYE ? null : fl.low(), fa = wi ? fl.fade(wi) : 0;   // the small copy stands under the full one until that has faded in
     if (lo && fa < 1) raster(lo, WIDE_BAKE.phone.box, WIDE_BAKE.phone.mpp, fl.fade(lo));
     drawn.wide = !!(wi && raster(wi, wideBake.box, wideBake.mpp, fa));
-    const farLine = drawn.wide && wideTier !== 'lite' && v.mpp >= FAR_NAME_MPP;
+    const farLine = !IS_TURKIYE && drawn.wide && wideTier !== 'lite' && v.mpp >= FAR_NAME_MPP;
     // every other raster (the bay's ground, the sheets) is cropped to the extent's rectangle
     g.save(); g.beginPath();
     { const E = EXTENT.box; v.toPx(E.x0, E.z0, P); const ex = P[0], ez = P[1]; v.toPx(E.x1, E.z1, P); g.rect(ex, ez, P[0] - ex, P[1] - ez); }
     g.clip();
     // the sheets past the bay first (the lake's overview, then the south's detail), the bay's own ground over them
-    for (const S of Object.values(SHEETS)) { const im = sheetOf(S.id); if (im && raster(im, S.box, S.mpp, S.id === 'north' ? fl.fade(im) : 1)) sheets.push(S.id); }
+    if (!IS_TURKIYE) for (const S of Object.values(SHEETS)) { const im = sheetOf(S.id); if (im && raster(im, S.box, S.mpp, S.id === 'north' ? fl.fade(im) : 1)) sheets.push(S.id); }
     const gd = groundOf();
     if (gd) { kind = gd.kind; raster(gd.src, GROUND.box, gd.mpp); }
     // the seam: the far ground fading in over the sheets' last SEAM.m at the extent's west and east edges (no step at any zoom)
@@ -509,14 +511,14 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     drawn.seams = seams;
     // the resorts' sharp ground over everything below (its edges and Tahoe's water clear), close enough to show it
     let patches = 0;
-    if (v.mpp <= PATCH_MPP) for (const [id, b] of Object.entries(PATCH_BAKE ?? {})) { const im = imgOf(patchImgs[id]); if (im && raster(im, b.box, b.mpp)) patches++; }
+    if (!IS_TURKIYE && v.mpp <= PATCH_MPP) for (const [id, b] of Object.entries(PATCH_BAKE ?? {})) { const im = imgOf(patchImgs[id]); if (im && raster(im, b.box, b.mpp)) patches++; }
     drawn.patches = patches;
     drawn.sheets = sheets;
-    drawn.rivers = drawRivers(g, v, RIVERS, { w, h, glass });   // the rivers and marshes over the ground, under the sailor layers and the names
-    drawn.sailor = sailor.ground(g, v, w, h, glass, { ins, W, H });   // the sailor layers over the ground (their 5 mph words clear of the caption lines), under the runs, the names and the pins
+    drawn.rivers = IS_TURKIYE ? 0 : drawRivers(g, v, RIVERS, { w, h, glass });   // the rivers and marshes over the ground, under the sailor layers and the names
+    drawn.sailor = IS_TURKIYE ? 0 : sailor.ground(g, v, w, h, glass, { ins, W, H });   // the sailor layers over the ground (their 5 mph words clear of the caption lines), under the runs, the names and the pins
 
     // the resorts' runs and lifts (close enough to read), under the state line, the names and the pins
-    pistesDrawn = pistes && v.mpp <= PISTE.runMpp ? drawPistes(g, v, pistes, { w, h, glass, boxes: pisteBoxes }) : 0;
+    pistesDrawn = !IS_TURKIYE && pistes && v.mpp <= PISTE.runMpp ? drawPistes(g, v, pistes, { w, h, glass, boxes: pisteBoxes }) : 0;
     // the California-Nevada line over the whole overview: a fine dashed navy line, quiet (under the names and the pins)
     if (farLine) {
       g.save(); g.beginPath();

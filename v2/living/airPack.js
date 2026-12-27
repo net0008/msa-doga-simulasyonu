@@ -23,10 +23,10 @@ export async function loadAirPack({ importer = () => import('./gliderPlay.js'), 
 // the load's stages in order, each with its share of the bar (f: where the line stands as it starts, next: where it stands as it
 // ends) and the caption's words; the compile's share moves with its count
 const STAGES = Object.freeze({
-  fetch: Object.freeze({ f: 0, next: 0.35, line: 'Rigging the glider' }),
-  build: Object.freeze({ f: 0.35, next: 0.8, line: 'Tuning the wing' }),
-  trees: Object.freeze({ f: 0.8, next: 0.9, line: 'Reading the treetops' }),
-  launch: Object.freeze({ f: 0.9, next: 1, line: 'Finding the lift' }),
+  fetch: Object.freeze({ f: 0, next: 0.35, line: 'Kanat hazırlanıyor' }),
+  build: Object.freeze({ f: 0.35, next: 0.8, line: 'Uçuş aerodinamiği ayarlanıyor' }),
+  trees: Object.freeze({ f: 0.8, next: 0.9, line: 'Yamaç yükseltisi okunuyor' }),
+  launch: Object.freeze({ f: 0.9, next: 1, line: 'Termal hava akımı aranıyor' }),
 });
 // s: { stage, done, total, retry }: the compile's count moves the line inside its share; a retry says so in the caption
 export function airStage(s) {

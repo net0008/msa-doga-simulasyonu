@@ -39,7 +39,7 @@ export const CSS = `
 .lkc[data-touch] .lkc-card .more button{min-height:44px}
 .lkc>canvas{cursor:crosshair}
 .lkc[data-drag]>canvas{cursor:grabbing}
-.lkc .lkc-ctl{position:absolute;z-index:1;right:16px;bottom:52px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lkc .lkc-ctl{position:absolute;z-index:1;right:16px;bottom:92px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .lkc .lkc-zb{width:32px;height:32px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;font:400 20px/1 var(--lk-ui);
   color:var(--lk-ink);background:var(--lk-glass-dense);border:1px solid var(--lk-glass-edge);border-radius:50%;box-shadow:0 2px 10px rgb(var(--lk-shade,0 0 0) / .3)}
 .lkc .lkc-zb:hover,.lkc .lkc-zb:focus-visible{border-color:rgb(var(--lk-cream) / .6);outline:none}

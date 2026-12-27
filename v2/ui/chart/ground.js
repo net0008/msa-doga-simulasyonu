@@ -15,13 +15,15 @@
 //   soundings(heightAt)                             → [[x, z, depth m], …]: the chart's depth numerals (the closest zoom only)
 //   GROUND_PALETTES.sunlit, GROUND_INK, groundTone(h), groundLum(h), inkFor(L): the palette and the names' inks over it
 import { channelAt, CHANNEL } from '../../terrain/channel.js';
+import { CURRENT_WATERS } from '../../../src/sim/waters/current.js';
+
+const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
 
 export const GROUND = Object.freeze({
-  // the ground's frame in world metres (x east, z south; Fannette Island's summit 0, 0): the bay, its walls, the mouth and the open
-  // lake past it, so the widest zoom (the whole bay) never shows past the paper's edge
-  box: Object.freeze({ x0: -2400, z0: -3000, x1: 4000, z1: 1400 }),
+  // the ground's frame in world metres (x east, z south)
+  box: Object.freeze(IS_TURKIYE ? { x0: -6000, z0: -6000, x1: 6000, z1: 6000 } : { x0: -2400, z0: -3000, x1: 4000, z1: 1400 }),
   shipW: 1024,          // px: the phones' WebP (1024 × 704, 6.25 m a pixel)
-  liveMpp: 3.2,         // m a pixel: a desktop's live bake (2000 × 1375)
+  liveMpp: IS_TURKIYE ? 12 : 3.2, // m a pixel: live bake (Salda 1000×1000, Tahoe 2000×1375)
   contours: Object.freeze([3, 10, 30]),   // m of depth: the faint contours
   landContourM: 100,    // m: the faint land contours
   treelineM: 1000,      // m over the lake (the waters file's treeline 2,900 m less the 1,898 m surface)
@@ -42,7 +44,7 @@ export const GROUND = Object.freeze({
 // Harbor and Diamond Peak above Incline Village), z -35,200 (the north shore, Diamond Peak and room above them for the names) to 7,100 (Lake Tahoe Airport, 820 m
 // past the old south edge). World m (x east, z south; Fannette Island's summit 0, 0). The sheets stay whole; the live chart crops
 // every raster to it and clamps the view to it.
-export const EXTENT = Object.freeze({ box: Object.freeze({ x0: -6800, z0: -35200, x1: 16000, z1: 7100 }) });
+export const EXTENT = Object.freeze({ box: Object.freeze(IS_TURKIYE ? { x0: -6000, z0: -6000, x1: 6000, z1: 6000 } : { x0: -6800, z0: -35200, x1: 16000, z1: 7100 }) });
 // each sheet's row: its id, its file in v2/assets/chart (asset), its box and m a pixel, lazy (fetched only when wanted: chartModel.js
 // sheetWanted at loadMpp)
 export const SHEETS = Object.freeze({

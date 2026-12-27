@@ -25,15 +25,13 @@ ${P} .lk-card{--cw:var(--lk-panel);--F:calc(var(--lk-panel) / 23.5);left:0;top:0
 ${P}[data-state=menu]:has(> .lk-livechart:not([hidden])) .lk-veil{z-index:0}
 /* The canvas already spans the left inset. A single wash on the chart keeps the relief
    registered as it moves. Leave ordinary paper when there is no map behind the type. */
-${P} .lk-livechart:not([hidden]) ~ .lk-card{background:transparent}
-${P} .lk-livechart::after{content:'';position:absolute;pointer-events:none;inset:0 auto 0 0;width:calc(var(--lk-panel) + 52px);
-  background:
-    radial-gradient(ellipse 100% 37% at 0 18%,#f4efdfab 68%,transparent),
-    radial-gradient(ellipse 100% 42% at 0 92%,#f4efdfb8 70%,transparent),
-    linear-gradient(90deg,#f4efdfdf,#f4efdfc9 46%,#f4efdf9e 64%,#f4efdf45 78%,transparent)}
+${P} .lk-livechart:not([hidden]) ~ .lk-card{background:rgba(11,17,32,.92);border-right:1px solid rgba(148,163,184,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+${P} .lk-livechart::after{display:none}
 ${P} .lk-livechart:not([hidden]) ~ .lk-card::after{display:none}
-${P} .lk-card .lk-word{color:#172844}
-${P} .lk-card .lk-hero .hs2{color:#264366;opacity:1}
+${P} .lk-card .lk-word{color:#f8fafc}
+${P} .lk-card .lk-hero .hs2{color:#7dd3fc;opacity:1}
+${P} .lk-card .lk-link,${P} .lk-card .lk-ledger .lr,${P} .lk-card .lk-foot a,${P} .lk-card .lk-foot button{color:#e2e8f0!important}
+${P} .lk-card .lk-foot{display:none!important}
 @keyframes lk-panelin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 ${P}[data-state=menu] .lk-card{animation:none;transform:translateX(-24px);transition:opacity .4s var(--lk-ease),transform .4s cubic-bezier(.2,0,0,1)}
 ${P}[data-state=menu][data-on] .lk-card{transform:none}
@@ -42,7 +40,7 @@ ${P}[data-state=out][data-out-from=card]:not([data-strip=on]) .lk-card{animation
 ${P} .lk-bp{display:none!important}
 ${P} .lk-card::before,${P} .lk-card::after{display:none}
 ${P} .lk-links{background:none}
-${P} .lk-sheet{position:relative!important;inset:auto!important;flex:none;padding:1.5em 1.5em 0!important}
+${P} .lk-sheet{position:relative!important;inset:auto!important;flex:none;padding:74px 1.5em 0!important}
 ${P} .lk-word{font-size:2.5em}
 ${P} .lk-by{flex-wrap:wrap;gap:.4em .7em;white-space:normal;letter-spacing:.2em}
 ${P} .lk-row.lk-sum{order:3;margin-top:1.8em!important;padding:.45em .5em;justify-content:flex-start;text-align:left;font-size:max(1em,15px)}

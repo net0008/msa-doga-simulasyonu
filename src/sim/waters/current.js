@@ -22,7 +22,10 @@ function saved() {
 function resolveWaters() {
   if (g.__lakeshoreWaters && typeof g.__lakeshoreWaters === 'object') return g.__lakeshoreWaters;
   if (isWorker) return watersById(watersReady(String(g.name ?? '').split(' ')[1]) ?? chosenWaters(''));
-  return watersById(chosenWaters(FLAGS, saved()));
+  const query = new URLSearchParams(g.location?.search ?? '');
+  const requested = query.get('loc') ?? query.get('waters');
+  const normalized = requested === 'salda' ? 'salda-golu' : requested;
+  return watersById(watersReady(normalized) ?? chosenWaters(FLAGS, saved()));
 }
 
 export const CURRENT_WATERS = resolveWaters();
