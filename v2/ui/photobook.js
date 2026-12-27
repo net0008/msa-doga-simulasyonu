@@ -225,15 +225,15 @@ export function createPhotobook({
   let endOver = null;   // the page over the live lake while the book is open (lakePage.js)
 
   const el = doc.createElement('div'); el.className = 'lk-photobook lb'; el.dataset.state = 'closed';
-  el.innerHTML = `<div class="lb-book" role="dialog" aria-label="Photobook" aria-modal="false" tabindex="-1" aria-describedby="pb-keys"><div class="lb-cover"></div>
+  el.innerHTML = `<div class="lb-book" role="dialog" aria-label="Galeri" aria-modal="false" tabindex="-1" aria-describedby="pb-keys"><div class="lb-cover"></div>
     <div class="lb-spread" id="pb-pages" role="tabpanel"></div>
-    <div class="lb-tabs" role="tablist" aria-label="Photobook: places"></div>
-    <button class="lb-close" type="button" data-close aria-label="close the photobook">×</button>
-    <span class="lb-sr" id="pb-keys">Tab turns the page; the left and right arrows turn inside a place; the up and down arrows move between places; Enter opens a picture full screen; Escape closes.</span><span class="lb-sr" aria-live="polite"></span></div>
-    <div class="pb-full" role="dialog" aria-label="Picture" aria-modal="true" tabindex="-1"><img class="pb-img" alt="" decoding="async">
+    <div class="lb-tabs" role="tablist" aria-label="Galeri: bölümler"></div>
+    <button class="lb-close" type="button" data-close aria-label="galeriyi kapat">×</button>
+    <span class="lb-sr" id="pb-keys">Tab sayfa çevirir; sol ve sağ oklar bölüm içinde ilerler; Escape kapatır.</span><span class="lb-sr" aria-live="polite"></span></div>
+    <div class="pb-full" role="dialog" aria-label="Görsel" aria-modal="true" tabindex="-1"><img class="pb-img" alt="" decoding="async">
       <span class="pb-count" aria-hidden="true"></span>
-      <button class="pb-nav prev" type="button" data-nav="-1" aria-label="previous picture">‹</button><button class="pb-nav next" type="button" data-nav="1" aria-label="next picture">›</button>
-      <button class="pb-x" type="button" data-unfull aria-label="back to the photobook">×</button>
+      <button class="pb-nav prev" type="button" data-nav="-1" aria-label="önceki görsel">‹</button><button class="pb-nav next" type="button" data-nav="1" aria-label="sonraki görsel">›</button>
+      <button class="pb-x" type="button" data-unfull aria-label="galeriye dön">×</button>
       <div class="pb-geoline"><b></b><span></span></div><div class="pb-pills"></div><span class="lb-sr" aria-live="polite"></span></div>`;
   doc.body.appendChild(el);
   const bookEl = el.querySelector('.lb-book'), spread = el.querySelector('.lb-spread'), tabsEl = el.querySelector('.lb-tabs'),
@@ -270,8 +270,8 @@ export function createPhotobook({
   };
   function pageHtml() {
     const t = built[sec], n = t.pages.length, list = t.pages[pg], plan = lay.plans[Math.max(1, list.length)];
-    const pager = n > 1 ? `<span class="lb-pg"><button class="lb-pv" type="button" data-step="-1" aria-label="previous page"${pg === 0 ? ' aria-disabled="true"' : ''}>‹</button><span>${pg + 1} of ${n}</span><button class="lb-pv" type="button" data-step="1" aria-label="next page"${pg === n - 1 ? ' aria-disabled="true"' : ''}>›</button></span>` : '';
-    const cred = '<button class="pb-cred" type="button" data-credits>Credits</button>';
+    const pager = n > 1 ? `<span class="lb-pg"><button class="lb-pv" type="button" data-step="-1" aria-label="önceki sayfa"${pg === 0 ? ' aria-disabled="true"' : ''}>‹</button><span>${pg + 1} / ${n}</span><button class="lb-pv" type="button" data-step="1" aria-label="sonraki sayfa"${pg === n - 1 ? ' aria-disabled="true"' : ''}>›</button></span>` : '';
+    const cred = '<button class="pb-cred" type="button" data-credits>Katkılar</button>';
     const credit = lay.one ? `<span class="pb-credit">${cred}</span>` : `<span class="pb-credit">${esc(creditLine({ boats: tabs.some((x) => x.id === 'boats') }))}${cred}</span>`;
     let k = 0;
     const rows = plan.rows.map((r) => `<div class="pb-row">${r.map((m) => (list[k] ? mountHtml(list[k++], m) : '')).join('')}</div>`).join('');
@@ -290,7 +290,7 @@ export function createPhotobook({
     spread.setAttribute('aria-labelledby', `pb-tab-${built[sec].id}`);
     for (const t of tabsEl.querySelectorAll('[data-tab]')) { const on = t.dataset.tab === built[sec].id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }
     el.dataset.section = built[sec].id; el.dataset.page = String(pg);
-    live.textContent = `${built[sec].name}, page ${pg + 1} of ${built[sec].pages.length}`;
+    live.textContent = `${built[sec].name}, sayfa ${pg + 1} / ${built[sec].pages.length}`;
     fitTabs();
     if (dir && state !== 'closed' && !rm()) { spread.classList.remove('fade'); void spread.offsetWidth; spread.classList.add('fade'); }
   }

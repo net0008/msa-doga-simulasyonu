@@ -35,9 +35,9 @@ export { BOOK, bookLayout };   // the frame lives in bookFrame.js
 
 // ---- the sections ----
 export const SECTIONS = Object.freeze({
-  voyages: { name: 'Voyages', short: 'Voyages' }, moments: { name: 'Moments', short: 'Moments' }, seamanship: { name: 'Seamanship', short: 'Skills' }, words: { name: 'Words', short: 'Words' },
-  bounty: { name: 'Bounty', short: 'Bounty' }, boats: { name: 'Boats', short: 'Boats' }, skills: { name: 'Skills', short: 'Skills' },
-  places: { name: 'Places', short: 'Places', common: true }, corners: { name: 'Corners', short: 'Corners', common: true }, lake: { name: 'The lake', short: 'Lake', common: true },
+  voyages: { name: 'Seyirler', short: 'Seyirler' }, moments: { name: 'Anlar', short: 'Anlar' }, seamanship: { name: 'Denizcilik', short: 'Beceri' }, words: { name: 'Terimler', short: 'Terimler' },
+  bounty: { name: 'Keşifler', short: 'Keşifler' }, boats: { name: 'Tekneler', short: 'Tekneler' }, skills: { name: 'Beceriler', short: 'Beceri' },
+  places: { name: 'Yerler', short: 'Yerler', common: true }, corners: { name: 'Köşeler', short: 'Köşeler', common: true }, lake: { name: 'Göl', short: 'Göl', common: true },
 });
 const OWN = { boat: ['voyages', 'moments', 'seamanship', 'words'], tessie: ['bounty', 'boats', 'skills'] };
 export const COMMON = Object.freeze(['places', 'corners', 'lake']);
@@ -59,10 +59,9 @@ export const timeOf = (hour) => (Number.isFinite(hour) ? shipClock({ hour }).tim
 export function summaryLine(v) {
   if (!v) return '';
   const parts = [];
-  // the time sailed (the voyage's own seconds: the day's clock runs faster than sailing time, so the rows' hours span more)
-  if (v.dur > 0) parts.push(`${v.dur >= 3600 ? `${Math.floor(v.dur / 3600)} h ${Math.round((v.dur % 3600) / 60)} min` : `${Math.max(1, Math.round(v.dur / 60))} min`} sailed`);
+  if (v.dur > 0) parts.push(`${v.dur >= 3600 ? `${Math.floor(v.dur / 3600)} sa ${Math.round((v.dur % 3600) / 60)} dk` : `${Math.max(1, Math.round(v.dur / 60))} dk`} seyir`);
   parts.push(`${((v.dist ?? 0) / NM).toFixed(1)} nm`);
-  if (v.best > 0) parts.push(`best ${(v.best / KN).toFixed(1)} kn`);
+  if (v.best > 0) parts.push(`en iyi ${(v.best / KN).toFixed(1)} kn`);
   return parts.join(' · ');
 }
 const trackDist = (pts) => { let d = 0; for (let j = 1; j < pts.length; j++) d += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1]); return d; };
@@ -123,7 +122,7 @@ export function sketchSvg({ chart = null, lines = [], names = [], places = null,
 function stampHtml(e, { date, picture = false }) {
   const got = !!e.foundAt, day = dayOf(date);
   const [dd, mon] = day.split(' ');
-  const when = got ? `${e.kind === 'place' ? 'reached' : 'found'} ${day}${Number.isFinite(e.hour) ? `, ${timeOf(e.hour)}` : ''}` : (e.kind === 'place' ? 'not yet reached' : 'not yet');
+  const when = got ? `${e.kind === 'place' ? 'ulaşıldı' : 'keşfedildi'} ${day}${Number.isFinite(e.hour) ? `, ${timeOf(e.hour)}` : ''}` : (e.kind === 'place' ? 'henüz ulaşılmadı' : 'henüz değil');
   const pic = picture && got && e.image ? `<img alt="" src="${e.image}">` : '';
   return `<div class="lb-st${got ? '' : ' no'}" role="listitem"><div class="lb-stamp"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="${SIL[e.id] ?? SIL.island}"/></svg>${pic}${got ? `<span class="lb-cancel" aria-hidden="true"><b>${esc(dd)}</b>${esc((mon ?? '').toUpperCase())}</span>` : ''}</div>`
     + `<div class="lb-stx"><div class="n">${esc(e.name)}</div>${(e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id] ? `<div class="w">${esc((e.kind === 'place' ? PLACE_WHERE : MOMENT_HOW)[e.id])}</div>` : ''}<div class="s${got ? '' : ' lb-hand'}">${esc(when)}</div>${got && e.sound ? `<span class="lb-snd"><span aria-hidden="true">♪</span> ${esc(e.sound)}</span>` : ''}</div></div>`;
@@ -131,24 +130,24 @@ function stampHtml(e, { date, picture = false }) {
 
 // ---- plain words for a newcomer: where each place is, how each moment comes, what each skill and challenge asks ----
 export const PLACE_WHERE = Object.freeze({
-  island: 'Fannette Island, in the middle of Emerald Bay', waterfall: 'Eagle Falls, at the head of Emerald Bay', house: 'Vikingsholm, the stone house at the head of the bay',
-  narrows: 'the narrow mouth of Emerald Bay', harbour: 'Lakeside Marina, by Ski Run in South Lake', light: 'the light by Eagle Point, at the mouth of the bay',
-  ruin: 'the tea house ruin on top of Fannette Island; binoculars find it too',
+  island: 'Göl ortasındaki doğal adacık veya çanak yükseltisi', waterfall: 'Dik kıyı şelalesi ve tatlı su kaynağı', house: 'Tarihî taş kıyı yapısı',
+  narrows: 'Koy girişindeki dar boğaz', harbour: 'Sığ kıyıda güvenli yanaşma alanı', light: 'Burun ucundaki seyir feneri',
+  ruin: 'Yüksekte kalan eski gözlem noktası',
 });
 export const MOMENT_HOW = Object.freeze({
-  gust: 'a sudden stronger puff of wind', tack: 'turn the bow through the wind to the other side', round: 'sail all the way round Fannette Island',
-  sunset: 'still sailing after the sun goes down', anchor: 'drop the anchor in a quiet spot', aground: 'the keel touches the bottom (best avoided)',
-  milkyway: 'a clear dark night: look up', sail: 'another sailboat seen through the binoculars', fireworks: 'the Fourth of July show, seen from the water', kayak: 'a gentle bump with a kayak',
+  gust: 'Ani kuvvetli rüzgâr hamlesi', tack: 'Pruvayı rüzgârın içinden geçirerek yön değiştirme', round: 'Belirlenen ada veya çanak etrafında tam tur',
+  sunset: 'Gün batımından sonra seyirde kalma', anchor: 'Sakin sığ suda demir atma', aground: 'Karinayı sığ tabana değdirme (kaçınılmalı)',
+  milkyway: 'Açık ve karanlık gecede gökyüzünü gözleme', sail: 'Dürbünle başka bir tekne gözleme', fireworks: 'Gece gökyüzü ışık gösterisi', kayak: 'Kano veya küçük tekne ile karşılaşma',
 });
 export const SKILL_GLOSS = Object.freeze({
-  steering: 'hold a steady course with small turns of the wheel', trim: 'set the sail so the ribbons on it stream back', nogo: 'no boat sails straight into the wind: turn away from it',
-  tacking: 'turn the bow through the wind to the other side', gybing: 'turn the stern through the wind, under control', gusts: 'spot the dark patches of stronger wind and ease through them',
-  groove: 'sail close to the wind at full speed', heavy: 'sail in strong wind without being knocked flat', shifts: 'turn with the wind when it changes direction',
-  surfing: 'ride the waves downwind for a burst of speed',
+  steering: 'Dümeni küçük hareketlerle dengede tutma', trim: 'Yelken iplikleri düz akacak şekilde ayarlama', nogo: 'Rüzgâra tam karşı seyredilemez: açıyı biraz açın',
+  tacking: 'Pruvayı rüzgârın içinden geçirerek yön değiştirme', gybing: 'Pupayı rüzgârın içinden kontrollü geçirme', gusts: 'Koyu renkli rüzgâr lekelerini fark edip ıskotayı gevşetme',
+  groove: 'Rüzgâra yakın açıda en yüksek hızı koruma', heavy: 'Sert rüzgârda tekneyi aşırı yatırmadan yönetme', shifts: 'Rüzgâr yönü değişince rotayı uyarlama',
+  surfing: 'Rüzgâr altı dalgalardan hız kazanma',
 });
 export const CHALLENGE_GLOSS = Object.freeze({
-  round: 'sail round Fannette Island as fast as you can', beat: 'sail upwind from the mouth to the head of the bay', narrows: 'pass the narrows cleanly, clear of the shallows',
-  surf: 'surf downwind at your best speed', sloop: 'finish ahead of another sloop', moor: 'dock at Lakeside Marina without a bump',
+  round: 'En kısa sürede tam tur atma', beat: 'Rüzgâra karşı çıkış etabını tamamlama', narrows: 'Dar geçitten sığlıklara değmeden geçme',
+  surf: 'Rüzgâr altı en iyi hızı yakalama', sloop: 'Diğer yelkenliyi geçerek yarışı bitirme', moor: 'İskeleye çarpmadan yanaşma',
 });
 const chunk = (list, n) => { const out = []; n = Math.max(1, n); for (let k = 0; k < list.length; k += n) out.push(list.slice(k, k + n)); return out.length ? out : [[]]; };
 
@@ -166,13 +165,13 @@ export function createLogBook({
   el.innerHTML = `<div class="lb-book" role="dialog" aria-modal="false" tabindex="-1" aria-describedby="lb-keys"><div class="lb-cover"></div>
     <div class="lb-spread" id="lb-pages" role="tabpanel"></div><div class="lb-ribbon" aria-hidden="true"></div>
     <div class="lb-tabs" role="tablist" aria-orientation="vertical"></div>
-    <button class="lb-close" type="button" data-close aria-label="close the logbook">×</button>
-    <span class="lb-sr" id="lb-keys">Tab turns the page; the left and right arrows turn inside a section; the up and down arrows move between sections; Escape closes.</span><span class="lb-sr" aria-live="polite"></span></div>`;
+    <button class="lb-close" type="button" data-close aria-label="keşif günlüğünü kapat">×</button>
+    <span class="lb-sr" id="lb-keys">Tab sayfa çevirir; sol ve sağ oklar bölüm içinde ilerler; Escape kapatır.</span><span class="lb-sr" aria-live="polite"></span></div>`;
   const bookEl = el.querySelector('.lb-book'), spread = el.querySelector('.lb-spread'), tabsEl = el.querySelector('.lb-tabs'), ribbon = el.querySelector('.lb-ribbon'), live = el.querySelector('[aria-live]');
 
   let state = 'closed', book = 'boat', secs = sectionsFor('boat'), sec = 0, sp = 0, lay = null, built = null, sig = '', sigT = 0, returnFocus = null, forced = null;
   const hasTessie = () => !!tessie;
-  const title = () => (book === 'tessie' ? `${tessie?.name ?? 'Tessie'}’s Book` : `The Log of ${boatName}`);
+  const title = () => (book === 'tessie' ? 'Dalgıç Günlüğü' : 'Salda Gölü Seyir Defteri');
 
   // ---- the sources, read afresh at each build ----
   const allEntries = () => { try { return entries() ?? []; } catch { return []; } };
@@ -217,10 +216,10 @@ export function createLogBook({
       const pages = parts.map((part, pi) => {
         const filler = Math.max(0, C.table - part.length - (rows.length ? 0 : 1));
         const tr = part.map((r) => `<tr><td>${esc(timeOf(r.h))}</td><td>${esc(r.place)}</td><td>${Number.isFinite(r.kn) ? `${esc(r.from ?? '')} ${Math.round(r.kn)}` : ''}</td><td>${Number.isFinite(r.course) ? `${String(Math.round(r.course) % 360).padStart(3, '0')}°` : '—'}</td><td class="rm">${esc(r.rm ?? '')}</td></tr>`).join('')
-          + (rows.length ? '' : `<tr><td colspan="5" class="rm">${v.today ? 'The log writes itself as you sail.' : 'No entries.'}</td></tr>`)
+          + (rows.length ? '' : `<tr><td colspan="5" class="rm">${v.today ? 'Yelken açtıkça günlük kendiliğinden yazılır.' : 'Kayıt yok.'}</td></tr>`)
           + '<tr aria-hidden="true"><td></td><td></td><td></td><td></td><td class="rm"></td></tr>'.repeat(filler);
-        const hd = pi === 0 ? scriptHead(`Voyage ${v.n} · ${esc(vday)}`) : `<span class="lb-sc" style="margin-left:0">Voyage ${v.n} · continued</span>`;
-        return { head: hd, body: `<table class="lb-log"><caption class="lb-sr">Voyage ${v.n}</caption><colgroup><col class="c-t"><col class="c-p"><col class="c-w"><col class="c-c"><col></colgroup><thead><tr><th scope="col">Time</th><th scope="col">Place</th><th scope="col" abbr="Wind in knots">Wind <span class="u">kn</span></th><th scope="col" abbr="Course"><span class="lg">Course</span><span class="sh">Co.</span></th><th scope="col">Remarks</th></tr></thead><tbody>${tr}</tbody></table>`, foot: v.today ? '' : summaryLine(v) };   // no voyage yet: no numbers
+        const hd = pi === 0 ? scriptHead(`Seyir ${v.n} · ${esc(vday)}`) : `<span class="lb-sc" style="margin-left:0">Seyir ${v.n} · devam</span>`;
+        return { head: hd, body: `<table class="lb-log"><caption class="lb-sr">Seyir ${v.n}</caption><colgroup><col class="c-t"><col class="c-p"><col class="c-w"><col class="c-c"><col></colgroup><thead><tr><th scope="col">Saat</th><th scope="col">Konum</th><th scope="col" abbr="Rüzgâr">Rüzgâr <span class="u">kn</span></th><th scope="col" abbr="Rota"><span class="lg">Rota</span><span class="sh">Rt.</span></th><th scope="col">Notlar</th></tr></thead><tbody>${tr}</tbody></table>`, foot: v.today ? '' : summaryLine(v) };   // no voyage yet: no numbers
       });
       // the facing page: the day's chart in ink, the line dashed in blue, the skipper's margin note
       const note = mastered.length ? MARGIN[mastered[(v.n - 1) % mastered.length]] : null;
@@ -232,9 +231,9 @@ export function createLogBook({
       const drawn = (v.track?.length ?? 0) > 1;
       // the ship's clock from cast off to now (the day runs faster than sailing: the foot gives the time sailed)
       const span = Number.isFinite(v.start) && Number.isFinite(v.h1) && v.h1 !== v.start ? `${timeOf(v.start)}–${timeOf(v.h1)}` : '';
-      pages.push({ head: head('the chart', `${v.today || v.live ? 'today' : esc(vday)}${span ? `, ${span}` : ''}`),
-        body: `<div class="lb-sketch" role="img" aria-label="${drawn ? `the chart with voyage ${v.n}'s line` : 'the chart of Emerald Bay'}" style="height:${Math.round(C.sketchH)}px">${svg}</div>${drawn ? '' : '<p class="lb-hand lb-none">Set sail: your line is drawn here as you go.</p>'}${note ? `<div class="lb-note"><div class="lb-hand">${esc(note)}</div><div class="lb-sig">${esc(SIGN)}</div></div>` : ''}${v.live || v.today ? movedHtml() : ''}`,
-        foot: finds.length ? `new: ${esc(finds.slice(0, 4).join(', '))}` : '' });
+      pages.push({ head: head('harita', `${v.today || v.live ? 'bugün' : esc(vday)}${span ? `, ${span}` : ''}`),
+        body: `<div class="lb-sketch" role="img" aria-label="${drawn ? `seyir ${v.n} rotası` : 'Salda Gölü haritası'}" style="height:${Math.round(C.sketchH)}px">${svg}</div>${drawn ? '' : '<p class="lb-hand lb-none">Yelken açın: rotanız burada çizilir.</p>'}${note ? `<div class="lb-note"><div class="lb-hand">${esc(note)}</div><div class="lb-sig">${esc(SIGN)}</div></div>` : ''}${v.live || v.today ? movedHtml() : ''}`,
+        foot: finds.length ? `yeni: ${esc(finds.slice(0, 4).join(', '))}` : '' });
       return pages;
     });
   }
@@ -244,39 +243,39 @@ export function createLogBook({
     const list = allEntries().filter((e) => e.kind === kind), got = list.filter((e) => e.foundAt).length;
     const parts = chunk(list, C.stamps);
     return [parts.map((part, pi) => ({
-      head: pi === 0 ? head(kind === 'place' ? 'Places' : 'Moments', `${got} of ${list.length}`, kind === 'place' ? 'every book' : '') : '',
+      head: pi === 0 ? head(kind === 'place' ? 'Yerler' : 'Anlar', `${got} / ${list.length}`, kind === 'place' ? 'ortak' : '') : '',
       body: `<div class="lb-stamps" role="list" style="--cols:${C.cols}">${part.map((e) => stampHtml(e, { date: date(), picture: kind === 'moment' })).join('')}</div>`,
-      foot: kind === 'place' && pi === 0 ? 'reached by any boat or by Tessie' : '',
+      foot: kind === 'place' && pi === 0 ? 'tekne veya dalgıçla ulaşılan yerler' : '',
     }))];
   }
   function seaPages(C) {
     const s = seaState(), m = s.mastered ?? {}, b = s.bests ?? {};
     const one = (k, isCh) => { const got = isCh ? b[k.id] != null : !!m[k.id], note = !isCh && got ? MARGIN[k.id] : null;
       return `<div class="lb-sk${got ? '' : ' no'}" role="listitem"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="${k.sil ?? SIL.island}"/></svg><div><span class="n">${esc(k.name)}</span>${isCh && got ? `<span class="lb-chip">${esc(b[k.id])}</span>` : ''}`
-        + `${note ? `<span class="lb-hand">${esc(note)}<span class="sg">${esc(SIGN)}</span></span>` : `<span class="w">${esc((isCh ? CHALLENGE_GLOSS : SKILL_GLOSS)[k.id] ?? '')}${got ? '' : ' · not yet'}</span>`}</div></div>`; };
+        + `${note ? `<span class="lb-hand">${esc(note)}<span class="sg">${esc(SIGN)}</span></span>` : `<span class="w">${esc((isCh ? CHALLENGE_GLOSS : SKILL_GLOSS)[k.id] ?? '')}${got ? '' : ' · henüz değil'}</span>`}</div></div>`; };
     const units = [];
-    for (const [label, list, isCh] of [['Skills', seamanship?.skills ?? SKILLS, false], ['Challenges', seamanship?.challenges ?? CHALLENGES, true]]) {
+    for (const [label, list, isCh] of [['Beceriler', seamanship?.skills ?? SKILLS, false], ['Görevler', seamanship?.challenges ?? CHALLENGES, true]]) {
       const got = list.filter((k) => (isCh ? b[k.id] != null : !!m[k.id])).length;
-      units.push(chunk(list, C.sea).map((part, pi) => ({ head: pi === 0 ? head(label, `${got} of ${list.length}`) : '', body: `<div class="lb-sea" role="list">${part.map((k) => one(k, isCh)).join('')}</div>`, foot: label === 'Skills' && pi === 0 ? 'the skipper’s notes, in pencil' : '' })));
+      units.push(chunk(list, C.sea).map((part, pi) => ({ head: pi === 0 ? head(label, `${got} / ${list.length}`) : '', body: `<div class="lb-sea" role="list">${part.map((k) => one(k, isCh)).join('')}</div>`, foot: label === 'Beceriler' && pi === 0 ? 'kaptan notları' : '' })));
     }
     return [units.flat()];
   }
   function wordPages(C) {
-    if (!words) return [[{ head: head('Sailor’s words'), body: '<p class="lb-hand lb-none">Words appear here as you meet them on the water.</p>', foot: '' }]];
+    if (!words) return [[{ head: head('Denizcilik Terimleri'), body: '<p class="lb-hand lb-none">Su üzerinde karşılaştığınız terimler burada listelenir.</p>', foot: '' }]];
     const met = (words.met?.() ?? []).slice().sort((a, b) => String(words.metAt?.(a.id) ?? '').localeCompare(String(words.metAt?.(b.id) ?? '')));
-    const meta = `${met.length} of ${words.total ?? met.length} met`;
-    if (!met.length) return [[{ head: head('Sailor’s words', meta), body: '<p class="lb-hand lb-none">Words appear here as you meet them on the water.</p>', foot: '' }]];
-    const more = met.length < (words.total ?? met.length) ? '<p class="lb-hand lb-none">More words appear here as you meet them on the water: each one with what it means.</p>' : '';
+    const meta = `${met.length} / ${words.total ?? met.length} keşfedildi`;
+    if (!met.length) return [[{ head: head('Denizcilik Terimleri', meta), body: '<p class="lb-hand lb-none">Su üzerinde karşılaştığınız terimler burada listelenir.</p>', foot: '' }]];
+    const more = met.length < (words.total ?? met.length) ? '<p class="lb-hand lb-none">Seyrettikçe yeni terimler ve anlamları burada görünür.</p>' : '';
     const wp = chunk(met, C.words);
-    return [[...wp.map((part, pi) => ({ head: pi === 0 ? head('Sailor’s words', meta) : '',
+    return [[...wp.map((part, pi) => ({ head: pi === 0 ? head('Denizcilik Terimleri', meta) : '',
       body: `<div class="lb-rows" role="list">${part.map((t) => { const w = words.gloss(t.id) ?? {}; return `<div class="lb-w" role="listitem"><span class="t">${esc(w.term ?? t.id)}</span><span class="g">${esc(w.gloss ?? '')}</span><span class="y lb-hand">${esc(w.why ?? '')}</span></div>`; }).join('')}</div>${pi === wp.length - 1 && part.length < C.words ? more : ''}`, foot: '' }))]];
   }
   function cornerPagesHtml(C) {
     const hs = cornerPages();
-    if (!hs.length) return [[{ head: head('Corners', '', 'every book'), body: '<p class="lb-hand lb-none">Corners appear here as you find them.</p>', foot: 'found in any mode' }]];
-    return hs.map((h) => chunk(h.rows ?? [], C.rows).map((part, pi) => ({ head: pi === 0 ? head(esc(h.name), `${h.found} of ${h.of} found`, 'every book') : '',
-      body: `<div class="lb-rows" role="list">${part.map((r) => { const got = r.foundAt != null; return `<div class="lb-r${got ? '' : ' no'}" role="listitem"><span class="t">${got ? '◆' : '◇'} ${esc(r.name)}</span><span class="g${got ? '' : ' lb-hand'}">${got ? (r.foundAt ? `found ${esc(/^\d{4}-\d\d-\d\d$/.test(r.foundAt) ? dayOf(r.foundAt) : r.foundAt)}` : 'found') : esc(r.clue ?? '')}</span></div>`; }).join('')}</div>`,
-      foot: 'found in any mode' })));
+    if (!hs.length) return [[{ head: head('Köşeler', '', 'ortak'), body: '<p class="lb-hand lb-none">Keşfettiğiniz noktalar burada görünür.</p>', foot: 'tüm modlarda' }]];
+    return hs.map((h) => chunk(h.rows ?? [], C.rows).map((part, pi) => ({ head: pi === 0 ? head(esc(h.name), `${h.found} / ${h.of} bulundu`, 'ortak') : '',
+      body: `<div class="lb-rows" role="list">${part.map((r) => { const got = r.foundAt != null; return `<div class="lb-r${got ? '' : ' no'}" role="listitem"><span class="t">${got ? '◆' : '◇'} ${esc(r.name)}</span><span class="g${got ? '' : ' lb-hand'}">${got ? (r.foundAt ? `bulundu ${esc(/^\d{4}-\d\d-\d\d$/.test(r.foundAt) ? dayOf(r.foundAt) : r.foundAt)}` : 'bulundu') : esc(r.clue ?? '')}</span></div>`; }).join('')}</div>`,
+      foot: 'tüm modlarda' })));
   }
   function lakePages(C) {
     const lines = [], lt = lastTrack();
@@ -284,8 +283,8 @@ export function createLogBook({
     if (lt?.length > 1) lines.push({ pts: lt.map(([x, z]) => [x, z]), cls: 'old' });
     const t = nowTrack(); if (t.length > 1) lines.push({ pts: t.map(([x, z]) => [x, z]) });
     const svg = sketchSvg({ chart, lines, names, places: chart?.places, found: (id) => allEntries().some((e) => e.id === id && e.foundAt) });
-    const out = [{ head: head('The lake', 'all your lines', 'every book'), body: `<div class="lb-sketch" role="img" aria-label="the chart with every line you have sailed" style="height:${Math.round(C.sketchH)}px">${svg}</div>${lines.length ? '' : '<p class="lb-hand lb-none">Your lines appear here after a sail.</p>'}<p class="lb-hand" style="margin-top:10px">${esc(facts[0] ?? '')}</p>`, foot: 'every voyage, in every book' }];
-    chunk(facts.slice(1), C.facts).forEach((part, pi) => out.push({ head: pi === 0 ? head('Lake Tahoe', 'facts') : '', body: `<div class="lb-rows" role="list">${part.map((f) => `<div class="lb-fact lb-hand" role="listitem">${esc(f)}</div>`).join('')}</div>`, foot: '' }));
+    const out = [{ head: head('Göl', 'tüm rotalarınız', 'ortak'), body: `<div class="lb-sketch" role="img" aria-label="tüm rotalarınızın çizildiği harita" style="height:${Math.round(C.sketchH)}px">${svg}</div>${lines.length ? '' : '<p class="lb-hand lb-none">Seyir yaptıktan sonra rotalarınız burada görünür.</p>'}<p class="lb-hand" style="margin-top:10px">${esc(facts[0] ?? '')}</p>`, foot: 'tüm seyirler' }];
+    chunk(facts.slice(1), C.facts).forEach((part, pi) => out.push({ head: pi === 0 ? head('Göl Hakkında', 'bilgiler') : '', body: `<div class="lb-rows" role="list">${part.map((f) => `<div class="lb-fact lb-hand" role="listitem">${esc(f)}</div>`).join('')}</div>`, foot: '' }));
     return [out];
   }
   // one Boats entry: the side sketch, the lines, a cancel stamp once met; unseen is a dashed outline with the timetable hint only
@@ -358,9 +357,9 @@ export function createLogBook({
   }
   function spreadHtml(si, pi) {
     const sp0 = built[si].spreads[pi], n = built[si].spreads.length;
-    const pager = `<span class="lb-pg"><button class="lb-pv" type="button" data-step="-1" aria-label="previous page"${pi === 0 ? ' aria-disabled="true"' : ''}>‹</button><span>${pi + 1} of ${n}</span><button class="lb-pv" type="button" data-step="1" aria-label="next page"${pi === n - 1 ? ' aria-disabled="true"' : ''}>›</button></span>`;
+    const pager = `<span class="lb-pg"><button class="lb-pv" type="button" data-step="-1" aria-label="önceki sayfa"${pi === 0 ? ' aria-disabled="true"' : ''}>‹</button><span>${pi + 1} / ${n}</span><button class="lb-pv" type="button" data-step="1" aria-label="sonraki sayfa"${pi === n - 1 ? ' aria-disabled="true"' : ''}>›</button></span>`;
     if (lay.one) return pageHtml(sp0[0], 'one', pager);
-    return pageHtml(sp0[0], 'left', pager) + pageHtml(sp0[1] ?? blank(), 'right', '<span class="lb-kh">Tab · next page</span>');
+    return pageHtml(sp0[0], 'left', pager) + pageHtml(sp0[1] ?? blank(), 'right', '<span class="lb-kh">Tab · sonraki sayfa</span>');
   }
   function drawTabs() {
     const own = secs.filter((id) => !SECTIONS[id].common);
@@ -378,7 +377,7 @@ export function createLogBook({
     spread.setAttribute('aria-labelledby', `lb-tab-${id}`);
     for (const t of tabsEl.querySelectorAll('[data-tab]')) { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; }
     el.dataset.section = id; el.dataset.book = book; el.dataset.spread = String(sp);
-    live.textContent = `${SECTIONS[id].name}, ${lay.one ? 'page' : 'pages'} ${sp + 1} of ${built[sec].spreads.length}`;
+    live.textContent = `${SECTIONS[id].name}, ${lay.one ? 'sayfa' : 'sayfalar'} ${sp + 1} / ${built[sec].spreads.length}`;
     fitTabs();
     if (prev) turnLeaf(dir, prev);
     else if (dir && state !== 'closed') { spread.classList.remove('fade'); void spread.offsetWidth; spread.classList.add('fade'); }

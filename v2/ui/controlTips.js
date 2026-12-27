@@ -21,30 +21,30 @@ import { wordShown } from '../../src/ui/nameTag.js';
 
 export const CONTROL_TIPS = Object.freeze([
   // the switch panel (controlPanel.js, the cockpit form)
-  { id: 'sails', sel: '.lk-cp .c[data-id=sails]', name: 'Sails up / down', key: 'furl', hold: true, word: true },
-  { id: 'moorSwitch', sel: '.lk-cp .c[data-id=moor]', name: 'Moor / let go', key: 'moor', hold: true, word: true },   // the cockpit's MOOR toggle (M: the assisted moor)
-  { id: 'anchor', sel: '.lk-cp .c[data-id=anchor]', name: 'Anchor', key: 'anchor', hold: true, word: true },
+  { id: 'sails', sel: '.lk-cp .c[data-id=sails]', name: 'Yelken Aç / Kapat', key: 'furl', hold: true, word: true },
+  { id: 'moorSwitch', sel: '.lk-cp .c[data-id=moor]', name: 'Bağlan / Çöz', key: 'moor', hold: true, word: true },   // the cockpit's MOOR toggle (M: the assisted moor)
+  { id: 'anchor', sel: '.lk-cp .c[data-id=anchor]', name: 'Demir At', key: 'anchor', hold: true, word: true },
   { id: 'reef', sel: '.lk-cp .c[data-id=reef]', live: true, key: null, hold: true, word: true },
-  { id: 'engine', sel: '.lk-cp .c[data-id=engine]', name: 'Engine start / stop', key: 'engine', hold: true, word: true },   // the push-button on the lever's box (2026-11-28)
+  { id: 'engine', sel: '.lk-cp .c[data-id=engine]', name: 'Motor Başlat / Durdur', key: 'engine', hold: true, word: true },   // the push-button on the lever's box (2026-11-28)
   { id: 'moor', sel: '.lk-cp .c[data-id=lines]', live: true, key: null, hold: true, word: true },   // the grid's and the phone's small MOOR push, or DAWN at anchor after dark (no label while hidden: no pill)
   // the throttle lever, the wheel and its hub (throttleLever.js, station.js, autopilot.js)
-  { id: 'throttle', sel: '.lk-thr .lv', name: 'Throttle', key: 'throttle' },
-  { id: 'helm', sel: '.lk-helm .pad.wheel', name: 'Helm', key: 'steer' },
+  { id: 'throttle', sel: '.lk-thr .lv', name: 'Gaz', key: 'throttle' },
+  { id: 'helm', sel: '.lk-helm .pad.wheel', name: 'Dümen', key: 'steer' },
   { id: 'assist', sel: '.lk-helm .ap button.key', live: true, key: 'tack' },
   { id: 'nav', sel: '.lk-helm .ap button.moon', live: true, key: 'nav' },
   // the winches (station.js): MAIN and JIB cut into their caps
-  { id: 'mainWinch', sel: '.lk-helm .pad.winch[data-w=main]', name: 'Main', key: 'main' },
-  { id: 'jibWinch', sel: '.lk-helm .pad.winch[data-w=jib]', name: 'Jib', key: 'jib' },
+  { id: 'mainWinch', sel: '.lk-helm .pad.winch[data-w=main]', name: 'Ana Yelken', key: 'main' },
+  { id: 'jibWinch', sel: '.lk-helm .pad.winch[data-w=jib]', name: 'Flok', key: 'jib' },
   // the binoculars on deck (the lens) and the PRO recess (proRecess.js)
-  { id: 'binoculars', sel: '.lk-pro .c[data-id=binoculars]', name: 'Binoculars', key: 'bino' },
-  { id: 'pro', sel: '.lk-pro .c[data-id=pro]', name: (el) => `PRO: ${el?.getAttribute?.('aria-pressed') === 'true' ? 'on' : 'off'}`, key: null, hold: true },   // the state, one word PRO
-  { id: 'traveller', sel: '.lk-pro .c[data-id=traveller]', name: 'Traveller', key: 'trav' },
-  { id: 'jibLead', sel: '.lk-pro .c[data-id=jibLead]', name: 'Jib lead', key: 'lead' },
-  { id: 'twist', sel: '.lk-pro .c[data-id=vang]', name: 'Twist', key: 'twist' },   // the recess's vang slider: it sets the twist
-  { id: 'backstay', sel: '.lk-pro .c[data-id=backstay]', name: 'Backstay', key: 'backstay' },
+  { id: 'binoculars', sel: '.lk-pro .c[data-id=binoculars]', name: 'Dürbün', key: 'bino' },
+  { id: 'pro', sel: '.lk-pro .c[data-id=pro]', name: (el) => `Uzman: ${el?.getAttribute?.('aria-pressed') === 'true' ? 'açık' : 'kapalı'}`, key: null, hold: true },
+  { id: 'traveller', sel: '.lk-pro .c[data-id=traveller]', name: 'Iskota Arabası', key: 'trav' },
+  { id: 'jibLead', sel: '.lk-pro .c[data-id=jibLead]', name: 'Flok Kılavuzu', key: 'lead' },
+  { id: 'twist', sel: '.lk-pro .c[data-id=vang]', name: 'Yelken Burkma', key: 'twist' },   // the recess's vang slider: it sets the twist
+  { id: 'backstay', sel: '.lk-pro .c[data-id=backstay]', name: 'Kısaltaç', key: 'backstay' },
   // the fold tabs in the cockpit's corners (foldButton.js) and the chart dial (chartplotter.js)
   { id: 'fold', sel: '.lk-helm .lk-fold', live: true, key: null },
-  { id: 'chart', sel: '.lk-chart .small', name: 'Chart', key: null, side: 'down' },
+  { id: 'chart', sel: '.lk-chart .small', name: 'Harita', key: null, side: 'down' },
 ]);
 
 // the key a row names, as the Keys page shows its caps ("Q / E"); '' for a keyless row; an unknown id throws (a stale row)

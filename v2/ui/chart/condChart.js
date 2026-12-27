@@ -24,7 +24,7 @@ export const SUN = Object.freeze({ rise: 5.6, set: 20.5 });
 // the four picks' hours (src/ui/timeMenu.js TIME_ROWS: where a pick puts the clock)
 export const MARK_HOURS = Object.freeze(Object.fromEntries(TIME_ROWS.filter((r) => Number.isFinite(r.hour)).map((r) => [r.id, r.hour])));
 // the marks' short names: four sit under one 300 px horizon ("Golden hour" is "Golden" there; the clock menu keeps its names)
-export const MARK_NAMES = Object.freeze({ golden: 'Golden' });
+export const MARK_NAMES = Object.freeze({ dawn: 'Şafak', midday: 'Öğle', golden: 'Gün Batımı', night: 'Gece' });
 // the drawing's rows (px): the horizon's y, the arc's height over it, the figures' baseline under it, the svg's height
 export const SKY = Object.freeze({ hz: 54, amp: 36, fig: 70, h: 76, pad: 6 });
 
@@ -97,17 +97,24 @@ export function skyHtml({ times = [], attr, fireworks = null, moon = [] } = {}) 
   return `<div class="sky${fw || mn ? '' : ' bare'}"><svg class="arc" aria-hidden="true" focusable="false"></svg>${fw}${mn}`
     + `<div class="mks" role="radiogroup" data-own-keys="arrows" aria-label="Time of day">${ms}</div></div>`;
 }
+const WX_TR = Object.freeze({ clear: 'Açık', fair: 'Az Bulutlu', storm: 'Fırtına', wave: 'Dalgalı' });
+const WIND_TR = Object.freeze({ Light: 'Hafif', Moderate: 'Orta', Fresh: 'Sert', Strong: 'Kuvvetli' });
 export function weatherHtml(rows = [], attr) {
-  return `<div class="wxs" role="radiogroup" data-own-keys="arrows" aria-label="Weather">${rows.map((r) => radio(attr('weather', r.id), r.name,
-    `<span class="rb">${iconSvg(WX_ICONS[r.id] ?? '')}</span><span class="nm">${esc(r.name)}</span>`, 'wx')).join('')}</div>`;
+  return `<div class="wxs" role="radiogroup" data-own-keys="arrows" aria-label="Hava Durumu">${rows.map((r) => {
+    const nm = WX_TR[r.id] ?? r.name;
+    return radio(attr('weather', r.id), nm, `<span class="rb">${iconSvg(WX_ICONS[r.id] ?? '')}</span><span class="nm">${esc(nm)}</span>`, 'wx');
+  }).join('')}</div>`;
 }
 // levels [{ name, range: '4–7 kn' }], picked by their number (1 … 4)
 export function windHtml(levels = [], attr) {
-  const rows = levels.map((l, i) => radio(attr('wind', String(i + 1)), `Wind ${i + 1} · ${l.name}${l.range ? `, ${l.range}` : ''}`,
-    `<span class="fb">${iconSvg(`<path d="${featherPath(i + 1)}"/>`)}</span><span class="nm">${esc(l.name)}</span>`
-    + `<b class="rg">${esc(String(l.range ?? '').replace(' kn', ''))}</b>`, 'lv')).join('');
+  const rows = levels.map((l, i) => {
+    const nm = WIND_TR[l.name] ?? l.name;
+    return radio(attr('wind', String(i + 1)), `Rüzgâr ${i + 1} · ${nm}${l.range ? `, ${l.range}` : ''}`,
+      `<span class="fb">${iconSvg(`<path d="${featherPath(i + 1)}"/>`)}</span><span class="nm">${esc(nm)}</span>`
+      + `<b class="rg">${esc(String(l.range ?? '').replace(' kn', ''))}</b>`, 'lv');
+  }).join('');
   return `<div class="wnd"><svg class="rose" viewBox="0 0 76 76" aria-hidden="true" focusable="false">${ROSE}<g class="wa"></g></svg>`
-    + `<div class="lvs" role="radiogroup" data-own-keys="arrows" aria-label="Wind">${rows}</div></div>`;
+    + `<div class="lvs" role="radiogroup" data-own-keys="arrows" aria-label="Rüzgâr">${rows}</div></div>`;
 }
 // the rose: the chart's north mark (an arrowhead and N), a hairline ring and eight points
 const ROSE = '<circle cx="38" cy="40" r="25" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="1"/>'

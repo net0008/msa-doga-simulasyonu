@@ -62,11 +62,11 @@ export function applySetup({ settings: raw, quality = null, changed = null } = {
 // the home card's quality status ("Now: …") and its Auto card's reset (home.js createHome quality: { active, reset })
 // the ladder's rungs in plain words for Setup's "Now:" line (owner 2026-11-15: no engine jargon such as "L0 full (cloud key full
 // on reload)"); a rung's parts that wait for a reload are one plain clause
-export const QUALITY_WORDS = ['High', 'Balanced', 'Light', 'Lightest'];
-const rungWord = (s) => QUALITY_WORDS[s.id ?? +String(s.name ?? '').match(/^L(\d)/)?.[1]] ?? 'Auto';
+export const QUALITY_WORDS = ['Yüksek', 'Dengeli', 'Hafif', 'En Hafif'];
+const rungWord = (s) => QUALITY_WORDS[s.id ?? +String(s.name ?? '').match(/^L(\d)/)?.[1]] ?? 'Otomatik';
 export function qualityStatus(quality, settings) {
   return {
-    active: () => { const s = quality?.state?.(); if (!s) return ''; return `${settings?.get('quality') === 'auto' ? 'auto: ' : ''}${rungWord(s)}${s.pending?.length ? ', more after a reload' : ''}`; },
+    active: () => { const s = quality?.state?.(); if (!s) return ''; return `${settings?.get('quality') === 'auto' ? 'otomatik: ' : ''}${rungWord(s)}${s.pending?.length ? ', yenilemede artar' : ''}`; },
     reset: () => { settings?.set('quality', 'auto'); },
   };
 }
@@ -75,5 +75,5 @@ export function qualityStatus(quality, settings) {
 // repaints Setup) and the same "Now:" words. state(): the ladder's state (main.js hook.quality.state)
 export function statsQuality(settings, state) {
   const status = qualityStatus({ state }, settings);
-  return { get: () => qualityCard(settings.get('quality')), set: (k) => settings.set('quality', k), now: () => status.active().replace(/^auto: /, '') };
+  return { get: () => qualityCard(settings.get('quality')), set: (k) => settings.set('quality', k), now: () => status.active().replace(/^otomatik: /, '') };
 }

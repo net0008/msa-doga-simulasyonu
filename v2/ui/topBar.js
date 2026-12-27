@@ -27,6 +27,7 @@
 //   bar.update(dt) (wrapped into viewSwitch.update); bar.open() / bar.close() / bar.isOpen; bar.dispose()
 // Pure parts (condWords, compass8, fwMark): v2/tests/top-bar.test.mjs; the page: v2/tests/pages/topBar.page.mjs.
 import { WEATHER_ICONS, WIND_LEVELS } from '../../src/ui/viewSwitch.js';
+import { CURRENT_WATERS } from '../../src/sim/waters/current.js';
 import { MODE_NAMES } from '../../src/modes/rows.js';
 import { grpHtml, paintGrp, pickMenu, barCloser } from './barPick.js';
 import { skyHtml, weatherHtml, windHtml, drawSky, drawRose, iconSvg, COND_CSS } from './chart/condChart.js';
@@ -251,24 +252,25 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
   const sheet = doc.createElement('div'); sheet.className = 'lk-cond'; sheet.hidden = true;
   sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Conditions');
   sheet.classList.add('cc');
+  const isTurkiye = CURRENT_WATERS.id !== 'tahoe-emerald';
   const timeRows = clockMenu?.rows ?? [], wxRows = weather?.rows ?? [];
-  const hourRows = timeRows.filter((r) => r.id !== 'fireworks'), fw = timeRows.some((r) => r.id === 'fireworks') ? fwMark() : null;
+  const hourRows = timeRows.filter((r) => r.id !== 'fireworks'), fw = !isTurkiye && timeRows.some((r) => r.id === 'fireworks') ? fwMark() : null;
   const moonRows = clockMenu?.moon?.rows ?? [];   // the Moon pick (the day clock's menu.moon): the real phase or a full moon's night
   const ATTR = { time: 'data-t', moon: 'data-m', weather: 'data-w', wind: 'data-l' }, attr = (k, id) => `${ATTR[k]}="${id}"`;
   const rb = (cls, label, icon, extra = '') => `<button type="button" class="rb ${cls}" ${extra} aria-label="${label}">${iconSvg(icon)}</button>`;
   sheet.innerHTML = `
-    <section data-s="time"><h3><span>Time of day</span> <span class="time-step">
-      <button type="button" data-step="-1" aria-label="5 minutes earlier">−</button>
+    <section data-s="time"><h3><span>Günün Saati</span> <span class="time-step">
+      <button type="button" data-step="-1" aria-label="5 dakika geri">−</button>
       <b class="tnow"></b>
-      <button type="button" data-step="1" aria-label="5 minutes later">+</button>
+      <button type="button" data-step="1" aria-label="5 dakika ileri">+</button>
     </span></h3>${skyHtml({ times: hourRows, attr, fireworks: fw, moon: moonRows })}</section>
-    ${wxRows.length ? `<section data-s="weather"><h3><span>Weather</span> <b class="xnow"></b></h3>${weatherHtml(wxRows, attr)}</section>` : ''}
-    <section data-s="wind"><h3><span>Wind</span> <b class="wnow"></b></h3>${windHtml(WIND_LEVELS, attr)}</section>
-    <section data-s="sound"><h3><span>Sound</span> <b class="snow"></b></h3>
+    ${wxRows.length ? `<section data-s="weather"><h3><span>Hava Durumu</span> <b class="xnow"></b></h3>${weatherHtml(wxRows, attr)}</section>` : ''}
+    <section data-s="wind"><h3><span>Rüzgâr</span> <b class="wnow"></b></h3>${windHtml(WIND_LEVELS, attr)}</section>
+    <section data-s="sound"><h3><span>Ses</span> <b class="snow"></b></h3>
       <div class="snd">
-        ${sound ? rb('mt', 'sound on or off', SI.vol, 'role="switch" aria-checked="true"') : ''}${rb('pp', 'pause music', SI.pause)}${rb('nx', 'next song (])', SI.next)}
-        <input type="range" min="0" max="100" step="1" value="100" aria-label="music volume">
-        ${radio ? rb('vhf', 'VHF weather forecast', SI.radio, 'role="switch" aria-checked="false" data-tip="VHF: the weather forecast"') : ''}</div></section>`;
+        ${sound ? rb('mt', 'sesi aç veya kapat', SI.vol, 'role="switch" aria-checked="true"') : ''}${rb('pp', 'müziği duraklat', SI.pause)}${rb('nx', 'sonraki parça (])', SI.next)}
+        <input type="range" min="0" max="100" step="1" value="100" aria-label="müzik seviyesi">
+        ${radio ? rb('vhf', 'VHF hava tahmini', SI.radio, 'role="switch" aria-checked="false" data-tip="VHF: hava tahmini"') : ''}</div></section>`;
   el.appendChild(sheet);
   const $ = (s) => sheet.querySelector(s), $$ = (s) => [...sheet.querySelectorAll(s)];
   const fwBtn = $('.fw'), skyEl = $('.sky');
@@ -351,14 +353,15 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
     if (fwBtn) { const show = selected == null && tnow === 'fireworks'; fwBtn.classList.toggle('on', show); fwBtn.textContent = show ? 'Fireworks now' : fw.label; }
     drawSky(skyEl, { hour: selected == null ? hr : selected / 60, instrument: true, chosen: selected == null ? tnow : null,
       show: selected == null && tnow === 'fireworks', fw: fw?.hour ?? null });
-    $('.wnow').textContent = cw.wind ? `${cw.wind.replace(/ (\w+)$/, ' from $1')}` : '';
+    const DIR_TR = { N: 'K', S: 'G', E: 'D', W: 'B', NE: 'KD', NW: 'KB', SE: 'GD', SW: 'GB' };
+    $('.wnow').textContent = cw.wind ? cw.wind.replace(/ ([NSEW]+)$/, (_, d) => ` · ${DIR_TR[d] ?? d} yönünden`) : '';
     drawRose(rose, { fromDeg: w?.fromDeg, kn: w?.kn });
     for (const b of $$('[data-l]')) { const on = +b.dataset.l === lv; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
     const wxName = wxRows.find((r) => r.id === wx)?.name ?? '';
     const xn = $('.xnow'); if (xn) xn.textContent = wxName;   // no Weather section on a phone
     for (const b of $$('[data-w]')) { const on = b.dataset.w === wx; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
-    $('.snow').textContent = m?.title || (m ? '' : 'The lake'); $('.snow').title = m?.title ?? '';
-    const pp = $('.pp'), paused = !playing; pp.innerHTML = iconSvg(paused ? SI.play : SI.pause); pp.setAttribute('aria-label', paused ? 'play music' : 'pause music');
+    $('.snow').textContent = m?.title || (m ? '' : 'Salda Gölü'); $('.snow').title = m?.title ?? '';
+    const pp = $('.pp'), paused = !playing; pp.innerHTML = iconSvg(paused ? SI.play : SI.pause); pp.setAttribute('aria-label', paused ? 'müziği oynat' : 'müziği duraklat');
     const mt = $('.mt'); if (mt) { const on = !sound.muted(); mt.setAttribute('aria-checked', String(on)); mt.innerHTML = iconSvg(on ? SI.vol : SI.mute); }
     const vhf = $('.vhf'); if (vhf) vhf.setAttribute('aria-checked', String(!!radio.on()));
   }

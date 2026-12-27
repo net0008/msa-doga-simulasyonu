@@ -1402,7 +1402,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
     #lk-load .lk-psloop svg { width: clamp(28px, 3.2vh, 40px); margin: calc(clamp(28px, 3.2vh, 40px) * -0.7243) 0 0 calc(clamp(28px, 3.2vh, 40px) * -0.5); }
     /* Modern Soru Atlası Koyu Cam Teması + Marka Gizleme + Sağ Alt Erişilebilirlik Çakışma Önleme */
     #lk-load { background: radial-gradient(circle at 50% 35%, #0f172a 0%, #020617 75%) !important; }
-    #lk-load .lk-company, #lk-load .lk-bby, #lk-load .lk-by, #lk-load .lk-supc, #lk-load .lk-gh, #lk-load .lk-ver, #lk-load .lk-news, #lk-load .lk-tw { display: none !important; }
+    #lk-load .lk-company, #lk-load .lk-bby, #lk-load .lk-by, #lk-load .lk-supc, #lk-load .lk-gh, #lk-load .lk-ver, #lk-load .lk-news, #lk-load .lk-tw, #lk-load .lk-tab { display: none !important; }
     #lk-load .lk-plabel, #lk-load .lk-corner, #lk-load .lk-osm { bottom: 82px !important; }
     #lk-load .lk-bword, #lk-load .lk-word { font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important; letter-spacing: 0.04em !important; color: #38bdf8 !important; }
     #lk-load .lk-sheet, #lk-load .lk-card { background: rgba(2, 6, 23, 0.9) !important; border-color: rgba(56, 189, 248, 0.25) !important; }
@@ -1437,12 +1437,31 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
     }
     #lk-load .lk-card .lk-ledger .vb b { font-size: 10.5px !important; letter-spacing: .04em !important; }
     #lk-load .lk-card .lk-ledger .vb i { display: none !important; }
-    #lk-load .lk-card .lk-pick:not([aria-checked="true"]),
+    #lk-load .lk-card .lk-ledger .vb[aria-checked="false"] {
+      background: rgba(30, 41, 59, 0.72) !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      color: #e2e8f0 !important;
+    }
+    #lk-load .lk-card .lk-ledger .vb[aria-checked="false"] * {
+      color: #e2e8f0 !important;
+    }
+    #lk-load .lk-card .lk-ledger .vb[aria-checked="false"] svg {
+      color: #cbd5e1 !important;
+      opacity: 0.92 !important;
+    }
+    #lk-load .lk-card .lk-ledger .vb[aria-checked="false"] svg :is(path,circle,ellipse,line,rect,polyline,polygon) {
+      stroke: #cbd5e1 !important;
+    }
+    #lk-load .lk-card .lk-pick:not([aria-checked="true"]) {
+      color: #e2e8f0 !important;
+      background: rgba(30, 41, 59, 0.72) !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    }
     #lk-load .lk-card .lk-pick:not([aria-checked="true"]) * {
       color: #e2e8f0 !important;
-      background-color: rgba(30, 41, 59, 0.78) !important;
+      background-color: transparent !important;
     }
-    /* Seçili / aktif düğmeler: koyu yazı + parlak amber/beyaz zemin */
+    /* Seçili / aktif düğmeler: koyu cam uyumlu yüksek kontrastlı gök mavisi tema */
     #lk-load .lk-card :is(
       button[aria-checked="true"],
       button[aria-selected="true"],
@@ -1450,12 +1469,11 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       button[aria-pressed="true"],
       .hnav .hn.on,
       .pg .on,
-      .lk-pick[aria-checked="true"],
-      .lk-link.lk-go
+      .lk-pick[aria-checked="true"]
     ) {
-      color: #0f172a !important;
-      background-color: #f59e0b !important;
-      border-color: #f59e0b !important;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+      border-color: #38bdf8 !important;
     }
     #lk-load .lk-card :is(
       button[aria-checked="true"],
@@ -1464,22 +1482,40 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       button[aria-pressed="true"],
       .hnav .hn.on,
       .pg .on,
-      .lk-pick[aria-checked="true"],
-      .lk-link.lk-go
+      .lk-pick[aria-checked="true"]
     ) * {
-      color: #0f172a !important;
+      color: #ffffff !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+    #lk-load .lk-card :is(
+      button[aria-checked="true"],
+      button[aria-selected="true"],
+      button[aria-pressed="true"],
+      .lk-pick[aria-checked="true"]
+    ) svg :is(path,circle,ellipse,line,rect,polyline,polygon) {
+      stroke: #ffffff !important;
+    }
+    #lk-load .lk-card .lk-link.lk-go {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0284c7, #06b6d4) !important;
+      border: 1.5px solid #38bdf8 !important;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.32) !important;
+    }
+    #lk-load .lk-card .lk-link.lk-go * {
+      color: #ffffff !important;
       background-color: transparent !important;
       border-color: transparent !important;
     }
     #lk-load .lk-card .lk-ledger .sl button[aria-checked="true"],
     #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"] {
-      color: #0f172a !important;
-      background-color: rgba(241, 245, 249, 0.96) !important;
-      border-color: rgba(241, 245, 249, 0.96) !important;
+      color: #f8fafc !important;
+      background: rgba(15, 23, 42, 0.92) !important;
+      border: 1.5px solid #38bdf8 !important;
     }
     #lk-load .lk-card .lk-ledger .sl button[aria-checked="true"] *,
     #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"] * {
-      color: #0f172a !important;
+      color: #f8fafc !important;
       background-color: transparent !important;
       border-color: transparent !important;
     }
@@ -1489,9 +1525,11 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       max-width: min(640px, 86vw);
       padding: 8px 16px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #cbd5e1 !important;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2.5px solid #38bdf8 !important;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28) !important;
+      color: #e2e8f0 !important;
+      font-weight: 600 !important;
       font-size: 12.5px !important;
       text-align: center;
     }
@@ -1594,7 +1632,8 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         ['SPEED', 'HIZ'],
         ['DPT', 'DERİNLİK'],
         ['HDG', 'YÖN'],
-        ['Full', 'Tam Ekran'],
+        ['Full Moon', 'Dolunay'],
+        ['Over The Clouds', 'Bulutların Üstünde'],
         ['Photo', 'Fotoğraf'],
         ['Chase', 'Takip'],
         ['Binoculars', 'Dürbün'],

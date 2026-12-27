@@ -242,8 +242,8 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   function bakeLive() {
     if (live || baking || !ground?.heightAt) return;
     if (IS_TURKIYE) {
-      const probe = ground.heightAt(0, 0);
-      if (!Number.isFinite(probe) || probe === 0) return;
+      const p0 = ground.heightAt(0, 0), p1 = ground.heightAt(1200, 1200);
+      if ((!Number.isFinite(p0) || p0 === 0) && (!Number.isFinite(p1) || p1 === 0)) return;
     } else if (!ground.live || !(ground.ready?.() ?? true)) {
       return;
     }

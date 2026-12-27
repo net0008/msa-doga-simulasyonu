@@ -35,8 +35,8 @@ export function dm(deg, pos, neg) {   // 38.954 -> 38°57′ N
 // by the hand (src/ui/hand.js, data-hand on <html>; owner 2026-11-15: no desktop words on a phone): both words in the markup,
 // PAGES_CSS shows one. byHand('Keys', 'Controls'): a finger reads Controls
 export const byHand = (keys, touch) => `<span class="hk-k">${esc(keys)}</span><span class="hk-t">${esc(touch)}</span>`;
-const HAND_TITLE = { keys: ['Keys', 'Controls'] };
-const page = (id, title, body, { back = 'Menu', to = 'home', help = false, scroll = false } = {}) =>
+const HAND_TITLE = { keys: ['Tuşlar', 'Kontroller'] };
+const page = (id, title, body, { back = 'Menü', to = 'home', help = false, scroll = false } = {}) =>
   `<section class="pg${help ? ' hs' : ''}${scroll ? ' scr' : ''}" data-page="${id}" hidden><header class="pg-h"><button class="pg-back${to === 'help' ? ' hb' : ''}" type="button" data-go="${to}">${icon('back')}${esc(back)}</button><span class="pg-esc"><span class="kc">esc</span></span></header><h2>${HAND_TITLE[id] ? byHand(...HAND_TITLE[id]) : esc(title)}</h2><div class="pg-b">${body}</div></section>`;
 
 // tabs: a tablist (sits on the title's line) and its panels; home.js switches them (a click, Enter or Space)
@@ -46,9 +46,9 @@ export const tabPanel = (id, k, body, first = false) => `<div class="tp" role="t
 
 // the Help sheet (Solaria stage 2): its sections, in the nav's order. A section's back link is "‹ Help" (a phone shows the nav
 // as its own screen first); on a wider screen the nav stands beside the section and carries the way back to the card.
-export const HELP = [['tutorials', 'Tutorials'], ['keys', 'Keys'], ['settings', 'Setup'], ['news', 'What’s new'], ['credits', 'Credits'], ['contact', 'Contact'], ['support', 'Support'], ['about', 'About']];
-const help = (id, title, body, o = {}) => page(id, title, body, { back: 'Help', to: 'help', help: true, ...o });
-const helpNav = () => `<nav class="hnav" aria-label="Help"><header class="pg-h"><button class="pg-back" type="button" data-go="home">${icon('back')}Menu</button></header><h2 class="hn-t">Help</h2><div class="hn-list">${HELP.map(([k, name]) =>
+export const HELP = [['tutorials', 'Rehber'], ['keys', 'Tuşlar'], ['settings', 'Ayarlar'], ['news', 'Yenilikler'], ['credits', 'Katkılar'], ['contact', 'İletişim'], ['support', 'Destek'], ['about', 'Hakkında']];
+const help = (id, title, body, o = {}) => page(id, title, body, { back: 'Yardım', to: 'help', help: true, ...o });
+const helpNav = () => `<nav class="hnav" aria-label="Yardım"><header class="pg-h"><button class="pg-back" type="button" data-go="home">${icon('back')}Menü</button></header><h2 class="hn-t">Yardım</h2><div class="hn-list">${HELP.map(([k, name]) =>
   `<button class="hn" type="button" data-go="${k}" data-nav="${k}">${HAND_TITLE[k] ? byHand(...HAND_TITLE[k]) : esc(name)}<i class="ch" aria-hidden="true">›</i></button>`).join('')}</div></nav>`;
 // what can be learnt in Velia today (Help › Tutorials): each row names a real feature and where it lives; nothing promised
 export const TUTORIALS = [
@@ -133,11 +133,11 @@ export function pagesHtml({ waters, vessels, wChosen, vChosen, wSoon, vSoon, mar
     help('tutorials', 'Tutorials', TUTORIALS.map(([w, n, d]) => { const t = TUTORIALS_TOUCH[w], two = (i, x) => (t ? byHand(x, t[i]) : esc(x));
       return `<div class="credit"><span class="w">${two(0, w)}</span><span><span class="n">${two(1, n)}</span><span class="d">${two(2, d)}</span></span></div>`; }).join('')
       + '<p class="tut-go"><button class="pbtn" type="button" data-act="welcome-again">show the welcome again</button></p>'),
-    help('keys', 'Keys', '<div class="keys"></div>'),
+    help('keys', 'Tuşlar', '<div class="keys"></div>'),
     // Setup (was Settings; owner, 2026-11-09: the one page that scrolled): the same 20 rows under four short tabs, so each tab fits the card
     // with no scroll (menu cards do not scroll). Sail: the boat and the weather; Aids: the helps; Sound; Screen. Every row keeps its
     // data-set key, its options and its storage; the last tab is kept while the card lives (home.js pickTab leaves the DOM as it was).
-    help('settings', 'Setup', tabList('set', [['sail', 'Sail'], ['aids', 'Aids'], ['sound', 'Sound'], ['screen', 'Screen']], 'Setup')
+    help('settings', 'Ayarlar', tabList('set', [['sail', 'Yelken'], ['aids', 'Yardımcılar'], ['sound', 'Ses'], ['screen', 'Ekran']], 'Ayarlar')
       + tabPanel('set', 'sail', [
       setRow('wind', 'wind', [1, 2, 3, 4].map((n) => opt('radio', `wind:${n}`, String(n))).join('')),
       setRow('weather', 'weather', ['clear', 'fair', 'storm'].map((w) => opt('radio', `weather:${w}`, w)).join('')),   // the top bar's Weather (weatherMenu.js), the same state; a phone has it only here (not saved)
@@ -166,7 +166,7 @@ export function pagesHtml({ waters, vessels, wChosen, vChosen, wSoon, vSoon, mar
       setRow('hud', 'HUD', ['full', 'calm', 'instruments', 'clear'].map((q) => opt('radio', `hud:${q}`, q)).join('')),
       setRow('text', 'text', opt('toggle', 'largeText', 'larger text')),
       setRow('lang', 'language', opt('radio', 'lang:en', 'English') + '<button class="opt" type="button" role="radio" aria-checked="false" disabled aria-disabled="true" lang="zh">中文 (soon)</button>'),   // also the card's corner (EN ▾); Chinese is P2
-      `<div class="set qset" data-set="quality"><span class="k">quality</span><span class="qcs" role="radiogroup" data-own-keys="arrows" aria-label="Quality">${QUALITY_CARDS.map(([k, l]) => qCard(k, l)).join('')}</span><span class="qnow" data-qnow role="status"></span></div>`,
+      `<div class="set qset" data-set="quality"><span class="k">Görüntü Kalitesi</span><span class="qcs" role="radiogroup" data-own-keys="arrows" aria-label="Görüntü Kalitesi">${QUALITY_CARDS.map(([k, l]) => qCard(k, l)).join('')}</span><span class="qnow" data-qnow role="status"></span></div>`,
     ].join(''))),
     // About: the studio, the plays note, the skipper's coffee line and the version (the old About list's rows are the nav's now)
     help('about', 'About', `<div class="studio">${mark}<span class="by">Velia is made by Zhao Lou at Lucid Lake Studio.</span></div>

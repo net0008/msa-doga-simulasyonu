@@ -3,7 +3,7 @@
 //   QUALITY_CARDS     [[key, label]] in order; the key is the settings store's 'quality' value
 //   QICON             each key's icon: a 24-unit drawing, stroked in currentColor
 //   qualityCard(v)    the stored value → the card that shows it (a Balanced pin shows on Battery)
-export const QUALITY_CARDS = Object.freeze([['auto', 'Auto'], ['high', 'High'], ['low', 'Battery']]);
+export const QUALITY_CARDS = Object.freeze([['auto', 'Otomatik'], ['high', 'Yüksek'], ['low', 'Pil Tasarrufu']]);
 export const QICON = Object.freeze({
   auto: '<path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="M12 16l3.6-4.4"/><path d="M7 16h.01M17 16h.01M12 8.5v.01"/>',
   high: '<path d="M3 18l6-9 4 5.5 2.5-3L21 18Z"/><circle cx="17" cy="6.5" r="1.8"/>',

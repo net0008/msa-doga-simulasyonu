@@ -90,12 +90,12 @@ export function keysPageHtml({ hand = 'keys', tessie = false, glider = false, pl
   const cols = T.columns.map((c) => `<div class="kcol">${c.map((id) => group(byId[id])).join('')}</div>`).join('');
   const first = played && T[played] ? played : 'keys';
   const her = T.tessie ? `<div class="kcols"><div class="kcol"><section class="ks"><h3 class="kh">${T.tessie.title}</h3>${T.tessie.rows.map(row).join('')}</section></div>`
-    + `<div class="kcol"><section class="ks"><h3 class="kh">Her Book</h3><p class="kbook">${T.tessie.book}</p></section></div></div>${foot(T)}` : '';
-  const G = T.glider, hands = G ? [finger ? ['Touch', G.touch] : null, ['Gamepad', G.pad]].filter(Boolean) : [];
+    + `<div class="kcol"><section class="ks"><h3 class="kh">Dalgıç Günlüğü</h3><p class="kbook">${T.tessie.book}</p></section></div></div>${foot(T)}` : '';
+  const G = T.glider, hands = G ? [finger ? ['Dokunmatik', G.touch] : null, ['Oyun Kolu', G.pad]].filter(Boolean) : [];
   const wing = G ? `<div class="kcols"><div class="kcol"><section class="ks"><h3 class="kh">${G.title}</h3>${G.rows.map(row).join('')}</section></div>`
     + `<div class="kcol">${hands.map(([h, t]) => `<section class="ks" data-hand="${h.toLowerCase()}"><h3 class="kh">${h}</h3><p class="kbook">${esc(t)}</p></section>`).join('')}</div></div>${foot(T)}` : '';
-  const tabs = tab('keys', 'Sail', first === 'keys') + (T.tessie ? tab('tessie', 'Tessie', first === 'tessie') : '') + (G ? tab('glider', 'Glider', first === 'glider') : '') + tab('screen', two('On screen', 'Screen'), false);
-  return `<span class="tabs" role="tablist" aria-label="Keys">${tabs}</span>`
+  const tabs = tab('keys', 'Yelken', first === 'keys') + (T.tessie ? tab('tessie', 'Dalgıç', first === 'tessie') : '') + (G ? tab('glider', 'Yamaç Paraşütü', first === 'glider') : '') + tab('screen', two('Ekranda', 'Ekran'), false);
+  return `<span class="tabs" role="tablist" aria-label="Tuşlar">${tabs}</span>`
     + `<div class="kpage">${panel('keys', `<div class="kcols">${cols}</div>${foot(T)}`, first === 'keys')}${T.tessie ? panel('tessie', her, first === 'tessie') : ''}${G ? panel('glider', wing, first === 'glider') : ''}`
     + `${panel('screen', screenHtml(hand, bino, finger), false)}</div>`;
 }

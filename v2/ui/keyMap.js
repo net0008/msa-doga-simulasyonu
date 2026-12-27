@@ -18,82 +18,82 @@ import { PILOT_LABEL as NAV } from './pilotLabel.js';   // the autopilot button'
 
 const SR = ['sail'], ALL = ['sail', 'cruise'];
 const KEY_GROUPS = [
-  { id: 'helm', title: 'Helm', rows: [
-    { id: 'steer', k: ['A', 'D'], codes: ['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'], v: 'steer', modes: SR },
-    { id: 'tack', k: ['Space'], codes: ['Space'], v: 'tack or gybe', g: 'again cancels', modes: SR },
-    { id: 'nav', k: ['N'], codes: ['KeyN'], v: `${NAV} on, off`, modes: SR },
+  { id: 'helm', title: 'Dümen', rows: [
+    { id: 'steer', k: ['A', 'D'], codes: ['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'], v: 'dümen kır', modes: SR },
+    { id: 'tack', k: ['Space'], codes: ['Space'], v: 'tramola veya kavança', g: 'tekrar basınca iptal eder', modes: SR },
+    { id: 'nav', k: ['N'], codes: ['KeyN'], v: 'otomatik rota aç/kapat', modes: SR },
   ] },
-  { id: 'sails', title: 'Sails', rows: [
-    { id: 'main', k: ['W', 'S'], codes: ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], v: 'main in, out', modes: SR },
-    { id: 'jib', k: ['R', 'F'], codes: ['KeyR', 'KeyF'], v: 'jib in, out', g: 'hold F eased out: gennaker', modes: SR },
-    { id: 'furl', k: ['Y'], codes: ['KeyY'], v: 'sails up, down', modes: SR },
+  { id: 'sails', title: 'Yelkenler', rows: [
+    { id: 'main', k: ['W', 'S'], codes: ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], v: 'ana yelken içeri, dışarı', modes: SR },
+    { id: 'jib', k: ['R', 'F'], codes: ['KeyR', 'KeyF'], v: 'flok içeri, dışarı', g: 'F basılı tutunca balon yelken açılır', modes: SR },
+    { id: 'furl', k: ['Y'], codes: ['KeyY'], v: 'yelkenleri aç, topla', modes: SR },
   ] },
   // the trims of the PRO recess: the keys work with PRO off too; the keys panel lists them while PRO is on
-  { id: 'pro', title: 'PRO', rows: [
-    { id: 'trav', k: ['Q', 'E'], codes: ['KeyQ', 'KeyE'], v: '{traveller} down, up', modes: SR },
-    { id: 'twist', k: ['Z', 'X'], codes: ['KeyZ', 'KeyX'], v: '{twist} open, closed', modes: SR },
-    { id: 'backstay', k: ['⇧Z', '⇧X'], codes: ['Shift+KeyZ', 'Shift+KeyX'], v: '{backstay} ease, on', modes: SR },
-    { id: 'lead', k: ['⇧R', '⇧F'], codes: ['Shift+KeyR', 'Shift+KeyF'], v: '{jib-lead} fore, aft', modes: SR },
+  { id: 'pro', title: 'Uzman', rows: [
+    { id: 'trav', k: ['Q', 'E'], codes: ['KeyQ', 'KeyE'], v: 'iskota arabası aşağı, yukarı', modes: SR },
+    { id: 'twist', k: ['Z', 'X'], codes: ['KeyZ', 'KeyX'], v: 'yelken burkma açık, kapalı', modes: SR },
+    { id: 'backstay', k: ['⇧Z', '⇧X'], codes: ['Shift+KeyZ', 'Shift+KeyX'], v: 'kısaltaç gevşet, sık', modes: SR },
+    { id: 'lead', k: ['⇧R', '⇧F'], codes: ['Shift+KeyR', 'Shift+KeyF'], v: 'flok kılavuzu ileri, geri', modes: SR },
   ] },
-  { id: 'engine', title: 'Engine, moor', rows: [
-    { id: 'engine', k: ['I'], codes: ['KeyI'], v: 'engine on, off', modes: SR },
-    { id: 'throttle', k: ['+', '−'], codes: ['Equal', 'Minus', 'NumpadAdd', 'NumpadSubtract'], v: 'ahead, astern', modes: SR },
-    { id: 'anchor', k: ['J'], codes: ['KeyJ'], v: 'anchor down, up', modes: SR },
-    { id: 'moor', k: ['M'], codes: ['KeyM'], v: 'moor, let go', g: 'the crew brings her in', modes: SR },
+  { id: 'engine', title: 'Motor ve Bağlanma', rows: [
+    { id: 'engine', k: ['I'], codes: ['KeyI'], v: 'motoru aç, kapat', modes: SR },
+    { id: 'throttle', k: ['+', '−'], codes: ['Equal', 'Minus', 'NumpadAdd', 'NumpadSubtract'], v: 'ileri, geri gaz', modes: SR },
+    { id: 'anchor', k: ['J'], codes: ['KeyJ'], v: 'demir at, al', modes: SR },
+    { id: 'moor', k: ['M'], codes: ['KeyM'], v: 'bağlan, çöz', g: 'mürettebat yanaşmaya yardım eder', modes: SR },
   ] },
-  { id: 'view', title: 'View', rows: [
-    { id: 'view', k: ['C'], codes: ['KeyC'], v: 'next camera', modes: ALL },
-    { id: 'photo', k: ['P'], codes: ['KeyP'], v: 'photo', modes: ALL, feature: 'photo' },
-    { id: 'bino', k: ['B'], codes: ['KeyB'], v: 'binoculars', modes: ALL },
+  { id: 'view', title: 'Kamera', rows: [
+    { id: 'view', k: ['C'], codes: ['KeyC'], v: 'sonraki kamera', modes: ALL },
+    { id: 'photo', k: ['P'], codes: ['KeyP'], v: 'fotoğraf çek', modes: ALL, feature: 'photo' },
+    { id: 'bino', k: ['B'], codes: ['KeyB'], v: 'dürbün', modes: ALL },
   ] },
   // Cruise (the autopilot sails): its own two keys; the header's line says how to take the helm back
-  { id: 'cruise', title: 'Cruise', note: 'a boat key takes the helm', rows: [
-    { id: 'c-play', k: ['['], codes: ['BracketLeft'], v: 'music pause, play', modes: ['cruise'] },
-    { id: 'c-next', k: [']'], codes: ['BracketRight'], v: 'next piece', modes: ['cruise'] },
+  { id: 'cruise', title: 'Otomatik Gezi', note: 'herhangi bir tekne tuşu dümeni geri alır', rows: [
+    { id: 'c-play', k: ['['], codes: ['BracketLeft'], v: 'müziği duraklat, oynat', modes: ['cruise'] },
+    { id: 'c-next', k: [']'], codes: ['BracketRight'], v: 'sonraki parça', modes: ['cruise'] },
   ] },
 ];
 // the two columns of the Sail tab
 const KEY_COLUMNS = Object.freeze([['helm', 'sails', 'pro'], ['engine', 'view', 'cruise']]);
 // the foot of both key tabs: the menu, then the activity switch where more than one activity is offered
 const KEY_FOOT = [
-  { id: 'menu', k: ['Esc'], codes: ['Escape'], v: 'menu and chart', modes: ALL },
-  { id: 'help', k: ['H'], codes: ['KeyH'], v: 'keys panel', modes: ALL },
+  { id: 'menu', k: ['Esc'], codes: ['Escape'], v: 'menü ve harita', modes: ALL },
+  { id: 'help', k: ['H'], codes: ['KeyH'], v: 'tuş paneli', modes: ALL },
 ];
 // the activity switch (engine/activitySwitch.js): T, everywhere in play, and nothing else ever binds it
-export const KEY_SWITCH = { id: 'switch', k: ['T'], codes: ['KeyT'], v: 'activity, hold: wheel', modes: ['sail', 'cruise', 'tessie', 'glider'] };
+export const KEY_SWITCH = { id: 'switch', k: ['T'], codes: ['KeyT'], v: 'etkinlik değiştir', modes: ['sail', 'cruise', 'tessie', 'glider'] };
 // the map's own keys (ui/chart/edgePan.js KEY_PAN and KEY_ZOOM, the map layer's) and the book's (ui/book.js BOOK_KEYS): the foot's quiet line
 export const BOOK_KEYS = Object.freeze({ KeyA: 'ArrowLeft', KeyD: 'ArrowRight', KeyW: 'ArrowUp', KeyS: 'ArrowDown' });   // W A S D are the book's arrows
-const KEY_MAP = { id: 'map', title: 'On the map', rows: [
-  { id: 'map-move', k: ['W', 'A', 'S', 'D'], codes: Object.keys(KEY_PAN), v: 'move', modes: ['map'] },
-  { id: 'map-zoom', k: ['+', '−'], codes: Object.keys(KEY_ZOOM), v: 'zoom', modes: ['map'] },
+const KEY_MAP = { id: 'map', title: 'Haritada', rows: [
+  { id: 'map-move', k: ['W', 'A', 'S', 'D'], codes: Object.keys(KEY_PAN), v: 'kaydır', modes: ['map'] },
+  { id: 'map-zoom', k: ['+', '−'], codes: Object.keys(KEY_ZOOM), v: 'yakınlaş', modes: ['map'] },
 ] };
 const bookCodes = (dir) => Object.entries(BOOK_KEYS).filter(([, a]) => dir.test(a)).flatMap(([k, a]) => [k, a]);
-const KEY_BOOK = { id: 'book', title: 'In a book', rows: [
-  { id: 'book-page', k: ['A', 'D'], codes: bookCodes(/Left|Right/), v: 'turn the page', modes: ['book'] },
-  { id: 'book-tab', k: ['W', 'S'], codes: bookCodes(/Up|Down/), v: 'change tab', modes: ['book'] },
+const KEY_BOOK = { id: 'book', title: 'Günlükte', rows: [
+  { id: 'book-page', k: ['A', 'D'], codes: bookCodes(/Left|Right/), v: 'sayfa çevir', modes: ['book'] },
+  { id: 'book-tab', k: ['W', 'S'], codes: bookCodes(/Up|Down/), v: 'sekme değiştir', modes: ['book'] },
 ] };
 // Play as Tessie (living/tessiePlayer.js TESSIE_KEYS): her own tab, only where feature('playTessie') is on; the boat's keys do
 // nothing while you are her. T is the activity switch's, not hers. book: the line under her keys (her Book's tabs, ui/tessieLog.js)
-export const KEY_TESSIE = { id: 'tessie', title: 'Tessie', book: 'Her dials open her Book: bounty, Boats, Skills.', rows: [
-  { id: 't-swim', k: ['W', 'A', 'S', 'D'], codes: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'], v: 'swim', g: 'W away from the camera', modes: ['tessie'] },
-  { id: 't-dash', k: ['1', '⇧'], codes: ['Digit1', 'ShiftLeft', 'ShiftRight'], v: 'dash', modes: ['tessie'], act: 'tessie' },
-  { id: 't-bite', k: ['Space'], codes: ['Space'], v: 'bite', g: 'or a left click on the water', modes: ['tessie'] },
-  { id: 't-updown', k: ['E', 'Q'], codes: ['KeyE', 'KeyQ'], v: 'up, down', modes: ['tessie'] },
-  { id: 't-view', k: ['C'], codes: ['KeyC'], v: 'first or third person', modes: ['tessie'] },
+export const KEY_TESSIE = { id: 'tessie', title: 'Dalgıç', book: 'Göstergeler Dalgıç Günlüğü’nü açar: keşifler, tekneler ve beceriler.', rows: [
+  { id: 't-swim', k: ['W', 'A', 'S', 'D'], codes: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'], v: 'yüz', g: 'W kameradan uzağa gider', modes: ['tessie'] },
+  { id: 't-dash', k: ['1', '⇧'], codes: ['Digit1', 'ShiftLeft', 'ShiftRight'], v: 'hızlan', modes: ['tessie'], act: 'tessie' },
+  { id: 't-bite', k: ['Space'], codes: ['Space'], v: 'incele', g: 'veya suya sol tıklayın', modes: ['tessie'] },
+  { id: 't-updown', k: ['E', 'Q'], codes: ['KeyE', 'KeyQ'], v: 'yukarı, aşağı', modes: ['tessie'] },
+  { id: 't-view', k: ['C'], codes: ['KeyC'], v: 'birinci veya üçüncü şahıs', modes: ['tessie'] },
 ] };
 // The glider (living/gliderPlayer.js GLIDER_KEYS; its key ramp sim/gliderInput.js): its own tab, only where feature('playGlider') is on.
 // The boat's keys do nothing while you fly; T is the switch's. W and S point the nose (sim/glider/glide.js), Space is the craft's own
 // way down (glide.js DESCENT). The quiet lines are the things a player would not guess: the wing levels when let go, S flares near the
 // ground, W with a full bank is the spiral, R tries again after a crash. touch: a
 // finger's way (a tablet: the flying finger, feature gliderTouch); pad: a gamepad's
-export const KEY_GLIDER = { id: 'glider', title: 'Glider',
-  touch: 'A finger on the right half flies: sideways banks, up dives, down climbs and flares near the ground. A second finger comes down (airbrakes, drogue, big ears). A drag on the left looks.',
-  pad: 'Left stick flies, left trigger comes down (airbrakes, drogue, big ears), right stick looks, Y the camera, A tries again after a crash, B skips its replay, d-pad up the activity.', rows: [
-  { id: 'g-bank', k: ['A', 'D'], codes: ['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'], v: 'bank', g: 'let go and the wing levels; with W held: the spiral', modes: ['glider'] },
-  { id: 'g-pitch', k: ['W', 'S'], codes: ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], v: 'dive, climb', g: 'a dive buys speed, a climb spends it; near the ground, S flares', modes: ['glider'] },
-  { id: 'g-brake', k: ['Space'], codes: ['Space'], v: 'come down', g: 'the sailplane\'s airbrakes, the hang glider\'s drogue, the paraglider\'s big ears', modes: ['glider'] },
-  { id: 'g-view', k: ['C'], codes: ['KeyC'], v: 'next camera', modes: ['glider'] },
-  { id: 'g-again', k: ['R'], codes: ['KeyR'], v: 'try again', g: 'after a crash: back 5 s, on the same line', modes: ['glider'] },
+export const KEY_GLIDER = { id: 'glider', title: 'Yamaç Paraşütü',
+  touch: 'Sağ yarıdaki parmak yön verir: yanlara yatırma, yukarı dalış, aşağı tırmanış ve yere yakın süzülme. Sol tarafta sürüklemek kamerayı çevirir.',
+  pad: 'Sol çubuk uçuşu yönetir, sol tetik fren yapar, sağ çubuk kamerayı çevirir, Y kamera değiştirir, A yeniden başlatır.', rows: [
+  { id: 'g-bank', k: ['A', 'D'], codes: ['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight'], v: 'yatış', g: 'bırakınca kanat düzlenir', modes: ['glider'] },
+  { id: 'g-pitch', k: ['W', 'S'], codes: ['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'], v: 'dalış, tırmanış', g: 'dalış hız kazandırır, tırmanış yavaşlatır', modes: ['glider'] },
+  { id: 'g-brake', k: ['Space'], codes: ['Space'], v: 'alçalma / fren', g: 'planörde hava freni, paraşütte kulak kapama', modes: ['glider'] },
+  { id: 'g-view', k: ['C'], codes: ['KeyC'], v: 'sonraki kamera', modes: ['glider'] },
+  { id: 'g-again', k: ['R'], codes: ['KeyR'], v: 'tekrar dene', g: 'inişten veya kazadan sonra 5 sn geri alır', modes: ['glider'] },
 ] };
 
 // The keys panel (ui/keyHelp.js): per context, the rows it shows, each the Keys page's row by id (its caps and codes) with the panel's
@@ -106,53 +106,46 @@ export const KEY_GLIDER = { id: 'glider', title: 'Glider',
 // its own has no rows and the panel steps out of its way (a book and Setup open over the live lake).
 // The boat's panel: STEER first; no BINOCULARS row (B works, on the Keys page), so the rows fit.
 export const KEY_PANEL = Object.freeze({
-  boat: [{ ref: 'steer', word: 'steer' }, { ref: 'main', word: 'main' }, { ref: 'jib', word: 'jib' }, { ref: 'furl', word: 'sails up' }, { ref: 'tack', word: 'tack/gybe' }, { ref: 'view', word: 'view' },
-    { ref: 'throttle', word: 'throttle', gap: true }, { ref: 'nav', word: 'nav' }, { ref: 'anchor', word: 'anchor', lit: 'shore' },
-    { ref: 'moor', word: 'moor', lit: 'shore' }, { ref: 'mark', word: 'target' },
-    { ref: 'trav', word: 'traveller', gap: true, pro: true }, { ref: 'twist', word: 'twist', pro: true }, { ref: 'backstay', word: 'backstay', pro: true }, { ref: 'lead', word: 'jib lead', pro: true }],
-  passenger: [{ ref: 'steer', word: 'helm' }, { ref: 'view', word: 'view' }, { ref: 'mark', word: 'target' }, { ref: 'photo', word: 'photo', feature: 'photo' },
-    { ref: 'c-play', word: 'music' }, { ref: 'c-next', word: 'next' }, { ref: 'bino', word: 'binoculars', gap: true }],
-  tessie: [{ ref: 't-swim', word: 'swim' }, { ref: 't-dash', word: 'dash' }, { ref: 't-bite', word: 'bite' }, { ref: 't-updown', word: 'up, down' }, { ref: 't-view', word: 'view' },
-    { ref: 'switch', word: 'back to the boat', gap: true }],
-  glider: [{ ref: 'g-bank', word: 'bank' }, { ref: 'g-pitch', word: 'dive, climb' },
-    { ref: 'g-brake', word: 'airbrakes', craft: 'sailplane' }, { ref: 'g-brake', word: 'drogue', craft: 'hang' }, { ref: 'g-brake', word: 'big ears', craft: 'para' },
-    { ref: 'g-view', word: 'view' }, { ref: 'g-again', word: 'try again' }, { ref: 'switch', word: 'back to the boat', gap: true },
-    { tip: 'Climb in amber: you are in lift. Circle in it.', gap: true }, { tip: 'Keep the speed needle on the solid arc.' },
-    { tip: 'Land into the wind, on a beach or a field.' }],
-  map: [{ ref: 'map-move', word: 'move' }, { ref: 'map-zoom', word: 'zoom' }],
-  bino: [{ ref: 'bino', word: 'lower' }],
+  boat: [{ ref: 'steer', word: 'dümen' }, { ref: 'main', word: 'ana yelken' }, { ref: 'jib', word: 'flok' }, { ref: 'furl', word: 'yelken aç' }, { ref: 'tack', word: 'tramola' }, { ref: 'view', word: 'kamera' },
+    { ref: 'throttle', word: 'gaz', gap: true }, { ref: 'nav', word: 'rota' }, { ref: 'anchor', word: 'demir at', lit: 'shore' },
+    { ref: 'moor', word: 'bağlan', lit: 'shore' }, { ref: 'mark', word: 'hedef' },
+    { ref: 'trav', word: 'iskota arabası', gap: true, pro: true }, { ref: 'twist', word: 'yelken burkma', pro: true }, { ref: 'backstay', word: 'kısaltaç', pro: true }, { ref: 'lead', word: 'flok kılavuzu', pro: true }],
+  passenger: [{ ref: 'steer', word: 'dümen' }, { ref: 'view', word: 'kamera' }, { ref: 'mark', word: 'hedef' }, { ref: 'photo', word: 'fotoğraf', feature: 'photo' },
+    { ref: 'c-play', word: 'müzik' }, { ref: 'c-next', word: 'sonraki' }, { ref: 'bino', word: 'dürbün', gap: true }],
+  tessie: [{ ref: 't-swim', word: 'yüz' }, { ref: 't-dash', word: 'hızlan' }, { ref: 't-bite', word: 'incele' }, { ref: 't-updown', word: 'yukarı, aşağı' }, { ref: 't-view', word: 'kamera' },
+    { ref: 'switch', word: 'tekneye dön', gap: true }],
+  glider: [{ ref: 'g-bank', word: 'yatış' }, { ref: 'g-pitch', word: 'dalış, tırmanış' },
+    { ref: 'g-brake', word: 'hava freni', craft: 'sailplane' }, { ref: 'g-brake', word: 'fren', craft: 'hang' }, { ref: 'g-brake', word: 'kulak kapama', craft: 'para' },
+    { ref: 'g-view', word: 'kamera' }, { ref: 'g-again', word: 'tekrar dene' }, { ref: 'switch', word: 'tekneye dön', gap: true },
+    { tip: 'Sarı gösterge: termal yükselme akımındasınız. Daire çizin.', gap: true }, { tip: 'Hız ibresini sabit yay üzerinde tutun.' },
+    { tip: 'Rüzgâra karşı, plaja veya düzlüğe inin.' }],
+  map: [{ ref: 'map-move', word: 'hareket' }, { ref: 'map-zoom', word: 'yakınlaş' }],
+  bino: [{ ref: 'bino', word: 'indir' }],
   dialog: [],
 });
 
-// The picture (Keys › On screen): the desktop and tablet cockpit's numbered controls (one page for both: a tablet runs the desktop's cockpit). tip: the CONTROL_TIPS rows whose elements the dot
-// marks (one box round them all), or sel: a selector of its own; side: where the dot stands off the box (l left, r right, t above), so it
-// never covers the control or a neighbour's dot; key: the key row whose caps a keyboard hand also sees, also: more rows' caps after
-// them; mouse: the one line under the name (tap: a finger's, on a tablet, where it differs); keysOnly: shown only where the binoculars are (a finger-only tablet has none). One drag direction: down
-// pulls a sheet in, here and on a phone.
 export const KEY_SCREEN = Object.freeze([
-  { n: 1, id: 'assist', side: 'l', tip: ['assist'], name: 'Round key', key: 'tack',
-    mouse: 'Says what it will do: Tack, Gybe, Free, Refloat. Click it.', tap: 'Says what it will do: Tack, Gybe, Free, Refloat. Tap it.' },
-  { n: 2, id: 'pilot', side: 'r', tip: ['nav'], name: NAV, key: 'nav', mouse: 'Holds her course, or sails to your target.' },
-  { n: 3, id: 'winch', side: 'r', at: 0.72, sel: '.lk-helm .pad.winch[data-w=main]', name: 'Winches', key: 'main', also: ['jib'],
-    mouse: 'MAIN, JIB. Drag down to pull in.' },
-  { n: 4, id: 'switches', side: 't', at: 0.2, tip: ['sails', 'moorSwitch', 'anchor', 'reef'], name: 'Switches', key: 'furl', also: ['moor', 'anchor'],
-    mouse: 'SAILS, MOOR, ANCHOR flip. REEF: push.' },
-  { n: 5, id: 'lever', side: 'l', tip: ['throttle'], name: 'Throttle', key: 'throttle', mouse: 'Push or pull.' },
-  { n: 6, id: 'pro', side: 't', at: 0.12, tip: ['pro'], name: 'PRO', key: null,
-    mouse: 'Shows the trims. Their keys work with it off.', tap: 'Shows the trims: traveller, twist, backstay, jib lead.' },
-  { n: 7, id: 'binos', side: 't', tip: ['binoculars'], name: 'Binoculars', key: 'bino', mouse: 'Up, and again down.', keysOnly: true },   // keysOnly: a finger has no binoculars (src/core/features.js)
+  { n: 1, id: 'assist', side: 'l', tip: ['assist'], name: 'Yuvarlak düğme', key: 'tack',
+    mouse: 'Yapacağı manevrayı gösterir (Tramola, Kavança). Tıklayın.', tap: 'Yapacağı manevrayı gösterir. Dokunun.' },
+  { n: 2, id: 'pilot', side: 'r', tip: ['nav'], name: 'Rota', key: 'nav', mouse: 'Rotayı korur veya hedefe gider.' },
+  { n: 3, id: 'winch', side: 'r', at: 0.72, sel: '.lk-helm .pad.winch[data-w=main]', name: 'Vinçler', key: 'main', also: ['jib'],
+    mouse: 'Ana Yelken ve Flok. Çekmek için aşağı sürükleyin.' },
+  { n: 4, id: 'switches', side: 't', at: 0.2, tip: ['sails', 'moorSwitch', 'anchor', 'reef'], name: 'Anahtarlar', key: 'furl', also: ['moor', 'anchor'],
+    mouse: 'Yelken, Bağlanma, Demir anahtarları ve Camadan.' },
+  { n: 5, id: 'lever', side: 'l', tip: ['throttle'], name: 'Gaz Kolu', key: 'throttle', mouse: 'İtin veya çekin.' },
+  { n: 6, id: 'pro', side: 't', at: 0.12, tip: ['pro'], name: 'Uzman', key: null,
+    mouse: 'İnce ayarları gösterir. Kapalıyken de tuşları çalışır.', tap: 'İnce ayarları gösterir.' },
+  { n: 7, id: 'binos', side: 't', tip: ['binoculars'], name: 'Dürbün', key: 'bino', mouse: 'Açmak ve kapatmak için basın.', keysOnly: true },
 ]);
-// a phone's flat controls (ui/flat.js FLAT_TARGETS): five numbered controls, a finger only
 export const KEY_FLAT = Object.freeze([
-  { n: 1, id: 'flat-tack', side: 'r', tip: ['tack'], name: 'Round key', touch: 'Tack, Gybe, Free, Refloat. Tap it.' },
-  { n: 2, id: 'flat-auto', side: 'l', tip: ['auto'], name: NAV, touch: 'Holds her course, or sails to a target.' },
-  { n: 3, id: 'flat-steer', side: 'r', tip: ['steer'], name: 'Steer ring', touch: 'Drag round the corner.' },
-  { n: 4, id: 'flat-sheet', side: 'l', tip: ['sheet'], name: 'Sheet ring', touch: 'Drag down to pull in. Under engine: the throttle.' },
-  { n: 5, id: 'flat-more', side: 'l', tip: ['more'], name: 'More', touch: 'Sails, engine, anchor, PRO.' },
+  { n: 1, id: 'flat-tack', side: 'r', tip: ['tack'], name: 'Yuvarlak düğme', touch: 'Tramola / Kavança. Dokunun.' },
+  { n: 2, id: 'flat-auto', side: 'l', tip: ['auto'], name: 'Rota', touch: 'Rotayı korur veya hedefe gider.' },
+  { n: 3, id: 'flat-steer', side: 'r', tip: ['steer'], name: 'Dümen halkası', touch: 'Köşe etrafında sürükleyin.' },
+  { n: 4, id: 'flat-sheet', side: 'l', tip: ['sheet'], name: 'Iskota halkası', touch: 'Çekmek için aşağı sürükleyin.' },
+  { n: 5, id: 'flat-more', side: 'l', tip: ['more'], name: 'Diğer', touch: 'Yelken, motor, demir, uzman.' },
 ]);
-// the double-click: the inset's caption, by hand, and its row on the keys panel (TARGET: a mouse cap "2×", no key code)
-export const KEY_MARK = Object.freeze({ id: 'mark', k: ['2×'], codes: [], gesture: 'dblclick', mouse: `Double-click the water or the chart: a target. ${NAV} sails there.`,
-  touch: `Double-tap the water or the chart: a target. ${NAV} sails there.` });
+export const KEY_MARK = Object.freeze({ id: 'mark', k: ['2×'], codes: [], gesture: 'dblclick', mouse: 'Suya veya haritaya çift tıklayın: hedef belirler.',
+  touch: 'Suya veya haritaya çift dokunun: hedef belirler.' });
 // the filled caps: the first keys a new sailor learns
 export const ESSENTIAL_IDS = Object.freeze(['steer', 'main', 'tack', 'menu']);
 

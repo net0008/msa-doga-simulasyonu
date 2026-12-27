@@ -143,7 +143,7 @@ export function installFront({ settings, B, windField = null, clock, views = nul
     onProfile: (id) => { const want = id !== 'new'; if (ui?.skills?.setISail && !!ui.skills.iSail !== want) ui.skills.setISail(want); },   // v1's shell: the profile's "I sail" to the skill model
     onOpen: () => { menuCard?.refresh?.(); ui?.services.get('hint')?.hush?.(true); setTimeout(() => menuCard?.focusLit(), 120); },   // Leave race shown while a race is on   // in play the keyboard starts on the lit mode (ENTER is hidden there: menuCard.js); the skipper hushes while the card covers the helm (owner 2026-11-15)
     onClose: () => ui?.services.get('hint')?.hush?.(false),
-    attract: modes ? attractSettings(FLAGS, globalThis.navigator?.webdriver) : { ...attractSettings(FLAGS, globalThis.navigator?.webdriver), on: false },   // the idle attract (v1's: 45 s untouched on the card, the world plays Cruise; an automated browser and ?attract=0 keep it off)
+    attract: { ...attractSettings(FLAGS, true), on: false },   // attract disabled so Salda map stays live immediately
   });
   removeRows(root);   // Setup is one page with the quality row; every other row is the code's rule; v1's page keeps them
   const soon = markSoon(root);

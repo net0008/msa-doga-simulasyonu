@@ -10,9 +10,9 @@ import { dm } from '../../src/ui/homePages.js';
 
 // the tabs, in the book's order. 'boats' joins only when its plates exist (phase 4: the public boat plates)
 export const TABS = Object.freeze([
-  { id: 'emerald', name: 'Emerald Bay', short: 'Bay' }, { id: 'south', name: 'South Lake', short: 'South' }, { id: 'zephyr', name: 'Zephyr Cove', short: 'Zephyr' },
-  { id: 'sand', name: 'Sand Harbor', short: 'Sand' }, { id: 'tahoe', name: 'Tahoe City', short: 'Tahoe' }, { id: 'dark', name: 'After dark', short: 'Dark' },
-  { id: 'boats', name: 'Boats', short: 'Boats' },
+  { id: 'emerald', name: 'Salda Kıyısı', short: 'Kıyı' }, { id: 'south', name: 'Güney Kıyı', short: 'Güney' }, { id: 'zephyr', name: 'Doğu Kıyı', short: 'Doğu' },
+  { id: 'sand', name: 'Beyaz Kumsal', short: 'Kumsal' }, { id: 'tahoe', name: 'Kuzey Çanak', short: 'Kuzey' }, { id: 'dark', name: 'Gece', short: 'Gece' },
+  { id: 'boats', name: 'Tekneler', short: 'Tekne' },
 ]);
 export const DESKTOP = Object.freeze({ w: 3840, h: 2160, fallbackW: 1920, fallbackH: 1080 });
 export const PHONE = Object.freeze({ w: 1290, h: 2796 });
@@ -37,13 +37,13 @@ export function captionOf(row, region = '') {
 // page already ships, and says so.
 export function wallpapersOf(row, { base = '' } = {}) {
   const slug = row.photobook.slug, title = row.photobook.title, root = String(base ?? '').replace(/\/+$/, '');
-  const aria = (kind, w, h) => `Download ${title}, ${kind} wallpaper, ${w} by ${h}`;
+  const aria = (kind, w, h) => `${title}, ${kind} duvar kâğıdını indir, ${w} x ${h}`;
   const desktop = root && !row.photobook.localOnly
-    ? { kind: 'desktop', url: `${root}/velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, name: `velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, w: DESKTOP.w, h: DESKTOP.h, label: `Desktop ${DESKTOP.w} × ${DESKTOP.h}`, full: true }
-    : { kind: 'desktop', url: `/brand/stills/load-${row.id}-${DESKTOP.fallbackW}.webp`, name: `velia-${slug}-${DESKTOP.fallbackW}x${DESKTOP.fallbackH}.webp`, w: DESKTOP.fallbackW, h: DESKTOP.fallbackH, label: `Desktop ${DESKTOP.fallbackW} × ${DESKTOP.fallbackH}`, full: false };
-  desktop.aria = aria('desktop', desktop.w, desktop.h);
+    ? { kind: 'masaustu', url: `${root}/velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, name: `velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, w: DESKTOP.w, h: DESKTOP.h, label: `Masaüstü ${DESKTOP.w} × ${DESKTOP.h}`, full: true }
+    : { kind: 'masaustu', url: `/brand/stills/load-${row.id}-${DESKTOP.fallbackW}.webp`, name: `velia-${slug}-${DESKTOP.fallbackW}x${DESKTOP.fallbackH}.webp`, w: DESKTOP.fallbackW, h: DESKTOP.fallbackH, label: `Masaüstü ${DESKTOP.fallbackW} × ${DESKTOP.fallbackH}`, full: false };
+  desktop.aria = aria('masaüstü', desktop.w, desktop.h);
   const phone = root && row.photobook.phoneFile
-    ? { kind: 'phone', url: `${root}/velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, name: `velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, w: PHONE.w, h: PHONE.h, label: `Phone ${PHONE.w} × ${PHONE.h}`, full: true, aria: aria('phone', PHONE.w, PHONE.h) }
+    ? { kind: 'telefon', url: `${root}/velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, name: `velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, w: PHONE.w, h: PHONE.h, label: `Telefon ${PHONE.w} × ${PHONE.h}`, full: true, aria: aria('telefon', PHONE.w, PHONE.h) }
     : null;
   return { desktop, phone };
 }
@@ -63,4 +63,4 @@ export const fullSrc = (id) => `/brand/stills/load-${id}-1920.webp`;
 // a print's sources, smallest first: the thumb, then the loading still's sizes (a large print on a sharp screen takes a bigger file)
 export const printSrcset = (id) => [`${thumbSrc(id)} 640w`, ...[960, 1280, 1920].map((w) => `/brand/stills/load-${id}-${w}.webp ${w}w`)].join(', ');
 // the Photobook's foot: its sources, one line (the boats' line joins when the Boats tab does)
-export const creditLine = ({ boats = false } = {}) => `Every picture is a frame from the game. Terrain: USGS 3DEP. Imagery: USDA NAIP. Night sky: NASA SVS Deep Star Maps 2020.${boats ? ' Boats drawn by Velia.' : ''}`;
+export const creditLine = ({ boats = false } = {}) => `Tüm görüntüler simülasyondan alınmıştır. Arazi: Copernicus DEM · Harita: OpenStreetMap katkıcıları.${boats ? '' : ''}`;

@@ -429,7 +429,7 @@ export function createStation({ rig, state, furl = () => 0, hidden = () => false
         const ro = ros[side], dir = trimDir[side] || Number(ro.dataset.d), angle = Math.round(sheets[side] / DEG);
         if (dir !== Number(ro.dataset.d) || angle !== Number(ro.dataset.angle)) {
           ro.dataset.d = String(dir); ro.dataset.angle = String(angle);
-          ro.innerHTML = `<b>${side.toUpperCase()}</b> ${dir > 0 ? 'in' : 'out'} · ${angle}°`;
+          ro.innerHTML = `<b>${side === 'main' ? 'Ana Yelken' : side === 'jib' ? 'Flok' : side.toUpperCase()}</b> ${dir > 0 ? 'İçeri' : 'Dışarı'} · ${angle}°`;
         }
       }
       ros[side].classList.toggle('in', roOn && shown);
