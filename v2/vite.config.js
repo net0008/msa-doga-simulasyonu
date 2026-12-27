@@ -59,7 +59,7 @@ const TURKIYE_TERRAIN_FILES = [
   'salda-golu/bay-h.lsz', 'salda-golu/bay-c.lsz', 'salda-golu/bay-d.lsz',
   'salda-golu/island-h.lsz', 'salda-golu/island-d.lsz',
   'salda-golu/lake-h.lsz', 'salda-golu/lake-c.lsz', 'salda-golu/lake-d.lsz',
-  'salda-golu/ring-d.lsz',
+  'salda-golu/ring-h.lsz', 'salda-golu/ring-d.lsz',
 ];
 const terrainFiles = () => ['tahoe.json', 'tahoe-phone.json', ...shippedFiles(...manifests()), ...shoreFiles(manifests()[0]), ...TURKIYE_TERRAIN_FILES];
 // the regions' detail levels (src/waters/*.json regions[].level: terrain/south/ …): every file of each, served and shipped under its
