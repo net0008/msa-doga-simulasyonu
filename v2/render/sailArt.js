@@ -52,6 +52,8 @@ const GLYPHS = {
   T: (g) => { g.moveTo(10, 13); g.lineTo(90, 13); g.moveTo(50, 13); g.lineTo(50, 147); },
   R: (g) => { g.moveTo(18, 147); g.lineTo(18, 13); g.lineTo(56, 13); g.arc(56, 48, 35, -Math.PI / 2, Math.PI / 2); g.lineTo(18, 83); g.moveTo(52, 83); g.lineTo(88, 147); },
   M: (g) => { g.moveTo(12, 147); g.lineTo(12, 13); g.lineTo(50, 96); g.lineTo(88, 13); g.lineTo(88, 147); },
+  S: (g) => { g.arc(50, 46, 33, -0.45, Math.PI / 2, true); g.arc(50, 113, 34, -Math.PI / 2, Math.PI - 0.45); },
+  A: (g) => { g.moveTo(10, 147); g.lineTo(50, 13); g.lineTo(90, 147); g.moveTo(25, 104); g.lineTo(75, 104); },
 };
 const GLYPH_ORDER = ['0', '1', '2', '3', '4', '5', '6', '7', '8', 'M', 'T', 'S', 'A', 'R'];
 // the line's width in units (the shader's loop, the same sums)
