@@ -52,9 +52,19 @@ export const SIZES = Object.freeze({
 // v2/tests/live-chart.test.mjs checks every one at 4.5:1 or better against its outline
 export const INK = Object.freeze({ water: 0.92, land: 0.92, lifted: 1, sounding: 0.82, soundingHalo: 0.6 });
 export const HIT_PX = Object.freeze({ mouse: 16, touch: 24, anchorage: Object.freeze({ mouse: 9, touch: 16 }) });   // anchorage: about its glyph, fixed on screen (a click near but off it is the water's)
-export const ACTION_WORDS = Object.freeze({ sail: 'Start here', target: 'Set as target', anchor: 'Anchor here', race: 'Start a race here', raceHere: 'Race here', beTessie: 'Be Tessie', startNear: 'Start nearby and sail here',
-  // beTessie: her water's card in play; swim: Tessie's lens; launchNear: the glider's at the entrance, launchHere in flight; backToBoat: both (chartLenses.js)
-  swim: 'Dive in here', launchNear: 'Launch near here', launchHere: 'Launch here', backToBoat: 'Back to the boat' });
+export const ACTION_WORDS = Object.freeze({
+  sail: 'Buradan başla',
+  target: 'Hedef seç',
+  anchor: 'Burada demir at',
+  race: 'Burada yarış başlat',
+  raceHere: 'Burada yarış',
+  beTessie: 'Dalgıç olarak dal',
+  startNear: 'Yakından başla ve buraya gel',
+  swim: 'Buradan dal',
+  launchNear: 'Yakından kalkış yap',
+  launchHere: 'Buradan kalkış yap',
+  backToBoat: 'Tekneye dön',
+});
 
 import { clampT as clamp } from '../../../src/sim/core/math.js';
 
@@ -216,7 +226,11 @@ export const LAKE_NAME = Object.freeze({ id: 'n-tahoe', x: 4800, z: -15400, lake
   alt: Object.freeze([[4800, -18500], [4800, -21500], [5000, -24500], [5500, -27500], [4800, -12500], [4800, -9500], [5500, -6500], [7000, -3500], [9000, -3000],
     [3600, -5000], [3050, -2250], [2900, -1700]].map((p) => Object.freeze(p))) });
 // the regions' own names first: each region row's label in the lake profile's region table (v2/sim/regions.js; refactor round 3 C5)
-export const NAMES = Object.freeze([
+const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
+export const NAMES = Object.freeze(IS_TURKIYE ? [
+  ...regionLabelsOf(CURRENT_WATERS),
+  ...regionNamesOf(CURRENT_WATERS),
+] : [
   ...regionLabelsOf(CURRENT_WATERS).map((n) => (n.id === LAKE_NAME.id ? Object.freeze({ ...n, ...LAKE_NAME }) : n)),
   ...regionNamesOf(CURRENT_WATERS),   // the regions' towns and marinas (South Lake's: Ski Run, Tahoe Keys, Camp Richardson)
   { id: 'n-fannette', text: 'Fannette Island', x: 0, z: 110, cls: 'A', kind: 'land', place: 'sight', pri: -1, alt: [[0, -85], [-250, -110], [-40, 135], [40, -105], [-260, 120], [0, -175]] },   // the last, well north: the whole bay (6.5 m/px) with the boat at the Off Fannette start, where her box and the two pins cover the nearer spots
@@ -237,7 +251,7 @@ export const NAMES = Object.freeze([
 // Valley, the Sierra Nevada, the two states, Desolation's west half) set by hand on their ground. Last in the layout (pri 3): the lake's
 // names and the pins win a clash. Truckee and Donner Lake lie north of the far ground's 44 km strip and are not named.
 export const FAR_NAME_MPP = 14;
-export const FAR_NAMES = Object.freeze([
+export const FAR_NAMES = IS_TURKIYE ? Object.freeze([]) : Object.freeze([
   { id: 'f-carson-city', text: 'Carson City', x: 28825, z: -23398 },
   { id: 'f-minden', text: 'Minden', x: 28717, z: -269 },
   { id: 'f-genoa', text: 'Genoa', x: 21936, z: -5613 },
@@ -254,7 +268,7 @@ export const FAR_NAMES = Object.freeze([
 ].map((n) => Object.freeze({ kind: 'land', ...n, cls: 'A', pri: 3, far: true, place: 'country' })));
 // the California-Nevada line in the world frame: the 120th meridian north of 39° N, then the oblique line toward the Colorado River at
 // 35° N, 114° 38' W (a geodesic, sampled every 5 km), both past the far ground's edges
-export const STATE_LINE = Object.freeze([[8654, -49502], [8666, -38399], [8678, -27297], [8691, -16195], [8703, -5094], [12465, -1801], [16228, 1492],
+export const STATE_LINE = IS_TURKIYE ? Object.freeze([]) : Object.freeze([[8654, -49502], [8666, -38399], [8678, -27297], [8691, -16195], [8703, -5094], [12465, -1801], [16228, 1492],
   [19990, 4785], [23753, 8078], [27515, 11372]].map((p) => Object.freeze(p)));
 
 // a start's place: its region's name (Off Fannette and The narrows: Emerald Bay; Off Ski Run and Lakeside Marina: South Lake Tahoe), the

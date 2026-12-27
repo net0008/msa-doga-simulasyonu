@@ -98,7 +98,7 @@ export function startMarks(lens, r) {
 }
 export function startLine(lens, r, depth) {
   if (!lens?.depthLine) return '';
-  return depth ? `${Math.round(depth(r.at ? r.at[0] : r.x, r.at ? r.at[1] : r.z))} m of water.` : r.line;
+  return depth ? `${Math.round(depth(r.at ? r.at[0] : r.x, r.at ? r.at[1] : r.z))} m derinlik.` : r.line;
 }
 
 // the starts a lens frames (list: [{ x, z, ... }], the service's): all of them, or for a deepOnly lens the dive spots (deep enough)

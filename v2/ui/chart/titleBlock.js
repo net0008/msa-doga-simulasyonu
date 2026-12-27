@@ -4,8 +4,8 @@
 //   drawTitleBlock(tb, inkOver, v, stamp, width)   the lines in the ground's ink (inkOver(points, v) → { ink, halo }): stamp(text, k, look,
 //                                               x, y) draws a label (liveChart.js, nameSprite.js labelSprite), width(text, look) its width
 export const TITLE = Object.freeze({
-  datum: 'Depths in metres below the lake surface. Not for navigation.',
-  credit: 'Map data \u00a9 OpenStreetMap contributors \u00b7 USGS \u00b7 TRPA',
+  datum: 'Derinlikler göl yüzeyinin altından metre cinsindendir. Seyir amaçlı değildir.',
+  credit: 'Harita verisi \u00a9 OpenStreetMap katk\u0131c\u0131lar\u0131 \u00b7 Copernicus DEM',
   fs: 11, datumA: 0.9, creditA: 0.8, edge: 18, base: 8,
 });
 export function titleBlock(ins, w, h) {

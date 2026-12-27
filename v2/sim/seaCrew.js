@@ -39,8 +39,8 @@ const DEG = Math.PI / 180;
 export const sayDistance = (d) => (d < 950 ? `${Math.max(10, Math.round(d / 10) * 10)} m` : `${(d / 1000).toFixed(1)} km`);
 // the bearing from the bow (heading clockwise from north; x east, z south)
 export function relBearing(boat, x, z) {
-  const b = Math.atan2(x - boat.x, -(z - boat.z)), a = ((b - (boat.heading ?? 0)) * 180 / Math.PI % 360 + 540) % 360 - 180, m = Math.abs(a), side = a > 0 ? 'starboard' : 'port';
-  return m < 22.5 ? 'ahead' : m < 67.5 ? `off the ${side} bow` : m < 112.5 ? `to ${side}` : m < 157.5 ? `off the ${side} quarter` : 'astern';
+  const b = Math.atan2(x - boat.x, -(z - boat.z)), a = ((b - (boat.heading ?? 0)) * 180 / Math.PI % 360 + 540) % 360 - 180, m = Math.abs(a), side = a > 0 ? 'sancak' : 'iskele';
+  return m < 22.5 ? 'pruva yönünde' : m < 67.5 ? `${side} baş omuzlukta` : m < 112.5 ? `${side} bordada` : m < 157.5 ? `${side} kıç omuzlukta` : 'pupa yönünde';
 }
 const where = (boat, x, z) => `${sayDistance(Math.hypot(x - boat.x, z - boat.z))} ${relBearing(boat, x, z)}`;
 const metres = (d) => (d < 9.95 ? d.toFixed(1) : Math.round(d).toString());

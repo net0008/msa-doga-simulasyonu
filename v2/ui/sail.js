@@ -22,6 +22,7 @@
 //   frame, { steer, pull }, read before it: the skill model sees them, v1's controllers/sail.js), ui.camera(dt, follow) → the pose
 import { createServices } from '../../src/sim/core/services.js';
 import { FLAGS } from '../../src/sim/core/flags.js';
+import { CURRENT_WATERS } from '../../src/sim/waters/current.js';
 import { createViewSwitch, barClock, WIND_LEVELS, VIEW_ICONS } from '../../src/ui/viewSwitch.js';
 import { reducedNow } from '../sim/steadyCamera.js';   // Reduce Motion: the one accessibility signal
 import { anchorageCue } from '../sim/anchorages.js';   // the chart's lit anchorage (the one she is inside)
@@ -387,7 +388,7 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
     // Set as target is Sail's mark (the beacon, NAV) after the mark's own rule (2 m of water); Add waypoint, Set course and Clear route
     // are the passage plan's (ui/plan.js: the navigator's checks, its route on both charts)
     const depthAt = (x, z) => -terrain.field.height(x, z);
-    const LAND = 'That is dry land. Pick open water.', SHOAL = 'Too shallow there. Pick deeper water.';
+    const LAND = 'Burası kara. Açık su seçin.', SHOAL = 'Burası çok sığ. Daha derin su seçin.';
     const waterCheck = (p) => { const d = depthAt(p.x, p.z); return !Number.isFinite(d) ? null : d <= 0 ? LAND : d < 2 ? SHOAL : null; };
     // Cruise: the navigator's one mark (cruisePick: its own checks, its own line); the chartplotter's setDestination is wrapped so the
     // live chart can draw it too
@@ -486,7 +487,8 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
         let ls = null; try { ls = globalThis.localStorage; } catch { /* blocked */ }
         wakeStore = createWakeStore({ storage: ls }); services.provide('mapWake', wakeStore);
       }
-      const places = [
+      const isTurkiye = CURRENT_WATERS.id !== 'tahoe-emerald';
+      const places = isTurkiye ? [] : [
         { id: 'fannette', name: 'Fannette Island', x: 0, z: 0, line: 'The only island in Lake Tahoe. A stone tea house on its summit.' },
         { id: 'vikingsholm', name: 'Vikingsholm', x: -549, z: 217, line: 'A 1929 house in the old Scandinavian style, at the head of the bay.' },
         { id: 'falls', name: 'Eagle Falls', x: -896, z: 173, line: 'The creek from Eagle Lake falls into the head of the bay.' },
@@ -508,14 +510,14 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
           trail: () => { const pl = services.get('played'); return pl?.played ? pl.get?.(pl.as)?.trail?.() ?? [] : []; },
           flight: () => { const pl = services.get('played'); return pl?.played ? pl.get?.(pl.as)?.chart?.() ?? null : null; },
           // Tessie's Sightings (her lens's second pill): the last time the sailor saw her, else her water (stage/areas.js); the form is
-          fireworks: () => day.places?.() ?? [],   // the July 4th shows' places and start times: starbursts and notes on the chart (chartLenses.js showNotes)
-          seen: () => seenRows(), mark: () => (mode === 'cruise' ? cruiseDest : world.sailMark?.()?.mark ?? null),
+          fireworks: () => (isTurkiye ? [] : (day.places?.() ?? [])),   // the July 4th shows' places and start times: starbursts and notes on the chart (chartLenses.js showNotes)
+          seen: () => (isTurkiye ? [] : seenRows()), mark: () => (mode === 'cruise' ? cruiseDest : world.sailMark?.()?.mark ?? null),
           navLine: () => { const pl = services.get('pilot'), m = world.sailMark?.()?.mark, c = sailPlan()?.course; return (m || c?.active) && pl?.engaged ? pl.nav?.line ?? null : null; },   // the pilot's routed line to the target (NAV on: Sail's mark or the route's active waypoint): the planner's legs round land
           // the route and each leg's bend path round land and shoal (the planner's plan, from the active leg on: v2/ui/routeLine.js draws them)
           route: () => { const P = sailPlan(), c = P?.course; if (!c || !c.route.length) return null; const from = c.active ? Math.max(0, c.leg) : 0, legs = P.planner?.plan?.legs ?? []; return { pts: c.route, legs, active: !!c.active, leg: c.leg ?? 0, paths: c.route.map((_, i) => (i < from ? null : legs[i - from]?.path ?? null)) }; },
-          anchorages: chartAnchorages, aids: () => world.navAids?.() ?? [], places: () => places,
+          anchorages: isTurkiye ? (() => []) : chartAnchorages, aids: () => (isTurkiye ? [] : (world.navAids?.() ?? [])), places: () => places,
           beTessie: () => feature('playTessie').on && !world.raceOn?.(),   // Be Tessie on Off Fannette's card (her water's pin): desktop and tablet, never in a race
-          channel: () => ({ pts: CHANNEL.pts }), raceMarks: () => (courseTool.laid ? courseTool.marks() : []),
+          channel: () => ({ pts: isTurkiye ? [] : CHANNEL.pts }), raceMarks: () => (courseTool.laid ? courseTool.marks() : []),
           racePins: () => { if (!world.raceOn?.()) return []; let st = null; try { st = globalThis.localStorage; } catch { /* blocked */ } return modelMod.racePins(placesMod.listCups({ store: st, has: placesMod.hasFrom(feature) })); },
           corners: () => services.get('hunts')?.chart?.() ?? [] },   //: the cups' hunts' corners (◇, filled once found), in every mode   //: the place races' pins (Races layer), only while Regatta is the mode (owner 2026-11-19); Tessie's Deep only where she can go
         ground: { live: feature('chartGround').tier === 'live', heightAt: terrainShim.heightAt, ready: () => terrain.field?.slot?.(1)?.variant === 'full' },

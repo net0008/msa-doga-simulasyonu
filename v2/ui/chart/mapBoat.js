@@ -77,7 +77,7 @@ function chartMapBoat({ root, state }) {
   const el = doc.createElement('div'); el.className = 'lkp-cb';
   el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">
     <g class="wk"></g><path class="hdg" d=""/>
-    <g class="dt"><path class="wind" d=""/><text class="wl" text-anchor="middle" dominant-baseline="middle">WIND</text></g>
+    <g class="dt"><path class="wind" d=""/><text class="wl" text-anchor="middle" dominant-baseline="middle">RÜZGÂR</text></g>
     <g class="plan">
       <path class="hull" d="${HULL_D}"/>
       <g class="dt"><path class="hl" d="M45.5 62 L54.5 62 L54.5 76 L45.5 76 Z"/>
@@ -122,7 +122,7 @@ function chartMapBoat({ root, state }) {
     }
     posId = pointOfSail(twa / DEG, posId);
     setH(rows[0], pointLabel(posId));
-    setH(rows[1], `${sogKn.toFixed(1)} <i>kn</i> · <i>wind</i> ${Math.round((s.trueWind?.speed ?? 0) * KN)} <i>kn</i>`);
+    setH(rows[1], `${sogKn.toFixed(1)} <i>kn</i> · <i>rüzgâr</i> ${Math.round((s.trueWind?.speed ?? 0) * KN)} <i>kn</i>`);
   }
   return {
     el,

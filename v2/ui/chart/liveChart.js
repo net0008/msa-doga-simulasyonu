@@ -110,7 +110,23 @@ const FAR_INK = 0.66;   // the far ground's names: quieter than the lake's own
 const WIDE_REST_MS = 600;   // the resorts' runs wait for the view to rest near one this long
 const NAVY = GROUND_INK.dark, CREAM = GROUND_INK.light, SAND = Object.freeze([228, 218, 198]);   // SAND: the menu card's paper (past the chart's edge)
 const WHITE = Object.freeze([255, 255, 255]), LAKE_INK = Object.freeze({ ink: WHITE, halo: NAVY });   // the lake's name: plain white, a soft navy shadow (no rim)
-const WATER_WORDS = Object.freeze({ planRoute: 'Plan route', addStop: 'Add stop', makeDest: 'Make this the destination', newDest: 'New destination', removeStop: 'Remove stop', endRoute: 'End route', legStop: 'Add stop here', skipTo: 'Skip to this leg', sailHere: 'Sail here', waterTarget: 'Set as target', waypoint: 'Add waypoint', setCourse: 'Sail route', sailRoute: 'Sail route', clearRoute: 'Clear route', clearTarget: 'Clear target' });
+const WATER_WORDS = Object.freeze({
+  planRoute: 'Rota planla',
+  addStop: 'Durak ekle',
+  makeDest: 'Varış noktası yap',
+  newDest: 'Yeni varış noktası',
+  removeStop: 'Durağı kaldır',
+  endRoute: 'Rotayı bitir',
+  legStop: 'Buraya durak ekle',
+  skipTo: 'Bu etaba geç',
+  sailHere: 'Buraya yelken aç',
+  waterTarget: 'Hedef seç',
+  waypoint: 'Ara nokta ekle',
+  setCourse: 'Rotayı başlat',
+  sailRoute: 'Rotayı başlat',
+  clearRoute: 'Rotayı temizle',
+  clearTarget: 'Hedefi temizle',
+});
 const NOTE_INK = 0.8;   // a sighting's note: quieter than a name (0.92), a pencilled line on the chart
 const HARBOUR_PX = 16;   // the harbour pin's cleat, px (its ring 9.5 px: the birthplace pin's reach and a little more, a phone's too)
 export const CHART_TIMING = Object.freeze({ zoomS: 0.25, glideS: 0.4, focusS: 0.5, sliceMs: 4, tapPx: 6, dblMs: 320, trackMin: 20 });
@@ -900,7 +916,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     busy = true;
     const b = boat(), aim = aimOf(r, b);
     let result;
-    const slow = setTimeout(() => { cardSay.textContent = 'One moment\u2026'; }, 300);   // the passage plan's chart may still be loading
+    const slow = setTimeout(() => { cardSay.textContent = 'Bir saniye\u2026'; }, 300);   // the passage plan's chart may still be loading
     try { result = await act[action](r, aim); } catch { result = { ok: false, why: 'unknown' }; }
     clearTimeout(slow); cardSay.textContent = '';
     busy = false;
@@ -917,14 +933,14 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     if (sg) { const z2 = clusterZoom(sg, pts, view.mpp); following = false; glide({ ...centreFor(z2.cx, z2.cz, z2.mpp, ins), mpp: z2.mpp }, CHART_TIMING.focusS); return true; }
     for (let i = from; i < n; i++) { if (route.merged(i)) continue; v.toPx(pts[i].x, pts[i].z, P); if (Math.hypot(P[0] - px, P[1] - py) <= hit) {
       const last = i === n - 1, l = legs.find((q) => q.i === i);
-      const legPrefix = `${pts[i].name ? pts[i].name + ' · ' : ''}Leg ${i + 1}: `;
-      waterRow = { id: 'water', kind: 'water', x: pts[i].x, z: pts[i].z, index: i, name: last ? 'Destination' : `Stop ${i + 1}`, legPrefix, line: l ? legPrefix + legLine(l) : pts[i].name ?? '',
+      const legPrefix = `${pts[i].name ? pts[i].name + ' · ' : ''}Etap ${i + 1}: `;
+      waterRow = { id: 'water', kind: 'water', x: pts[i].x, z: pts[i].z, index: i, name: last ? 'Varış Noktası' : `Durak ${i + 1}`, legPrefix, line: l ? legPrefix + legLine(l) : pts[i].name ?? '',
         actions: last ? (rt.active ? ['endRoute'] : ['sailRoute', 'endRoute']) : (rt.active ? ['removeStop'] : ['sailRoute', 'removeStop']) };
       openCard(waterRow); return true; } }
     const key = route.legAt(px, py);
     const l = pickLeg(legs, key, v, px, py, hit);
     if (!l) return false;
-    openCard(waterRow = { id: 'water', kind: 'water', x, z, index: l.i, legPrefix: '', name: `Leg ${l.i + 1}`, line: legLine(l), actions: rt.active && l.i > from ? ['legStop', 'skipTo'] : ['legStop'] }); return true;
+    openCard(waterRow = { id: 'water', kind: 'water', x, z, index: l.i, legPrefix: '', name: `Etap ${l.i + 1}`, line: legLine(l), actions: rt.active && l.i > from ? ['legStop', 'skipTo'] : ['legStop'] }); return true;
   }
   // the open water's card (owner, 2026-11-18: "I can no longer set a target on the map"): its depth in the line; Set as target (Sail's
   // mark: the beacon, NAV), Add waypoint (the passage plan), and with a route Set course and Clear route. In play only.
@@ -934,7 +950,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     // a tap on the target itself: its own card, Clear target (as a tap on the mark let it go on the old chart)
     const mk = lens.routes ? src('mark', null) : null, mq = mk && Number.isFinite(mk.x) ? visView().toPx(mk.x, mk.z, [0, 0]) : null;
     if (mq && Math.hypot(mq[0] - px, mq[1] - py) <= (touch() ? 24 : 16)) {
-      waterRow = { id: 'water', kind: 'water', x: mk.x, z: mk.z, name: 'Your target', line: '', actions: ['clearTarget'] };
+      waterRow = { id: 'water', kind: 'water', x: mk.x, z: mk.z, name: 'Hedefiniz', line: '', actions: ['clearTarget'] };
       openCard(waterRow);
       return true;
     }
@@ -944,9 +960,9 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     // Cruise: its navigator's one mark (no route). Sail (owner, 2026-12-01, Google-Maps-like): no route, Sail here · Plan route;
     // a planned route, Add stop · Make this the destination; sailing (a route under way or the Sail-here mark), Add stop · New destination
     const acts = sailHereOn() ? routeActs() : lens.routes ? ['waterTarget'] : [];   // Cruise: its navigator's one mark (no route); another lens: the depth only
-    const thin = lens.deepOnly && Number.isFinite(d) && d > 0 && d < src('deepM', 10) ? ' Too shallow for her.' : '';
-    waterRow = { id: 'water', kind: 'water', x, z, name: land ? 'The shore' : shoal ? 'Shallows' : 'Open water',
-      line: !Number.isFinite(d) ? '' : land ? 'Dry land.' : `${d < 10 ? d.toFixed(1) : Math.round(d)} m of water.${thin}`, actions: acts };
+    const thin = lens.deepOnly && Number.isFinite(d) && d > 0 && d < src('deepM', 10) ? ' Dalış için çok sığ.' : '';
+    waterRow = { id: 'water', kind: 'water', x, z, name: land ? 'Kıyı' : shoal ? 'Sığ su' : 'Açık su',
+      line: !Number.isFinite(d) ? '' : land ? 'Kara alanı.' : `${d < 10 ? d.toFixed(1) : Math.round(d)} m derinlik.${thin}`, actions: acts };
     openCard(waterRow);
     return true;
   }
