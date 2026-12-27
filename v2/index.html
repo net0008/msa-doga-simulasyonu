@@ -1423,35 +1423,100 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       background: rgba(11, 17, 32, 0.95) !important;
       color: #f1f5f9 !important;
     }
-    #lk-load .lk-card .lk-word { color: #38bdf8 !important; }
+    #lk-load .lk-card .lk-sheet { padding-top: 86px !important; }
+    #lk-load .lk-card .lk-word { color: #38bdf8 !important; font-size: 2.1em !important; }
     #lk-load .lk-card .lk-hero .hs2 { color: #cbd5e1 !important; opacity: 1 !important; }
     #lk-load .lk-card .lk-ledger .vb,
     #lk-load .lk-card .lk-ledger .vb b,
     #lk-load .lk-card .lk-ledger .vb i,
     #lk-load .lk-card .lk-ledger .lr,
     #lk-load .lk-card .lk-ledger .lr .v,
+    #lk-load .lk-card .lk-ledger .sl button,
+    #lk-load .lk-card .lk-ledger .sl span,
     #lk-load .lk-card .lk-pick,
+    #lk-load .lk-card .lk-pick span,
     #lk-load .lk-card .lk-link {
       color: #e2e8f0 !important;
       text-shadow: none !important;
     }
     #lk-load .lk-card .lk-ledger .vb b { font-size: 10.5px !important; letter-spacing: .04em !important; }
     #lk-load .lk-card .lk-ledger .sl button[aria-checked="true"],
-    #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"] {
+    #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"],
+    #lk-load .lk-card .lk-ledger .sl button[aria-checked="true"] span,
+    #lk-load .lk-card .lk-ledger .sl button[aria-selected="true"] span {
       color: #0f172a !important;
       background: rgba(241, 245, 249, 0.95) !important;
     }
-    #lk-load .lk-card .lk-pick[aria-checked="true"] {
+    #lk-load .lk-card .lk-pick[aria-checked="true"],
+    #lk-load .lk-card .lk-pick[aria-checked="true"] span {
       color: #0f172a !important;
       background: #f59e0b !important;
     }
-    #lk-load .lk-card .lk-link.lk-go {
+    #lk-load .lk-card .lk-link.lk-go,
+    #lk-load .lk-card .lk-link.lk-go span {
       color: #0f172a !important;
       background: #f59e0b !important;
       border-color: #f59e0b !important;
     }
     #lk-load .lk-card .lk-foot { display: none !important; }
   </style>
+  <script>
+    (function () {
+      const REPLACEMENTS = [
+        ['Depths in metres below the lake surface. Not for navigation.', 'Derinlikler göl yüzeyi altından metre cinsindendir. Eğitim amaçlıdır.'],
+        ['Map data © OpenStreetMap contributors · USGS · TRPA', 'Harita verisi © OpenStreetMap katkıcıları · Copernicus DEM'],
+        ['Map data © OpenStreetMap contributors', 'Harita verisi © OpenStreetMap katkıcıları · Copernicus DEM'],
+        ['Click the water to sail there · scroll to zoom', 'Yelken açmak için suya tıklayın · yakınlaştırmak için kaydırın'],
+        ['Scroll to zoom · drag or W A S D to move', 'Yakınlaştırmak için kaydırın · sürükleyin veya W A S D'],
+        ['RESUME', 'DEVAM ET'],
+        ['Resume', 'Devam Et'],
+        ['START CRUISE', 'GEZİYİ BAŞLAT'],
+        ['Start cruise', 'Geziyi Başlat'],
+        ['Keys', 'Tuşlar'],
+        ['Setup', 'Ayarlar'],
+        ['Photobook', 'Galeri'],
+        ['Logbook', 'Keşif Günlüğü'],
+        ['MOVE', 'HAREKET'],
+        ['ZOOM', 'YAKINLAŞ'],
+        ['Close reach', 'Orsa'],
+        ['Broad reach', 'Yan rüzgâr'],
+        ['Beam reach', 'Apaz seyri'],
+        ['Close-hauled', 'Orsa seyri'],
+        ['In irons', 'Rüzgâra karşı'],
+        ['Running', 'Pupa seyri'],
+        ['Storm', 'Fırtına'],
+        ['Clear', 'Açık'],
+        ['Fair', 'Az Bulutlu'],
+        ['Overcast', 'Kapalı'],
+        ['Rain', 'Yağmurlu'],
+        ['Fog', 'Sisli'],
+        ['Jan', 'Oca'], ['Feb', 'Şub'], ['Mar', 'Mar'], ['Apr', 'Nis'],
+        ['May', 'May'], ['Jun', 'Haz'], ['Jul', 'Tem'], ['Aug', 'Ağu'],
+        ['Sep', 'Eyl'], ['Oct', 'Eki'], ['Nov', 'Kas'], ['Dec', 'Ara'],
+      ];
+      function trText(s) {
+        if (!s || typeof s !== 'string') return s;
+        let out = s;
+        for (const [en, tr] of REPLACEMENTS) {
+          if (out.includes(en)) out = out.split(en).join(tr);
+        }
+        return out;
+      }
+      function sweep(root) {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = w.nextNode())) {
+          const next = trText(n.nodeValue);
+          if (next !== n.nodeValue) n.nodeValue = next;
+        }
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        sweep(document.body);
+        new MutationObserver(() => sweep(document.body)).observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
+    })();
+  </script>
 </head>
 <body>
   <canvas id="c"></canvas>

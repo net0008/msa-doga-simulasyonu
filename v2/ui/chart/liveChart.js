@@ -51,6 +51,7 @@ import { TOKENS, UI, ensureTokens } from '../../../src/ui/tokens.js';
 import { CURRENT_WATERS } from '../../../src/sim/waters/current.js';
 const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
 import { GROUND, SHEETS, PALETTE, GROUND_INK, EXTENT, WIDE, FAR, groundSteps, groundSize, groundLum, inkFor } from './ground.js';
+import { drawSaldaOverlay } from './saldaOverlay.js';
 import { createNameGround, createCtlKeep, rimOf, routeLinePx, sameGround } from './nameRoom.js';
 import { createGroundPix } from './groundPix.js';   // a name's ground (its ink, an even spot) and the controls' room
 import { GROUND_BAKE } from './groundData.js';
@@ -521,6 +522,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     drawn.patches = patches;
     drawn.sheets = sheets;
     drawn.rivers = IS_TURKIYE ? 0 : drawRivers(g, v, RIVERS, { w, h, glass });   // the rivers and marshes over the ground, under the sailor layers and the names
+    if (IS_TURKIYE) drawSaldaOverlay(g, v, { glass });
     drawn.sailor = IS_TURKIYE ? 0 : sailor.ground(g, v, w, h, glass, { ins, W, H });   // the sailor layers over the ground (their 5 mph words clear of the caption lines), under the runs, the names and the pins
 
     // the resorts' runs and lifts (close enough to read), under the state line, the names and the pins
