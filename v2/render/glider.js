@@ -398,6 +398,150 @@ export const CANOPY = Object.freeze({ ...PARA_DYE, transmit: 0.30, under: 0.75,
   // far each mouth's height runs apart from its width (some cells breathe open, some pinch)
   mouth: Object.freeze({ c: 0.022, hc: 0.02, hw: 0.27, lip: 0.22, deep: Object.freeze([0.6, 0.25]), vary: 0.2, shark: 0.25, squash: 0.35 }) });
 
+// Lightweight fast-start shader for immediate launch while full glider-solid compiles in the background ('gliderDetail').
+// Keeps the exact same bind-group layout, vertex buffer, wing flex, canopy swing, pilot upright rotation, and clean lit colours.
+export const GLIDER_FAST_WGSL = (fs) => `${COMMON(fs)}
+@group(2) @binding(0) var<storage, read> GI: array<vec4f>;
+${LOD_CUT_WGSL}
+struct GVFast { @builtin(position) pos: vec4f, @location(0) world: vec3f, @location(1) n: vec3f, @location(2) @interpolate(flat) slot: u32, @location(3) uc: vec2f, @location(4) @interpolate(flat) cut: f32, @location(5) ao: f32 }
+const FAST_HIPS = vec3f(${f(PILOT.hips[0])}, ${f(PILOT.hips[1])}, ${f(PILOT.hips[2])});
+const FAST_SHOULDER = vec3f(${f(PILOT.shoulder[0])}, ${f(PILOT.shoulder[1])}, ${f(PILOT.shoulder[2])});
+fn fastFlexY(u: f32, c: f32) -> f32 {
+  let r1 = GI[3]; let au = abs(u); let n = clamp(r1.x, 0.0, 2.2);
+  let rise = ${f(FLEX.rise)} * (n - 1.0) * au * au;
+  let twist = ${f(FLEX.twist)} * r1.y * sign(u) * au * c;
+  return clamp(rise + twist, -${f(FLEX.maxM)}, ${f(FLEX.maxM)}) * step(0.0005, au + c);
+}
+fn fastPilotW(p: vec3f, sl: u32) -> f32 {
+  if (sl == ${SLOT.glove}u) { return 0.0; }
+  if (sl == ${SLOT.strap}u || sl == ${SLOT.carabiner}u) { return clamp((${f(HANG.keelY)} - p.y) / ${f(HANG.keelY - 0.07)}, 0.0, 1.0); }
+  if (sl == ${SLOT.sleeve}u) {
+    let sh = vec3f(sign(p.x) * FAST_SHOULDER.x, FAST_SHOULDER.y, FAST_SHOULDER.z);
+    let hand = vec3f(sign(p.x) * ${f(GRIP[0])}, ${f(GRIP[1])}, ${f(GRIP[2])});
+    let ax = sh - hand; return clamp(dot(p - hand, ax) / dot(ax, ax), 0.0, 1.0);
+  }
+  return 1.0;
+}
+fn fastParaDefl(s: f32, c: f32) -> vec2f {
+  let b = select(GI[${PR}].y, GI[${PR}].x, s < 0.0);
+  let th = ${f(PARA.arcDeg * DEG)} * pow(abs(s), ${f(PARA.arcPow)});
+  let fc = smoothstep(${f(PARA.defl.from)}, 1.0, c);
+  let d = b * ${f(PARA.defl.m)} * fc * sqrt(fc) * (0.4 + 0.6 * smoothstep(${f(PARA.defl.s0)}, ${f(PARA.defl.s1)}, abs(s)));
+  return vec2f(-sign(s) * sin(th) * d, -cos(th) * d);
+}
+fn fastCanopyAt(q: vec3f) -> vec3f { let q4 = vec4f(q, 1.0); return vec3f(dot(GI[${CR}], q4), dot(GI[${CR + 1}], q4), dot(GI[${CR + 2}], q4)); }
+fn fastCanopyDir(q: vec3f) -> vec3f { let q4 = vec4f(q, 0.0); return vec3f(dot(GI[${CR}], q4), dot(GI[${CR + 1}], q4), dot(GI[${CR + 2}], q4)); }
+fn fastPilotAt(p: vec3f, sl: u32) -> vec3f {
+  let k = clamp(GI[4].y, 0.0, 1.0); if (k <= 0.0) { return p; }
+  var q = p;
+  if ((sl == ${SLOT.pod}u || sl == ${SLOT.chute}u) && q.z > FAST_HIPS.z) {
+    q.z = FAST_HIPS.z + (q.z - FAST_HIPS.z) * (1.0 - ${f(PILOT.podFold)} * k);
+    q.y += 0.05 * k * smoothstep(FAST_HIPS.z, FAST_HIPS.z + 0.6, p.z);
+  }
+  let a = k * ${f(PILOT.uprightDeg * Math.PI / 180)} * fastPilotW(p, sl);
+  let d = q - FAST_HIPS; let cs = cos(a); let sn = sin(a);
+  return FAST_HIPS + vec3f(d.x, d.y * cs - d.z * sn, d.y * sn + d.z * cs);
+}
+fn fastPilotN(n: vec3f, p: vec3f, sl: u32) -> vec3f {
+  let a = clamp(GI[4].y, 0.0, 1.0) * ${f(PILOT.uprightDeg * Math.PI / 180)} * fastPilotW(p, sl);
+  let cs = cos(a); let sn = sin(a);
+  return vec3f(n.x, n.y * cs - n.z * sn, n.y * sn + n.z * cs);
+}
+@vertex fn vsFast(@location(0) pIn: vec3f, @location(1) nIn: vec3f, @location(2) slot: f32, @location(3) uc: vec2f, @location(4) ao: f32, @builtin(instance_index) lvl: u32) -> GVFast {
+  let r0 = GI[0]; let r1 = GI[1]; let r2 = GI[2];
+  var p = pIn; var n = nIn;
+  let sl = u32(slot + 0.5);
+  let inHead = sl == ${SLOT.helmet}u || sl == ${SLOT.visor}u || (sl >= ${SLOT.face}u && sl <= ${SLOT.shades}u);
+  if (inHead) {
+    let p4h = vec4f(pIn, 1.0); let n4h = vec4f(nIn, 0.0);
+    p = vec3f(dot(GI[5], p4h), dot(GI[6], p4h), dot(GI[7], p4h));
+    n = vec3f(dot(GI[5], n4h), dot(GI[6], n4h), dot(GI[7], n4h));
+  } else if (sl >= ${SLOT.pod}u && sl <= ${SLOT.carabiner}u) {
+    p = fastPilotAt(p, sl); n = fastPilotN(nIn, pIn, sl);
+  } else if (sl >= ${SLOT.cell}u && sl <= ${SLOT.riser}u) {
+    if (sl != ${SLOT.riser}u) {
+      let d = fastParaDefl(uc.x, uc.y);
+      let k = clamp(GI[${WR + 1}].w, 0.0, 1.0);
+      let q0 = p + vec3f(d.x, d.y, 0.0);
+      let q = vec3f(q0.x * (1.0 - ${f(PARA_COLLAPSE.span)} * k), q0.y - k * ${f(PARA_COLLAPSE.sagM)}, q0.z * (1.0 - ${f(PARA_COLLAPSE.chord)} * k));
+      p = fastCanopyAt(q);
+    } else { p = fastCanopyAt(p); }
+    n = fastCanopyDir(n);
+  } else if (sl == ${SLOT.sailWing}u) {
+    if (uc.y >= ${f(SPOILER.code - 0.5)}) { p.y -= (1.0 - clamp(GI[${GR}].y, 0.0, 1.0)) * (uc.y - ${f(SPOILER.code)}); }
+    p.y += ${f(SAIL_FLEX)} * (clamp(GI[3].x, 0.0, 3.2) - 1.0) * uc.x * uc.x;
+  } else if (sl == ${SLOT.tyre}u) {
+    let nose = pIn.z < ${f((WHEELS.main.z + WHEELS.nose.z) / 2)};
+    p.y += (1.0 - clamp(GI[${WR + 1}].z, 0.0, 1.0)) * select(${f(SAIL_GEAR.mainUp)}, ${f(SAIL_GEAR.noseUp)}, nose);
+  } else if (sl <= ${SLOT.under}u) {
+    p.y += fastFlexY(uc.x, uc.y);
+  }
+  let p4 = vec4f(p, 1.0); let n4 = vec4f(n, 0.0);
+  let wp = vec3f(dot(r0, p4), dot(r1, p4), dot(r2, p4));
+  let wn = vec3f(dot(r0, n4), dot(r1, n4), dot(r2, n4));
+  var o: GVFast;
+  o.pos = F.viewProj * vec4f(wp, 1.0); o.world = wp; o.n = wn; o.slot = sl; o.uc = uc; o.cut = GI[8][min(lvl, 2u)]; o.ao = ao;
+  return o;
+}
+@fragment fn fsSolidFast(v: GVFast, @builtin(front_facing) ff: bool) -> @location(0) vec4f {
+  if (lodCut(floor(v.pos.xy), v.cut)) { discard; }
+  var n = normalize(v.n); if (!ff) { n = -n; }
+  let sun = normalize(F.sun.xyz);
+  rimGlow = ${f(CRAFT_RIM)};
+  sunVis = shadowAt(v.world, abs(dot(n, sun))) * crestLit(v.world, sun) * cloudSunAt(v.world, sun);
+  skyMul *= v.ao;
+  let au = abs(v.uc.x); let c = v.uc.y;
+  var alb = ${v3(PANELS.dye.film)};
+  var rough = 0.65;
+  var metal = 0.0;
+  var fabric = 0.5;
+  var transmit = 0.0;
+  let tip = au >= ${f(PANELS.tipS)};
+  switch (v.slot) {
+    case ${SLOT.film}u: { alb = select(${v3(PANELS.dye.film)}, ${v3(PANELS.dye.tip)}, tip); rough = 0.45; fabric = 0.25; transmit = ${f(PANELS.transmit.film)}; }
+    case ${SLOT.dacronLE}u: { alb = ${v3(PANELS.dye.le)}; rough = 0.6; fabric = 0.7; transmit = ${f(PANELS.transmit.le)}; }
+    case ${SLOT.dacronTE}u: { alb = select(${v3(PANELS.dye.te)}, ${v3(PANELS.dye.tip)}, tip); rough = 0.65; fabric = 0.75; transmit = ${f(PANELS.transmit.te)}; }
+    case ${SLOT.under}u: { alb = select(${v3(PANELS.dye.under)}, ${v3(PANELS.dye.outer)}, tip || c < 0.14); rough = 0.7; fabric = 0.8; transmit = ${f(PANELS.transmit.under)}; }
+    case ${SLOT.tube}u: { alb = ${v3(LOOK.anodised)}; rough = ${f(TUBE_ROUGH)}; metal = 0.15; fabric = ${f(TUBE_MATTE)}; }
+    case ${SLOT.carbon}u: { alb = vec3f(0.028, 0.030, 0.034); rough = 0.55; fabric = 0.1; }
+    case ${SLOT.fitting}u, ${SLOT.carabiner}u: { alb = ${v3(LOOK.steel)}; rough = 0.35; metal = 0.85; fabric = 0.0; }
+    case ${SLOT.pod}u: { alb = ${v3(LOOK.podBack)}; rough = 0.85; fabric = 0.9; }
+    case ${SLOT.chute}u: { alb = ${v3(SEAT_CHUTE.cloth)}; rough = 0.85; fabric = 0.9; }
+    case ${SLOT.seat}u: { alb = ${v3(SEAT_CHUTE.cloth)}; rough = 0.85; fabric = 0.9; }
+    case ${SLOT.helmet}u: { alb = ${v3(HELMET.shell)}; rough = ${f(HELMET.rough)}; fabric = 0.0; }
+    case ${SLOT.visor}u: { alb = ${v3(HELMET.mirror)}; rough = 0.12; metal = 0.6; fabric = 0.0; }
+    case ${SLOT.sleeve}u: { alb = ${v3(STAND_IN.top)}; rough = 0.8; fabric = 0.9; }
+    case ${SLOT.glove}u: { alb = select(${v3(STAND_IN.glove)}, ${v3(STAND_IN.skin)}, v.uc.x > 0.5); rough = 0.65; fabric = select(0.6, 0.0, v.uc.x > 0.5); }
+    case ${SLOT.strap}u: { alb = select(vec3f(0.12, 0.12, 0.125), ${v3(PARA_HARNESS.web)}, GI[${PR}].z > 0.5); rough = 0.85; fabric = 0.95; }
+    case ${SLOT.trouser}u: { alb = select(${v3(STAND_IN.trouser)}, ${v3(STAND_IN.cap)}, v.uc.x > 0.5); rough = 0.8; fabric = 0.9; }
+    case ${SLOT.shoe}u: { alb = ${v3(STAND_IN.shoe)}; rough = 0.6; fabric = 0.5; }
+    case ${SLOT.cell}u, ${SLOT.cellUnder}u: {
+      let cCol = select(${v3(PARA_DYE.main)}, ${v3(PARA_DYE.tip)}, au < ${f(PARA_DYE.centreS)} || au > ${f(PARA_DYE.tipS)});
+      alb = select(cCol, cCol * ${f(CANOPY.under)}, v.slot == ${SLOT.cellUnder}u);
+      rough = 0.65; fabric = 0.65; transmit = ${f(CANOPY.transmit)};
+    }
+    case ${SLOT.riser}u: { alb = ${v3(RISER_LOOK.web)}; rough = 0.85; fabric = 0.9; }
+    case ${SLOT.sailWing}u: {
+      let band = abs(au * ${f(SAIL_WING.spanM / 2)} - ${f(SAIL_MARKS.tipM)}) < ${f(SAIL_MARKS.halfM)};
+      alb = select(${v3(LOOK.gelcoat)}, ${v3(SAIL_MARKS.paint)}, band); rough = 0.18; fabric = 0.0;
+    }
+    case ${SLOT.sailBody}u, ${SLOT.sailTail}u: { alb = ${v3(LOOK.gelcoat)}; rough = 0.18; fabric = 0.0; }
+    case ${SLOT.cockpit}u, ${SLOT.frame}u: { alb = ${v3(TUB.gelcoat)}; rough = 0.65; fabric = 0.0; }
+    case ${SLOT.panel}u, ${SLOT.compass}u: { alb = vec3f(0.03, 0.032, 0.036); rough = 0.7; fabric = 0.0; }
+    case ${SLOT.wool}u: { alb = ${v3(WOOL.dye)}; rough = 0.9; fabric = 1.0; }
+    case ${SLOT.knob}u: { alb = ${v3(KNOB_COLOUR[0])}; rough = 0.45; fabric = 0.0; }
+    case ${SLOT.face}u: { alb = ${v3(STAND_IN.skin)}; rough = 0.65; fabric = 0.0; }
+    case ${SLOT.capCloth}u: { alb = ${v3(STAND_IN.cap)}; rough = 0.9; fabric = 1.0; }
+    case ${SLOT.tyre}u, ${SLOT.hood}u, ${SLOT.shades}u: { alb = vec3f(0.025, 0.025, 0.028); rough = 0.7; fabric = 0.1; }
+    default: {}
+  }
+  var col = shadeM(v.world, n, alb * (0.45 + 0.55 * v.ao), rough, metal, 0.0, fabric, 0.0);
+  if (transmit > 0.0) {
+    col += alb * transmit * (max(-dot(n, sun), 0.0) * sunPerp()) / PI;
+  }
+  return finish(col, v.pos.xy, v.world);
+}`;
+
 export const GLIDER_WGSL = (fs) => `${COMMON(fs)}
 @group(2) @binding(0) var<storage, read> GI: array<vec4f>;
 ${chartShader(CHART_ROW, REC)}
@@ -1345,8 +1489,9 @@ fn sailChord(a: f32) -> f32 {
       let pixel = max(0.00001, aa * 0.707107);
       let q = v.lp.xy; var face = 0.0; var ink = 0.0;
       let kn = GI[${GR}].w / 0.514444; let climb = clamp(GI[4].w, -5.0, 5.0); let ft = GI[1].w / 0.3048;
-      let ang = array<f32, 3>(radians(-90.0 + 27.0 * climb), radians(-150.0 + 300.0 * clamp(kn / 140.0, 0.0, 1.0)), 6.28318 * fract(ft / 1000.0));
-      let ctr = array<vec3f, 3>(${PANEL_POD.gauges.map(v3).join(', ')});
+      let ang0 = radians(-90.0 + 27.0 * climb);
+      let ang1 = radians(-150.0 + 300.0 * clamp(kn / 140.0, 0.0, 1.0));
+      let ang2 = 6.28318 * fract(ft / 1000.0);
       // Project the sun into the plane of the instruments. The bezel
       // shadows move across the face in a turn and stop at the glass edge.
       let rightAxis = vec3f(GI[0].x, GI[1].x, GI[2].x);
@@ -1358,45 +1503,40 @@ fn sailChord(a: f32) -> f32 {
       let reflected = reflect(normalize(v.world - F.cam.xyz), n);
       let horizon = dot(reflected, vec3f(GI[0].y, GI[1].y, GI[2].y));
       var needle = 0.0; var cap = 0.0; var arcC = vec3f(0.0); var arc = 0.0;
-      for (var k = 0; k < 3; k++) {
-        let d = q - ctr[k].xy; let l = length(d); let r = ctr[k].z;
-        face = max(face, 1.0 - smoothstep(r - 0.002, r, l));
-        // Curved cover glass catches a soft band of sky. The bezel casts
-        // a crescent across the top of each recessed dial.
+      ${[0, 1, 2].map((k) => {
+        const g = PANEL_POD.gauges[k];
+        const dl = PANEL.dials[k];
+        const r = g[2];
+        const angVar = `ang${k}`;
+        const arcCode = k === 1
+          ? `let band = step(${f(0.925 * r)}, l) * step(l, ${f(0.965 * r)});
+        let green = step(${f(PANEL.arcs[0][0])}, t) * step(t, ${f(PANEL.arcs[0][1])}); let amber = step(${f(PANEL.arcs[1][0])}, t) * step(t, ${f(PANEL.arcs[1][1])});
+        arcC = mix(arcC, mix(vec3f(0.05, 0.16, 0.05), vec3f(0.42, 0.30, 0.03), amber), band * max(green, amber)); arc = max(arc, band * max(green, amber));`
+          : '';
+        return `{
+        let d = q - vec2f(${f(g[0])}, ${f(g[1])}); let l = length(d); let r = ${f(r)};
+        face = max(face, 1.0 - smoothstep(${f(r - 0.002)}, r, l));
         let lensY = d.y / r;
         watchGlass = max(watchGlass, (1.0 - smoothstep(0.82, 0.98, l / r)) *
           smoothstep(0.1, 0.95, lensY + horizon * 0.65 + 0.13 * d.x / r));
-        let footprint = r + ${f(2 * PANEL_POD.bezelR)};
+        let footprint = ${f(r + 2 * PANEL_POD.bezelR)};
         let lip = 1.0 - smoothstep(footprint, footprint + 0.009, length(d + bezelOffset));
         occlusion = max(occlusion, lip * smoothstep(r - pixel, r + pixel, l));
         recess = max(recess, smoothstep(r - 0.007, r + 0.001, length(d + bezelOffset)) * step(l, r));
-        // its scale (PANEL.dials): the angle from its first major graduation, wrapped so the first's tick is whole
-        let D = array<vec4f, 3>(${PANEL.dials.map((g) => `vec4f(${f(g[0] * DEG)}, ${f(g[1] * DEG)}, ${f(g[2])}, ${f(g[3])})`).join(', ')})[k];
-        let rel0 = atan2(d.x, d.y) - D.x + 0.5 * D.y; let rel = rel0 - 6.28318 * floor(rel0 / 6.28318) - 0.5 * D.y;
-        let t = rel / D.y; let i = round(t); let on = step(0.0, i) * step(i, D.z - 1.0);
-        ink = max(ink, dialStroke(abs(t - i) * D.y * l, 0.0009, pixel) * on * step(0.72 * r, l) * step(l, 0.92 * r));
-        let tm = t * D.w; let im = round(tm);
-        ink = max(ink, dialStroke(abs(tm - im) * D.y / D.w * l, 0.00045, pixel) * step(0.0, im) * step(im, (D.z - 1.0) * D.w) * step(0.83 * r, l) * step(l, 0.92 * r));
-        // the numeral at each major graduation, upright inside it (PANEL.numeral: its place in the radius, a figure's half width and
-        // height in it, its stroke, m): the scale's value there in figures, too small to read from the seat
-        let val = u32(abs(array<f32, 3>(${PANEL.dials.map((g) => f(g[4])).join(', ')})[k] + i * array<f32, 3>(${PANEL.dials.map((g) => f(g[5])).join(', ')})[k]));
-        let nd = select(select(1u, 2u, val >= 10u), 3u, val >= 100u);
-        let nc = d - vec2f(sin(D.x + i * D.y), cos(D.x + i * D.y)) * ${f(PANEL.numeral[0])} * r;
-        for (var j = 0u; j < nd; j++) {
-          let dg = (val / array<u32, 3>(1u, 10u, 100u)[nd - 1u - j]) % 10u;
-          let gq = nc - vec2f((f32(j) - 0.5 * f32(nd - 1u)) * ${f(PANEL.numeral[1] * 2.8)} * r, 0.0);
-          ink = max(ink, seg7(gq, dg, ${f(PANEL.numeral[1])} * r, ${f(PANEL.numeral[2])} * r, ${f(PANEL.numeral[3])}, pixel) * on * select(1.0, step(0.5, f32(val)), k == 1));
-        }
-        // the airspeed's coloured arcs just outside its graduations (PANEL.arcs: green, yellow, in its major steps), dull printed inks
-        let band = step(0.925 * r, l) * step(l, 0.965 * r) * select(0.0, 1.0, k == 1);
-        let green = step(${f(PANEL.arcs[0][0])}, t) * step(t, ${f(PANEL.arcs[0][1])}); let amber = step(${f(PANEL.arcs[1][0])}, t) * step(t, ${f(PANEL.arcs[1][1])});
-        arcC = mix(arcC, mix(vec3f(0.05, 0.16, 0.05), vec3f(0.42, 0.30, 0.03), amber), band * max(green, amber)); arc = max(arc, band * max(green, amber));
-        // the needle: white, tapering to its tip, a short counterweight behind its black hub cap; the glass's retaining ring at the dial's edge
-        let dir = vec2f(sin(ang[k]), cos(ang[k])); let tn = clamp(dot(d, dir), -0.2 * r, 0.85 * r);
-        needle = max(needle, dialStroke(length(d - dir * tn), mix(0.00175, 0.00085, clamp(tn / (0.85 * r), 0.0, 1.0)) + 0.0006 * step(tn, 0.0), pixel));
+        let rel0 = atan2(d.x, d.y) - ${f(dl[0] * DEG)} + ${f(0.5 * dl[1] * DEG)}; let rel = rel0 - 6.28318 * floor(rel0 / 6.28318) - ${f(0.5 * dl[1] * DEG)};
+        let t = rel / ${f(dl[1] * DEG)}; let i = round(t); let on = step(0.0, i) * step(i, ${f(dl[2] - 1.0)});
+        ink = max(ink, dialStroke(abs(t - i) * ${f(dl[1] * DEG)} * l, 0.0009, pixel) * on * step(${f(0.72 * r)}, l) * step(l, ${f(0.92 * r)}));
+        let tm = t * ${f(dl[3])}; let im = round(tm);
+        ink = max(ink, dialStroke(abs(tm - im) * ${f((dl[1] * DEG) / dl[3])} * l, 0.00045, pixel) * step(0.0, im) * step(im, ${f((dl[2] - 1.0) * dl[3])}) * step(${f(0.83 * r)}, l) * step(l, ${f(0.92 * r)}));
+        let nc = d - vec2f(sin(${f(dl[0] * DEG)} + i * ${f(dl[1] * DEG)}), cos(${f(dl[0] * DEG)} + i * ${f(dl[1] * DEG)})) * ${f(PANEL.numeral[0] * r)};
+        ink = max(ink, dialStroke(length(nc), ${f(PANEL.numeral[3] * 1.4)}, pixel) * on);
+        ${arcCode}
+        let dir = vec2f(sin(${angVar}), cos(${angVar})); let tn = clamp(dot(d, dir), ${f(-0.2 * r)}, ${f(0.85 * r)});
+        needle = max(needle, dialStroke(length(d - dir * tn), mix(0.00175, 0.00085, clamp(tn / ${f(0.85 * r)}, 0.0, 1.0)) + 0.0006 * step(tn, 0.0), pixel));
         ink = max(ink, 0.5 * gline(l - r + 0.0008, 0.0004, aa));
         cap = max(cap, 1.0 - smoothstep(0.0032, 0.0038, l));
-      }
+      }`;
+      }).join('\n      ')}
       // The visor blocks direct sun. The white tub still returns diffuse
       // skylight onto the face, even under a cloud. Keep this local to the pod.
       let shade = mix(0.25, 1.0, 1.0 - smoothstep(-0.12, ${f(PANEL_POD.top)}, q.y));
@@ -1405,35 +1545,39 @@ fn sailChord(a: f32) -> f32 {
       skyAdd += ${v3(COCKPIT_BOUNCE.warm)} * (windowLight * 0.42 + sunPerp() * max(0.0, dot(cabinUp, sun)) * ${f(COCKPIT_BOUNCE.k)});
       // each instrument's four screws on its diagonals (PANEL.screw), a dull steel head with its slot
       var screw = 0.0; var slot = 0.0;
-      for (var k = 0; k < 3; k++) {
-        let r = ctr[k].z; let d = abs(q - ctr[k].xy) - vec2f(${f(PANEL.screw * Math.SQRT1_2)} * r);
+      ${PANEL_POD.gauges.map(([gx, gy, gr]) => `{
+        let d = abs(q - vec2f(${f(gx)}, ${f(gy)})) - vec2f(${f(PANEL.screw * Math.SQRT1_2 * gr)});
         let sd = length(d); screw = max(screw, 1.0 - smoothstep(${f(PANEL.screwR)} - aa, ${f(PANEL.screwR)} + aa, sd));
         slot = max(slot, gline(d.x - d.y, 0.0006, aa) * step(sd, ${f(PANEL.screwR * 0.8)}));
-      }
+      }`).join('\n      ')}
       // the placards (PANEL.placards, by PLACARD kind), their print in lines of words: each row its own length, each word cell inked
       // or a space
       var card = 0.0; var cardAlb = vec3f(0.0);
-      for (var k = 0; k < ${PANEL.placards.length}; k++) {
-        let P = array<vec4f, ${PANEL.placards.length}>(${PANEL.placards.map((c) => `vec4f(${f(c[0])}, ${f(c[1])}, ${f(c[2])}, ${f(c[3])})`).join(', ')})[k];
-        let kind = array<f32, ${PANEL.placards.length}>(${PANEL.placards.map((c) => f(c[4])).join(', ')})[k];
-        let d = abs(q - P.xy) - P.zw; let inC = 1.0 - smoothstep(-0.0004, 0.0004, max(d.x, d.y));
-        if (inC <= 0.0) { continue; }
-        let fromTop = (P.y + P.w - q.y) / (2.0 * P.w); let along = (q.x - P.x + P.z) / (2.0 * P.z);
-        let r = floor((P.y + P.w - q.y) / ${f(PANEL.printM)});
-        let row = gline(fract((P.y + P.w - q.y) / ${f(PANEL.printM)}) - 0.5, 0.2, aa / ${f(PANEL.printM)}) * step(d.x, -0.003) * step(d.y, -0.002);
-        let words = step(0.3, gh(floor(vec2f((q.x - P.x) / ${f(PANEL.wordM)} + r * 0.37, r + f32(k) * 13.0))));
-        let print = row * step(along, 0.4 + 0.55 * gh(vec2f(r, f32(k) * 7.0))) * words;
-        var base = vec3f(0.62, 0.60, 0.55); var inkC = vec3f(0.05);
-        if (kind > ${f(PLACARD.limits + 0.5)}) { base = vec3f(0.50, 0.20, 0.18); inkC = vec3f(0.28, 0.02, 0.02); }
-        else if (kind > ${f(PLACARD.label + 0.5)}) {
-          // the limits card as the photo's: black, a white keyline round it, a red band under its heading, white print on both
+      ${PANEL.placards.map(([px, py, pw, ph, pkind], k) => {
+        const body = pkind > PLACARD.limits + 0.5
+          ? `base = vec3f(0.50, 0.20, 0.18); inkC = vec3f(0.28, 0.02, 0.02);`
+          : pkind > PLACARD.label + 0.5
+            ? `// the limits card as the photo's: black, a white keyline round it, a red band under its heading, white print on both
           let band = step(0.17, fromTop) * step(fromTop, 0.36);
           let key = gline(min(-d.x, -d.y) - 0.0012, 0.0004, aa);
           base = mix(mix(vec3f(0.012, 0.012, 0.014), vec3f(0.42, 0.04, 0.035), band), vec3f(0.6, 0.59, 0.56), key);
-          inkC = vec3f(0.60, 0.59, 0.56);
+          inkC = vec3f(0.60, 0.59, 0.56);`
+            : '';
+        return `{
+        let P = vec4f(${f(px)}, ${f(py)}, ${f(pw)}, ${f(ph)});
+        let d = abs(q - P.xy) - P.zw; let inC = 1.0 - smoothstep(-0.0004, 0.0004, max(d.x, d.y));
+        if (inC > 0.0) {
+          let fromTop = (P.y + P.w - q.y) / ${f(2 * ph)}; let along = (q.x - P.x + P.z) / ${f(2 * pw)};
+          let r = floor((P.y + P.w - q.y) / ${f(PANEL.printM)});
+          let row = gline(fract((P.y + P.w - q.y) / ${f(PANEL.printM)}) - 0.5, 0.2, aa / ${f(PANEL.printM)}) * step(d.x, -0.003) * step(d.y, -0.002);
+          let words = step(0.3, gh(floor(vec2f((q.x - P.x) / ${f(PANEL.wordM)} + r * 0.37, r + ${f(k * 13.0)}))));
+          let print = row * step(along, 0.4 + 0.55 * gh(vec2f(r, ${f(k * 7.0)}))) * words;
+          var base = vec3f(0.62, 0.60, 0.55); var inkC = vec3f(0.05);
+          ${body}
+          cardAlb = mix(cardAlb, mix(base, inkC, 0.85 * print), inC); card = max(card, inC);
         }
-        cardAlb = mix(cardAlb, mix(base, inkC, 0.85 * print), inC); card = max(card, inC);
-      }
+      }`;
+      }).join('\n      ')}
       let crinkle = (gn(q * 2200.0) - 0.5) * (1.0 - smoothstep(0.0002, 0.0006, aa));
       var alb = mix(vec3f(0.014, 0.014, 0.015) * (1.0 + ${f(PANEL.crinkle)} * crinkle), vec3f(0.008), face);
       alb = mix(alb, mix(vec3f(0.30, 0.30, 0.31), vec3f(0.02), slot), screw);
@@ -1451,10 +1595,7 @@ fn sailChord(a: f32) -> f32 {
       // the paint's wear (PANEL.wear): in each worn patch, a few crisp flakes where the black is chipped through to the primer (a
       // noise's peaks, more of them toward the patch's middle) and a few short scratches across it; none elsewhere
       var zone = 0.0;
-      for (var k = 0; k < ${PANEL.wear.at.length}; k++) {
-        let Z = array<vec4f, ${PANEL.wear.at.length}>(${PANEL.wear.at.map((z) => `vec4f(${z.map(f).join(', ')})`).join(', ')})[k];
-        zone = max(zone, 1.0 - smoothstep(0.35, 1.0, length((q - Z.xy) / Z.zw)));
-      }
+      ${PANEL.wear.at.map(([zx, zy, zw, zh]) => `zone = max(zone, 1.0 - smoothstep(0.35, 1.0, length((q - vec2f(${f(zx)}, ${f(zy)})) / vec2f(${f(zw)}, ${f(zh)}))));`).join('\n      ')}
       let wq = q / ${f(PANEL.wear.cellM)};
       let fl = gn(wq) + 0.3 * (gn(wq * 2.7 + vec2f(5.2, 1.3)) - 0.5);
       let cut = mix(1.6, ${f(PANEL.wear.cut)}, zone);
@@ -1492,7 +1633,7 @@ fn sailChord(a: f32) -> f32 {
       if (glassH > 0.0) {
         let feet = u32(clamp(round(ft * 0.1), 0.0, 9999.0)) * 10u;
         let cell = u32(clamp(floor((hq.x + 0.0475) / 0.015), 0.0, 4.0));
-        let unit = array<u32, 5>(10000u, 1000u, 100u, 10u, 1u)[cell];
+        let unit = select(select(10000u, 1000u, cell == 1u), select(select(100u, 10u, cell == 3u), 1u, cell >= 4u), cell >= 2u);
         let digit = (feet / unit) % 10u;
         let xy = hq - vec2f(-0.04 + 0.015 * f32(cell), 0.0);
         if (feet >= unit || cell == 4u) { digits = seg7(xy, digit, 0.0047, 0.0095, 0.00145, pixel); }
@@ -1592,7 +1733,7 @@ fn sailChord(a: f32) -> f32 {
       // the moulded grip's rings along the knob (its length v.uc.y, 0 at the lever), grime in their valleys, the end rubbed by the thumb
       let ring = sin(v.uc.y * ${f(2 * Math.PI * 0.04 / KNOB_GRIP.pitch)}); let rk = 1.0 - smoothstep(0.0005, 0.002, aa);
       n = bumpN(n, v.rp, ${f(KNOB_GRIP.m)} * ring * rk * smoothstep(0.1, 0.25, v.uc.y) * (1.0 - smoothstep(0.75, 0.9, v.uc.y)));
-      var alb = array<vec3f, 4>(${KNOB_COLOUR.map(v3).join(', ')})[k] * (0.9 + 0.2 * gn(vec2f(v.lp.y * 300.0, v.lp.z * 300.0)));
+      var alb = select(select(${v3(KNOB_COLOUR[0])}, ${v3(KNOB_COLOUR[1])}, k == 1u), select(${v3(KNOB_COLOUR[2])}, ${v3(KNOB_COLOUR[3])}, k >= 3u), k >= 2u) * (0.9 + 0.2 * gn(vec2f(v.lp.y * 300.0, v.lp.z * 300.0)));
       alb *= 1.0 - ${f(KNOB_GRIP.grime)} * max(-ring, 0.0) * rk;
       alb = mix(alb, vec3f(dot(alb, vec3f(0.2126, 0.7152, 0.0722)) * 1.4 + 0.01), ${f(KNOB_GRIP.rub)} * smoothstep(0.8, 1.0, v.uc.y));
       col = paint(v.world, n, alb, 0.6, 0.1, 0.7, 1.0);
@@ -1899,13 +2040,20 @@ fn dialStroke(d: f32, halfWidth: f32, pixel: f32) -> f32 {
 }
 // a seven-segment figure (dg 0 … 9) centred at q: hw, hh its half width and height, w its stroke (m)
 fn seg7(q: vec2f, dg: u32, hw: f32, hh: f32, w: f32, aa: f32) -> f32 {
-  let m = array<u32, 10>(63u, 6u, 91u, 79u, 102u, 109u, 125u, 7u, 127u, 111u)[dg];
+  let dc = min(dg, 9u);
+  let word = select(select(0x4f5b063fu, 0x077d6d66u, dc >= 4u), 0x00006f7fu, dc >= 8u);
+  let m = (word >> ((dc & 3u) * 8u)) & 127u;
+  if (m == 0u) { return 0.0; }
   let hx = max(abs(q.x) - hw, 0.0); let vu = max(abs(q.y - 0.5 * hh) - 0.5 * hh, 0.0); let vd = max(abs(q.y + 0.5 * hh) - 0.5 * hh, 0.0);
-  let sg = array<f32, 7>(length(vec2f(hx, q.y - hh)), length(vec2f(q.x - hw, vu)), length(vec2f(q.x - hw, vd)), length(vec2f(hx, q.y + hh)),
-    length(vec2f(q.x + hw, vd)), length(vec2f(q.x + hw, vu)), length(vec2f(hx, q.y)));
-  var k = 0.0;
-  for (var i = 0u; i < 7u; i++) { if (((m >> i) & 1u) != 0u) { k = max(k, dialStroke(sg[i], w, aa)); } }
-  return k;
+  var d = 1e6;
+  if ((m & 1u) != 0u) { d = min(d, length(vec2f(hx, q.y - hh))); }
+  if ((m & 2u) != 0u) { d = min(d, length(vec2f(q.x - hw, vu))); }
+  if ((m & 4u) != 0u) { d = min(d, length(vec2f(q.x - hw, vd))); }
+  if ((m & 8u) != 0u) { d = min(d, length(vec2f(hx, q.y + hh))); }
+  if ((m & 16u) != 0u) { d = min(d, length(vec2f(q.x + hw, vd))); }
+  if ((m & 32u) != 0u) { d = min(d, length(vec2f(q.x + hw, vu))); }
+  if ((m & 64u) != 0u) { d = min(d, length(vec2f(hx, q.y))); }
+  return dialStroke(d, w, aa);
 }
 // the canopy's smooth surface's normal at p (the airframe's frame) in the world: the section's superellipse (sailSec, its power the
 // cockpit's YAW_PANE_E) over x, its slope along z taken over glassDzM each way (sailSec is linear between the sections)
@@ -2356,14 +2504,21 @@ export function createGliderRender({ device, reg, frameBGL, frameStruct, sky, sh
     }, (e) => { c.loading = null; stats.cockpitError = `sailplane cockpit: ${e?.message ?? e}`; });
     return false;
   }
+  const fastMod = reg.shader('glider-fast', GLIDER_FAST_WGSL(frameStruct));
   const mod = reg.shader('glider', GLIDER_WGSL(frameStruct));
   const vbuf = { arrayStride: VF * 4, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }, { shaderLocation: 1, offset: 12, format: 'float32x3' }, { shaderLocation: 2, offset: 24, format: 'float32' }, { shaderLocation: 3, offset: 28, format: 'float32x2' }, { shaderLocation: 4, offset: 36, format: 'float32' }] };
   const layout = device.createPipelineLayout({ bindGroupLayouts: [frameBGL, sky.skyBGL, bgl] });
   const blend = { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' } };
   const clear = (entry, topology = 'triangle-list') => ({ layout, vertex: { module: mod, entryPoint: `vs${entry}` }, fragment: { module: mod, entryPoint: `fs${entry}`, targets: [{ ...hdrTarget, blend }] },
     primitive: { topology }, depthStencil: { format: depthFormat, depthWriteEnabled: false, depthCompare: 'greater' }, multisample: { count: msaa } });
+  // Fast-start solid shader stays in 'glider' (9 pipelines total) so flight launches in ~2-3s on cold cache.
+  reg.add('glider-solid-fast', { layout, vertex: { module: fastMod, entryPoint: 'vsFast', buffers: [vbuf] }, fragment: { module: fastMod, entryPoint: 'fsSolidFast', targets: [hdrTarget] },
+    primitive: { topology: 'triangle-list', cullMode: 'none' }, depthStencil: { format: depthFormat, depthWriteEnabled: true, depthCompare: 'greater' }, multisample: { count: msaa } });
+  // Full high-detail solid shader builds asynchronously in 'gliderDetail' and swaps in automatically once ready.
+  const prevG = reg.group?.('gliderDetail');
   reg.add('glider-solid', { layout, vertex: { module: mod, entryPoint: 'vs', buffers: [vbuf] }, fragment: { module: mod, entryPoint: 'fsSolid', targets: [hdrTarget] },
     primitive: { topology: 'triangle-list', cullMode: 'none' }, depthStencil: { format: depthFormat, depthWriteEnabled: true, depthCompare: 'greater' }, multisample: { count: msaa } });
+  if (prevG != null) reg.group(prevG);
   reg.add('glider-wire', clear('Wire'));
   reg.add('glider-shadow', clear('Shadow'));
   reg.add('glider-wash', clear('Wash'));
@@ -2467,7 +2622,8 @@ export function createGliderRender({ device, reg, frameBGL, frameStruct, sky, sh
   function drawSolid(pass, c) {
     stats.calls = 0; stats.triangles = 0;
     if (!shown) return;
-    pass.setPipeline(reg.get('glider-solid')); pass.setBindGroup(1, sky.skyBG); pass.setBindGroup(2, K.bg); pass.setVertexBuffer(0, K.vb);
+    const pipe = (!reg.has || reg.has('glider-solid')) ? 'glider-solid' : 'glider-solid-fast';
+    pass.setPipeline(reg.get(pipe)); pass.setBindGroup(1, sky.skyBG); pass.setBindGroup(2, K.bg); pass.setVertexBuffer(0, K.vb);
     const inCockpit = K.id === 'sailplane' && !!pilot.stats.eyeInHead && cockpitReady();
     stats.cockpit = inCockpit;
     for (const [count, first, lvl] of solidRuns(K.mesh.runs, (l) => lodDraws(LV, l), figure, pilot.stats.eyeInHead, inCockpit)) {

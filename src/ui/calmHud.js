@@ -40,7 +40,7 @@ export const HUD_MODES = ['full', 'calm', 'instruments', 'clear'];
 const HUD_ALIAS = { off: 'clear' };   // the old name: saved settings and URLs keep working
 const ONCE_KEY = 'lakeshore.calm.v1';
 export const FOLD_KEY = 'lakeshore.hud.v2';   // { base, fold }: the preset H comes back to, and the cockpit's fold
-export const LINE = { mouse: 'Move the mouse to show the helm', touch: 'Tap to show the helm' };
+export const LINE = { mouse: 'Dümeni görmek için fareyi hareket ettir', touch: 'Dümeni görmek için dokun' };
 // the keys that bring the dashboard: the helm, the sheets (and the jib's own), the throttle
 export const DASH_KEYS = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyS', 'ArrowUp', 'ArrowDown', 'KeyR', 'KeyF',
   'Equal', 'Minus', 'NumpadAdd', 'NumpadSubtract', 'Digit0', 'KeyI', 'Space']);
@@ -212,11 +212,11 @@ export function createCalmHud({ services, settings = null, getOptions = () => se
   const remember = () => { try { if (allowed) storage?.setItem(FOLD_KEY, JSON.stringify(mem)); } catch { /* private mode */ } };
   const clock = new CalmClock({ mode: 'full', faintWheel: coarse(), fold: allowed && !!mem.fold, foldable: false });
   if (!doc.getElementById('lk-calm-css')) { const st = doc.createElement('style'); st.id = 'lk-calm-css'; st.textContent = CSS; doc.head.appendChild(st); }
-  const mark = doc.createElement('button'); mark.type = 'button'; mark.className = 'lk-calm-mark'; mark.setAttribute('aria-label', 'Menu (Esc)'); mark.innerHTML = MARK;
+  const mark = doc.createElement('button'); mark.type = 'button'; mark.className = 'lk-calm-mark'; mark.setAttribute('aria-label', 'Menü (Esc)'); mark.innerHTML = MARK;
   doc.body.appendChild(mark);
   // the pucks
   const puck = {};
-  for (const [side, word, label] of [['chart', 'HDG', 'heading: open the chart dial'], ['wind', 'AWA', 'apparent wind: open the wind dial']]) {
+  for (const [side, word, label] of [['chart', 'YÖN', 'yön: harita göstergesini aç'], ['wind', 'RÜZ', 'görünen rüzgâr: rüzgâr göstergesini aç']]) {
     const b = doc.createElement('button'); b.type = 'button'; b.className = `lk-puck ${side}`; b.setAttribute('aria-label', label);
     b.innerHTML = `<span>${word}</span><b><span class="n">—</span><i></i></b>`;
     b.addEventListener('pointerdown', (e) => e.stopPropagation());

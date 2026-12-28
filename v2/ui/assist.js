@@ -28,22 +28,20 @@ export const ASSIST = Object.freeze({
 });
 export const CUE = Object.freeze({ brightenS: 1.5 });     // the one soft brighten when FREE or REFLOAT appears
 export const AUTO_FREE = Object.freeze({ afterS: 6, everyS: 180 });
-export const LINES = Object.freeze({ free: 'Backing the jib — she’ll swing round', auto: 'Freeing her' });
-export const WORDS = Object.freeze(['TACK', 'GYBE', 'FREE', 'REFLOAT']);   // every word the round key shows (it fits the longest)
+export const LINES = Object.freeze({ free: 'Flok tersleniyor — tekne dönecek', auto: 'Tekne kurtarılıyor' });
+export const WORDS = Object.freeze(['TRAMOLA', 'KAVANÇA', 'KURTAR', 'YÜZDÜR']);
 
-// The decision table (pure). s: the boat's state ({ trueWind.angle, sog, u, furl }); o: { held (anchored, moored, docked), engine
-// (on), aground, stuckS (the irons or sternway clock, s), running: null | 'tack' | 'gybe' | 'free' | 'refloat' }
-// → { word, kind (what a press runs: 'tack' | 'gybe' | 'free' | 'refloat' | null), lit, dim }
 export function assistState(s = null, { held = false, engine = false, aground = false, stuckS = 0, running = null } = {}) {
   const twa = s?.trueWind?.angle ?? 0, a = Math.abs(twa) / DEG, sog = s?.sog ?? 0;
-  const byWind = a > 105 ? 'GYBE' : 'TACK';
-  if (running) return { word: running.toUpperCase(), kind: running, lit: true, dim: false };
-  if (aground) return { word: 'REFLOAT', kind: 'refloat', lit: false, dim: false };
+  const byWind = a > 105 ? 'KAVANÇA' : 'TRAMOLA';
+  const runWord = { tack: 'TRAMOLA', gybe: 'KAVANÇA', free: 'KURTAR', refloat: 'YÜZDÜR' };
+  if (running) return { word: runWord[running] ?? running.toUpperCase(), kind: running, lit: true, dim: false };
+  if (aground) return { word: 'YÜZDÜR', kind: 'refloat', lit: false, dim: false };
   const sailsUp = (s?.furl ?? 0) < ASSIST.furlUp;
   if (held || !sailsUp) return { word: byWind, kind: null, lit: false, dim: true };
-  if (!engine && stuckS >= ASSIST.ironsS) return { word: 'FREE', kind: 'free', lit: false, dim: false };
+  if (!engine && stuckS >= ASSIST.ironsS) return { word: 'KURTAR', kind: 'free', lit: false, dim: false };
   const offer = tackOffer({ twa, speed: sog });
-  if (offer) return { word: offer === 'gybe' ? 'GYBE' : 'TACK', kind: offer, lit: false, dim: false };
+  if (offer) return { word: offer === 'gybe' ? 'KAVANÇA' : 'TRAMOLA', kind: offer, lit: false, dim: false };
   return { word: byWind, kind: null, lit: false, dim: true };
 }
 

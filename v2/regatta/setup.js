@@ -26,7 +26,7 @@ import { placeOf, placeKm } from '../sim/racePlaces.js';   // a place race's han
 export const SETUP_KEY = 'lakeshore.regatta.setup.v1';
 // the rivals' skill: the fleet's tiers (fleet.js FLEET_TIER, Pro 0.95 included); the player's aids: the levels' aids (levels.js)
 export const SKILL_IDS = Object.freeze(['easy', 'medium', 'hard', 'pro']);
-export const SKILL_LABEL = Object.freeze({ easy: 'Easy', medium: 'Club', hard: 'Hard', pro: 'Pro' });
+export const SKILL_LABEL = Object.freeze({ easy: 'Kolay', medium: 'Kulüp', hard: 'Zor', pro: 'Usta' });
 const AID_IDS = LEVEL_IDS;
 // a preset sets both dials (Beginner = easy rivals + every aid, as LEVELS bundled them)
 export const PRESETS = Object.freeze({
@@ -54,15 +54,15 @@ export const PRESETS = Object.freeze({
 //           Race type row
 export const WATERS = 'tahoe-emerald';
 export const LENGTHS = Object.freeze([
-  Object.freeze({ id: 'short', label: 'Short', i: 0, scale: DEFAULT_SCALES[0] }),
-  Object.freeze({ id: 'club', label: 'Club', i: 1, scale: DEFAULT_SCALES[1] }),
-  Object.freeze({ id: 'full', label: 'Full', i: 2, scale: DEFAULT_SCALES[2] }),
+  Object.freeze({ id: 'short', label: 'Kısa', i: 0, scale: DEFAULT_SCALES[0] }),
+  Object.freeze({ id: 'club', label: 'Orta', i: 1, scale: DEFAULT_SCALES[1] }),
+  Object.freeze({ id: 'full', label: 'Tam', i: 2, scale: DEFAULT_SCALES[2] }),
 ]);
 export const WINDS = Object.freeze([
-  Object.freeze({ level: 1, name: 'Light', range: '4–7 kn' }),
-  Object.freeze({ level: 2, name: 'Moderate', range: '8–12 kn' }),
-  Object.freeze({ level: 3, name: 'Fresh', range: '13–17 kn' }),
-  Object.freeze({ level: 4, name: 'Strong', range: '18–24 kn' }),
+  Object.freeze({ level: 1, name: 'Hafif', range: '4–7 kn' }),
+  Object.freeze({ level: 2, name: 'Orta', range: '8–12 kn' }),
+  Object.freeze({ level: 3, name: 'Taze', range: '13–17 kn' }),
+  Object.freeze({ level: 4, name: 'Kuvvetli', range: '18–24 kn' }),
 ]);
 // the race's Dawn (owner, 2026-11-16): just after sunrise, so the night-red theme never applies on the hub or in the race: sunrise
 // (the sun's upper limb at the horizon, −0.833°) + 15 min, and never before the sun is DAWN.minElevDeg up (3° over the theme's day
@@ -79,23 +79,22 @@ export function dawnHour(sunAt = analyticSun) {
   return Math.round(Math.ceil(h / step - 1e-9) * step * 1e6) / 1e6;
 }
 export const TIMES = Object.freeze([
-  Object.freeze({ id: 'dawn', label: 'Dawn', hour: dawnHour() }),
-  Object.freeze({ id: 'midday', label: 'Midday', hour: 13 }),
-  Object.freeze({ id: 'afternoon', label: 'Afternoon', hour: RACE.hour }),
-  Object.freeze({ id: 'golden', label: 'Golden hour', hour: 19.25 }),
-  Object.freeze({ id: 'night', label: 'Night', hour: 22, night: true }),   // step D: the lit marks (the sun 13° under the horizon on 2026-07-04)
+  Object.freeze({ id: 'dawn', label: 'Şafak', hour: dawnHour() }),
+  Object.freeze({ id: 'midday', label: 'Öğle', hour: 13 }),
+  Object.freeze({ id: 'afternoon', label: 'Öğleden sonra', hour: RACE.hour }),
+  Object.freeze({ id: 'golden', label: 'Altın saat', hour: 19.25 }),
+  Object.freeze({ id: 'night', label: 'Gece', hour: 22, night: true }),
 ]);
 export const DAY_TIMES = Object.freeze(TIMES.filter((t) => !t.night));
-// a dealt hand's Night (step D, owner 2026-11-17): Club and Pro only, this often, drawn from its own stream (the other dials deal as before)
 export const DEAL_NIGHT = Object.freeze({ beginner: 0, club: 0.12, pro: 0.2 });
 export const isNightHand = (h) => !!h && !!TIMES.find((t) => t.id === h.time)?.night;
-export const SKIES = Object.freeze([Object.freeze({ id: 'clear', label: 'Clear' }), Object.freeze({ id: 'fair', label: 'Fair' })]);
+export const SKIES = Object.freeze([Object.freeze({ id: 'clear', label: 'Açık' }), Object.freeze({ id: 'fair', label: 'Az Bulutlu' })]);
 export const RIVALS = Object.freeze({ min: 2, max: RACE.maxRivals, customMin: 0 });
 export const STARTS = Object.freeze([
-  Object.freeze({ s: 0, flying: true, label: 'Flying start', short: 'Flying' }),
-  Object.freeze({ s: 45, label: 'Line −0:45', short: '−0:45' }),
-  Object.freeze({ s: 90, label: 'Line −1:30', short: '−1:30' }),
-  Object.freeze({ s: 180, label: 'Line −3:00', short: '−3:00' }),
+  Object.freeze({ s: 0, flying: true, label: 'Hareketli start', short: 'Hareketli' }),
+  Object.freeze({ s: 45, label: 'Çizgi −0:45', short: '−0:45' }),
+  Object.freeze({ s: 90, label: 'Çizgi −1:30', short: '−1:30' }),
+  Object.freeze({ s: 180, label: 'Çizgi −3:00', short: '−3:00' }),
 ]);
 export const PACES = Object.freeze([1, 1.5, 2]);
 export const LAPS = Object.freeze({ min: 1, max: MAX_LAPS });
@@ -247,17 +246,17 @@ const hhmm = (hr) => { const m = Math.round((((hr % 24) + 24) % 24) * 60); retur
 export function describeHand(h) {
   const pr = h.place ? placeOf(h.place) : null;
   const c = pr ? { name: pr.name, short: pr.name, laps: 1, marks: pr.legs.length } : courseOf(h.course), w = WINDS.find((x) => x.level === h.wind), t = TIMES.find((x) => x.id === h.time) ?? { label: hhmm(h.hour) }, s = SKIES.find((x) => x.id === h.sky), L = LENGTHS.find((x) => x.id === h.length);
-  const sh = shiftOf(h.shifts), level = LEVELS[h.aids]?.label ?? 'Beginner', preset = presetOf(h), lapsX = h.laps !== c.laps ? ` × ${h.laps}` : '';
-  const ev = eventOf(h.event), rv = h.event === 'match' ? '1 v 1' : h.event === 'trial' ? 'You alone, against the clock' : h.event === 'pursuit' ? `${h.rivals} rivals, staggered start` : h.rivals === 1 ? '1 rival' : `${h.rivals} rivals`;
-  const rvShort = h.event === 'match' ? '1 v 1' : h.event === 'trial' ? 'Solo' : h.event === 'pursuit' ? `Pursuit · ${h.rivals}` : rv;
+  const sh = shiftOf(h.shifts), level = LEVELS[h.aids]?.label ?? 'Başlangıç', preset = presetOf(h), lapsX = h.laps !== c.laps ? ` × ${h.laps}` : '';
+  const ev = eventOf(h.event), rv = h.event === 'match' ? '1’e 1' : h.event === 'trial' ? 'Tek başına, zamana karşı' : h.event === 'pursuit' ? `${h.rivals} rakip, kademeli çıkış` : h.rivals === 1 ? '1 rakip' : `${h.rivals} rakip`;
+  const rvShort = h.event === 'match' ? '1’e 1' : h.event === 'trial' ? 'Tek' : h.event === 'pursuit' ? `Takip · ${h.rivals}` : rv;
   return {
     event: ev.label, eventId: ev.id, name: `${c.name}${lapsX}`, short: `${c.short}${lapsX}`, legs: c.marks * (h.laps || 1) + 1, laps: h.laps, km: raceKm(h),
     wind: `${w.name} ${w.range}`, windWord: w.name, time: t.label, sky: s.label, length: L.label, mins: minutesFor(h), shifts: sh.label,
-    skill: SKILL_LABEL[h.skill], aids: level, level: preset ? LEVELS[preset].label : 'Custom', start: startOf(h.prestartS).label, pace: `${h.pace} ×`,
-    line1: `${w.name} · ${sh.label.toLowerCase()} · ${t.label.toLowerCase()} · ${s.label.toLowerCase()} sky`,
-    line2: `${rv} · ${preset ? LEVELS[preset].label : `${SKILL_LABEL[h.skill]} rivals, ${level} aids`} · about ${minutesFor(h)} min`,
+    skill: SKILL_LABEL[h.skill], aids: level, level: preset ? LEVELS[preset].label : 'Özel', start: startOf(h.prestartS).label, pace: `${h.pace} ×`,
+    line1: `${w.name} · ${sh.label.toLowerCase()} · ${t.label.toLowerCase()} · ${s.label.toLowerCase()}`,
+    line2: `${rv} · ${preset ? LEVELS[preset].label : `${SKILL_LABEL[h.skill]} rakipler, ${level} yardımlar`} · yaklaşık ${minutesFor(h)} dk`,
     compact1: `${w.name} · ${sh.label.toLowerCase()} · ${t.label.toLowerCase()}`,   // a compact screen's plate: two short lines
-    compact2: `${rvShort} · ${preset ? LEVELS[preset].label : 'Custom'} · ${minutesFor(h)} min`,
+    compact2: `${rvShort} · ${preset ? LEVELS[preset].label : 'Özel'} · ${minutesFor(h)} dk`,
   };
 }
 

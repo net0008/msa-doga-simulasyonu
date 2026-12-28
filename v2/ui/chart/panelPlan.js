@@ -48,13 +48,13 @@ import { CRAFTS } from '../crafts.js';
 import { coursesFor, courseOf, flightSelection, medalOf } from '../../sim/flightCourses.js';
 import { bestKey, resultWords } from '../gliderGame.js';
 
-const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const COMPASS = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
 const compass8 = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 const ART = '/brand/card/card-art-navy-1.webp';
 const ART_MIN_GAP = 64;   // px: under this the lighthouse coast stays away (a short window)
 // each sub-mode's one plain line (the pill cell's title, shown on a long press, and its aria-description; Just sail needs none)
 export const SUB_LINES = Object.freeze({ cruise: 'Otomatik gezi ve keşif.', regatta: 'Diğer teknelerle yarış.', school: 'Adım adım yelken öğren.' });
-export const PILL_WORDS = Object.freeze({ sail: 'Serbest keşif' });   // the pill's words in the panel (the shell keeps Sail)
+export const PILL_WORDS = Object.freeze({ sail: 'Serbest' });   // the pill's words in the panel (the shell keeps Sail)
 // the legend folds into two columns from this many activities on: one planned reflow, before the row outgrows the card (four columns
 // would cut Helicopter's name on the 300 px panel; two columns of 8 are about 200 px)
 export const FOLD_AT = 4;
@@ -68,7 +68,7 @@ export const pickRow = (id) => (id === 'halcyon' ? homeActivity() : activityRow(
 // CRAFT_ICONS), the chosen one lit and the tab stop
 export const craftsHtml = (on) => CRAFTS.map(([id, word]) => `<button type="button" class="lk-craft" role="radio" data-craft="${id}"`
   + ` aria-checked="${id === on}" tabindex="${id === on ? 0 : -1}">${optionIcon(CRAFT_ICONS[id] ?? craftArt(id))}<span>${esc(word)}</span></button>`).join('');
-export const gliderStripHtml = (craft) => `<div class="crs" role="radiogroup" data-own-keys="arrows" aria-label="Craft">${craftsHtml(craft)}</div>`;
+export const gliderStripHtml = (craft) => `<div class="crs" role="radiogroup" data-own-keys="arrows" aria-label="Araç">${craftsHtml(craft)}</div>`;
 export const DEEP_M = 10;            // m: the pins Tessie may start from (her behaviours' depth)
 
 const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -111,13 +111,11 @@ ${P} .lk-card::after{inset:auto;left:-3%;bottom:var(--lk-art-b,44px);width:var(-
 ${P}[data-art-low] .lk-card::after{display:none}
 ${P} .lk-card > .lk-sheet,${P} .lk-card > .lk-links{z-index:1}
 #lk-load .lk-hero{display:none}
-@font-face{font-family:'Velia Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-400.woff2) format('woff2')}
 ${P} .lk-hero{display:block;order:2;margin:8px 0 0;color:var(--navy)}
 /* the header, one type set (owner, 2026-11-24): three faces across the block, the brand's two and the UI's.
    VELIA and the slogan's second line in Jost (the wordmark's face: tracked capitals, so the two caps lines bracket the script), the first
-   line in the copperplate script (Pinyon Script, the slogan's pick A, 2026-11-19), the rows under it in Atkinson. "Free · no sign-up" left
-   the card. One rhythm: 8 px VELIA to the script, 6 to the wave, 8 to the caps, 20 to the rows (the ledger's own margin) */
-${P} .lk-hero .hs1{display:block;font:400 calc(var(--lk-panel) * .102)/1.05 'Velia Script','Snell Roundhand',Georgia,serif;font-style:italic;font-synthesis:none;letter-spacing:.01em;white-space:nowrap}
+   line in Dancing Script (Turkish latin-ext support), the rows under it in Atkinson. */
+${P} .lk-hero .hs1{display:block;font:500 calc(var(--lk-panel) * .102)/1.05 'Dancing Script','Playfair Display',Georgia,serif;font-style:normal;font-synthesis:none;letter-spacing:.01em;white-space:nowrap}
 ${P} .lk-hero .hs2{display:block;font:var(--lk-brand) calc(var(--lk-panel) * .039)/1 var(--lk-font);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;opacity:.9}
 ${P} .lk-hero .hw{display:block;width:calc(var(--lk-panel) * .45);height:9px;margin:6px 0 8px 2px;fill:none;stroke:var(--brass);stroke-width:1;stroke-linecap:round;opacity:.9;overflow:visible}
 ${P} .lk-by{display:none!important}
@@ -187,7 +185,7 @@ ${P} .lk-ledger .lr.cl{display:block;min-height:0;margin:2px 0 4px;padding:0;bor
 ${P} .lk-ledger .lr.cl:hover{background:none}
 ${P} .lk-ledger .lr.cl[hidden]{display:none}
 ${P} .lk-ledger .cl .ct{display:flex;align-items:center;justify-content:space-between;height:36px}
-${P} .lk-ledger .cl .cap{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;color:rgb(28 35 64 / .8)}
+${P} .lk-ledger .cl .cap{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;color:rgb(28 35 64 / .8)}
 ${T} .lk-ledger .cl .ct{height:48px}
 ${P} .lk-ledger .cl .css{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}   /* fitLists */
 ${P} .lk-ledger .cl .cs{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;
@@ -205,7 +203,7 @@ ${P} .lk-ledger .cl .md{justify-self:center;width:12px;height:12px;box-sizing:bo
 ${P} .lk-ledger .cl .md[data-free]{border-style:dashed}
 ${P} .lk-ledger .cl .cs[aria-checked=true] .md{border:1.5px solid rgb(28 35 64);background:rgb(var(--lk-amber));box-shadow:0 0 0 1px rgb(28 35 64 / .25)}
 ${P} .lk-ledger .cl .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-${P} .lk-ledger .cl .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+${P} .lk-ledger .cl .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${P} .lk-ledger .cl .nm i{font:italic 400 13px/1.1 var(--lk-font);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.86}
 ${P} .lk-ledger .cl .rs{display:flex;align-items:center;gap:7px;font:400 14px/1 var(--lk-ui);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 ${P} .lk-ledger .cl .mw{flex:none;width:11px;height:11px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgb(28 35 64 / .7)}
@@ -234,7 +232,7 @@ ${P} .lk-ledger .sl .st:focus-visible{outline:2px solid var(--navy);outline-offs
 ${T} .lk-ledger .sl .st{height:46px}
 ${P} .lk-ledger .sl .pn{width:auto;height:20px;justify-self:center}
 ${P} .lk-ledger .sl .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-${P} .lk-ledger .sl .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+${P} .lk-ledger .sl .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${P} .lk-ledger .sl .nm i{font:italic 400 13px/1.1 var(--lk-font);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.86}
 ${P} .lk-ledger .sl .tg{display:inline-block;width:auto;vertical-align:-1px;margin-left:.15em}
 ${P} .lk-ledger .lr[data-lr=cond]{order:7;text-shadow:0 0 3px var(--ivory),0 0 6px var(--ivory)}
@@ -249,7 +247,7 @@ ${P} .lk-ledger .lr.vs .vb[hidden]{display:none}   /* an activity this device do
 ${P} .lk-ledger .lr.vs .vb + .vb::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgb(28 35 64 / .16)}
 ${P} .lk-ledger .lr.vs .vb .nm{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;max-width:100%}
 ${P} .lk-plan[data-legend="1"] .lk-ledger .lr.vs .vb .nm i{display:none}
-${P} .lk-ledger .lr.vs .vb .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;
+${P} .lk-ledger .lr.vs .vb .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 ${P} .lk-ledger .lr.vs .vb .nm i{font:italic 400 15px/1.1 var(--lk-font);letter-spacing:.01em;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;opacity:.86}
@@ -274,7 +272,7 @@ ${P} .lk-ledger .vg .b .s{stroke-width:1.7}
 ${P} .lk-ledger .vg .b .w,${P} .lk-ledger .vg .b .w2{stroke-width:1.2}
 ${P} .lk-ledger .vg .nf{stroke:#1c2340;stroke-width:1}
 ${P} .lk-ledger .vg .m{fill:none;stroke:#1c2340;stroke-width:1.6;overflow:visible}
-${P} .lk-ledger .vg .ini{fill:#1c2340;font:500 15px var(--lk-font);font-variant:small-caps;letter-spacing:0}
+${P} .lk-ledger .vg .ini{fill:#1c2340;font:500 13.5px var(--lk-font);text-transform:uppercase;letter-spacing:0}
 /* the chosen: the cartouche filled amber with its ring at full ink; the scene's paper turns amber with it and its gold turns navy, so
    no line drowns in the fill */
 ${P} .lk-ledger :is(.vb,.lk-craft)[aria-checked=true] .vg .cart{fill:rgb(var(--lk-amber));stroke:#1c2340;stroke-width:1.2}
@@ -301,7 +299,7 @@ ${P} .lk-plan[data-legend="2"] .lk-ledger .lr.vs .vb .nm i{display:none}
 ${P} .lk-ledger .lr.vs .lgcap{display:none}
 ${P} .lk-plan[data-legend="2"] .lk-ledger .lr.vs .lgcap{display:block;grid-column:1 / -1;margin:6px 0 2px;
   font:italic 400 15px/1.2 var(--lk-font);color:var(--navy);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-${P} .lk-ledger .lr.vs .lgcap b{font:500 15px/1 var(--lk-font);font-style:normal;font-variant:small-caps;letter-spacing:.09em}
+${P} .lk-ledger .lr.vs .lgcap b{font:500 13.5px/1 var(--lk-font);font-style:normal;text-transform:uppercase;letter-spacing:.08em}
 /* the option row: the chosen activity's options (Sail's modes, the glider's crafts) as one segmented control under the legend, so they
    read as choices of that activity, not more activities: a rounded box on a navy hairline, three equal cells parted by hairlines, each a
    small borderless icon over its word, the chosen cell amber; a caret on its top edge under the chosen activity's column ties it to it */
@@ -312,7 +310,7 @@ ${P} .lk-sheet .lk-row.plan .lk-pick,${P} .lk-sheet .lk-row.plan > .tcap .lk-cra
   display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto!important;min-height:0!important;
   margin:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   cursor:pointer;white-space:nowrap;color:rgb(28 35 64 / .8)!important;
-  font:500 13px/1 var(--lk-font)!important;font-variant:small-caps!important;letter-spacing:.06em!important;text-transform:none!important}
+  font:500 12px/1 var(--lk-font)!important;text-transform:uppercase!important;letter-spacing:.06em!important}
 ${P} .lk-sheet .lk-row.plan .lk-pick + .lk-pick,${P} .lk-sheet .lk-row.plan > .tcap .lk-craft + .lk-craft{border-left:1px solid rgb(28 35 64 / .25)!important}
 ${P} .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft) > span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 ${P} .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft) svg.op{display:block;flex:none;width:30px;height:20px;overflow:visible;fill:none;stroke:none}
@@ -370,11 +368,11 @@ export function ledgerHtml({ cond = '' } = {}) {
   const POP = ' aria-haspopup="true" aria-expanded="false" aria-controls="lk-cond"';
   const row = (id, label, v = '') => `<button class="lr" type="button" data-lr="${id}" aria-label="${label}"${POP}${v ? '' : ' hidden'}>${MARKS[id === 'cond' ? 'time' : id]}<span class="v">${esc(v)}</span><i class="ch" aria-hidden="true">›</i></button>`;
   // the activities: the legend; a phone: Halcyon, a plain label
-  const vessel = `<div class="lr vs" data-lr="vessel" role="radiogroup" data-own-keys="arrows Home End" aria-label="Activity">${legendHtml()}</div><div class="lr lbl" data-lr="vessel1" role="note" aria-label="Boat" hidden>${MARKS.vessel}<span class="v"></span><i aria-hidden="true"></i></div>`;
-  const courses = '<div class="lr cl" data-lr="course" role="group" aria-label="Courses" hidden></div>';
-  const starts = '<div class="lr sl" data-lr="place" role="group" aria-label="Where she starts" hidden></div>';   // filled by paint
-  return `<div class="lk-ledger" role="group" aria-label="Voyage">${vessel}${courses}${starts}`
-    + `${row('cond', 'Conditions', cond)}</div>`;
+  const vessel = `<div class="lr vs" data-lr="vessel" role="radiogroup" data-own-keys="arrows Home End" aria-label="Etkinlik">${legendHtml()}</div><div class="lr lbl" data-lr="vessel1" role="note" aria-label="Tekne" hidden>${MARKS.vessel}<span class="v"></span><i aria-hidden="true"></i></div>`;
+  const courses = '<div class="lr cl" data-lr="course" role="group" aria-label="Parkurlar" hidden></div>';
+  const starts = '<div class="lr sl" data-lr="place" role="group" aria-label="Başlangıç noktası" hidden></div>';   // filled by paint
+  return `<div class="lk-ledger" role="group" aria-label="Seyir">${vessel}${courses}${starts}`
+    + `${row('cond', 'Koşullar', cond)}</div>`;
 }
 
 export function mountPanelPlan({ root, services, chart = null, offers = () => false, onLens = null, deepAt = null, settings = null,
@@ -642,7 +640,7 @@ export function mountPanelPlan({ root, services, chart = null, offers = () => fa
   // a press anywhere else closes the plate (not the rows that open it)
   const onDown = (e) => { if (pl.hidden) return; if (pl.contains(e.target) || led.contains(e.target)) return; closePlate(); };
   doc.addEventListener('pointerdown', onDown, true);
-  win.document?.fonts?.load?.("34px 'Velia Script'", 'The real Lake Tahoe, in your browser.')?.catch?.(() => {});
+  win.document?.fonts?.load?.("34px 'Dancing Script'", 'Salda Gölü 3B Simülasyonu')?.catch?.(() => {});
   // the Set sail ring is for a keyboard player: any key sets the flag, a press clears it (the first focus on load shows no ring)
   const onKey = () => root.setAttribute('data-kbd', ''), onPtr = () => root.removeAttribute('data-kbd');
   doc.addEventListener('keydown', onKey, true); doc.addEventListener('pointerdown', onPtr, true);
@@ -678,7 +676,7 @@ export function mountPanelPlan({ root, services, chart = null, offers = () => fa
   // sets the start: one fixed line); Tessie the starts in DEEP_M of water or more; the glider's Free flight every start (its launch is that
   // start's own), a course none (its tile is its place)
   const sailMode = () => root.querySelector('.lk-pick[aria-checked=true]')?.dataset.mode ?? homeId();
-  const RACE_START = Object.freeze({ name: 'The race\u2019s own start line', line: 'Set by the race you pick in Regatta' });
+  const RACE_START = Object.freeze({ name: 'Yarışın kendi başlangıç hattı', line: 'Yarış menüsünde seçtiğiniz parkura göre ayarlanır' });
   function startRows() {
     const all = (bp()?.list?.() ?? []).filter((r) => !r.locked)
       .map((r) => ({ id: r.id, name: r.name, region: r.region, harbour: !!r.berth, mark: r.mark ?? '', x: r.x, z: r.z }));
@@ -742,7 +740,7 @@ export function mountPanelPlan({ root, services, chart = null, offers = () => fa
     { const seg = R('vessel'), one = R('vessel1'), tabs = [...seg.querySelectorAll('[data-vb]')];
       for (const b of tabs) b.hidden = b.dataset.vb !== 'halcyon' && !offers?.(b.dataset.vb);
       const live = tabs.filter((b) => !b.hidden), two = live.length > 1;
-      seg.hidden = !two; one.hidden = two; one.querySelector('.v').textContent = text('[data-v=vessel]') || 'Halcyon';
+      seg.hidden = !two; one.hidden = two; one.querySelector('.v').textContent = text('[data-v=vessel]') || 'MSA';
       for (const b of tabs) { const on = b.dataset.vb === boat; if (b.getAttribute('aria-checked') !== String(on)) b.setAttribute('aria-checked', String(on)); }
       // the one tab stop: the focused row while the keys walk the legend, else the chosen one
       const f = live.includes(doc.activeElement) ? doc.activeElement : live.find((b) => b.dataset.vb === boat);

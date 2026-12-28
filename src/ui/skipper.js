@@ -1,44 +1,31 @@
 // The old skipper: the voice of the hints, the logbook's margin notes and the harbour master's
-// calls. R. is an old Tahoe sailor: warm, dry, never condescending. No avatar, no portrait: words, in quotes, in a softer
-// italic on the glass hint row, and (later) the same words spoken.
-//
-// A hint line is  lead + the phrase of words.js:  "Sails shaking — pull the sails in · trim". The lead is the reason, in
-// the skipper's voice; the phrase is the imperative and keeps its plain-first, term-beside-it fading (words.js PHRASES),
-// so the sailor's words logic and its tests are untouched. A line is at most 12 words, plain words first, no "!".
-//
-//   say('pull')          → '<span class="say">Sails shaking — §pull§</span>' (a words.js string: W.expand() fills §pull§)
-//   spoken('pull', words) → 'Sails shaking. Pull the sails in.' (the text a voice reads; plain level or sailor level)
-//   MARGIN[skillId]       → the pencilled note for the logbook's seamanship page, signed SIGN
+// calls. No avatar, no portrait: words, in a softer italic on the glass hint row.
 import { stripMarkup } from './words.js';
 
-// the reason before the imperative (the phrase key is the hint's name)
 export const LEADS = {
-  pull:   'Sails shaking —',
-  ease:   'She’s overpowered —',
-  irons:  'Nothing’s pulling —',
-  steer:  'She needs a hand —',
-  tack:   'Keep her moving —',
-  gybe:   'Boom swings hard —',
-  heavy:  'She’s had enough —',
-  gusts:  'Look up the lake —',
-  groove: 'Feel her settle —',
+  pull:   'Yelkenler çırpınıyor —',
+  ease:   'Tekne aşırı güç aldı —',
+  irons:  'Yelkenler rüzgâr almıyor —',
+  steer:  'Dümene müdahale gerek —',
+  tack:   'Hızını koru —',
+  gybe:   'Bumba sert savruluyor —',
+  heavy:  'Tekne aşırı yattı —',
+  gusts:  'Su yüzeyine dikkat —',
+  groove: 'Teknenin dengesini hisset —',
 };
-// lines with no phrase of their own: the whole sentence (mouse wording in MOUSE_TEXT)
 export const TEXT = {
-  chart:   'Lost? The chart shows where you are',
-  wind:    'Want a different breeze? Try these',
-  look:    'Have a look round',
-  closer:  'Come closer',
-  whisper: 'Forgot a key? Hold it down',
+  chart:   'Yönünü mü şaşırdın? Harita nerede olduğunu gösterir',
+  wind:    'Farklı bir rüzgâr mı istersin? Bunları dene',
+  look:    'Çevrene göz at',
+  closer:  'Yakınlaş',
+  whisper: 'Bir tuşu mu unuttun? Basılı tut',
 };
-export const MOUSE_TEXT = { chart: 'Lost? Click the chart, top right' };
+export const MOUSE_TEXT = { chart: 'Yönünü mü şaşırdın? Sağ üstteki haritaya tıkla' };
 
-const q = (s) => `<span class="say">${s}</span>`;   // no quote marks: a film subtitle
+const q = (s) => `<span class="say">${s}</span>`;
 export const say = (name) => q(`${LEADS[name]} §${name}§`);
 export const sayText = (s) => q(s);
 
-// What a voice reads: the lead's dash becomes a stop, the first letter of the phrase a capital. level 'plain' reads the
-// plain phrase; 'sailor' the sailor's form (words.js decides through createWords). The term tag ("· trim") is not spoken.
 export function spoken(name, words) {
   const lead = LEADS[name];
   if (!lead) return TEXT[name] ? `${TEXT[name]}.` : null;
@@ -46,69 +33,59 @@ export function spoken(name, words) {
   return `${lead.replace(/\s*—$/, '.')} ${phrase[0].toUpperCase()}${phrase.slice(1)}.`;
 }
 
-// The notes the engine and the anchor say (src/sail/seamanship.js): one line each, shown once into a quiet moment.
-// text: what the glass row shows ({d} = the depth, "18 m"; {term|text} words.js markup); speak: what the voice reads
-// (numbers and abbreviations spelt out; the depth is not read, so one clip serves every depth).
 export const NOTES = {
-  fast:    { text: 'Easy now — under 1 {knot|kn} to {anchor}', speak: 'Easy now. Under one knot to anchor.' },
-  deep:    { text: '{d} here — I’d {anchor} in 3 to 20 m', speak: 'Too deep here. I’d anchor in three to twenty metres.' },
-  shallow: { text: '{d} here — too shallow to hold', speak: 'Too shallow to hold here.' },
-  tied:    { text: 'Let go of the mooring or the pier first', speak: 'Let go of the mooring or the pier first.' },
-  ballFast: { text: 'Easy now — slower to pick up the ball', speak: 'Easy now. Slower to pick up the ball.' },
-  ball:    { text: 'Bow to the ball, nice and easy', speak: 'Bow to the ball, nice and easy.' },
-  pierFast: { text: 'Stop alongside, then tie up', speak: 'Stop alongside, then tie up.' },
-  pier:    { text: 'Within a metre of the pier, then tie up', speak: 'Within a metre of the pier, then tie up.' },
-  dawn:    { text: 'She’s at {anchor} — the Dawn button waits for the morning', speak: 'She’s at anchor. The dawn button waits for the morning.' },
-  engine:  { text: 'The sails can carry her now — stop the engine', speak: 'The sails can carry her now. Stop the engine.' },
-  // the engine stops by itself at N (seamanship.js autoStop)
-  engineOffSails:  { text: 'Engine off — the sails have her', speak: 'Engine off. The sails have her.' },
-  engineOffAnchor: { text: 'Engine off — {anchor} holding', speak: 'Engine off. Anchor holding.' },
-  engineOffFast:   { text: 'Engine off — she’s made fast', speak: 'Engine off. She’s made fast.' },
-  motorKeys: { text: '+ for more power, − to slow — she holds the setting', speak: 'Plus for more power. Minus to slow. She holds the setting.',
-    touch: 'Push the throttle for more power — she holds the setting', touchSpeak: 'Push the throttle for more power. She holds the setting.',
-    flat: 'Drag the throttle ring up for more power — she holds the setting', flatSpeak: 'Drag the throttle ring up for more power. She holds the setting.' },   // flat: v2's phone flat controls (v2/ui/flat.js)   // a finger has no keys (fix/first-load)
-  sailsDown: { text: 'Sails down? Press Y', speak: 'Sails down? Press Y.', touch: 'Sails down? Tap Sails', touchSpeak: 'Sails down? Tap Sails.',
-    flat: 'Sails down? Tap ⋯, then Sails: Down', flatSpeak: 'Sails down? Tap the three dots, then Sails, Down.' },
-  ballNear: { text: 'There’s a mooring ball — pick it up?', speak: 'There’s a mooring ball. Pick it up?' },
-  // the bottom (feat/grounding): R. warns of shoaling and rocks, says why when the assist takes the helm, and talks the boat off
-  shoal:     { text: 'Shoaling — {bear-away|bear away}', speak: 'Shoaling. Bear away.' },
-  rocks:     { text: 'Rocks ahead — {bear-away|bear away}', speak: 'Rocks ahead. Bear away.' },
-  shore:     { text: 'The shore ahead — {bear-away|bear away}', speak: 'The shore is ahead. Bear away.' },
-  shoalAuto: { text: 'Shoal ahead — {bear-away|bearing away}', speak: 'Shoal water ahead. Bearing away.' },
-  rocksAuto: { text: 'Rocks ahead — {bear-away|bearing away}', speak: 'Rocks ahead. Bearing away.' },
-  shoreAuto: { text: 'The shore ahead — {bear-away|bearing away}', speak: 'The shore is ahead. Bearing away.' },
-  boxed:     { text: 'No way round — {luff|luff} up and stop her', speak: 'No way round. Luff up, and stop her.' },
-  aground:   { text: 'Aground — reverse the engine, or back the {jib|jib}', speak: 'We are aground. Reverse the engine, or back the jib.' },
-  kedge:     { text: 'Kedging off — hauling on the {anchor|anchor}', speak: 'Kedging off. Hauling on the anchor.' },
-  noKedge:   { text: 'No deep water near enough to kedge — try the engine', speak: 'No deep water near enough to kedge. Try the engine.' },
-  floating:  { text: 'She floats — easy now', speak: 'She floats. Easy now.' },
-  helm:    { text: 'You have the {helm}', speak: 'You have the helm.' },
-  // an upright phone, the first time it sails (feat/cockpit-phone, src/ui/turnPhone.js): once per browser, never a blocking screen
-  turnPhone: { text: 'Turn your phone for the full cockpit', speak: 'Turn your phone for the full cockpit.' },
-  // let fly (src/sail/letFly.js): once each, the first time the jib alone or both sheets fly; the jib's by the words' level
-  letFlyJib:      { text: '{jib|Jib}’s {let-fly|let fly} — she’ll round up and stop. {sheet|Sheet} in to sail on', speak: 'Jib’s let fly. She’ll round up and stop. Sheet in to sail on.' },
-  letFlyJibPlain: { text: '{jib|Jib} let go — she’ll turn into the wind and stop. Pull it in to sail on', speak: 'Jib let go. She’ll turn into the wind and stop. Pull it in to sail on.' },
-  letFlyBoth:     { text: '{sheet|Sheets} {let-fly|let fly} — she’ll slow down. {sheet|Sheet} in to sail on', speak: 'Sheets let fly. She’ll slow down. Sheet in to sail on.' },
-  // the staged first visit (src/ui/firstStage.js): once each, first session only
-  gustAhead: { text: 'Dark water ahead — here comes a {gust}', speak: 'Dark water ahead. Here comes a gust.' },
-  bottom:    { text: 'Look down — you can see the bottom', speak: 'Look down. You can see the bottom.' },
-  sheets:    { text: 'Want the {sheet|sheets} yourself? Setup → crew {trim|trims}', speak: 'Want the sheets yourself? Try Settings.' },   // Cruise → Sail, on the first steering or trim input (src/modes/chill/index.js)
-  // Tessie's revenge (v2 only: v2/sim/tessieRevenge.js): she comes back after a charge (MUST), and the escape (once a session)
-  tessieChase: { text: 'She’s coming back. Sail!', speak: 'She’s coming back. Sail!' },
-  tessieClose: { text: 'That was close.', speak: 'That was close.' },
+  fast:    { text: 'Yavaşla — {anchor|demir atmak} için hız 1 {knot|kn} altında olmalı', speak: 'Yavaşla. Demir atmak için hız bir knotun altında olmalı.' },
+  deep:    { text: 'Burada derinlik {d} — 3 ile 20 m arasında {anchor|demir at}', speak: 'Burada çok derin. Üç ile yirmi metre arasında demir at.' },
+  shallow: { text: 'Burada derinlik {d} — {anchor|demirin} tutunması için fazla sığ', speak: 'Burada demirin tutunması için fazla sığ.' },
+  tied:    { text: 'Önce bağlama şamandırası veya iskele halatını bırak', speak: 'Önce bağlama şamandırası veya iskele halatını bırak.' },
+  ballFast: { text: 'Yavaşla — bağlama şamandırasını almak için hızını düşür', speak: 'Yavaşla. Bağlama şamandırasını almak için hızını düşür.' },
+  ball:    { text: 'Pruvayı şamandıraya ver ve yavaşça yaklaş', speak: 'Pruvayı şamandıraya ver ve yavaşça yaklaş.' },
+  pierFast: { text: 'İskeleye paralel dur, sonra halatla bağla', speak: 'İskeleye paralel dur, sonra halatla bağla.' },
+  pier:    { text: 'İskeleye bir metre yaklaş, sonra bağla', speak: 'İskeleye bir metre yaklaş, sonra bağla.' },
+  dawn:    { text: 'Tekne {anchor|demirde} — Şafak düğmesi sabaha kadar bekler', speak: 'Tekne demirde. Şafak düğmesi sabaha kadar bekler.' },
+  engine:  { text: 'Yelkenler tekneyi taşıyabilir — motoru durdur', speak: 'Yelkenler tekneyi taşıyabilir. Motoru durdur.' },
+  engineOffSails:  { text: 'Motor kapalı — tekneyi yelkenler taşıyor', speak: 'Motor kapalı. Tekneyi yelkenler taşıyor.' },
+  engineOffAnchor: { text: 'Motor kapalı — {anchor|demir} tutuyor', speak: 'Motor kapalı. Demir tutuyor.' },
+  engineOffFast:   { text: 'Motor kapalı — tekne bağlandı', speak: 'Motor kapalı. Tekne bağlandı.' },
+  motorKeys: { text: 'Gaz için +, yavaşlamak için − — ayar sabit kalır', speak: 'Gaz için artı, yavaşlamak için eksi. Ayar sabit kalır.',
+    touch: 'Gaz kolunu it — ayar sabit kalır', touchSpeak: 'Gaz kolunu it. Ayar sabit kalır.',
+    flat: 'Gaz halkasını yukarı sürükle — ayar sabit kalır', flatSpeak: 'Gaz halkasını yukarı sürükle. Ayar sabit kalır.' },
+  sailsDown: { text: 'Yelkenleri indirmek mi istiyorsun? Y tuşuna bas', speak: 'Yelkenleri indirmek için Y tuşuna bas.', touch: 'Yelkenleri indirmek için Yelkenler düğmesine dokun', touchSpeak: 'Yelkenleri indirmek için Yelkenler düğmesine dokun.',
+    flat: 'Yelkenleri indirmek için ⋯ simgesine, ardından Yelkenler: Kapalı seçeneğine dokun', flatSpeak: 'Yelkenleri indirmek için üç noktaya, ardından Yelkenler Kapalı seçeneğine dokun.' },
+  ballNear: { text: 'Yakında bağlama şamandırası var — bağlanmak ister misin?', speak: 'Yakında bağlama şamandırası var. Bağlanmak ister misin?' },
+  shoal:     { text: 'Sığlık — {bear-away|rüzgâr altına dön}', speak: 'Sığlık var. Rüzgâr altına dön.' },
+  rocks:     { text: 'İleride kayalık — {bear-away|rüzgâr altına dön}', speak: 'İleride kayalık var. Rüzgâr altına dön.' },
+  shore:     { text: 'Kıyı yaklaştı — {bear-away|rüzgâr altına dön}', speak: 'Kıyı yaklaştı. Rüzgâr altına dön.' },
+  shoalAuto: { text: 'İleride sığlık — {bear-away|rüzgâr altına dönülüyor}', speak: 'İleride sığlık. Rüzgâr altına dönülüyor.' },
+  rocksAuto: { text: 'İleride kayalık — {bear-away|rüzgâr altına dönülüyor}', speak: 'İleride kayalık. Rüzgâr altına dönülüyor.' },
+  shoreAuto: { text: 'Kıyı yaklaştı — {bear-away|rüzgâr altına dönülüyor}', speak: 'Kıyı yaklaştı. Rüzgâr altına dönülüyor.' },
+  boxed:     { text: 'Çıkış yok — {luff|rüzgâra doğru dön} ve dur', speak: 'Çıkış yok. Rüzgâra doğru dön ve dur.' },
+  aground:   { text: 'Tekne karaya oturdu — motoru geri al veya {jib|floku} tersle', speak: 'Tekne karaya oturdu. Motoru geri al veya floku tersle.' },
+  kedge:     { text: '{anchor|Demir} üzerinden çekilerek kurtulunuyor', speak: 'Demir üzerinden çekilerek kurtulunuyor.' },
+  noKedge:   { text: 'Demir atacak kadar yakın derin su yok — motoru dene', speak: 'Demir atacak kadar yakın derin su yok. Motoru dene.' },
+  floating:  { text: 'Tekne yeniden yüzdü — sakin ilerle', speak: 'Tekne yeniden yüzdü. Sakin ilerle.' },
+  helm:    { text: '{helm|Dümen} sende', speak: 'Dümen sende.' },
+  turnPhone: { text: 'Tam kokpit görünümü için cihazını yatay çevir', speak: 'Tam kokpit görünümü için cihazını yatay çevir.' },
+  letFlyJib:      { text: '{jib|Flok} {let-fly|boşa bırakıldı} — tekne rüzgâra dönüp durur. Devam için {sheet|ıskotayı} çek', speak: 'Flok boşa bırakıldı. Tekne rüzgâra dönüp durur. Devam için ıskotayı çek.' },
+  letFlyJibPlain: { text: '{jib|Ön yelken (flok)} bırakıldı — tekne rüzgâra dönüp durur. Devam etmek için içeri çek', speak: 'Ön yelken bırakıldı. Tekne rüzgâra dönüp durur. Devam etmek için içeri çek.' },
+  letFlyBoth:     { text: '{sheet|Yelken halatları} {let-fly|boşa bırakıldı} — tekne yavaşlar. Devam için {sheet|ıskotayı} çek', speak: 'Yelken halatları boşa bırakıldı. Tekne yavaşlar. Devam için ıskotayı çek.' },
+  gustAhead: { text: 'İleride koyu su var — {gust|sağanak} geliyor', speak: 'İleride koyu su var. Sağanak geliyor.' },
+  bottom:    { text: 'Aşağı bak — göl tabanını görebiliyorsun', speak: 'Aşağı bak. Göl tabanını görebiliyorsun.' },
+  sheets:    { text: '{sheet|Yelken halatlarını (ıskota)} kendin mi kontrol edeceksin? Ayarlar → ekip {trim|ayarı}', speak: 'Yelken halatlarını kendin mi kontrol edeceksin? Ayarlar bölümüne bak.' },
+  tessieChase: { text: 'Akıntı güçlendi, gözlem alanından uzaklaş.', speak: 'Akıntı güçlendi, gözlem alanından uzaklaş.' },
+  tessieClose: { text: 'Bu oldukça yakındı.', speak: 'Bu oldukça yakındı.' },
 };
 
-export const SIGN = '— R.';
-// One pencilled note per skill, written when the skill is learned (a margin note: short, dry, kind). Never a score.
+export const SIGN = '— MSA';
 export const MARGIN = {
-  steering: 'Light hands. She likes that.',
-  trim:     'Telltales streaming. That is the whole secret.',
-  nogo:     'Everyone tries to sail through the wind once. You turned away.',
-  tacking:  'Good tack. You kept the speed. Most do not.',
-  gybing:   'Sheet in first. You will thank yourself at fifty.',
-  gusts:    'Dark water means wind. You saw it coming.',
-  groove:   'That hum is the boat saying thank you.',
-  heavy:    'You eased before she asked. Good sailor.',
-  shifts:   'Tacked on the header. I had to be told.',
-  surfing:  'Enjoy it. That ride is free.',
+  steering: 'Yumuşak dümen hareketleri — tekne bunu sever.',
+  trim:     'Yelken iplikleri düzgün akıyor. İşin sırrı bu.',
+  nogo:     'Herkes bir kez rüzgâra karşı gitmeyi dener. Doğru anda döndün.',
+  tacking:  'Güzel bir rüzgâra dönüş (tramola). Hızını korumayı başardın.',
+  gybing:   'Önce yelken halatını (ıskota) içeri al, sonra dön.',
+  gusts:    'Koyu su rüzgâr demektir. Sağanağı önceden fark ettin.',
+  groove:   'Teknenin dengeli sesi doğru ayarı bulduğunu gösterir.',
+  heavy:    'Tekne zorlanmadan yelkeni gevşettin. Harika denizcilik.',
+  shifts:   'Rüzgâr dönüşünü zamanında yakaladın.',
+  surfing:  'Keyfini çıkar — dalga sörfü ekstra hız kazandırır.',
 };

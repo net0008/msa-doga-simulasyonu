@@ -14,10 +14,10 @@
 // ?install=0 never asks. A test reads window.__veliaInstall.
 import { profileFor } from '../../src/core/profile.js';
 export const CARD = Object.freeze({ firstS: 20, againS: 180, max: 2, visitGapMin: 30, key: 'velia.install.v1' });
-const IOS_LINE = 'For full screen: tap Share, then Add to Home Screen.';
-const ANDROID_LINE = 'Install Velia for full screen, from your Home Screen.';
-const OTHER_LINE = 'For full screen: open your browser’s menu, then Add to Home Screen.';
-const ROW_WORD = 'Add to Home Screen';
+const IOS_LINE = 'Tam ekran için Paylaş düğmesine dokunup Ana Ekrana Ekle seçeneğini seçin.';
+const ANDROID_LINE = 'Tam ekran deneyimi için ana ekranınıza ekleyin.';
+const OTHER_LINE = 'Tam ekran için tarayıcı menüsünden Ana Ekrana Ekle seçeneğini seçin.';
+const ROW_WORD = 'Ana Ekrana Ekle';
 
 // the record (pure): a stored text → a clean record
 export function readRecord(text) {
@@ -60,8 +60,8 @@ export function shareSpot({ ua = '', rotated = false }) {
 const SHARE = '<path d="M12 3v11M8 7l4-4 4 4"/><path d="M7 10H5.5v10h13V10H17"/>';
 const PLUS = '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/>';
 const ico = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const PIC_IOS = `<div class="steps" aria-hidden="true"><span class="st"><span class="key">${ico(SHARE)}</span><span>Share</span></span><span class="to">›</span>`
-  + `<span class="st"><span class="row">${ico(PLUS)}<span>Add to Home Screen</span></span></span></div>`;
+const PIC_IOS = `<div class="steps" aria-hidden="true"><span class="st"><span class="key">${ico(SHARE)}</span><span>Paylaş</span></span><span class="to">›</span>`
+  + `<span class="st"><span class="row">${ico(PLUS)}<span>Ana Ekrana Ekle</span></span></span></div>`;
 
 const CSS = `
 .lk-a2hs-card{position:fixed;z-index:2147482600;box-sizing:border-box;width:min(330px,calc(100vw - 32px));padding:14px 16px 12px;border-radius:18px;
@@ -125,12 +125,12 @@ export function installHomeScreen({ win = globalThis, doc = globalThis.document,
     if (card || !kind) return false;
     if (!doc.getElementById('lk-a2hs-css')) { const st = doc.createElement('style'); st.id = 'lk-a2hs-css'; st.textContent = CSS; doc.head.appendChild(st); }
     card = doc.createElement('div');
-    card.className = 'lk-a2hs-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Full screen');
+    card.className = 'lk-a2hs-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Tam ekran');
     card.dataset.kind = kind;
     card.dataset.spot = kind === 'ios' ? shareSpot({ ua: ua(), rotated: !!win.__veliaTurn?.rotated?.() }) : 'top';
     const line = kind === 'ios' ? IOS_LINE : kind === 'android' ? ANDROID_LINE : OTHER_LINE;
-    card.innerHTML = `${kind === 'ios' ? '<i class="pt" aria-hidden="true"></i>' : ''}<h3>Full screen</h3>${kind === 'ios' ? PIC_IOS : ''}<p>${line}</p>`
-      + `<div class="bs"><button type="button" class="no">Not now</button>${kind === 'android' ? '<button type="button" class="go">Install</button>' : ''}</div>`;
+    card.innerHTML = `${kind === 'ios' ? '<i class="pt" aria-hidden="true"></i>' : ''}<h3>Tam ekran</h3>${kind === 'ios' ? PIC_IOS : ''}<p>${line}</p>`
+      + `<div class="bs"><button type="button" class="no">Şimdi değil</button>${kind === 'android' ? '<button type="button" class="go">Yükle</button>' : ''}</div>`;
     card.querySelector('.no').addEventListener('click', hide);
     card.querySelector('.go')?.addEventListener('click', async () => {
       const d = deferred; hide();

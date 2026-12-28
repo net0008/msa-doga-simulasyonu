@@ -5,7 +5,7 @@
 //   addPlate(asset)          → { at, w, h }   appends the plate (material 'ck_nameplate', uv 0..1 over its face)
 //   drawPlate(canvas)        draws the plate's face into the top PLATE.band of a square canvas
 export const PLATE = Object.freeze({
-  name: 'Halcyon',
+  name: 'MSA',
   x: -1.43,        // m: on the PRO recess's closed cover, right of its PRO word: the console's one wide blank face (it hides while PRO is open)
   y: 0.112,       // m: its middle's height
   w: 0.94, h: 0.334, t: 0.017,   // m: its width, height and standoff from the cover
@@ -77,7 +77,7 @@ export function drawPlate(canvas) {
   c.fillText(PLATE.name, 192, 35, 219);
   c.beginPath(); c.moveTo(183, 63); c.lineTo(201, 63); c.lineTo(192, 75); c.fill();
   // The two half turns share N and S, each with 32 px of padding for filtering.
-  const points = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const points = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
   for (let row = 0; row < 2; row++) {
     const y = 192 + 96 * row;
     for (let tick = 0; tick <= 36; tick++) {
@@ -87,7 +87,7 @@ export function drawPlate(canvas) {
       c.fillRect(x - 1, y - 23, 2, major ? 13 : tick % 3 === 0 ? 10 : 5);
       if (major) {
         const label = points[(row * 4 + tick / 9) % 8];
-        c.fillStyle = label === 'N' ? '#ffba60' : '#e9f6ff';
+        c.fillStyle = label === 'K' ? '#ffba60' : '#e9f6ff';
         c.font = 'bold 25px sans-serif';
         c.fillText(label, x, y + 9);
       }

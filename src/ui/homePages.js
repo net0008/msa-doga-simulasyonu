@@ -52,14 +52,14 @@ const helpNav = () => `<nav class="hnav" aria-label="Yardım"><header class="pg-
   `<button class="hn" type="button" data-go="${k}" data-nav="${k}">${HAND_TITLE[k] ? byHand(...HAND_TITLE[k]) : esc(name)}<i class="ch" aria-hidden="true">›</i></button>`).join('')}</div></nav>`;
 // what can be learnt in Velia today (Help › Tutorials): each row names a real feature and where it lives; nothing promised
 export const TUTORIALS = [
-  ['First sail', 'New to it: you steer, the crew trims, and a first goal waits at Fannette Island.', 'Setup, Aids, show the welcome again.'],
-  ['Hints', 'One quiet line at a time while you sail, spoken by the skipper.', 'Setup, Under way, hints.'],
-  ['Wind lines', 'Lines on the water that show where the wind blows.', 'Setup, Aids, wind lines.'],
-  ['Sailor’s words', 'Plain words first, with the sailor’s word beside them.', 'Setup, Aids, words.'],
-  ['Every key', 'The whole list over the lake while you sail.', 'Hold H, or Keys in this sheet.'],
+  ['İlk seyir', 'Yeni başlayanlar için: dümeni siz yönetin, mürettebat yelkenleri ayarlasın.', 'Ayarlar → Yardımcılar bölümünden karşılamayı tekrar açabilirsiniz.'],
+  ['İpuçları', 'Seyir sırasında tek satırlık sakin rehber notları görünür.', 'Ayarlar → Yardımcılar → ipuçları.'],
+  ['Rüzgâr çizgileri', 'Rüzgârın estiği yönü su üzerinde gösteren çizgiler.', 'Ayarlar → Yardımcılar → rüzgâr çizgileri.'],
+  ['Denizcilik terimleri', 'Önce sade Türkçe ifade, yanında denizcilik karşılığı.', 'Ayarlar → Yardımcılar → terimler.'],
+  ['Tüm tuşlar', 'Seyir sırasında tüm kısayollar ekranın sağ kenarında açılır.', 'H tuşuna basın veya bu menüden Tuşlar sekmesini açın.'],
 ];
 // a finger's words for a row whose desktop words name a key (owner 2026-11-15): [title, line, where]
-export const TUTORIALS_TOUCH = { 'Every key': ['Controls', 'What to tap and drag.', 'Controls in this sheet.'] };
+export const TUTORIALS_TOUCH = { 'Tüm tuşlar': ['Kontroller', 'Dokunulacak ve sürüklenecek alanlar.', 'Bu menüdeki Kontroller sekmesi.'] };
 // the quality cards (Settings, Screen): one table with the stats panel's (qualityCards.js)
 const qCard = (k, label) => `<button class="qc" type="button" role="radio" data-r="quality:${k}" aria-checked="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${QICON[k]}</svg><b>${esc(label)}</b></button>`;
 
@@ -89,12 +89,12 @@ const opt = (k, v, label) => `<button class="opt" type="button" role="${k === 't
 // the first-visit welcome: no header, no Esc chip; a choice per step, the default marked
 const welcomePage = (id, title, lead, choices) =>
   `<section class="pg welcome" data-page="${id}" hidden><h2>${esc(title)}</h2><p class="wl">${esc(lead)}</p><div class="choices" role="radiogroup" data-own-keys="arrows" aria-label="${esc(title)}">${choices.map((c) =>
-    `<button class="choice" type="button" role="radio" data-w="${esc(c.key)}" aria-checked="${c.def ? 'true' : 'false'}"><b>${esc(c.title)}</b><span>${esc(c.note)}</span></button>`).join('')}</div><p class="wskip">esc skips: new to it, take the helm</p></section>`;
+    `<button class="choice" type="button" role="radio" data-w="${esc(c.key)}" aria-checked="${c.def ? 'true' : 'false'}"><b>${esc(c.title)}</b><span>${esc(c.note)}</span></button>`).join('')}</div><p class="wskip">esc geçer: yeni başlayan, dümeni al</p></section>`;
 export const welcomeHtml = () => [
-  welcomePage('welcome', 'How do you sail?', 'One tap. You can change it any time in Setup.', PROFILE_CHOICES.map((c) => ({ key: `profile:${c.id}`, title: c.title, note: c.note, def: c.id === 'new' }))),
-  welcomePage('welcome2', 'How would you like to start?', 'Cruise is a quiet ride. Sail is yours.', [
-    { key: 'start:cruise', title: 'Just enjoy the view', note: 'Cruise: the boat sails herself, with music and light. Take the helm any time.' },
-    { key: 'start:sail', title: 'Take the helm', note: 'Sail: you steer, the crew trims. A first goal is waiting.', def: true },
+  welcomePage('welcome', 'Nasıl seyretmek istersiniz?', 'Tek dokunuş. İstediğiniz zaman Ayarlar’dan değiştirebilirsiniz.', PROFILE_CHOICES.map((c) => ({ key: `profile:${c.id}`, title: c.title, note: c.note, def: c.id === 'new' }))),
+  welcomePage('welcome2', 'Nasıl başlamak istersiniz?', 'Otomatik sakin bir gezidir. Serbest keşif ise sizin kontrolünüzdedir.', [
+    { key: 'start:cruise', title: 'Sadece manzarayı izle', note: 'Otomatik: tekne müzik ve ışık eşliğinde kendi kendine seyreder. İstediğiniz an dümeni alabilirsiniz.' },
+    { key: 'start:sail', title: 'Dümeni devral', note: 'Serbest keşif: dümeni siz yönetin, mürettebat yelkenleri ayarlasın.', def: true },
   ]),
 ].join('');
 
@@ -105,8 +105,8 @@ function creditRow(c) {
     : `<span class="n">${esc(c.who)}</span>`;
   return `<div class="credit"><span class="w">${esc(c.what)}</span><span>${who}<span class="d">${esc(c.note)}</span></span></div>`;
 }
-function creditsHtml(list = CREDITS, lake = null) {
-  return `<p>Velia: Lake Tahoe Sim, by Lucid Lake Studio.${lake ? ` The lake is real: ${esc(lake.region)}.` : ''}</p>`
+function creditsHtml(list = CREDITS) {
+  return `<p>Modern Soru Atlası — Türkiye 3B Doğa Simülatörü (Salda Gölü). Açık kaynak Velia (MIT Lisansı, Lucid Lake Labs) altyapısı üzerine Türkiye coğrafyası için uyarlanmıştır.</p>`
     + CREDIT_TOPICS.map(([k, head]) => { const rows = list.filter((c) => c.topic === k); return rows.length ? `<div class="cgrp" data-topic="${k}"><h3 class="ch3">${esc(head)}</h3>${rows.map(creditRow).join('')}</div>` : ''; }).join('');
 }
 // What's new: one scrolling page, newest first; a date heading per release (news.js newsReleases). The newest is open, the
@@ -127,70 +127,67 @@ export function pagesHtml({ waters, vessels, wChosen, vChosen, wSoon, vSoon, mar
   return helpNav() + [
     welcomeHtml(),
     // the chooser behind the card's one summary line (V2, owner 2026-11-06): the lake, then the boat, one page (its body scrolls)
-    page('waters', 'Lake and boat', `<h3 class="ch3">Lake</h3><div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Waters">${waterTiles(waters, wChosen, wSoon)}</div><h3 class="ch3">Boat</h3><div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Boat">${vesselTiles(vessels, vChosen, vSoon)}</div>`),
-    page('vessel', 'Boat', `<div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Boat">${vesselTiles(vessels, vChosen, vSoon)}</div>`),
+    page('waters', 'Göl ve tekne', `<h3 class="ch3">Göl</h3><div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Göl">${waterTiles(waters, wChosen, wSoon)}</div><h3 class="ch3">Tekne</h3><div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Tekne">${vesselTiles(vessels, vChosen, vSoon)}</div>`),
+    page('vessel', 'Tekne', `<div class="tiles" role="radiogroup" data-own-keys="arrows" aria-label="Tekne">${vesselTiles(vessels, vChosen, vSoon)}</div>`),
     '<section class="pg hs" data-page="help" hidden></section>',   // a phone's Help screen: the nav alone (home.js); a wider screen opens Tutorials beside it
-    help('tutorials', 'Tutorials', TUTORIALS.map(([w, n, d]) => { const t = TUTORIALS_TOUCH[w], two = (i, x) => (t ? byHand(x, t[i]) : esc(x));
+    help('tutorials', 'Rehber', TUTORIALS.map(([w, n, d]) => { const t = TUTORIALS_TOUCH[w], two = (i, x) => (t ? byHand(x, t[i]) : esc(x));
       return `<div class="credit"><span class="w">${two(0, w)}</span><span><span class="n">${two(1, n)}</span><span class="d">${two(2, d)}</span></span></div>`; }).join('')
-      + '<p class="tut-go"><button class="pbtn" type="button" data-act="welcome-again">show the welcome again</button></p>'),
+      + '<p class="tut-go"><button class="pbtn" type="button" data-act="welcome-again">karşılamayı tekrar göster</button></p>'),
     help('keys', 'Tuşlar', '<div class="keys"></div>'),
     // Setup (was Settings; owner, 2026-11-09: the one page that scrolled): the same 20 rows under four short tabs, so each tab fits the card
     // with no scroll (menu cards do not scroll). Sail: the boat and the weather; Aids: the helps; Sound; Screen. Every row keeps its
     // data-set key, its options and its storage; the last tab is kept while the card lives (home.js pickTab leaves the DOM as it was).
     help('settings', 'Ayarlar', tabList('set', [['sail', 'Yelken'], ['aids', 'Yardımcılar'], ['sound', 'Ses'], ['screen', 'Ekran']], 'Ayarlar')
       + tabPanel('set', 'sail', [
-      setRow('wind', 'wind', [1, 2, 3, 4].map((n) => opt('radio', `wind:${n}`, String(n))).join('')),
-      setRow('weather', 'weather', ['clear', 'fair', 'storm'].map((w) => opt('radio', `weather:${w}`, w)).join('')),   // the top bar's Weather (weatherMenu.js), the same state; a phone has it only here (not saved)
-      setRow('sailing', 'sailing', opt('radio', 'pro:basic', 'basic') + opt('radio', 'pro:pro', 'pro')),
-      setRow('crewTrim', 'crew trims', opt('radio', 'crewTrim:on', 'on') + opt('radio', 'crewTrim:off', 'off')),
-      setRow('autoReef', 'auto-reef', opt('radio', 'autoReef:on', 'on') + opt('radio', 'autoReef:off', 'off')),
-      setRow('shoalAssist', 'shallow water', opt('radio', 'shoal:on', 'on') + opt('radio', 'shoal:off', 'off')),
-      setRow('steady', 'steady horizon', opt('radio', 'steady:on', 'on') + opt('radio', 'steady:off', 'off')),
+      setRow('wind', 'rüzgâr', [1, 2, 3, 4].map((n) => opt('radio', `wind:${n}`, String(n))).join('')),
+      setRow('weather', 'hava', [['clear', 'açık'], ['fair', 'az bulutlu'], ['storm', 'fırtına']].map(([w, tr]) => opt('radio', `weather:${w}`, tr)).join('')),   // the top bar's Weather (weatherMenu.js), the same state; a phone has it only here (not saved)
+      setRow('sailing', 'seyir', opt('radio', 'pro:basic', 'temel') + opt('radio', 'pro:pro', 'uzman')),
+      setRow('crewTrim', 'mürettebat trim', opt('radio', 'crewTrim:on', 'açık') + opt('radio', 'crewTrim:off', 'kapalı')),
+      setRow('autoReef', 'otomatik camadan', opt('radio', 'autoReef:on', 'açık') + opt('radio', 'autoReef:off', 'kapalı')),
+      setRow('shoalAssist', 'sığ su uyarısı', opt('radio', 'shoal:on', 'açık') + opt('radio', 'shoal:off', 'kapalı')),
+      setRow('steady', 'sabit ufuk', opt('radio', 'steady:on', 'açık') + opt('radio', 'steady:off', 'kapalı')),
       ...radios('sail'),   // the features' rows: 'camera to kayaks' with the kayaks on (§ 11)
     ].join(''), true)
       + tabPanel('set', 'aids', [
-      setRow('assists', 'assists', opt('toggle', 'pilot', 'pilot') + opt('toggle', 'hints', 'hints')),
-      setRow('profile', 'your sailing', ['new', 'sail', 'race'].map((q) => opt('radio', `profile:${q}`, q === 'new' ? 'new' : q === 'sail' ? 'I sail' : 'I race')).join('') + '<button class="pbtn" type="button" data-act="welcome-again">show the welcome again</button>'),
-      setRow('words', 'words', opt('radio', 'words:both', 'plain + sailor’s') + opt('radio', 'words:sailor', 'sailor’s only')),
-      setRow('windlines', 'wind lines', ['on', 'auto', 'off'].map((q) => opt('radio', `windLines:${q}`, q)).join('')),
-      setRow('keyHints', 'key hints', opt('radio', 'keyHints:on', 'on') + opt('radio', 'keyHints:off', 'off')),   // the key legend on the right edge, desktop Sail (keyLegend.js)
-      setRow('edgeInstruments', 'edge instruments', ['auto', 'always', 'off'].map((q) => opt('radio', `edgeInst:${q}`, q)).join('')),   // the nav column on the left edge (navColumn.js): auto shows it only when it has something to say
-      setRow('tips', 'button tips', opt('radio', 'tips:on', 'on') + opt('radio', 'tips:off', 'off')),   // the icon buttons' names and keys on a hover or a long-press (tips.js)
+      setRow('assists', 'yardımcılar', opt('toggle', 'pilot', 'otopilot') + opt('toggle', 'hints', 'ipuçları')),
+      setRow('profile', 'deneyim', ['new', 'sail', 'race'].map((q) => opt('radio', `profile:${q}`, q === 'new' ? 'yeni' : q === 'sail' ? 'seyir' : 'yarış')).join('') + '<button class="pbtn" type="button" data-act="welcome-again">karşılamayı göster</button>'),
+      setRow('words', 'terimler', opt('radio', 'words:both', 'sade + denizci') + opt('radio', 'words:sailor', 'yalnız denizci')),
+      setRow('windlines', 'rüzgâr çizgisi', [['on', 'açık'], ['auto', 'otomatik'], ['off', 'kapalı']].map(([q, tr]) => opt('radio', `windLines:${q}`, tr)).join('')),
+      setRow('keyHints', 'tuş ipuçları', opt('radio', 'keyHints:on', 'açık') + opt('radio', 'keyHints:off', 'kapalı')),   // the key legend on the right edge, desktop Sail (keyLegend.js)
+      setRow('edgeInstruments', 'kenar göstergeleri', [['auto', 'otomatik'], ['always', 'her zaman'], ['off', 'kapalı']].map(([q, tr]) => opt('radio', `edgeInst:${q}`, tr)).join('')),   // the nav column on the left edge (navColumn.js): auto shows it only when it has something to say
+      setRow('tips', 'düğme ipuçları', opt('radio', 'tips:on', 'açık') + opt('radio', 'tips:off', 'kapalı')),   // the icon buttons' names and keys on a hover or a long-press (tips.js)
     ].join(''))
       + tabPanel('set', 'sound', [
-      setRow('sound', 'sound', opt('toggle', 'sound', 'sound') + opt('toggle', 'music', 'music') + opt('toggle', 'effects', 'effects') + toggles('sound')),   // the features' toggles: the boat's radio, on the fireworks evening (src/fireworks/music.js)
-      setRow('skipperVoice', 'skipper’s voice', opt('radio', 'voice:on', 'on') + opt('radio', 'voice:off', 'off')),
+      setRow('sound', 'ses', opt('toggle', 'sound', 'ses') + opt('toggle', 'music', 'müzik') + opt('toggle', 'effects', 'efektler') + toggles('sound')),   // the features' toggles: the boat's radio, on the fireworks evening (src/fireworks/music.js)
+      setRow('skipperVoice', 'sesli rehber', opt('radio', 'voice:on', 'açık') + opt('radio', 'voice:off', 'kapalı')),
     ].join(''))
       + tabPanel('set', 'screen', [
-      setRow('display', 'display', ['auto', 'day', 'night'].map((q) => opt('radio', `display:${q}`, q)).join('')),
-      setRow('hud', 'HUD', ['full', 'calm', 'instruments', 'clear'].map((q) => opt('radio', `hud:${q}`, q)).join('')),
-      setRow('text', 'text', opt('toggle', 'largeText', 'larger text')),
-      setRow('lang', 'language', opt('radio', 'lang:en', 'English') + '<button class="opt" type="button" role="radio" aria-checked="false" disabled aria-disabled="true" lang="zh">中文 (soon)</button>'),   // also the card's corner (EN ▾); Chinese is P2
+      setRow('display', 'görünüm', [['auto', 'otomatik'], ['day', 'gündüz'], ['night', 'gece']].map(([q, tr]) => opt('radio', `display:${q}`, tr)).join('')),
+      setRow('hud', 'arayüz', [['full', 'tam'], ['calm', 'sade'], ['instruments', 'göstergeler'], ['clear', 'boş']].map(([q, tr]) => opt('radio', `hud:${q}`, tr)).join('')),
+      setRow('text', 'yazı', opt('toggle', 'largeText', 'büyük yazı')),
+      setRow('lang', 'dil', opt('radio', 'lang:en', 'Türkçe')),
       `<div class="set qset" data-set="quality"><span class="k">Görüntü Kalitesi</span><span class="qcs" role="radiogroup" data-own-keys="arrows" aria-label="Görüntü Kalitesi">${QUALITY_CARDS.map(([k, l]) => qCard(k, l)).join('')}</span><span class="qnow" data-qnow role="status"></span></div>`,
     ].join(''))),
-    // About: the studio, the plays note, the skipper's coffee line and the version (the old About list's rows are the nav's now)
-    help('about', 'About', `<div class="studio">${mark}<span class="by">Velia is made by Zhao Lou at Lucid Lake Studio.</span></div>
-      <p class="note"><a href="https://lucidlakelabs.com" target="_blank" rel="noopener">lucidlakelabs.com</a></p>
-      <p class="note">Velia counts anonymous plays to improve the game. No cookies, no personal data.</p>${playtest ? `<p class="note">${EXPORT_NOTE}</p><p><button class="pbtn" type="button" data-act="export-session">Export session ↓</button></p>` : ''}
-      <p class="kofi">${esc(SUPPORT.aboutLine)}</p><p class="kofib">${supportLink('about', `${icon('cup')}${esc(SUPPORT.aboutLink)}`, 'pbtn kl')}</p><p class="stamp-b">${esc(vl)}</p>`),
-    help('credits', 'Credits', creditsHtml(CREDITS, lake), { scroll: true }),
-    help('news', 'What’s new', newsHtml(nl, vl), { scroll: true }),
-    help('contact', 'Contact us', `<p>Lucid Lake Studio. Questions, press, a bug, a kind word: one address.</p>
-      <div class="addr"><span class="mail">${CONTACT}</span><button class="pbtn" type="button" data-act="copy">copy</button><a class="pbtn" href="mailto:${CONTACT}">write</a></div>
-      <p><button class="pbtn" type="button" data-go="feedback">${icon('feedback')}Send feedback</button></p>`),
-    // Support (Solaria stage 2): the card foot's gold Support Velia and its one line; a plain Ko-fi link, support_click source 'help'
-    help('support', 'Support', `<p class="supl">${esc(SUPPORT.cardLine)}</p><p>${supportLink('help', `${icon('cup')}${esc(SUPPORT.label)}`, 'pbtn kl')}</p>`),
-    // Send feedback (Solaria stage 1): the note, five quick 1–5 rows, the technical details shown exactly as they will be sent; still a mailto.
-    // Three tabs, so the card never scrolls; the send row stays under all three.
-    page('feedback', 'Send feedback', tabList('fb', [['note', 'Note'], ['rate', 'Rate'], ['tech', 'Details']], 'Send feedback') + tabPanel('fb', 'note', `<p>What you liked, what broke, what you would change. A person reads every one.</p>
-      <label class="f" for="lk-fb-text">your note</label>
-      <textarea id="lk-fb-text" maxlength="${FEEDBACK.maxText}" placeholder="The light at dusk…"></textarea>
-      <label class="f" for="lk-fb-mail">your email, if you would like a reply</label>
-      <input id="lk-fb-mail" type="email" placeholder="optional" autocomplete="email" />`, true)
-      + tabPanel('fb', 'rate', `<p class="rlead">1 is low, 5 is high. Skip any.</p>${RATINGS.map(([k, label]) => setRow(`rate-${k}`, esc(label), [1, 2, 3, 4, 5].map((n) => opt('radio', `rate:${k}:${n}`, String(n))).join(''))).join('')}`)
-      + tabPanel('fb', 'tech', `<label class="tick"><input type="checkbox" name="scene" checked /><span>include technical details</span></label>
+    // Hakkında: Modern Soru Atlası (no coffee / Ko-fi link!)
+    help('about', 'Hakkında', `<div class="studio">${mark}<span class="by">Modern Soru Atlası — Türkiye 3B Doğa Simülatörü (Salda Gölü).</span></div>
+      <p class="note"><a href="https://modernsoruatlasi.com.tr" target="_blank" rel="noopener">modernsoruatlasi.com.tr</a></p>
+      <p class="note">Açık kaynak Velia (MIT Lisansı, Lucid Lake Labs) altyapısı üzerine Türkiye coğrafyası ve eğitim amaçlı kullanım için uyarlanmıştır.</p>${playtest ? `<p class="note">${EXPORT_NOTE}</p><p><button class="pbtn" type="button" data-act="export-session">Oturumu dışa aktar ↓</button></p>` : ''}
+      <p class="stamp-b">${esc(vl)}</p>`),
+    help('credits', 'Katkılar', creditsHtml(CREDITS), { scroll: true }),
+    help('news', 'Yenilikler', newsHtml(nl, vl), { scroll: true }),
+    help('contact', 'İletişim', `<p>Sorular, öneriler ve hata bildirimleri için Modern Soru Atlası ile iletişime geçebilirsiniz.</p>
+      <div class="addr"><span class="mail">modernsoruatlasi.com.tr</span><button class="pbtn" type="button" data-act="copy">kopyala</button></div>
+      <p><button class="pbtn" type="button" data-go="feedback">${icon('feedback')}Geri bildirim gönder</button></p>`),
+    help('support', 'Destek', `<p class="supl">${esc(SUPPORT.cardLine)}</p>`),
+    page('feedback', 'Geri bildirim gönder', tabList('fb', [['note', 'Not'], ['rate', 'Puan'], ['tech', 'Detaylar']], 'Geri bildirim gönder') + tabPanel('fb', 'note', `<p>Beğendiğiniz yönleri, karşılaştığınız sorunları veya önerilerinizi yazabilirsiniz.</p>
+      <label class="f" for="lk-fb-text">notunuz</label>
+      <textarea id="lk-fb-text" maxlength="${FEEDBACK.maxText}" placeholder="Görüş veya öneriniz…"></textarea>
+      <label class="f" for="lk-fb-mail">e-posta adresiniz (yanıt isterseniz)</label>
+      <input id="lk-fb-mail" type="email" placeholder="isteğe bağlı" autocomplete="email" />`, true)
+      + tabPanel('fb', 'rate', `<p class="rlead">1 düşük, 5 yüksek. İstediğinizi atlayabilirsiniz.</p>${RATINGS.map(([k, label]) => setRow(`rate-${k}`, esc(label), [1, 2, 3, 4, 5].map((n) => opt('radio', `rate:${k}:${n}`, String(n))).join(''))).join('')}`)
+      + tabPanel('fb', 'tech', `<label class="tick"><input type="checkbox" name="scene" checked /><span>teknik ayrıntıları ekle</span></label>
       <pre class="fbtech" data-fbtech aria-live="polite">${esc(techLines({}).join('\n'))}</pre>`)
-      + `<div class="send"><a class="pbtn" data-act="send" href="#">${icon('feedback')}send by email</a><span class="how">opens your mail app; nothing is sent until you press send there</span></div>`, { back: 'Contact', to: 'contact', help: true }),
+      + `<div class="send"><a class="pbtn" data-act="send" href="#">${icon('feedback')}e-posta ile gönder</a><span class="how">e-posta uygulamanızı açar; gönder diyene kadar hiçbir veri iletilmez</span></div>`, { back: 'İletişim', to: 'contact', help: true }),
   ].join('');
 }
 
@@ -213,7 +210,7 @@ export const PAGES_CSS = `
 #lk-load .pg-back:hover,#lk-load .pg-back:focus-visible{background:rgb(var(--lk-cream) / .09)}
 #lk-load .ic{width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:var(--lk-stroke);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;overflow:visible}
 #lk-load .kc{display:inline-flex;align-items:center;padding:.1em .5em;border:1px solid var(--navy);border-radius:.2em;font-size:max(.76em,13px);letter-spacing:.1em;text-transform:uppercase}
-#lk-load .pg h2{all:unset;display:block;font-family:'Velia Sub A',var(--lk-font);font-weight:500;font-size:1.45em;line-height:1.55;letter-spacing:.02em;margin:0 0 .45em;padding-bottom:.25em;border-bottom:1px solid rgb(var(--lk-cream) / .45);color:var(--navy)}
+#lk-load .pg h2{all:unset;display:block;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:1.45em;line-height:1.55;letter-spacing:.02em;margin:0 0 .45em;padding-bottom:.25em;border-bottom:1px solid rgb(var(--lk-cream) / .45);color:var(--navy)}
 /* tabs: a small segmented strip on the title's line, right (the lit tab is the cream block, as a chosen option) */
 #lk-load .pg .tabs{position:absolute;right:0;top:1.9em;height:calc(1.45em * 1.55);display:flex;align-items:center;gap:.15em}
 #lk-load .pg .tab{padding:.18em .6em .16em;border-radius:999px;border:1px solid rgb(var(--lk-cream) / .4);font-size:max(.8em,12.5px);letter-spacing:.06em;color:var(--ink2);transition:background-color .2s,color .2s}
@@ -354,7 +351,6 @@ export const PAGES_CSS = `
    the in-play menu card), so the outline never jumps. A shorter page sits at the top with the rest empty; a longer one scrolls
    inside its body (a thin, quiet bar; the back link, the title and its tabs pinned), as What's new and Credits do.
    The card drops its chart art for the page and keeps its double neatline; the larger-text setting reaches the pages. */
-@font-face{font-family:'Velia Sub A';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/sub/fraunces-soft.woff2) format('woff2')}
 #lk-load .lk-pg{font-size:calc(max(16px, var(--F) * 1.08) * var(--lk-text))}
 #lk-load[data-pg] .lk-card{background:rgb(var(--lk-brand-navy));transition:none}
 #lk-load[data-pg] .lk-pg{position:absolute;inset:0;z-index:2;background:none;padding:1.15em 1.35em 1.1em;overflow:hidden}
@@ -471,7 +467,7 @@ export const PAGES_CSS = `
 #lk-load .pg.scr > .pg-b[data-more]{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 3.2em),rgb(0 0 0 / .08));mask-image:linear-gradient(180deg,#000 calc(100% - 3.2em),rgb(0 0 0 / .08))}
 @media (prefers-reduced-motion:reduce){#lk-load .pg.scr > .pg-b{scroll-behavior:auto}}
 #lk-load .cgrp + .cgrp{margin-top:.9em}
-#lk-load .pg .cgrp > .ch3{margin:.3em 0 .1em;font-family:'Velia Sub A',var(--lk-font);font-weight:500;font-size:max(1.1em,16px);letter-spacing:.02em;text-transform:none;color:var(--navy)}   /* a topic: the title's face, smaller (the rows' labels keep the small caps) */
+#lk-load .pg .cgrp > .ch3{margin:.3em 0 .1em;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:max(1.1em,16px);letter-spacing:.02em;text-transform:none;color:var(--navy)}   /* a topic: the title's face, smaller (the rows' labels keep the small caps) */
 #lk-load .rel + .rel{border-top:1px solid rgb(var(--lk-cream) / .2)}
 #lk-load .rh{display:flex;align-items:center;justify-content:space-between;gap:.6em;min-height:36px;padding:.2em .35em .2em .1em;border-radius:.2em;cursor:pointer;list-style:none;font-size:max(.84em,15px);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);transition:background-color .12s,color .12s}
 #lk-load .rh::-webkit-details-marker{display:none}

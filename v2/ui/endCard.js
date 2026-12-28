@@ -11,37 +11,37 @@
 // Pure parts: v2/tests/end-card.test.mjs; the DOM: v2/tests/pages/knockdown.page.mjs.
 const NM = 1852, KN = 1852 / 3600;
 
-const END_TITLES = Object.freeze({ knockdown: 'Knocked down', tessie: 'Tessie said no.' });
+const END_TITLES = Object.freeze({ knockdown: 'Tekne yattı', tessie: 'Yüksek dalga nedeniyle duruldu.' });
 
 // where the wind was: the true wind's angle off the bow (deg, signed)
 export function windWords(twaDeg) {
   const a = Math.abs(twaDeg ?? 90);
-  return a < 50 ? 'close-hauled' : a < 75 ? 'forward of the beam' : a < 110 ? 'on the beam' : a < 150 ? 'on the quarter' : 'from astern';
+  return a < 50 ? 'orsa seyrinde' : a < 75 ? 'kemerenin önünde' : a < 110 ? 'apaz seyrinde' : a < 150 ? 'omuzluktan' : 'pupa seyrinde';
 }
-export const reefWords = (r) => (r >= 2 ? 'two reefs in' : r >= 1 ? 'one reef in' : 'full sail');
+export const reefWords = (r) => (r >= 2 ? 'iki camadanlı' : r >= 1 ? 'bir camadanlı' : 'tam yelken');
 // the sheets: in when the boom was within 30° of the centreline and the main drawing
 const sheetsIn = (e) => (e?.boomDeg ?? 0) <= 30 && (e?.mainFill ?? 1) > 0.5;
 
 // "A 31 kn gust on the beam, full sail, sheets in"
 export function knockdownLine(e = {}) {
   const kn = Math.round(Math.max(e.gustKn ?? 0, e.twsKn ?? 0));
-  return `A ${kn} kn gust ${windWords(e.twaDeg)}, ${reefWords(e.reef ?? 0)}, ${sheetsIn(e) ? 'sheets in' : 'sheets eased'}`;
+  return `${kn} kn sağanak, ${windWords(e.twaDeg)}, ${reefWords(e.reef ?? 0)}, ${sheetsIn(e) ? 'ıskotalar kasılı' : 'ıskotalar boşta'}`;
 }
 // one tip: reef first; reefed on a reach the answer is to ease, not luff (owner 2026-11-17); else ease in the gusts
 export function knockdownTip(e = {}) {
   const a = Math.abs(e.twaDeg ?? 90);
-  if (!(e.reef >= 1)) return 'Reef early, or ease the main in the gusts.';
-  if (a >= 60 && a <= 120) return 'On a reach, ease the sheets in a gust. Don\'t luff.';
-  return 'Ease the main in the gusts, and reef early.';
+  if (!(e.reef >= 1)) return 'Erken camadan vur ya da sağanaklarda ana yelkeni boşla.';
+  if (a >= 60 && a <= 120) return 'Apaz seyrinde sağanak gelince orsa yapma, ıskotaları boşla.';
+  return 'Sağanaklarda ana yelkeni boşla ve erken camadan vur.';
 }
 // the session's line in the log: "14:12 · 17 min · 2.4 nm · top 7.8 kn"
 export function logLine(log = {}, hour = null) {
   const parts = [];
   if (Number.isFinite(hour)) { const tm = ((Math.floor(hour * 60 + 1e-6) % 1440) + 1440) % 1440; parts.push(`${String(Math.floor(tm / 60)).padStart(2, '0')}:${String(tm % 60).padStart(2, '0')}`); }
   const min = Math.max(0, Math.round((log.seconds ?? 0) / 60));
-  parts.push(min < 1 ? 'under a minute' : `${min} min`);
-  parts.push(`${((log.metres ?? 0) / NM).toFixed(1)} nm`);
-  parts.push(`top ${((log.topMs ?? 0) / KN).toFixed(1)} kn`);
+  parts.push(min < 1 ? '1 dk altında' : `${min} dk`);
+  parts.push(`${((log.metres ?? 0) / NM).toFixed(1)} deniz mili`);
+  parts.push(`azami ${((log.topMs ?? 0) / KN).toFixed(1)} kn`);
   return parts.join(' · ');
 }
 
@@ -49,30 +49,30 @@ export function logLine(log = {}, hour = null) {
 // line by the grade, and Launch one press away. A beach is the landing field ("Landed"); any other safe ground, a meadow, is a field
 // away from it ("Landed out", the soaring term), hard or clean alike. event: { kind: 'sand' | 'meadow' | 'trees' | 'town' | 'rock' | 'water', grade:
 // 'clean' | 'runout' | 'hard' | 'settle' | 'water', place }
-const GLIDER_TITLES = Object.freeze({ trees: 'In the trees', town: 'Down in town', rock: 'Down on the rocks', water: 'Down in the lake' });
-const GLIDER_TIPS = Object.freeze({ clean: 'Into the wind, then flare at about a metre: hold S.', runout: 'Flare a moment earlier: hold S just above the sand.',
-  hard: 'Come in a little faster, then flare.', settle: 'Keep a beach within reach as the lift fades.', water: 'Turn for the shore while you still have height.' });
+const GLIDER_TITLES = Object.freeze({ trees: 'Ağaçlara indi', town: 'Yerleşime indi', rock: 'Kayalıklara indi', water: 'Göle indi' });
+const GLIDER_TIPS = Object.freeze({ clean: 'Rüzgâra karşı dön, yaklaşık bir metrede palye (yavaşlama) için S tuşunu tut.', runout: 'Biraz daha erken palye yap: kumun hemen üstünde S tuşunu tut.',
+  hard: 'Biraz daha hızlı yaklaş, ardından palye yap.', settle: 'Kaldırma kuvveti azalırken bir kumsalı erişim mesafesinde tut.', water: 'Yüksekliğin varken kıyıya doğru dön.' });
 // others: the crafts not flown, [[id, word]] (chart/panelPlan.js CRAFTS less the one landed): each a button beside Launch that launches it
 export function gliderEndModel({ kind = 'meadow', grade = 'clean', place = null, others = [] } = {}) {
-  const title = GLIDER_TITLES[kind] ?? (kind === 'sand' ? 'Landed' : 'Landed out');
-  const on = kind === 'sand' ? 'On the sand' : kind === 'water' ? 'In the water' : kind === 'trees' ? 'Among the trees' : 'Down';
-  return { cause: 'glider', kicker: null, title, line: place ? `${on} near ${place}.` : `${on}.`, tip: GLIDER_TIPS[grade] ?? GLIDER_TIPS.clean, log: null, again: 'Launch',
-    others: others.map(([id, word]) => ({ id, word, label: `Launch the ${word.toLowerCase()}` })) };
+  const title = GLIDER_TITLES[kind] ?? (kind === 'sand' ? 'İniş başarılı' : 'Araziye indi');
+  const on = kind === 'sand' ? 'Kumsal üzerinde' : kind === 'water' ? 'Suyun üzerinde' : kind === 'trees' ? 'Ağaçların arasında' : 'Yerde';
+  return { cause: 'glider', kicker: null, title, line: place ? `${place} yakınında — ${on.toLowerCase()}.` : `${on}.`, tip: GLIDER_TIPS[grade] ?? GLIDER_TIPS.clean, log: null, again: 'Kalkış',
+    others: others.map(([id, word]) => ({ id, word, label: `${word} ile kalkış yap` })) };
 }
 
 // the glider's crashes: the word (the full-screen word over the replay, living/gliderCrash.js, and the card's title), one line with the
 // numbers from the sim, one pilot's tip; Try again first (5 s back on the same line), then Launch and Menu. event: the landing's end
 // (sim/glider/landing.js: { cause: 'trees' | 'water' | 'ground' | 'lee', speedMs, vDown, vNormal, slope, rock, leeH, leeSink })
-export const CRASH_WORDS = Object.freeze({ trees: 'In the pines', water: 'Splashdown', ground: 'Hard landing', lee: 'Sink behind the ridge' });
-const CRASH_TIPS = Object.freeze({ trees: 'Keep 15 m over the crowns, more when slow.', water: 'Skim at 4 m, not lower.',
-  slope: 'On a ridge, always turn away from the slope.', ground: 'Flare at about a metre: hold S.', rock: 'Land on a beach or a field, never on rock.', lee: 'Cross a ridge high, or not at all.' });
+export const CRASH_WORDS = Object.freeze({ trees: 'Çamlara takıldı', water: 'Suya iniş', ground: 'Sert iniş', lee: 'Sırt arkasında batış' });
+const CRASH_TIPS = Object.freeze({ trees: 'Ağaç tepelerinin en az 15 m üstünde kal; yavaşken daha yüksekten geç.', water: 'Su üstünde 4 m altına inme.',
+  slope: 'Sırtta her zaman yamaçtan uzağa dön.', ground: 'Yaklaşık bir metrede palye yap: S tuşunu tut.', rock: 'Kayalık yerine kumsala ya da düzlüğe in.', lee: 'Sırtı yüksekten geç ya da rüzgâr üstünde kal.' });
 const kmh = (ms) => Math.round((ms ?? 0) * 3.6), m1 = (v) => Math.max(0, v ?? 0).toFixed(0);
 export function crashLine(e = {}) {
   switch (e.cause) {
-    case 'trees': return `You clipped the crowns at ${kmh(e.speedMs)} km/h.`;
-    case 'water': return `You met the water at ${kmh(e.speedMs)} km/h.`;
-    case 'lee': return `You crossed the ridge ${m1(e.leeH)} m up into ${(e.leeSink ?? 0).toFixed(1)} m/s of sink.`;
-    default: return e.rock ? `You met the rocks at ${(e.vNormal ?? 0).toFixed(1)} m/s.` : e.slope ? `You met the slope at ${(e.vNormal ?? 0).toFixed(1)} m/s.` : `You came down at ${(e.vDown ?? 0).toFixed(1)} m/s.`;
+    case 'trees': return `Ağaç tepelerine ${kmh(e.speedMs)} km/sa hızla temas ettin.`;
+    case 'water': return `Su yüzeyine ${kmh(e.speedMs)} km/sa hızla temas ettin.`;
+    case 'lee': return `Sırtı ${m1(e.leeH)} m yükseklikten geçerken ${(e.leeSink ?? 0).toFixed(1)} m/sn batışa girdin.`;
+    default: return e.rock ? `Kayalıklara ${(e.vNormal ?? 0).toFixed(1)} m/sn hızla indin.` : e.slope ? `Yamaca ${(e.vNormal ?? 0).toFixed(1)} m/sn hızla indin.` : `Yere ${(e.vDown ?? 0).toFixed(1)} m/sn düşey hızla indin.`;
   }
 }
 export function crashTip(e = {}) {
@@ -81,17 +81,17 @@ export function crashTip(e = {}) {
 }
 export function crashEndModel(e = {}) {
   const word = CRASH_WORDS[e.cause] ?? CRASH_WORDS.ground;
-  return { cause: 'glider', crash: true, kicker: null, title: word, word, line: crashLine(e), tip: crashTip(e), log: null, again: 'Try again',
-    others: [{ id: 'launch', word: 'Launch', label: 'Launch again' }] };
+  return { cause: 'glider', crash: true, kicker: null, title: word, word, line: crashLine(e), tip: crashTip(e), log: null, again: 'Tekrar dene',
+    others: [{ id: 'launch', word: 'Kalkış', label: 'Yeniden kalkış yap' }] };
 }
 
 export function endCardModel({ cause = 'knockdown', event = {}, log = {}, hour = null, line = null, tip = null } = {}) {
   if (cause === 'glider') return event.grade === 'crash' ? crashEndModel(event) : gliderEndModel(event);
   const k = cause === 'tessie' ? 'tessie' : 'knockdown';
   return {
-    cause: k, title: END_TITLES[k], kicker: 'Logbook',
-    line: line ?? (k === 'knockdown' ? knockdownLine(event) : 'She rolled you over.'),
-    tip: tip ?? (k === 'knockdown' ? knockdownTip(event) : 'Give her room.'),
+    cause: k, title: END_TITLES[k], kicker: 'Keşif Günlüğü',
+    line: line ?? (k === 'knockdown' ? knockdownLine(event) : 'Güçlü akıntı dalgası tekneyi yatırdı.'),
+    tip: tip ?? (k === 'knockdown' ? knockdownTip(event) : 'Gözlem alanına mesafeli geç.'),
     log: logLine(log, hour),
   };
 }
@@ -127,7 +127,7 @@ export function createEndCard({ onAgain = () => {}, onMenu = () => {}, doc = glo
   if (!doc.getElementById('lk-end-css')) { const s = doc.createElement('style'); s.id = 'lk-end-css'; s.textContent = CSS; doc.head.appendChild(s); }
   const el = doc.createElement('section');
   el.id = 'lk-end'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'lk-end-t');
-  el.innerHTML = '<div class="k"></div><h2 id="lk-end-t"></h2><p class="ln"></p><p class="tp"></p><div class="lg"></div><div class="bt"><button type="button" class="again">Start again</button><button type="button" class="menu">Menu</button></div>';
+  el.innerHTML = '<div class="k"></div><h2 id="lk-end-t"></h2><p class="ln"></p><p class="tp"></p><div class="lg"></div><div class="bt"><button type="button" class="again">Tekrar başlat</button><button type="button" class="menu">Menü</button></div>';
   doc.body.appendChild(el);
   const q = (c) => el.querySelector(c);
   let open = false, model = null, armedAt = 0;
@@ -144,7 +144,7 @@ export function createEndCard({ onAgain = () => {}, onMenu = () => {}, doc = glo
     show(m) {
       model = m; open = true; armedAt = now();
       q('.k').textContent = m.kicker ?? ''; q('.k').hidden = !m.kicker; q('h2').textContent = m.title; q('.ln').textContent = m.line; q('.tp').textContent = m.tip;
-      q('.lg').textContent = m.log ?? ''; q('.lg').hidden = !m.log; q('.again').textContent = m.again ?? 'Start again';
+      q('.lg').textContent = m.log ?? ''; q('.lg').hidden = !m.log; q('.again').textContent = m.again ?? 'Tekrar başlat';
       for (const b of el.querySelectorAll('.bt [data-other]')) b.remove();
       for (const o of m.others ?? []) { const b = doc.createElement('button'); b.type = 'button'; b.dataset.other = o.id; b.textContent = o.word; b.setAttribute('aria-label', o.label); q('.menu').before(b); }
       el.dataset.cause = m.cause; el.hidden = false;

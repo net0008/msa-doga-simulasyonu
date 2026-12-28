@@ -29,7 +29,7 @@ export const flatten = (tabs) => tabs.flatMap((t) => t.stills.map((row) => ({ ta
 
 // the caption: its title, the place over the camera's own coordinates (the loading page's geo line, bottom right there)
 export function captionOf(row, region = '') {
-  return { title: row.photobook.title, place: region ? `${row.name} · ${region}` : row.name, coords: `${dm(row.lat, 'N', 'S')} ${dm(row.lon, 'E', 'W')}` };
+  return { title: row.photobook.title, place: region ? `${row.name} · ${region}` : row.name, coords: `${dm(row.lat, 'K', 'G')} ${dm(row.lon, 'D', 'B')}` };
 }
 
 // the files the download buttons save. A wallpaper host (base: a URL or a path with no trailing slash, set at build as VITE_WALLPAPER_BASE) serves
@@ -39,11 +39,11 @@ export function wallpapersOf(row, { base = '' } = {}) {
   const slug = row.photobook.slug, title = row.photobook.title, root = String(base ?? '').replace(/\/+$/, '');
   const aria = (kind, w, h) => `${title}, ${kind} duvar kâğıdını indir, ${w} x ${h}`;
   const desktop = root && !row.photobook.localOnly
-    ? { kind: 'masaustu', url: `${root}/velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, name: `velia-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, w: DESKTOP.w, h: DESKTOP.h, label: `Masaüstü ${DESKTOP.w} × ${DESKTOP.h}`, full: true }
-    : { kind: 'masaustu', url: `/brand/stills/load-${row.id}-${DESKTOP.fallbackW}.webp`, name: `velia-${slug}-${DESKTOP.fallbackW}x${DESKTOP.fallbackH}.webp`, w: DESKTOP.fallbackW, h: DESKTOP.fallbackH, label: `Masaüstü ${DESKTOP.fallbackW} × ${DESKTOP.fallbackH}`, full: false };
+    ? { kind: 'masaustu', url: `${root}/msa-salda-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, name: `msa-salda-${slug}-${DESKTOP.w}x${DESKTOP.h}.jpg`, w: DESKTOP.w, h: DESKTOP.h, label: `Masaüstü ${DESKTOP.w} × ${DESKTOP.h}`, full: true }
+    : { kind: 'masaustu', url: `/brand/stills/load-${row.id}-${DESKTOP.fallbackW}.webp`, name: `msa-salda-${slug}-${DESKTOP.fallbackW}x${DESKTOP.fallbackH}.webp`, w: DESKTOP.fallbackW, h: DESKTOP.fallbackH, label: `Masaüstü ${DESKTOP.fallbackW} × ${DESKTOP.fallbackH}`, full: false };
   desktop.aria = aria('masaüstü', desktop.w, desktop.h);
   const phone = root && row.photobook.phoneFile
-    ? { kind: 'telefon', url: `${root}/velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, name: `velia-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, w: PHONE.w, h: PHONE.h, label: `Telefon ${PHONE.w} × ${PHONE.h}`, full: true, aria: aria('telefon', PHONE.w, PHONE.h) }
+    ? { kind: 'telefon', url: `${root}/msa-salda-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, name: `msa-salda-${slug}-phone-${PHONE.w}x${PHONE.h}.jpg`, w: PHONE.w, h: PHONE.h, label: `Telefon ${PHONE.w} × ${PHONE.h}`, full: true, aria: aria('telefon', PHONE.w, PHONE.h) }
     : null;
   return { desktop, phone };
 }

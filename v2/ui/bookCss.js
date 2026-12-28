@@ -3,11 +3,7 @@
 // of --s (set by the book's layout from the window), so the book reflows when the window is resized; data type never drops below
 // 13 px.
 export const BOOK_CSS = `
-@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2')}
-@font-face{font-family:'Velia Sub A';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/sub/fraunces-soft.woff2) format('woff2')}
-@font-face{font-family:'Velia Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-400.woff2) format('woff2')}
-@font-face{font-family:'Velia SC';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-sc-600.woff2) format('woff2')}
-@font-face{font-family:'Velia Hand';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/libre-baskerville-italic-latin.woff2) format('woff2')}
+/* Jost loaded via Google Fonts latin-ext */
 .lk-log.lb{--s:1;position:fixed;inset:0;z-index:calc(var(--lk-z-card,20) + 1);pointer-events:none;user-select:none;
   font:400 max(13px,calc(13px*var(--s)))/1.35 'Jost',var(--lk-ui,system-ui),sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 /* the palette: navy pages, cream ink */
@@ -29,11 +25,11 @@ export const BOOK_CSS = `
 .lb-page::after{content:'';position:absolute;top:0;bottom:0;left:calc(18px*var(--s));width:1px;background:var(--lb-margin);pointer-events:none}
 .lb-page.blank{background-image:repeating-linear-gradient(to bottom,transparent 0 calc(25px*var(--s)),var(--lb-rule) calc(25px*var(--s)) calc(26px*var(--s)));background-position:0 calc(60px*var(--s))}
 .lb-ph{flex:none;display:flex;align-items:baseline;gap:calc(10px*var(--s));min-height:calc(30px*var(--s));margin-bottom:calc(8px*var(--s));padding-right:max(34px,calc(36px*var(--s)))}
-.lb-script{font:400 calc(28px*var(--s))/1 'Velia Script','Snell Roundhand',Georgia,serif;letter-spacing:0;white-space:nowrap}
-.lb-sc{font:600 max(13px,calc(14px*var(--s)))/1 'Velia SC',Georgia,serif;letter-spacing:.08em;color:var(--lb-soft);margin-left:auto;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.lb[data-pw=narrow] .lb-script{font-size:calc(24px*var(--s))}.lb[data-pw=narrow] .lb-sc{font-size:max(12.5px,calc(12.5px*var(--s)));letter-spacing:.04em}.lb[data-pw=narrow] .lb-ph{flex-wrap:wrap;row-gap:0;margin-bottom:calc(4px*var(--s))}.lb[data-pw=narrow] .lb-sc{flex:1 0 100%;margin-left:0}
-.lb-h{margin:0;font:500 calc(19px*var(--s))/1.2 'Velia Sub A',Georgia,serif;letter-spacing:.005em;white-space:nowrap}
+.lb-script{font:500 calc(28px*var(--s))/1 'Dancing Script','Playfair Display',Georgia,serif;letter-spacing:0;white-space:nowrap}
+.lb-sc{font:600 max(13px,calc(14px*var(--s)))/1 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:var(--lb-soft);margin-left:auto;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.lb[data-pw=narrow] .lb-script{font-size:calc(24px*var(--s))}.lb[data-pw=narrow] .lb-sc{font-size:max(12.5px,calc(12.5px*var(--s)));letter-spacing:.04em}.lb[data-pw=narrow] .lb-ph{flex-wrap:wrap;row-gap:0;margin-bottom:calc(4px*var(--s))}.lb[data-pw=narrow] .lb-sc{flex:1 0 100%;margin-left:0}
+.lb-h{margin:0;font:500 calc(19px*var(--s))/1.2 'Playfair Display',Georgia,serif;letter-spacing:.005em;white-space:nowrap}
 .lb-h i{font:400 max(13px,calc(13px*var(--s))) 'Jost',sans-serif;color:var(--lb-soft);font-style:normal;margin-left:calc(8px*var(--s));letter-spacing:.04em}
-.lb-hand{font:italic 400 max(13px,calc(13px*var(--s)))/1.5 'Velia Hand',Georgia,serif;color:var(--lb-ink)}
+.lb-hand{font:italic 400 max(13px,calc(13px*var(--s)))/1.5 'Playfair Display',Georgia,serif;color:var(--lb-ink)}
 .lb-body{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--lb-col) transparent}
 .lb-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:calc(10px*var(--s));height:calc(30px*var(--s));font-size:max(13px,calc(12.5px*var(--s)));color:var(--lb-soft);letter-spacing:.03em;white-space:nowrap}
 .lb-foot > span:first-child{overflow:hidden;text-overflow:ellipsis}
@@ -50,10 +46,10 @@ export const BOOK_CSS = `
 .lb button:focus-visible,.lb [tabindex]:not(.lb-book):focus-visible{outline:2px solid var(--lb-focus);outline-offset:2px}
 /* the log table: Time · Place · Wind · Course · Remarks */
 table.lb-log{width:100%;border-collapse:collapse;table-layout:fixed}
-table.lb-log th{white-space:nowrap;font:600 max(12.5px,calc(12.5px*var(--s)))/1 'Velia SC',Georgia,serif;letter-spacing:.03em;color:var(--lb-soft);text-align:left;padding:0 calc(4px*var(--s)) calc(7px*var(--s));overflow:hidden;border-bottom:1.5px solid var(--lb-col)}
+table.lb-log th{white-space:nowrap;font:600 max(12.5px,calc(12.5px*var(--s)))/1 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:var(--lb-soft);text-align:left;padding:0 calc(4px*var(--s)) calc(7px*var(--s));overflow:hidden;border-bottom:1.5px solid var(--lb-col)}
 table.lb-log td{height:calc(30px*var(--s));padding:0 calc(4px*var(--s));border-bottom:1px solid var(--lb-rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 table.lb-log td+td,table.lb-log th+th{border-left:1px solid var(--lb-col)}
-table.lb-log td.rm{font:italic 400 max(13px,calc(13px*var(--s)))/1 'Velia Hand',Georgia,serif}
+table.lb-log td.rm{font:italic 400 max(13px,calc(13px*var(--s)))/1 'Playfair Display',Georgia,serif}
 table.lb-log col.c-t{width:max(46px,calc(44px*var(--s)))}table.lb-log col.c-p{width:28%}table.lb-log col.c-w{width:max(54px,calc(52px*var(--s)))}table.lb-log col.c-c{width:max(40px,calc(38px*var(--s)))}.lb[data-pw=wide] table.lb-log col.c-w{width:max(66px,calc(64px*var(--s)))}.lb[data-pw=wide] table.lb-log col.c-c{width:max(62px,calc(60px*var(--s)))}.lb[data-pw=wide] table.lb-log col.c-t{width:max(52px,calc(50px*var(--s)))}
 table.lb-log th .u{font:400 max(12px,calc(11px*var(--s))) 'Jost',sans-serif;letter-spacing:.02em;text-transform:none}
 table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1.15;padding-top:calc(3px*var(--s));padding-bottom:calc(3px*var(--s));overflow-wrap:break-word}
@@ -69,11 +65,11 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .lb-sketch .pl{fill:var(--lb-ink)}
 .lb-sketch .pl.no{fill:none;stroke:var(--lb-ink);stroke-width:1;opacity:.5;vector-effect:non-scaling-stroke}
 .lb-sketch .boat{fill:var(--lb-stamp)}
-.lb-sketch text{font:italic 400 11px 'Velia Hand',Georgia,serif;fill:currentColor}
-.lb-sketch text.sc{font:600 11px 'Velia SC',Georgia,serif;opacity:.75;font-style:normal}
+.lb-sketch text{font:italic 400 11px 'Playfair Display',Georgia,serif;fill:currentColor}
+.lb-sketch text.sc{font:600 11px 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;opacity:.75;font-style:normal}
 .lb-note{margin-top:calc(12px*var(--s));border-left:2px solid var(--lb-margin);padding-left:calc(10px*var(--s))}
 .lb-moved{margin-top:calc(10px*var(--s));color:var(--lb-soft)}
-.lb-sig{font:400 calc(22px*var(--s))/1 'Velia Script','Snell Roundhand',Georgia,serif;color:var(--lb-soft);margin-top:calc(2px*var(--s))}
+.lb-sig{font:500 calc(22px*var(--s))/1 'Dancing Script','Playfair Display',Georgia,serif;color:var(--lb-soft);margin-top:calc(2px*var(--s))}
 /* the stamps: places and moments */
 .lb-stamps{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:calc(12px*var(--s)) calc(16px*var(--s));padding:calc(4px*var(--s)) calc(8px*var(--s)) calc(4px*var(--s)) 0}
 .lb-st{display:flex;gap:calc(12px*var(--s));align-items:center;min-width:0}
@@ -85,10 +81,10 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .lb-st.no .lb-stamp{outline:1.5px dashed var(--lb-faint);background:transparent}
 .lb-st.no .lb-stamp path{stroke:var(--lb-faint);stroke-width:2.2}
 .lb-cancel{position:absolute;right:calc(-8px*var(--s));top:calc(-10px*var(--s));width:calc(48px*var(--s));height:calc(48px*var(--s));border-radius:50%;border:1.6px solid var(--lb-stamp);color:var(--lb-stamp);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 calc(10.5px*var(--s))/1.05 'Velia SC',Georgia,serif;letter-spacing:.06em;transform:rotate(-14deg);opacity:.9;pointer-events:none}
-.lb-cancel b{font:600 calc(15px*var(--s))/1 'Velia SC',Georgia,serif}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 calc(10.5px*var(--s))/1.05 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-14deg);opacity:.9;pointer-events:none}
+.lb-cancel b{font:600 calc(15px*var(--s))/1 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
 .lb-stx{min-width:0}
-.lb-stx .n{font:500 calc(15px*var(--s))/1.2 'Velia Sub A',Georgia,serif}
+.lb-stx .n{font:500 calc(15px*var(--s))/1.2 'Playfair Display',Georgia,serif}
 .lb-stx .w,.lb-sk .w{display:block;margin-top:calc(2px*var(--s));color:var(--lb-soft);line-height:1.3}
 .lb-stx .s{margin-top:calc(3px*var(--s));color:var(--lb-soft)}
 .lb-stx .s.lb-hand{color:var(--lb-soft)}
@@ -100,10 +96,10 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .lb-sk svg{width:calc(70px*var(--s));height:calc(44px*var(--s));display:block}
 .lb-sk path{stroke:var(--lb-stamp);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .lb-sk.no path{stroke:var(--lb-faint);stroke-width:2.4}
-.lb-sk .n{font:500 calc(15px*var(--s))/1.2 'Velia Sub A',Georgia,serif}
+.lb-sk .n{font:500 calc(15px*var(--s))/1.2 'Playfair Display',Georgia,serif}
 .lb-sk.no .n{color:var(--lb-soft)}
 .lb-sk .lb-hand{display:block;margin-top:calc(1px*var(--s))}
-.lb-sk .sg{font-family:'Velia Script',Georgia,serif;font-style:normal;font-size:calc(17px*var(--s));color:var(--lb-soft);margin-left:.4em}
+.lb-sk .sg{font-family:'Dancing Script','Playfair Display',Georgia,serif;font-style:normal;font-size:calc(17px*var(--s));color:var(--lb-soft);margin-left:.4em}
 .lb-chip{display:inline-block;font-weight:500;letter-spacing:.04em;color:var(--lb-soft);border:1px solid var(--lb-col);border-radius:calc(9px*var(--s));padding:0 calc(7px*var(--s));margin-left:calc(6px*var(--s))}
 /* rows: words, corners, bounty, skills, facts */
 .lb-rows{display:flex;flex-direction:column;padding-right:calc(6px*var(--s))}
@@ -120,7 +116,7 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .bs.ph .hull,.bs.ph .cv{fill:none}
 .lb-es .lb-cancel{right:calc(2px*var(--s));top:calc(44px*var(--s));width:calc(40px*var(--s));height:calc(40px*var(--s))}
 .lb-et{min-width:0;display:flex;flex-direction:column;gap:calc(1px*var(--s))}
-.lb-et .n{font:500 calc(15px*var(--s))/1.2 'Velia Sub A',Georgia,serif}
+.lb-et .n{font:500 calc(15px*var(--s))/1.2 'Playfair Display',Georgia,serif}
 .lb-et .k,.lb-et .h,.lb-et .c,.lb-et .m{color:var(--lb-soft);line-height:1.3}
 .lb-et .h{color:var(--lb-faint);color:var(--lb-soft)}
 .lb-et .m{color:var(--lb-stamp)}
@@ -134,7 +130,7 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .lb-r[data-press] .g{flex:0 0 auto;color:#1C2340;background:#F7C060;border-radius:calc(9px*var(--s));padding:calc(1px*var(--s)) calc(8px*var(--s));font-weight:500}
 .lb-r[data-press]:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lb-col)}
 .lb-w{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:calc(12px*var(--s));row-gap:calc(2px*var(--s));padding:calc(6px*var(--s)) 0;border-bottom:1px solid var(--lb-rule)}
-.lb-w .t{font:500 calc(15px*var(--s))/1.25 'Velia Sub A',Georgia,serif}
+.lb-w .t{font:500 calc(15px*var(--s))/1.25 'Playfair Display',Georgia,serif}
 .lb-w .g{color:var(--lb-ink)}
 .lb-w .y{grid-column:2;color:var(--lb-soft)}
 .lb-fact{padding:calc(6px*var(--s)) 0;border-bottom:1px solid var(--lb-rule)}
@@ -143,7 +139,7 @@ table.lb-log td.rm,table.lb-log td:nth-child(2){white-space:normal;line-height:1
 .lb .pip.on{background:var(--lb-ink)}
 .lb-lead{display:flex;align-items:center;gap:calc(12px*var(--s));margin-bottom:calc(10px*var(--s))}
 .lb-lead svg{width:calc(72px*var(--s));height:calc(45px*var(--s));flex:none;color:var(--lb-ink)}
-.lb-sub{margin:calc(10px*var(--s)) 0 calc(2px*var(--s));font:500 calc(16px*var(--s))/1.2 'Velia Sub A',Georgia,serif}
+.lb-sub{margin:calc(10px*var(--s)) 0 calc(2px*var(--s));font:500 calc(16px*var(--s))/1.2 'Playfair Display',Georgia,serif}
 .lb-sub i{font:400 max(13px,calc(13px*var(--s))) 'Jost',sans-serif;font-style:normal;color:var(--lb-soft);margin-left:calc(8px*var(--s))}
 /* the ribbon: amber, down the gutter, past the bottom edge (the one lit thing) */
 .lb-ribbon{position:absolute;top:calc(-4px*var(--s));width:calc(13px*var(--s));height:calc(100% + 26px*var(--s));z-index:3;pointer-events:none}

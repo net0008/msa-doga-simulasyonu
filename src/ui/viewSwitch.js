@@ -30,7 +30,7 @@ import { shipClock, widest } from './shipClock.js';
 import { PLACE } from '../sim/place.js';
 import { pageFocus } from './focusStack.js';
 // the four wind levels, said plain (owner, 2026-10-30)
-export const WIND_LEVELS = [{ name: 'Light', range: '4–7 kn' }, { name: 'Moderate', range: '8–12 kn' }, { name: 'Fresh', range: '13–17 kn' }, { name: 'Strong', range: '18–24 kn' }];
+export const WIND_LEVELS = [{ name: 'Hafif', range: '4–7 kn' }, { name: 'Orta', range: '8–12 kn' }, { name: 'Sertçe', range: '13–17 kn' }, { name: 'Kuvvetli', range: '18–24 kn' }];
 
 // The Weather button's symbols (weatherMenu.js; 24 × 24, the bar's hairline strokes): the sun; the sun behind a cloud; a cloud with a
 // bolt; a cloud alone (Cruise's Cloudy, which has no row here); two lenticular clouds over a crest (v2's Wave). The bar's button wears the one that is now.
@@ -285,19 +285,19 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   const el = document.createElement('div'); el.className = `lk-view cold${fullscreenOnPhone ? ' fsph' : ''}`;
   const MENU_ICON = '<path d="M5 8h14M5 12h14M5 16h9"/>';
   const FS_IN = '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', FS_OUT = '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
-  const XT = [['wind', '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>', 'Wind'], ['sound', '<path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/>', 'Sound'],
-    ['fullscreen', FS_IN, 'Full'], ['settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>', 'Setup']];
+  const XT = [['wind', '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>', 'Rüzgâr'], ['sound', '<path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z"/><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/>', 'Ses'],
+    ['fullscreen', FS_IN, 'Tam ekran'], ['settings', '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>', 'Ayarlar']];
   const NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>';
   const tt = () => '';   // no browser titles (they floated over the sky): tips.js names every button
   const kx = (k) => { const c = keyCap(k); return c ? ` (${c})` : ''; };   // a label's key, only where the page binds it
   const muteK = sound ? '' : ' (M)';   // v1's M is the sound; v2's mute is the bar's own (M moors the boat there)
   const ibtn = (id, ic, name) => `<button type="button" class="xt" data-x="${id}" aria-label="${name}"${tt(name)}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></button>`;
   // the music segment: Music (its menu holds Next song, pause and the volume; owner, 2026-11-11: ⏭ folded into the menu everywhere, the ] key stays)
-  const musicSeg = `<span class="mus" role="group" aria-label="music">${ibtn('sound', NOTE, 'music').replace('</svg>', '</svg><span class="w">Music</span>')}<span class="ttl" aria-hidden="true"></span></span>`;
+  const musicSeg = `<span class="mus" role="group" aria-label="müzik">${ibtn('sound', NOTE, 'müzik').replace('</svg>', '</svg><span class="w">Müzik</span>')}<span class="ttl" aria-hidden="true"></span></span>`;
   const CLOCK_ICON = '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>';
   const btn = (cls, ic, word, extra = '') => `<button type="button" class="${cls}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span class="w">${word}</span></button>`;
   // only: the extras this bar keeps (Cruise's, owner 2026-11-06: the app's own, the music, Full, Settings); no segments: no view pill, a hairline after the music
-  if (weatherMenu) XT.splice(1, 0, ['weather', WEATHER_ICONS.fair, 'Weather']);   // after Wind
+  if (weatherMenu) XT.splice(1, 0, ['weather', WEATHER_ICONS.fair, 'Hava']);   // after Wind
   // the world's settings at the bar's end beside the clock (owner, 2026-11-11: "all game god mode settings group at same place"):
   // Music, Full, Setup, then Wind and Weather, then the time
   const WORLD = new Set(['wind', 'weather']);
@@ -309,16 +309,16 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   // the where slot (Menu | where you are | the app | the world | the clock): Sail's Boat | Helm pill, or Cruise's camera menu and Take the helm
   const cam0 = views ? (views.cameras.find((c) => c[0] === views.get()) ?? views.cameras[0]) : null;
   const whereHtml = segments.length ? pillHtml : views
-    ? `<button type="button" class="xt vw" data-x="views" aria-haspopup="menu" aria-expanded="false" aria-label="View · ${cam0[2]}${kx('C')}"><svg viewBox="0 0 24 24" aria-hidden="true">${cam0[1]}</svg><span class="w">${cam0[2]}</span></button>`
+    ? `<button type="button" class="xt vw" data-x="views" aria-haspopup="menu" aria-expanded="false" aria-label="Görünüm · ${cam0[2]}${kx('C')}"><svg viewBox="0 0 24 24" aria-hidden="true">${cam0[1]}</svg><span class="w">${cam0[2]}</span></button>`
       + (primary ? btn('xt', primary.icon, primary.word, `data-x="take" aria-label="${primary.label ?? primary.word}"`) : '')
     : '';
-  const lockerHtml = locker ? `<span class="dv"></span>${btn('xt', ICONS.locker, 'Locker', 'data-x="locker" aria-label="Locker" aria-haspopup="menu" aria-expanded="false"')}` : '';
+  const lockerHtml = locker ? `<span class="dv"></span>${btn('xt', ICONS.locker, 'Dolap', 'data-x="locker" aria-label="Dolap" aria-haspopup="menu" aria-expanded="false"')}` : '';
   const where = !!whereHtml;
   el.innerHTML = `<div class="isl" role="group" aria-label="${label}">`
-    + `<div class="lay full">${btn('mn', MENU_ICON, 'Menu', `aria-label="Menu${kx('Esc')}"`)}${where ? `<span class="dv"></span>${whereHtml}` : ''}${lockerHtml}`
-    + (cruise ? `<span class="dv xt"></span>${btn('xt cr', CRUISE_ICON, 'Cruise', `data-x="cruise" aria-label="Cruise: let her sail herself${kx('`')}"`)}` : '')
-    + `<span class="dv xt"></span>${xts.map(([id, ic, word], i) => (WORLD.has(id) && i > 0 && !WORLD.has(xts[i - 1][0]) ? '<span class="dv xt"></span>' : '') + (id === 'sound' ? musicSeg + (!where && i < xts.length - 1 ? '<span class="dv xt"></span>' : '') : id === 'weather' ? btn('xt', ic, 'Fair', `data-x="${id}" aria-label="${word}" aria-haspopup="menu" aria-expanded="false"`) : btn('xt', ic, word, `data-x="${id}" aria-label="${id === 'log' ? `Log${kx('L')}` : word}"`))).join('')}`
-    + (clock ? `<span class="dv clkdv"></span><button type="button" class="clk" data-tip="Time of day"${clockMenu ? ' aria-haspopup="menu" aria-expanded="false"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${CLOCK_ICON}</svg><i class="gh" aria-hidden="true"></i><b class="tx"></b></button>` : '')
+    + `<div class="lay full">${btn('mn', MENU_ICON, 'Menü', `aria-label="Menü${kx('Esc')}"`)}${where ? `<span class="dv"></span>${whereHtml}` : ''}${lockerHtml}`
+    + (cruise ? `<span class="dv xt"></span>${btn('xt cr', CRUISE_ICON, 'Otomatik', `data-x="cruise" aria-label="Otomatik seyir${kx('`')}"`)}` : '')
+    + `<span class="dv xt"></span>${xts.map(([id, ic, word], i) => (WORLD.has(id) && i > 0 && !WORLD.has(xts[i - 1][0]) ? '<span class="dv xt"></span>' : '') + (id === 'sound' ? musicSeg + (!where && i < xts.length - 1 ? '<span class="dv xt"></span>' : '') : id === 'weather' ? btn('xt', ic, 'Az Bulutlu', `data-x="${id}" aria-label="${word}" aria-haspopup="menu" aria-expanded="false"`) : btn('xt', ic, word, `data-x="${id}" aria-label="${id === 'log' ? `Kayıt${kx('L')}` : word}"`))).join('')}`
+    + (clock ? `<span class="dv clkdv"></span><button type="button" class="clk" data-tip="Günün saati"${clockMenu ? ' aria-haspopup="menu" aria-expanded="false"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${CLOCK_ICON}</svg><i class="gh" aria-hidden="true"></i><b class="tx"></b></button>` : '')
     + '</div></div>'
     + `<div class="tip" aria-hidden="true">${tip ?? ''}</div>`;
   root.appendChild(el);
@@ -380,7 +380,7 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   const extras = {
     wind: () => (windPick ? toggleWind() : document.querySelector('.lk-dock .it[data-id=wind]')?.click()),
     fullscreen: () => fullscreen.toggle(),
-    sound: () => { if (snd) toggleSnd(); else if (sound) { sound.toggle(); say('Sound toggled'); } else { press('KeyM'); say('Sound toggled'); } },
+    sound: () => { if (snd) toggleSnd(); else if (sound) { sound.toggle(); say('Ses değiştirildi'); } else { press('KeyM'); say('Ses değiştirildi'); } },
     next: () => nextSong(),
     keys: () => { menu()?.open?.(); menu()?.show?.('keys'); },   // the Keys page of the home card (the same card, the same frame), not the H list
     settings: () => { menu()?.open?.(); menu()?.show?.('settings'); },
@@ -396,8 +396,8 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
     if (!fsBtn) return;
     fsBtn.hidden = !fullscreen.supported();   // iPhone: no API, no button
     const on = fullscreen.active();
-    const fsName = `${on ? 'Exit full screen' : 'Full screen'}${fullKey ? ' (Shift+F)' : ''}`; fsBtn.setAttribute('aria-label', fsName); fsBtn.setAttribute('aria-pressed', String(on));   // (fullKey false on v2: no Shift+F handler there)
-    fsBtn.querySelector('svg').innerHTML = on ? FS_OUT : FS_IN; fsBtn.querySelector('.w').textContent = on ? 'Exit' : 'Full';
+    const fsName = `${on ? 'Tam ekrandan çık' : 'Tam ekran'}${fullKey ? ' (Shift+F)' : ''}`; fsBtn.setAttribute('aria-label', fsName); fsBtn.setAttribute('aria-pressed', String(on));
+    fsBtn.querySelector('svg').innerHTML = on ? FS_OUT : FS_IN; fsBtn.querySelector('.w').textContent = on ? 'Çık' : 'Tam Ekran';
   };
   fullscreen.on(paintFs); paintFs();
   let pick = null;
@@ -406,14 +406,14 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   const paintWind = () => {
     if (!windPick || !windBtn) return;
     const n = windPick.level(), lv = WIND_LEVELS[n - 1];
-    const word = lv ? lv.name : 'Wind', full = lv ? `Wind ${n} · ${lv.name}, ${lv.range}` : 'Wind';   // the bar says the word only; the number and range are the title
+    const word = lv ? lv.name : 'Rüzgâr', full = lv ? `Rüzgâr ${n} · ${lv.name}, ${lv.range}` : 'Rüzgâr';
     const w = windW ? windW[0] : windBtn.querySelector('.w'); if (w.textContent !== word) w.textContent = word;
     windBtn.setAttribute('aria-label', full); windBtn.dataset.tip = full;   // the tip says the number and the range the word leaves out
     if (pick) for (const b of pick.querySelectorAll('button')) { const on = +b.dataset.level === n; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
   };
   if (windPick && windBtn) {
     windBtn.setAttribute('aria-haspopup', 'true'); windBtn.setAttribute('aria-expanded', 'false');
-    pick = document.createElement('div'); pick.className = 'lk-windpick'; pick.hidden = true; pick.setAttribute('role', 'radiogroup'); pick.setAttribute('data-own-keys', 'arrows'); pick.setAttribute('aria-label', 'Wind');
+    pick = document.createElement('div'); pick.className = 'lk-windpick'; pick.hidden = true; pick.setAttribute('role', 'radiogroup'); pick.setAttribute('data-own-keys', 'arrows'); pick.setAttribute('aria-label', 'Rüzgâr');
     pick.innerHTML = WIND_LEVELS.map((l, i) => `<button type="button" role="radio" aria-checked="false" data-level="${i + 1}"><b>${i + 1}</b><span>${l.name}</span><i>${l.range}</i></button>`).join('');
     pick.addEventListener('pointerdown', (e) => e.stopPropagation());
     for (const b of pick.querySelectorAll('button')) b.addEventListener('click', (e) => { e.stopPropagation(); windPick.set(+b.dataset.level); paintWind(); closeWind(); b.blur(); });
@@ -429,9 +429,9 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   const paintSnd = () => {
     if (!snd) return;
     const m = music(), title = m?.title ?? '', paused = !!m?.paused;
-    if (title !== sndLast.title) { sndLast.title = title; snd.querySelector('.ti').textContent = title || 'the lake'; }
+    if (title !== sndLast.title) { sndLast.title = title; snd.querySelector('.ti').textContent = title || 'göl sesi'; }
     const mu = snd.querySelector('.mu'), off = !!m?.off; if (mu.getAttribute('aria-pressed') !== String(off)) mu.setAttribute('aria-pressed', String(off));
-    if (paused !== sndLast.paused) { sndLast.paused = paused; const b = snd.querySelector('.pp'); b.innerHTML = si(paused ? 'play' : 'pause'); b.setAttribute('aria-label', paused ? 'play music' : 'pause music'); }
+    if (paused !== sndLast.paused) { sndLast.paused = paused; const b = snd.querySelector('.pp'); b.innerHTML = si(paused ? 'play' : 'pause'); b.setAttribute('aria-label', paused ? 'müziği oynat' : 'müziği duraklat'); }
   };
   const closeSnd = () => { if (snd) { snd.hidden = true; sndBtn?.setAttribute('aria-expanded', 'false'); } };
   const toggleSnd = () => {
@@ -441,10 +441,10 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   };
   if (music && sndBtn) {
     sndBtn.setAttribute('aria-haspopup', 'true'); sndBtn.setAttribute('aria-expanded', 'false');
-    snd = document.createElement('div'); snd.className = 'lk-sndpick'; snd.hidden = true; snd.setAttribute('role', 'group'); snd.setAttribute('aria-label', 'Sound');
-    snd.innerHTML = `<button type="button" class="nx" aria-label="next song${kx(']')}">${si('next')}Next song</button>`
-      + `<div class="row"><button type="button" class="pp" aria-label="pause music"${tt('pause music')}>${si('pause')}</button>`
-      + `<span class="ti">&nbsp;</span><button type="button" class="mu" aria-label="sound on or off${muteK}"${tt('sound on or off')} aria-pressed="false">${si('vol')}</button><input type="range" min="0" max="100" step="1" value="100" aria-label="music volume"></div>`;
+    snd = document.createElement('div'); snd.className = 'lk-sndpick'; snd.hidden = true; snd.setAttribute('role', 'group'); snd.setAttribute('aria-label', 'Ses');
+    snd.innerHTML = `<button type="button" class="nx" aria-label="sonraki parça${kx(']')}">${si('next')}Sonraki parça</button>`
+      + `<div class="row"><button type="button" class="pp" aria-label="müziği duraklat"${tt('müziği duraklat')}>${si('pause')}</button>`
+      + `<span class="ti">&nbsp;</span><button type="button" class="mu" aria-label="sesi aç veya kapat${muteK}"${tt('sesi aç veya kapat')} aria-pressed="false">${si('vol')}</button><input type="range" min="0" max="100" step="1" value="100" aria-label="müzik seviyesi"></div>`;
     const vol = snd.querySelector('input'), paintVol = () => vol.style.setProperty('--v', `${vol.value}%`); paintVol();
     snd.addEventListener('pointerdown', (e) => e.stopPropagation()); snd.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
     snd.addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'Enter') e.stopPropagation(); });
@@ -559,14 +559,14 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
   let timeM = null;
   if (clkEl && !clockMenu) { clkEl.tabIndex = -1; clkEl.style.pointerEvents = 'none'; }
   if (clkEl && clockMenu) {
-    timeM = barMenu({ button: clkEl, api: clockMenu, name: 'Time of day', left: (br, w) => br.right - w,
+    timeM = barMenu({ button: clkEl, api: clockMenu, name: 'Günün saati', left: (br, w) => br.right - w,
       rowHtml: (r) => `<button type="button" role="menuitemradio" aria-checked="false" data-id="${r.id}"${r.id === 'fireworks' ? ' class="fw"' : ''}>${r.id === 'fireworks' ? svg(BURST_ICON) : ''}${r.name}</button>` });
     clkEl.addEventListener('click', (e) => { e.stopPropagation(); if (eaten(clkEl)) return; timeM.toggle(); clkEl.blur(); });
   }
   // the Weather button's: three rows, each with its symbol, centred under the button; the button wears the symbol of the weather now
   // and its name ("Fair"), as Wind says its level; icons only on a bar with no room (.ico)
   const wxBtn = weatherMenu ? el.querySelector('.xt[data-x=weather]') : null;
-  const wxM = wxBtn ? barMenu({ button: wxBtn, api: weatherMenu, name: 'Weather', left: (br, w) => br.left + br.width / 2 - w / 2,
+  const wxM = wxBtn ? barMenu({ button: wxBtn, api: weatherMenu, name: 'Hava durumu', left: (br, w) => br.left + br.width / 2 - w / 2,
     rowHtml: (r) => `<button type="button" role="menuitemradio" aria-checked="false" data-id="${r.id}">${svg(WEATHER_ICONS[r.id] ?? '')}${r.name}</button>` }) : null;
   let wxNow = null;
   const paintWx = () => {
@@ -576,21 +576,21 @@ export function createViewSwitch({ root = document.body, view, set, hidden = () 
     wxNow = now;
     const name = weatherMenu.rows.find((r) => r.id === now)?.name ?? (now ? now[0].toUpperCase() + now.slice(1) : null);
     wxBtn.querySelector('svg').innerHTML = WEATHER_ICONS[now] ?? WEATHER_ICONS.fair;
-    const ww = wxBtn.querySelector('.w'); if (ww) ww.textContent = name ?? 'Weather';
-    const full = name ? `Weather · ${name}` : 'Weather'; wxBtn.setAttribute('aria-label', full); wxBtn.dataset.tip = full; wxBtn.dataset.wx = now ?? '';
+    const ww = wxBtn.querySelector('.w'); if (ww) ww.textContent = name ?? 'Hava';
+    const full = name ? `Hava · ${name}` : 'Hava'; wxBtn.setAttribute('aria-label', full); wxBtn.dataset.tip = full; wxBtn.dataset.wx = now ?? '';
   };
   paintWx();
   // the view menu (Cruise's five cameras): one row each with its icon, the one on screen lit; the button wears its icon and its name
   const vwBtn = views ? el.querySelector('.xt[data-x=views]') : null;
   const vwM = vwBtn ? barMenu({ button: vwBtn, api: { rows: () => views.cameras.map(([id, , word]) => ({ id, name: word })), current: () => views.get(), pick: (id) => views.set(id) },
-    name: 'View', left: (br, w) => br.left + br.width / 2 - w / 2,
+    name: 'Kamera', left: (br, w) => br.left + br.width / 2 - w / 2,
     rowHtml: (r) => `<button type="button" role="menuitemradio" aria-checked="false" data-id="${r.id}">${svg(views.cameras.find((c) => c[0] === r.id)[1])}${r.name}</button>` }) : null;
   let vwNow = cam0?.[0] ?? null;
   const paintVw = () => {
     if (!vwBtn) return;
     const now = views.get(); if (now === vwNow) return;
     const cam = views.cameras.find((c) => c[0] === now); if (!cam) return;
-    vwNow = now; vwBtn.querySelector('svg').innerHTML = cam[1]; vwBtn.querySelector('.w').textContent = cam[2]; vwBtn.setAttribute('aria-label', `View · ${cam[2]}${kx('C')}`);
+    vwNow = now; vwBtn.querySelector('svg').innerHTML = cam[1]; vwBtn.querySelector('.w').textContent = cam[2]; vwBtn.setAttribute('aria-label', `Kamera · ${cam[2]}${kx('C')}`);
   };
   // the Locker (owner, 2026-11-11): Chart · Glasses · VHF · Logbook │ Photo, each with its icon; a row lit (amber,
   // the bar's on state) while its thing is on, the chart with the mark's name ("Chart · Fannette"); a dead row (no live tool) is dim

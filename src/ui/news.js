@@ -36,13 +36,13 @@ export const NEWS = [
 // the build stamp, small at the bottom of the page: the short id of the build (set when the site is built)
 export const BUILD_ID = typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev';
 // the version a player can read out: 0.N, where N counts the release days in a list (it moves up with each new date)
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 export const prettyDate = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; };
 // a list's version words: the page stamp, and the home card's foot (Solaria stage 1: the version and the newest entry's date,
 // under "What's new ›"; tools/loading_shell.py writes the same line into the card at first paint)
 export function newsMeta(list) {
   const version = `0.${new Set(list.map((n) => n.date)).size}`;
-  return { list, version, versionLine: `Version ${version} · ${BUILD_ID}`, newest: list[0].date, cardLine: `Version ${version} · ${prettyDate(list[0].date)}` };
+  return { list, version, versionLine: `Sürüm ${version} · ${BUILD_ID}`, newest: list[0].date, cardLine: `Sürüm ${version} · ${prettyDate(list[0].date)}` };
 }
 const V1 = newsMeta(NEWS);
 export const VERSION = V1.version;

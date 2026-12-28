@@ -18,11 +18,10 @@
 export const ADVICE_MIN_MS = 3000;    // rotate while loading
 export const FADE_MS = 250;           // the caption's own swap (src/ui/loading.js line())
 export const HOLD_MAX_MS = 20000;     // the hold never outlasts this from the first frame (a map that never comes)
-export const HOLD_LINE = 'The chart · map and controls';   // the hold waits on Sail's UI chunk and the map's layout (ui/loadLines.js tone)
-// each 60 characters or fewer a line (two lines at most on a sideways phone)
+export const HOLD_LINE = 'Harita · katmanlar ve kontroller';
 export const ADVICE = Object.freeze({
-  tab: ['Add Velia to your Home Screen.', 'Sail here. Fly and race on your computer.'],
-  app: ['Sail here. Fly and race on your computer.'],
+  tab: ['Simülasyonu Ana Ekrana ekleyin.', 'Daha geniş deneyim için bilgisayarda açın.'],
+  app: ['Tam deneyim için bilgisayarda kullanın.'],
 });
 export const adviceLines = ({ standalone = false } = {}) => (standalone ? ADVICE.app : ADVICE.tab);
 

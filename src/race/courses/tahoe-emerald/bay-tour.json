@@ -1,8 +1,8 @@
 {
   "id": "bay-tour",
   "waters": "tahoe-emerald",
-  "blurb": "to the mouth and back",
-  "name": "Bay Tour",
+  "blurb": "göl ağzına gidiş-dönüş",
+  "name": "Çanak Turu",
   "designWindFrom": 210,
   "line": { "committee": [521, -542.5], "pin": [599, -497.5] },
   "marks": [

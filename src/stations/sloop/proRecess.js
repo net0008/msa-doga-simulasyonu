@@ -25,13 +25,13 @@ import { sharedTips } from '../../ui/tips.js';
 
 // id (the 3D car), key (the controls' value), the value at the track's left and right ends, the aria name
 export const PRO_SLIDERS = [
-  { id: 'traveller', key: 'traveller', lo: -1, hi: 1, name: 'traveller (down, up)' },
-  { id: 'jibLead', key: 'jibLead', lo: -1, hi: 1, name: 'jib lead (fore, aft)' },
-  { id: 'vang', key: 'twist', lo: 1, hi: -1, name: 'twist (open, closed)' },
-  { id: 'backstay', key: 'backstay', lo: 0, hi: 1, name: 'backstay (ease, on)' },
+  { id: 'traveller', key: 'traveller', lo: -1, hi: 1, name: 'araba rayı (aşağı, yukarı)' },
+  { id: 'jibLead', key: 'jibLead', lo: -1, hi: 1, name: 'flok makarası (ileri, geri)' },
+  { id: 'vang', key: 'twist', lo: 1, hi: -1, name: 'bükülme (açık, kapalı)' },
+  { id: 'backstay', key: 'backstay', lo: 0, hi: 1, name: 'pupa istralyası (gevşek, gergin)' },
 ];
-export const PRO_BUTTONS = [['pro', 'PRO trim']];
-export const PRO_TOOLS = [['binoculars', 'binoculars (B)'], ['radio', 'VHF radio']];   // shown open or closed: real objects on the cockpit
+export const PRO_BUTTONS = [['pro', 'İleri yelken ayarı']];
+export const PRO_TOOLS = [['binoculars', 'dürbün (B)'], ['radio', 'telsiz']];
 // the recess's grid of targets (look C3): TRAVELLER and JIB LEAD over TWIST and BACKSTAY; PRO's toggle a column of its own
 export const PRO_ROWS = [['traveller', 'jibLead'], ['vang', 'backstay']];
 
@@ -117,7 +117,7 @@ const CSS = `
 
 export function createProRecess({ get = () => ({}), set = () => {}, open = () => false, onPro = () => {}, onTool = () => {}, lit = {}, onUse = () => {}, root = document.body, demo = false, onDemo = () => {}, step = 0.05 } = {}) {   // step: a scroll notch or an arrow key (v2: 0.1)
   if (!document.getElementById('lk-pro-css')) { const st = document.createElement('style'); st.id = 'lk-pro-css'; st.textContent = CSS; document.head.appendChild(st); }
-  const el = document.createElement('div'); el.className = 'lk-pro off'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'PRO trim');
+  const el = document.createElement('div'); el.className = 'lk-pro off'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'İleri yelken ayarı');
   el.innerHTML = [...PRO_BUTTONS, ...PRO_TOOLS].map(([id, name]) => `<button type="button" class="c" data-id="${id}" aria-label="${name}" aria-pressed="false" hidden></button>`).join('')
     + PRO_SLIDERS.map((t) => `<div class="c" data-id="${t.id}" role="slider" tabindex="0" aria-label="${t.name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div>`).join('');
   root.appendChild(el);
@@ -174,7 +174,7 @@ export function createProRecess({ get = () => ({}), set = () => {}, open = () =>
       c.hidden = !rr || (!o && id !== 'pro' && !TOOL_IDS.has(id)) || aside.has(id);
       if (!c.hidden) css(c, rr); else if (hover === id) hover = null;
     }
-    if (o !== isOpen) { isOpen = o; const p = cell('pro'); p.setAttribute('aria-pressed', String(o)); p.setAttribute('aria-expanded', String(o)); p.setAttribute('aria-label', o ? 'PRO trim: close' : 'PRO trim: open'); }
+    if (o !== isOpen) { isOpen = o; const p = cell('pro'); p.setAttribute('aria-pressed', String(o)); p.setAttribute('aria-expanded', String(o)); p.setAttribute('aria-label', o ? 'İleri yelken ayarı: kapat' : 'İleri yelken ayarı: aç'); }
   }
   function update(dt = 0) {
     if (rects && !!open() !== isOpen) place(rects);   // Pro switched elsewhere (the dock, Settings, P): the targets follow

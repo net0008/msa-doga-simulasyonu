@@ -79,7 +79,13 @@
       }
     }
   ],
-  "stillRows": [],
+  "stillRows": [
+    {"id": "sandharbor", "name": "Beyaz Kıyı", "lat": 37.5528, "lon": 29.6712, "start": "beyaz-kiyi", "signature": true, "phone": true, "theme": "gündüz", "photobook": {"tab": "sand", "slug": "beyaz-kiyi-turkuaz", "title": "Beyaz hidromanyezit kıyılar ve turkuaz sığlık"}},
+    {"id": "tahoecity", "name": "Derin Çanak Açığı", "lat": 37.5432, "lon": 29.6695, "start": "derin-canak", "signature": true, "phone": true, "theme": "akşam", "photobook": {"tab": "tahoe", "slug": "acik-gol-gunes", "title": "Açık göl aynası ve güneş parıltısı"}},
+    {"id": "glidepara", "name": "Güney Yamaçları", "lat": 37.5356, "lon": 29.6834, "signature": false, "phone": true, "theme": "yamaç paraşütü", "photobook": {"tab": "south", "slug": "yamac-parasutu-gun-batimi", "title": "Gün batımında göl çanağı üzerinde yamaç paraşütü"}},
+    {"id": "glidecove", "name": "Doğu Sırtı", "lat": 37.5494, "lon": 29.6982, "signature": false, "phone": false, "theme": "yamaç paraşütü", "photobook": {"tab": "zephyr", "slug": "termal-suzulus", "title": "Kıyı kuşağı üzerinde termal süzülüş"}},
+    {"id": "skylift", "name": "Sabah Ufku", "lat": 37.5598, "lon": 29.6881, "signature": false, "phone": false, "theme": "sabah", "photobook": {"tab": "emerald", "slug": "sabah-gol-ufku", "title": "Sabah durgunluğunda göl ufku"}}
+  ],
   "stills": {},
   "charts": {
     "logbook": { "x0": -4500, "x1": 4500, "z0": -4500, "z1": 4500 },

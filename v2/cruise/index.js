@@ -55,7 +55,7 @@ const DEG = Math.PI / 180;
 // the camera menu's rows: Auto (a film frame with an A: it cuts by itself), Cinematic (the film frame), then Sail's three with
 // Sail's own icons and words
 const AUTO_ICON = '<rect x="2.6" y="5.6" width="18.8" height="12.8" rx="1.6"/><path d="M8.8 15.4 12 8.6l3.2 6.8M10 13h4"/>';
-const CAM_ROW = { auto: [AUTO_ICON, 'Auto'], cinematic: [VIEW_ICONS.cinematic, 'Cinematic'], chase: [VIEW_ICONS.boat, VIEW_WORDS.follow],
+const CAM_ROW = { auto: [AUTO_ICON, 'Otomatik'], cinematic: [VIEW_ICONS.cinematic, 'Sinematik'], chase: [VIEW_ICONS.boat, VIEW_WORDS.follow],
   helm: [VIEW_ICONS.helm, VIEW_WORDS.helm], action: [ACTION_ICON, VIEW_WORDS.action] };
 const shownChoice = (c) => (CAM_ROW[c] ? c : 'auto');
 const HANDOVER = { fadeS: 0.6, easeS: 1.0, easeSameS: 0.35 };   // v1's handover.js
@@ -125,13 +125,13 @@ export function createCruise({ B, windField, clock, terrain, kayaks = null, tBas
   // your mark (v1's pickDestination): the chart's own checks; a tap on the mark again lets it go
   function pickDestination(pt) {
     const s = B.state, d = V.nav.dest;
-    if (d && Math.hypot(pt.x - d.at[0], pt.z - d.at[1]) < 90) { V.nav.clearDestination(); ui?.chart?.chart?.setDestination?.(null); say('Mark cleared. Back to the scenic round.', 4500); return 'cleared'; }
+    if (d && Math.hypot(pt.x - d.at[0], pt.z - d.at[1]) < 90) { V.nav.clearDestination(); ui?.chart?.chart?.setDestination?.(null); say('Hedef kaldırıldı. Gezi rotasına dönülüyor.', 4500); return 'cleared'; }
     const r = checkDestination(V.chart, pt.x, pt.z, { from: [s.x, s.z], snapM: pt.name ? 260 : 0 });
     if (!r.ok) { sayAs('refuse.dest', r.say, 5000); return 'refused'; }
-    const name = pt.name ?? 'your mark';
+    const name = pt.name ?? 'hedefiniz';
     V.nav.setDestination(r.at, { name });
     ui?.chart?.chart?.setDestination?.({ x: r.at[0], z: r.at[1], name: pt.name ?? null });
-    say(pt.name ? `Aye. Making for ${pt.name}.` : 'Aye. Setting a course for your mark.', 5000);
+    say(pt.name ? `Anlaşıldı. ${pt.name} yönüne rota çiziliyor.` : 'Anlaşıldı. Hedefinize rota çiziliyor.', 5000);
     return 'set';
   }
   // the camera as a three-like object for markScreen (view: lookAt, proj: v2's reversed-depth perspective; only x, y, w are read)
@@ -188,13 +188,13 @@ export function createCruise({ B, windField, clock, terrain, kayaks = null, tBas
     off = new AbortController(); const signal = off.signal;
     dock = createToolDock({ ready: () => !loadingUp() && on, hidden: () => true });   // the passenger's gear (the Locker's rows; v1's dock shows no row of its own here)
     const tools = () => m4?.captain ?? null, log = () => u.services.get('logbook') ?? null, chart = () => u.chart?.chart ?? null;
-    dock.register({ id: 'camera', key: 'C', name: 'next camera', icon: VIEW_ICONS.cinematic, order: 5, action: () => pick(nextCamera(picked(), 1)) });
-    dock.register({ id: 'chart', key: '', name: 'chart', icon: ICONS.chart, order: 10, visible: () => !!chart(), action: () => { const t = chart()?.toggle; if (t) { t.shown = true; t.pinned ? t.unpin() : t.pin(); } } });
-    dock.register({ id: 'logbook', key: '', name: 'logbook', icon: ICONS.logbook, order: 20, visible: () => !!log(), action: () => { const l = log()?.logbook; if (l) (l.isOpen ? l.close?.() : l.open?.()); } });
-    dock.register({ id: 'binoculars', key: 'B', name: 'binoculars', icon: ICONS.binoculars ?? ICONS.pro, order: 40, visible: () => !!tools(), action: () => { const T = tools(); T?.setLatch(!T.latched); } });
+    dock.register({ id: 'camera', key: 'C', name: 'sonraki kamera', icon: VIEW_ICONS.cinematic, order: 5, action: () => pick(nextCamera(picked(), 1)) });
+    dock.register({ id: 'chart', key: '', name: 'harita', icon: ICONS.chart, order: 10, visible: () => !!chart(), action: () => { const t = chart()?.toggle; if (t) { t.shown = true; t.pinned ? t.unpin() : t.pin(); } } });
+    dock.register({ id: 'logbook', key: '', name: 'günlük', icon: ICONS.logbook, order: 20, visible: () => !!log(), action: () => { const l = log()?.logbook; if (l) (l.isOpen ? l.close?.() : l.open?.()); } });
+    dock.register({ id: 'binoculars', key: 'B', name: 'dürbün', icon: ICONS.binoculars ?? ICONS.pro, order: 40, visible: () => !!tools(), action: () => { const T = tools(); T?.setLatch(!T.latched); } });
     // no 'radio' tool: the VHF speaks by itself (owner, 2026-11-27)
     // the Locker (parked: its rows live on the bar and the Menu card): the chart, the glasses, the radio and the logbook
-    const markName = () => (V.nav.dest ? `Chart · ${V.nav.dest.name === 'your mark' ? 'your mark' : V.nav.dest.name}` : 'Chart');
+    const markName = () => (V.nav.dest ? `Harita · ${V.nav.dest.name === 'hedefiniz' ? 'hedefiniz' : V.nav.dest.name}` : 'Harita');
     const locker = lockerMenu({ dock, lit: { chart: () => !!V.nav.dest, binoculars: () => !!tools()?.latched, radio: () => !!tools()?.on }, name: { chart: markName } });
     const windApi = { level: () => windField.level ?? 3, set: (n) => windField.setLevel?.(n, { t: B.t, at: { x: B.state.x, z: B.state.z }, overS: LEVEL_BLOW.overS * cruiseSpeed(flags) }) };
     view0 = createViewSwitch({
@@ -202,7 +202,7 @@ export function createCruise({ B, windField, clock, terrain, kayaks = null, tBas
       subtitle: (text, o) => sayAs(o?.kind ?? 'status', text, Math.round((o?.secs ?? 2.4) * 1000)),   // a status goes to Cruise's one quiet line (the lean skipper: never)
       segments: [], extras: ['wind', 'weather', 'sound', 'fullscreen', 'settings'], clock: barClock({ get sun() { return { hour: clock.hour }; } }),
       views: { cameras: CAMERAS.map((id) => [id, ...CAM_ROW[id]]), get: () => shownChoice(picked()), set: (v) => pick(v) },   // the camera menu: the five cameras only
-      primary: { word: 'Take the helm', icon: VIEW_ICONS.take, label: 'Take the helm (A D)', go: () => takeHelm({ button: true }) },
+      primary: { word: 'Dümeni devral', icon: VIEW_ICONS.take, label: 'Dümeni devral (A D)', go: () => takeHelm({ button: true }) },
       windPick: windApi, locker, weatherMenu: u.weather ?? null, clockMenu: u.dayClock?.menu ?? null,
       hidden: () => !on || loadingUp() || pageUp(),
       music: () => music.player(), titles: false,
@@ -302,7 +302,7 @@ export function createCruise({ B, windField, clock, terrain, kayaks = null, tBas
     if (from) V.rig.move.begin(from, 0.6);   // the camera on screen eases into the rig's
     blend = null; handed = false;
     attach();
-    if (!quiet) sayAs('cruise.handBack', 'She sails herself. Sit back.', 3600);
+    if (!quiet) sayAs('cruise.handBack', 'Tekne otomatik seyirde. Arkanıza yaslanın.', 3600);
     const H = document.documentElement; H.classList.add('lk-handover'); setTimeout(() => H.classList.remove('lk-handover'), 800);
     return true;
   }
@@ -391,7 +391,7 @@ export function createCruise({ B, windField, clock, terrain, kayaks = null, tBas
       // v1's night-sky line, once a night, quietly (Cruise's night still runs 4 x, with no "The night passes…": owner, 2026-11-15)
       const st = flatOrRate() ? null : stars();
       if (st && sky.step(dt, st) && keeps('cruise.stars')) sayAs('cruise.stars', STARS_LINE, 6000);
-      if (V.nav.arrived) { say(`We are at ${V.nav.arrived.name === 'your mark' ? 'your mark' : V.nav.arrived.name}. Back to the scenic round.`, 5000); V.nav.arrived = null; ui.chart?.chart?.setDestination?.(null); }
+      if (V.nav.arrived) { say(`${V.nav.arrived.name === 'hedefiniz' || V.nav.arrived.name === 'your mark' ? 'Hedefinize' : V.nav.arrived.name} ulaştık. Gezi rotasına dönülüyor.`, 5000); V.nav.arrived = null; ui.chart?.chart?.setDestination?.(null); }
     },
     // a capture (v1's settleCapture): ?chillsettle= s of sailing and directing at 30 Hz from the settled boat, then hold
     settle() {

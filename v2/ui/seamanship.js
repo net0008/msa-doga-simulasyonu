@@ -17,44 +17,36 @@ import { forBase } from '../../src/ui/focusStack.js';
 // shows: the words the skipper's row shows when the line is up (the voice waits for them); lean: its class for the lean skipper
 // (v2/ui/leanSkipper.js LEAN_CLASS, feat/v2-lean-skipper: must at once, a tip once ever, chat never)
 export const SEA_NOTES = Object.freeze({
-  rounding: { text: 'Rounding up to {anchor}', speak: 'Rounding up to anchor.', status: true, shows: 'Rounding up to anchor', lean: 'chat' },
-  holding:  { text: '{anchor|Anchor}’s holding.', speak: 'Anchor’s holding.', status: true, shows: 'Anchor’s holding', lean: 'tip' },
-  dragging: { text: 'We’re dragging.', speak: 'We are dragging.', shows: 'We’re dragging', lean: 'must' },
-  up:       { text: '{anchor|Anchor}’s up.', speak: 'Anchor’s up.', status: true, shows: 'Anchor’s up', lean: 'chat' },
+  rounding: { text: '{anchor|Demir} için rüzgâra dönülüyor', speak: 'Demir için rüzgâra dönülüyor.', status: true, shows: 'Demir için rüzgâra dönülüyor', lean: 'chat' },
+  holding:  { text: '{anchor|Demir} tutuyor.', speak: 'Demir tutuyor.', status: true, shows: 'Demir tutuyor', lean: 'tip' },
+  dragging: { text: 'Demir tarıyor (sürükleniyoruz).', speak: 'Demir tarıyor.', shows: 'Demir tarıyor', lean: 'must' },
+  up:       { text: '{anchor|Demir} toplandı.', speak: 'Demir toplandı.', status: true, shows: 'Demir toplandı', lean: 'chat' },
 });
-// the anchor lines' kinds and their lean classes (for v2/ui/leanSkipper.js LEAN_CLASS): dragging must be acted on,
-// "Anchor's holding." teaches once that it held, the rest (the crew at work, "Anchor's up.", the anchorage tap's reply) is chatter
 export const SEA_KINDS = Object.freeze({ ...Object.fromEntries(Object.entries(SEA_NOTES).map(([id, n]) => [`sea.${id}`, n.lean])), 'sea.anchorage': 'chat' });
-// The control hints' lines (ui/controlHints.js): the skipper names the switch to flip while its lamp glows. Text only, no clips
-// (speak: null: never voiced; their own table, so the anchor lines' voice set stays whole); classed TIP with a LEAN_REPEAT row.
 export const HINT_NOTES = Object.freeze({
-  sailsHint:  { text: 'Clear of the harbour — flip SAILS to hoist', speak: null, lean: 'tip', hint: 'sails' },
-  engineHint: { text: 'No way on — start the engine on the lever, or flip SAILS', speak: null, lean: 'tip', hint: 'engine' },
+  sailsHint:  { text: 'Limandan çıkıldı — yelkenleri açmak için Yelkenler düğmesini kullan', speak: null, lean: 'tip', hint: 'sails' },
+  engineHint: { text: 'İlerleme yok — gaz kolundan motoru çalıştır veya Yelkenleri aç', speak: null, lean: 'tip', hint: 'engine' },
 });
-
-// The crew's lines on a press of MOOR or ANCHOR (v2/sim/seaCrew.js, v2/sim/moorAssist.js): what they do, or why not and what to do
-// instead. {d}: the crew's own words for this press (the distance and bearing, the depth and the chain, the wind and her speed). Text
-// only (speak: null); a refusal or a ball named far off is the answer to the press (MUST), the crew at work a status (CREW)
 export const MOOR_NOTES = Object.freeze({
-  moorGo:      { text: '{d}', speak: null, lean: 'crew' },   // "Sails down, rounding up to slow her. Then the ball 40 m off the port bow"
-  moorPier:    { text: '{d}', speak: null, lean: 'crew' },   // "Bringing her alongside"
-  moorFar:     { text: '{d}', speak: null, lean: 'must' },   // "Nearest free ball 300 m off the port bow: steer for it, then Moor again"
-  moorNone:    { text: '{d}', speak: null, lean: 'must' },   // "No free ball in sight"
-  moorTaken:   { text: '{d}', speak: null, lean: 'must' },   // her ball taken on the way: the next, or she is the player's
-  moorBlocked: { text: 'No clear way in from here', speak: null, lean: 'must' },
-  moorRace:    { text: 'No mooring in a race', speak: null, lean: 'must' },
-  moorMode:    { text: 'Take the helm first', speak: null, lean: 'must' },
-  moorHeld:    { text: 'Weigh the anchor first', speak: null, lean: 'must' },
-  moorStopped: { text: 'Something in the way. She’s yours', speak: null, lean: 'must' },
-  moorMiss:    { text: 'She won’t come up to it. She’s yours', speak: null, lean: 'must' },
+  moorGo:      { text: '{d}', speak: null, lean: 'crew' },
+  moorPier:    { text: '{d}', speak: null, lean: 'crew' },
+  moorFar:     { text: '{d}', speak: null, lean: 'must' },
+  moorNone:    { text: '{d}', speak: null, lean: 'must' },
+  moorTaken:   { text: '{d}', speak: null, lean: 'must' },
+  moorBlocked: { text: 'Buradan içeri açık rota yok', speak: null, lean: 'must' },
+  moorRace:    { text: 'Yarış sırasında bağlanılamaz', speak: null, lean: 'must' },
+  moorMode:    { text: 'Önce dümeni al', speak: null, lean: 'must' },
+  moorHeld:    { text: 'Önce demiri al', speak: null, lean: 'must' },
+  moorStopped: { text: 'Önümüzde engel var. Dümen sende', speak: null, lean: 'must' },
+  moorMiss:    { text: 'Şamandıraya yanaşılamadı. Dümen sende', speak: null, lean: 'must' },
 });
 export const ANCHOR_NOTES = Object.freeze({
-  anchorGo:      { text: '{d}', speak: null, lean: 'crew' },   // "Letting go in 8 m: 27 m of chain"
-  anchorDeep:    { text: '{d}', speak: null, lean: 'must' },   // "Too deep to anchor here (85 m). Try nearer shore: 9 m 400 m off the port bow"
+  anchorGo:      { text: '{d}', speak: null, lean: 'crew' },
+  anchorDeep:    { text: '{d}', speak: null, lean: 'must' },
   anchorShallow: { text: '{d}', speak: null, lean: 'must' },
-  anchorRoom:    { text: '{d}', speak: null, lean: 'must' },   // the shore, other boats or a mooring field inside her swing
+  anchorRoom:    { text: '{d}', speak: null, lean: 'must' },
   anchorSteep:   { text: '{d}', speak: null, lean: 'must' },
-  anchorMiss:    { text: 'She won’t slow enough to let go. She’s yours', speak: null, lean: 'must' },
+  anchorMiss:    { text: 'Demir atmak için yeterince yavaşlanamadı. Dümen sende', speak: null, lean: 'must' },
 });
 
 // The anchor's voice speaks a line only once the skipper's row really shows it (a line the row drops is never spoken over another):
@@ -77,27 +69,19 @@ export function createShownVoice({ speak = () => {}, shownText = () => '', now =
 // at the first throttle touch, the prop walk taught once the first time astern, "Slow." inside the breakwaters over 1.5 m/s.
 // lean: their class (v2/ui/leanSkipper.js LEAN_CLASS lists the same)
 export const DOCK_NOTES = Object.freeze({
-  castOff:  { text: 'Lines off.', lean: 'crew' },
-  propWalk: { text: 'She’ll walk to port astern.', lean: 'tip' },
-  slow:     { text: 'Slow.', lean: 'must' },
-  // the harbour pilot (v2/sim/sailOut.js): its one line while it motors her out; the first sail's own lines follow
-  pilotOut: { text: 'Heading out to open water. Take the helm any time.', lean: 'crew' },
-  // the pilot pinned in the basin (a fresh wind holding her on a pier): it lets go, and the player is told she is theirs and how out
-  pilotStuck: { text: 'The wind has her pinned. She’s yours: back her off, then steer for the gap.', lean: 'must' },
-  // docked (the slim docking: v2/sim/berthMark.js createDockRule): stopped in a free berth, the crew makes her fast
-  docked:   { text: 'Docked.', lean: 'crew' },
-  // the harbour pilot bringing her home (v2/sim/sailHome.js): its one line
-  pilotHome: { text: 'Bringing her in to her berth. Take the helm any time.', lean: 'crew' },
-  pilotWait: { text: 'Too much wind to bring her alongside. I’ll hold her outside the gap.', lean: 'crew' },
-  // its go-rounds spent: it lets go, the engine in neutral, and the player is told she is theirs
-  pilotHomeMiss: { text: 'She won’t lie alongside. She’s yours, the engine in neutral.', lean: 'must' },
+  castOff:  { text: 'Halatlar çözüldü.', lean: 'crew' },
+  propWalk: { text: 'Geri viteste kıç taraf iskeleye (sola) kayabilir.', lean: 'tip' },
+  slow:     { text: 'Yavaş.', lean: 'must' },
+  pilotOut: { text: 'Açık suya çıkılıyor. İstediğin an dümeni alabilirsin.', lean: 'crew' },
+  pilotStuck: { text: 'Rüzgâr tekneyi iskeleye bastırıyor. Dümen sende: geri al ve çıkışa yönel.', lean: 'must' },
+  docked:   { text: 'Bağlandı.', lean: 'crew' },
+  pilotHome: { text: 'Bağlama yerine yaklaşılıyor. İstediğin an dümeni alabilirsin.', lean: 'crew' },
+  pilotWait: { text: 'Rüzgâr yanaşmak için kuvvetli. Çıkışta bekliyorum.', lean: 'crew' },
+  pilotHomeMiss: { text: 'İskeleye yanaşılamadı. Motor boşta, dümen sende.', lean: 'must' },
 });
-// "Sail here" to the marina when the home pilot says no (v2/sim/sailHome.js refused; main.js sailHomeStart why): the answer on the
-// skipper's row (the chart card's refusal line, the hint row on a double-click), or null where another path answers ('far': NAV to the
-// mouth; 'busy': it already brings her in; 'mode': not in this mode)
 export const HOME_REFUSALS = Object.freeze({
-  in: 'She is already in.',   // tied up in her slip or alongside
-  wind: 'Too much wind in the basin for me to lay her alongside. She’s yours: motor her in, slow.',   // at the waiting spot in a fresh wind
+  in: 'Tekne zaten bağlı.',
+  wind: 'Liman içinde rüzgâr yanaşmak için çok kuvvetli. Motorla yavaşça yanaşabilirsin.',
 });
 export const homeRefusal = (why) => HOME_REFUSALS[why] ?? null;
 const noteOf = (id) => SEA_NOTES[id] ?? DOCK_NOTES[id] ?? HINT_NOTES[id] ?? MOOR_NOTES[id] ?? ANCHOR_NOTES[id] ?? NOTES[id];

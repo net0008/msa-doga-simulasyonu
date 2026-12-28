@@ -38,15 +38,10 @@ export const VOYAGE_CSS = `.lk-line{position:relative;height:2px;margin:0;backgr
 // the two glyphs the voyage line and the menu's Boat buttons share (one source, so both stay in step): their own frames,
 // unmirrored (the line and the buttons mirror them to face the way she sails); classes s / h / tb (outline), k (hatching), g / gd (gold)
 export const SLOOP_INK = `<path class="s" d="M 78 2 L 78 100 L 140 100 Q 124 54 78 2 Z"/><path class="s" d="M 70 22 L 8 100 L 58 100 Q 66 64 70 22 Z"/><path class="k" d="M78 30 L106 30M78 56 L124 56M78 80 L134 80M58 48 L44 52M60 72 L28 78"/><path class="h" d="M 0 108 H 140 L 134 124 H 24 Q 10 124 0 108 Z"/><path class="g" d="M8 114 H134"/>`;   // 140 x 130: two sails, panel seams, the hull and its sheer line
-export const TESSIE_INK = `<path class="tb" style="stroke-width:.5" d="M10.6 14C10.3 10.5 9 7.6 7.2 6C5.8 4.8 3.6 4.7 2.2 5.6C1.2 6.3 1.3 7.4 2.6 7.6C4 7.8 5.3 8.3 5.9 9.6C6.5 11 6.8 12.6 6.9 14ZM12.4 14C13.2 9.8 15 8.4 16.6 8.4C18.4 8.4 20 10 20.8 14ZM23 14C23.6 11.2 24.6 10.2 25.6 10.2C26.8 10.2 27.6 11.4 28 14Z"/><path class="k" style="stroke-width:.22" d="M18 10l1.6 2.6M19 9.6l1.4 3M26.4 11l.9 2"/><circle class="gd" cx="14.6" cy="9.4" r=".75"/><circle class="gd" cx="16.6" cy="8.7" r=".8"/><circle class="gd" cx="18.6" cy="9.4" r=".75"/><circle class="gd" cx="25" cy="10.6" r=".65"/><circle class="gd" cx="26.6" cy="10.9" r=".6"/><circle cx="4.2" cy="6.3" r=".45" fill="rgb(var(--lk-cream))"/>`;   // 28 x 10 (x 1.2-28, y 4.7-14): her humps, scutes, head and eye; stroke .5 here
-// the sloop (viewBox 140 × 130, facing the way she sails), her wake, and Tessie behind her (x < 0: outside the box, the svg's
-// overflow shows her), surfacing through the waterline (y 113) under a clip. Owner, 2026-11-17: Tessie as tall as the sloop: her
-// head at its highest 111 units over the waterline, the masthead's height (the silhouette's 9.3 units × 12)
-export const VOYAGE_SVG = `<svg viewBox="0 0 140 130"><defs><clipPath id="lk-twc"><rect x="-440" y="-80" width="440" height="193"/></clipPath></defs>`
+export const TESSIE_INK = `<path class="k" style="stroke-width:.8" d="M2 7.2 Q6.5 4.8 11 7.2 T20 7.2 T28 7.2"/><circle class="gd" cx="15" cy="9.2" r="1.4"/><path class="k" style="stroke-width:.6" d="M11.6 10.6 Q15 13 18.4 10.6 M9 12.2 Q15 15.6 21 12.2"/>`;   // 28 x 10: su altı batimetri ve sonar dalgası simgesi
+// the sloop (viewBox 140 × 130, facing the way she sails), her wake, the clear kayak ahead, and the glider behind
+export const VOYAGE_SVG = `<svg viewBox="0 0 140 130">`
   + `<path class="k" d="M-6 116h-14M-40 119h-22M-90 116h-18M-150 119h-22M-215 116h-18M-285 119h-22M-350 116h-18M-410 119h-14"/>`
-  + `<g clip-path="url(#lk-twc)"><g class="lk-tw"><g transform="translate(-26 -55) scale(-12 12)">`
-  + TESSIE_INK
-  + `</g></g></g>`
   + `<g transform="scale(-1 1) translate(-140 0)">`
   + SLOOP_INK
   + `</g>`

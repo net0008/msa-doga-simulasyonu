@@ -18,10 +18,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const mmss1 = (s) => { const a = Math.max(0, s); const m = Math.floor(a / 60), r = a - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; };
 export const EVENT_IDS = Object.freeze(['fleet', 'match', 'trial', 'pursuit']);
 export const EVENTS = Object.freeze({
-  fleet: Object.freeze({ id: 'fleet', label: 'Fleet race', short: 'Fleet' }),
-  match: Object.freeze({ id: 'match', label: 'Match race', short: 'Match 1 v 1', rivals: 1 }),
-  trial: Object.freeze({ id: 'trial', label: 'Time trial', short: 'Time trial', rivals: 0 }),
-  pursuit: Object.freeze({ id: 'pursuit', label: 'Pursuit', short: 'Pursuit', minRivals: 2 }),
+  fleet: Object.freeze({ id: 'fleet', label: 'Filo yarışı', short: 'Filo' }),
+  match: Object.freeze({ id: 'match', label: 'İkili yarış', short: '1’e 1', rivals: 1 }),
+  trial: Object.freeze({ id: 'trial', label: 'Zamana karşı', short: 'Zamana karşı', rivals: 0 }),
+  pursuit: Object.freeze({ id: 'pursuit', label: 'Takip yarışı', short: 'Takip', minRivals: 2 }),
 });
 export const eventOf = (id) => EVENTS[id] ?? EVENTS.fleet;
 export const isEvent = (id) => EVENT_IDS.includes(id);
@@ -48,16 +48,15 @@ export function dealEvent(r, aids = 'beginner') {
 
 // the match race's chip (owner 2026-11-17: "Ahead 12 m" / "Behind 8 m"): gap = { m } the metres of progress, + when she leads
 export function matchChip(gapM) {
-  if (gapM == null || !Number.isFinite(gapM)) return 'Match · 1 v 1';
+  if (gapM == null || !Number.isFinite(gapM)) return 'İkili · 1’e 1';
   const m = Math.round(Math.abs(gapM));
-  return m < 1 ? 'Level' : gapM > 0 ? `Ahead ${m} m` : `Behind ${m} m`;
+  return m < 1 ? 'Eşit' : gapM > 0 ? `${m} m önde` : `${m} m geride`;
 }
 
-// the 1 v 1 results card (owner 2026-11-17): who won the match and by how much; gold for the win, nothing for the loss
-export function matchCard(m, rival = 'Your rival') {
+export function matchCard(m, rival = 'Rakip') {
   const won = !!m.finished && m.place === 1;
-  const title = won ? 'You win the match' : m.finished ? `${rival} wins the match` : 'Did not finish';
-  const gap = won ? (m.leadS != null ? `By ${m.leadS.toFixed(1)} s` : `${rival} still racing`) : m.gapS != null ? `By ${m.gapS.toFixed(1)} s` : '';
+  const title = won ? 'Yarışı kazandın' : m.finished ? `${rival} yarışı kazandı` : 'Tamamlanamadı';
+  const gap = won ? (m.leadS != null ? `${m.leadS.toFixed(1)} sn farkla` : `${rival} hâlâ yarışta`) : m.gapS != null ? `${m.gapS.toFixed(1)} sn farkla` : '';
   return { ...m, title, gap, medal: won ? 'gold' : null, mark: won ? '1' : m.finished ? '2' : '\u2013', won };
 }
 
@@ -90,15 +89,15 @@ export function pursuitSlots(boats, T1) {
   boats.forEach((b, i) => { out[b.id] = Math.round((T1 * (top - f[i])) / PURSUIT.round) * PURSUIT.round; });
   return out;
 }
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
-export const ordOf = (n) => ORD[n - 1] ?? `${n}th`;
-// the start order in words: "You start 3rd, 14 s after Osprey" (the boat that starts just before her); the first "You start first"
+const ORD = ['1.', '2.', '3.', '4.', '5.', '6.'];
+export const ordOf = (n) => ORD[n - 1] ?? `${n}.`;
+// the start order in words
 export function pursuitOrder(slots, names = {}, me = 'me') {
   const ids = Object.keys(slots ?? {}).sort((a, b) => slots[a] - slots[b] || (a === me ? 1 : b === me ? -1 : 0));
   const k = ids.indexOf(me);
   if (k < 0) return null;
   const prev = k > 0 ? ids[k - 1] : null, gapS = prev ? Math.round(slots[me] - slots[prev]) : 0, mine = Math.round(slots[me]);
-  const text = k === 0 ? 'You start first. The fleet chases you.' : gapS < 1 ? `You start ${ordOf(k + 1)}, with ${names[prev] ?? prev}` : `You start ${ordOf(k + 1)}, ${gapS} s after ${names[prev] ?? prev}`;
+  const text = k === 0 ? 'İlk sen çıkıyorsun. Filo seni takip ediyor.' : gapS < 1 ? `${ordOf(k + 1)} sırada, ${names[prev] ?? prev} ile çıkıyorsun` : `${ordOf(k + 1)} sırada, ${names[prev] ?? prev} teknesinden ${gapS} sn sonra çıkıyorsun`;
   return { place: k + 1, of: ids.length, behind: prev ? names[prev] ?? prev : null, gapS, slotS: mine, order: ids, text };
 }
 
@@ -159,11 +158,10 @@ export function thin(pts, n = TRIAL.drawPts) {
   return out;
 }
 // the results card's splits line: "Mark 1 −2.1 s · Mark 2 +0.4 s" (no best: each mark's time)
-export const splitsLine = (splits) => (splits ?? []).map((x) => `Mark ${x.n} ${x.d == null ? mmss1(x.t) : `${x.d > 0 ? '+' : '\u2212'}${Math.abs(x.d).toFixed(1)} s`}`).join(' \u00b7 ');
+export const splitsLine = (splits) => (splits ?? []).map((x) => `${x.n}. Şamandıra ${x.d == null ? mmss1(x.t) : `${x.d > 0 ? '+' : '\u2212'}${Math.abs(x.d).toFixed(1)} sn`}`).join(' \u00b7 ');
 export const splitDelta = (t, best) => (fin(t) && fin(best) ? Math.round((t - best) * 10) / 10 : null);
-// "Mark 1 · 1:02.4 · 2.1 s faster" (no best: the time alone); n: the mark's number on screen ('F' the finish)
 export function splitWord(n, t, best) {
-  const d = splitDelta(t, best), head = `${n === 'F' ? 'Finish' : `Mark ${n}`} · ${mmss1(t)}`;
+  const d = splitDelta(t, best), head = `${n === 'F' ? 'Bitiş' : `${n}. Şamandıra`} · ${mmss1(t)}`;
   if (d == null) return head;
-  return Math.abs(d) < 0.05 ? `${head} · level with your best` : `${head} · ${Math.abs(d).toFixed(1)} s ${d < 0 ? 'faster' : 'slower'}`;
+  return Math.abs(d) < 0.05 ? `${head} · rekorunla aynı` : `${head} · ${Math.abs(d).toFixed(1)} sn ${d < 0 ? 'daha hızlı' : 'daha yavaş'}`;
 }

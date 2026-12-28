@@ -47,7 +47,7 @@ export const PLACE_RACES = Object.freeze([
   // 4.1 Tea House Run: from off Vikingsholm round Fannette and finish under the tea house's steps; the shortcut is inside the island's
   // boulder shallows (coordinates there; the marks are left to starboard: the course turns clockwise)
   freeze({
-    id: 'tea-house-run', cup: 'emerald-bay', name: 'Tea House Run', line: 'From Vikingsholm, round Fannette to the tea house. Cut inside the boulders and you save about 80 m, if the keel clears.',
+    id: 'tea-house-run', cup: 'emerald-bay', name: 'İskele Turu', line: 'Başlangıç iskelesinden adayı dönüp karşı iskeleye ulaş. Kayalıkların içinden geçersen yaklaşık 80 m kazanırsın; tabii salma kurtarırsa.',
     hour: 15, rivals: 4,
     start: { a: [-260, 180], b: [-200, 240] },
     legs: [
@@ -62,7 +62,7 @@ export const PLACE_RACES = Object.freeze([
   }),
   // 4.5 Pass the Channel: out of Emerald Bay through the three buoy gates, red to port going out; the barges' salute at the finish
   freeze({
-    id: 'pass-the-channel', cup: 'the-mouth', name: 'Pass the Channel', line: 'Thread the three buoy gates out of the bay. Clear the mouth and the barges fire a salute.',
+    id: 'pass-the-channel', cup: 'the-mouth', name: 'Boğaz Geçişi', line: 'Koydan çıkışta üç şamandıra kapısından geç. Boğazı geçince selam fişekleri ateşlenir.',
     hour: 20 + 40 / 60, rivals: 3,
     start: { a: [1238, -951], b: [1294, -889] },   // the no-wake buoys NW1, NW2
     legs: [
@@ -75,7 +75,7 @@ export const PLACE_RACES = Object.freeze([
   }),
   // 4.2 Tessie's Deep: a dog-leg through her water; she hunts the fleet the whole race (tessieDeep.js)
   freeze({
-    id: 'tessies-deep', cup: 'emerald-bay', name: "Tessie's Deep", line: 'A dog-leg through her water. She hunts the fleet: when she comes for you, tack or bear away.',
+    id: 'tessies-deep', cup: 'emerald-bay', name: 'Derin Su Parkuru', line: 'Derin gözlem bölgesinden geçen dirsekli parkur. Akıntı dalgası yaklaşınca tramola at ya da rüzgâr altına düş.',
     hour: 16 + 10 / 60, rivals: 3,
     start: { a: [80, -100], b: [140, -20] },
     legs: [{ to: 'M1', kind: 'mark', at: [330, -300], rounding: 'starboard' }],   // the run, then a right turn onto the close reach
@@ -86,7 +86,7 @@ export const PLACE_RACES = Object.freeze([
   // TOUR_ROUTE, 4 kn in the bay); the fleet starts astern of her and races her to the Boat Camp's no-wake buoy. Her wash slows a boat
   // sitting in it (glassChase.js washAt, on her wake's points): pass her to windward
   freeze({
-    id: 'glass-boat-chase', cup: 'emerald-bay', name: 'Glass Boat Chase', line: 'Velia Travel has just left her stop off Fannette. Catch her and reach the Boat Camp buoy first; her wash slows you, so pass to windward.',
+    id: 'glass-boat-chase', cup: 'emerald-bay', name: 'Gezi Teknesi Takibi', line: 'Cam Tabanlı Gezi Teknesi adadan yeni ayrıldı. Onu yakala ve kamp şamandırasına ilk sen ulaş; iz dalgası seni yavaşlatır, rüzgâr üstünden geç.',
     hour: 15, rivals: 2,
     start: { a: [-215, 90], b: [-155, 100] },   // astern of her stop (-140, 60); its square (10°) on the first leg's own gybe (port), so no boat gybes off the line
     legs: [{ to: 'M1', kind: 'mark', at: [-130, -130], rounding: 'starboard' }],   // north-west of the island: a broad reach on port, the gybe at the mark, a broad reach on starboard to the Boat Camp (no dead run)
@@ -96,7 +96,7 @@ export const PLACE_RACES = Object.freeze([
   }),
   // 4.6 Storm Run (phase 2): from the open lake back to the mouth while a squall builds from the gun (the page's storm, stormRun.js)
   freeze({
-    id: 'storm-run', cup: 'the-mouth', name: 'Storm Run', line: 'From the open lake back to the mouth before the squall hits. Reef early, or ease in the gusts.',
+    id: 'storm-run', cup: 'the-mouth', name: 'Bora Koşusu', line: 'Bora bastırmadan açık sudan boğaz ağzına dön. Erken camadan vur ya da sağanaklarda yelkeni boşla.',
     hour: 15, rivals: 4,
     start: { a: [2392, -1420], b: [2408, -1340] },   // off the open lake, square to the beam reach west
     legs: [{ to: 'M1', kind: 'mark', at: [1980, -1460], rounding: 'port' }],
@@ -105,7 +105,7 @@ export const PLACE_RACES = Object.freeze([
   }),
   // 4.7 Lights on the Lake (phase 2, The Mouth's finale): a night race out to the barges and home under the full show (21:44)
   freeze({
-    id: 'lights-on-the-lake', cup: 'the-mouth', name: 'Lights on the Lake', line: 'The finale at night: out to the barges and home under the whole Fourth of July show.',
+    id: 'lights-on-the-lake', cup: 'the-mouth', name: 'Göl Işıkları', line: 'Gece finali: dubalara doğru açıl ve ışık gösterisi altında bitiş çizgisine dön.',
     hour: 21 + 42 / 60, rivals: 5,
     start: { a: [2061, -1510], b: [2139, -1490] },   // square to the night's wind from about 15°
     legs: [{ to: 'M1', kind: 'mark', at: [2330, -1660], rounding: 'starboard' }],   // about 240 m off the barges; the run home on their south side
@@ -118,8 +118,8 @@ const byId = new Map(PLACE_RACES.map((r) => [r.id, r]));
 // Standalone North Shore race. Its gates are in the Tahoe City terrain
 // level. Keep the two Emerald Bay cups and their progression unchanged.
 byId.set('wednesday-sail', freeze({
-  id: 'wednesday-sail', cup: null, name: 'Wednesday off Tahoe City',
-  line: 'Race across the shelf outside the moorings, then reach back along the town.',
+  id: 'wednesday-sail', cup: null, name: 'Kıyı Önü Yarışı',
+  line: 'Tonozların dışındaki sığlık boyunca yarış, ardından kıyı hattı üzerinden geri dön.',
   hour: 18, rivals: 5, hooks: [], needs: [],
   start: { a: [-2210, -23652], b: [-2290, -23508] },
   legs: [

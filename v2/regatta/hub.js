@@ -456,8 +456,8 @@ html:not(.v2-rg-hub) #rg{animation:rgh-fade 400ms cubic-bezier(.2,0,0,1) 120ms b
 :root[data-screen~=tight] #rgh .rlist{padding-bottom:0;border-bottom:0}
 `;
 
-const ORDS = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
-const ordOf = (n) => ORDS[n - 1] ?? `${n}th`;
+const ORDS = ['1.', '2.', '3.', '4.', '5.', '6.'];
+const ordOf = (n) => `${n}.`;
 const mmss = (t) => { const a = Math.max(0, t), m = Math.floor(a / 60), r = a - m * 60; return `${m}:${r.toFixed(1).padStart(4, '0')}`; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const f1 = (v) => (Math.round(v * 10) / 10).toString();
@@ -485,7 +485,7 @@ export function courseSvg(course, { w = 412, h = 250, pad = 22, labels = true, s
   const ox = (w - sw * k) / 2 - x0 * k, oy = top + (h - pad - top - sh * k) / 2 - y0 * k;
   const P = (p) => { const [x, y] = to(p); return [x * k + ox, y * k + oy]; };
   const ink = 'rgb(239 230 210)', out = [];
-  out.push(`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(course.name ?? 'Course')}" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">`);
+  out.push(`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(course.name ?? 'Parkur')}" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">`);
   // the wind: an arrow down from the top edge
   const cx = w / 2;
   out.push(`<path d="M${f1(cx)} 4V${f1(top - 6)}M${f1(cx - 5)} ${f1(top - 11)}L${f1(cx)} ${f1(top - 5)}L${f1(cx + 5)} ${f1(top - 11)}" stroke-width="${stroke}" opacity=".8"/>`);
@@ -538,61 +538,61 @@ export function customDials(m) {
   const minsAt = (patch) => minutesFor({ ...h, ...patch });
   const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
   return [
-    { id: 'course', section: 'course', label: 'Course', value: d.short, facts: `${d.legs} legs · about ${d.mins} min`,
-      cards: COURSES.map((x) => { const hx = { ...h, course: x.id, laps: x.laps, scale: x.scales[LENGTHS.findIndex((l) => l.id === c.length)] }; return { v: x.id, name: x.short, laps: x.laps, on: x.id === c.course, facts: `${x.marks * x.laps + 1} legs · about ${minutesFor(hx)} min` }; }) },
-    { id: 'length', section: 'course', label: 'Length', value: `${d.length} · about ${d.mins} min`, pickers: opt('length', LENGTHS.map((l) => [l.id, `${l.label} · ${minsAt({ length: l.id, scale: courseOf(c.course).scales[l.i] })} min`]), c.length) },
-    { id: 'laps', section: 'course', label: 'Laps', value: n(c.laps, 'lap', 'laps'), pickers: opt('laps', Array.from({ length: LAPS.max - LAPS.min + 1 }, (_, i) => [LAPS.min + i, n(LAPS.min + i, 'lap', 'laps')]), c.laps) },
-    { id: 'wind', section: 'cond', label: 'Wind', value: d.wind, pickers: opt('wind', WINDS.map((w) => [w.level, `${w.name} · ${w.range}`]), c.wind) },
-    { id: 'shifts', section: 'cond', label: 'Shifts', value: d.shifts, pickers: opt('shifts', SHIFTS.map((x) => [x.id, x.label]), c.shifts) },
-    { id: 'sky', section: 'cond', label: 'Sky', value: d.sky, pickers: opt('sky', SKIES.map((x) => [x.id, x.label]), c.sky) },
-    { id: 'time', section: 'cond', label: 'Time of day', value: d.time, pickers: opt('time', TIMES.map((t) => [t.id, t.label]), c.time) },
-    { id: 'event', section: 'fleet', label: 'Race type', value: eventOf(c.event).short === 'Fleet' ? 'Fleet race' : eventOf(c.event).short, pickers: opt('event', EVENT_IDS.map((id) => [id, id === 'fleet' ? 'Fleet race' : EVENTS[id].short]), c.event) },
+    { id: 'course', section: 'course', label: 'Parkur', value: d.short, facts: `${d.legs} etap · yaklaşık ${d.mins} dk`,
+      cards: COURSES.map((x) => { const hx = { ...h, course: x.id, laps: x.laps, scale: x.scales[LENGTHS.findIndex((l) => l.id === c.length)] }; return { v: x.id, name: x.short, laps: x.laps, on: x.id === c.course, facts: `${x.marks * x.laps + 1} etap · yaklaşık ${minutesFor(hx)} dk` }; }) },
+    { id: 'length', section: 'course', label: 'Uzunluk', value: `${d.length} · yaklaşık ${d.mins} dk`, pickers: opt('length', LENGTHS.map((l) => [l.id, `${l.label} · ${minsAt({ length: l.id, scale: courseOf(c.course).scales[l.i] })} dk`]), c.length) },
+    { id: 'laps', section: 'course', label: 'Tur', value: n(c.laps, 'tur', 'tur'), pickers: opt('laps', Array.from({ length: LAPS.max - LAPS.min + 1 }, (_, i) => [LAPS.min + i, n(LAPS.min + i, 'tur', 'tur')]), c.laps) },
+    { id: 'wind', section: 'cond', label: 'Rüzgâr', value: d.wind, pickers: opt('wind', WINDS.map((w) => [w.level, `${w.name} · ${w.range}`]), c.wind) },
+    { id: 'shifts', section: 'cond', label: 'Rüzgâr dönüşü', value: d.shifts, pickers: opt('shifts', SHIFTS.map((x) => [x.id, x.label]), c.shifts) },
+    { id: 'sky', section: 'cond', label: 'Gökyüzü', value: d.sky, pickers: opt('sky', SKIES.map((x) => [x.id, x.label]), c.sky) },
+    { id: 'time', section: 'cond', label: 'Günün saati', value: d.time, pickers: opt('time', TIMES.map((t) => [t.id, t.label]), c.time) },
+    { id: 'event', section: 'fleet', label: 'Yarış türü', value: eventOf(c.event).short === 'Filo' ? 'Filo yarışı' : eventOf(c.event).short, pickers: opt('event', EVENT_IDS.map((id) => [id, id === 'fleet' ? 'Filo yarışı' : EVENTS[id].short]), c.event) },
     // a match race sails one rival and a time trial none: the Rivals row steps aside for them (the Race type says it)
-    ...(c.event === 'match' || c.event === 'trial' ? [] : [{ id: 'rivals', section: 'fleet', label: 'Rivals', value: h.rivals ? n(h.rivals, 'boat', 'boats') : 'None', pickers: opt('rivals', Array.from({ length: RIVALS.max - (c.event === 'pursuit' ? 2 : RIVALS.customMin) + 1 }, (_, i) => { const k = i + (c.event === 'pursuit' ? 2 : RIVALS.customMin); return [k, k ? String(k) : 'None']; }), h.rivals) }]),
-    { id: 'skill', section: 'fleet', label: 'Their skill', value: SKILL_LABEL[S.skill] ?? 'Easy', pickers: opt('skill', SKILL_IDS.map((id) => [id, SKILL_LABEL[id]]), S.skill) },
-    { id: 'aids', section: 'fleet', label: 'Your aids', value: LEVELS[S.aids]?.label ?? 'Beginner', pickers: opt('aids', LEVEL_IDS.map((id) => [id, LEVELS[id].label]), S.aids) },
-    ...(S.aids === 'pro' ? [{ id: 'laylines', section: 'fleet', label: 'Laylines', value: S.laylines ? 'On' : 'Off', pickers: opt('laylines', [['off', 'Off'], ['on', 'On']], S.laylines ? 'on' : 'off') }] : []),
-    ...(c.event === 'pursuit' ? [] : [{ id: 'start', section: 'fleet', label: 'Start', value: STARTS.find((x) => x.s === c.start)?.label ?? '', pickers: opt('start', STARTS.map((x) => [x.s, x.label]), c.start) }]),   // a pursuit starts on its own staggered gate
-    { id: 'pace', section: 'fleet', label: 'Pace', value: `${c.pace} ×`, pickers: opt('pace', PACES.map((p) => [p, `${p} ×`]), c.pace) },
+    ...(c.event === 'match' || c.event === 'trial' ? [] : [{ id: 'rivals', section: 'fleet', label: 'Rakipler', value: h.rivals ? n(h.rivals, 'tekne', 'tekne') : 'Yok', pickers: opt('rivals', Array.from({ length: RIVALS.max - (c.event === 'pursuit' ? 2 : RIVALS.customMin) + 1 }, (_, i) => { const k = i + (c.event === 'pursuit' ? 2 : RIVALS.customMin); return [k, k ? String(k) : 'Yok']; }), h.rivals) }]),
+    { id: 'skill', section: 'fleet', label: 'Rakip seviyesi', value: SKILL_LABEL[S.skill] ?? 'Kolay', pickers: opt('skill', SKILL_IDS.map((id) => [id, SKILL_LABEL[id]]), S.skill) },
+    { id: 'aids', section: 'fleet', label: 'Yardımlar', value: LEVELS[S.aids]?.label ?? 'Başlangıç', pickers: opt('aids', LEVEL_IDS.map((id) => [id, LEVELS[id].label]), S.aids) },
+    ...(S.aids === 'pro' ? [{ id: 'laylines', section: 'fleet', label: 'Yaklaşma çizgisi', value: S.laylines ? 'Açık' : 'Kapalı', pickers: opt('laylines', [['off', 'Kapalı'], ['on', 'Açık']], S.laylines ? 'on' : 'off') }] : []),
+    ...(c.event === 'pursuit' ? [] : [{ id: 'start', section: 'fleet', label: 'Çıkış', value: STARTS.find((x) => x.s === c.start)?.label ?? '', pickers: opt('start', STARTS.map((x) => [x.s, x.label]), c.start) }]),   // a pursuit starts on its own staggered gate
+    { id: 'pace', section: 'fleet', label: 'Tempo', value: `${c.pace} ×`, pickers: opt('pace', PACES.map((p) => [p, `${p} ×`]), c.pace) },
   ];
 }
 const HUB_OUT_MS = 240, CUS_OUT_MS = 160;   // step D1: the hub's and the Custom sheet's fade out (motion tokens: 240 ms, a short exit)
 const DBL_MS = 450;
 // the cup's hunt as a row (owner 2026-11-20: a first-time player must see it is a search): "Explore the Mouth" (the hunt's own name is Chart the Mouth, a
 // chart term a first-timer does not know), its one line and "0 of 8 found"
-const huntTitle = (h) => h.name.replace(/^Chart /, 'Explore ');
-const huntLine = (c) => `Find ${c.hunt.of} hidden corners of the ${c.name.split(' ').pop().toLowerCase()}: sail close to discover them.`;   // two taps on one race row this close start it
+const huntTitle = (h) => h.name;
+const huntLine = (c) => `${c.hunt.of} keşif noktasını bul: yakınına yelken açıp gözlemle.`;   // two taps on one race row this close start it
 const NUM_DIALS = new Set(['laps', 'wind', 'rivals', 'start', 'pace']);
 
 export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () => {}, onLeave = () => {}, onCustom = () => {}, onRaceCustom = () => {}, onDealForMe = () => {}, onExplore = () => {}, onRace = () => {}, onCupSail = () => {}, doc = globalThis.document } = {}) {
   if (!doc.getElementById('v2-regatta-hub-css')) { const st = doc.createElement('style'); st.id = 'v2-regatta-hub-css'; st.textContent = CSS; doc.head.appendChild(st); }
   const root = doc.createElement('div'); root.id = 'rgh'; root.hidden = true;
-  root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Regatta');
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Yarış');
   const seg = (name, ids, label) => `<div class="seg" role="radiogroup" data-own-keys="arrows" data-seg="${name}">${ids.map((id) => `<button type="button" role="radio" aria-checked="false" data-v="${id}">${esc(label(id))}</button>`).join('')}</div>`;
   root.innerHTML = `<div class="veil"></div>
 <div class="col">
   <div class="eb"><span class="e1"></span><span class="e2"></span><span class="e3"></span></div>
-  <h1>Regatta</h1>
-  <div class="cups pl" aria-label="Races by place"><div class="ctabs" role="tablist" aria-label="Cups"></div><div class="rlists"></div>
-    <div class="selc"><span class="sl" aria-live="polite"></span><button type="button" class="go">To the line ›</button></div></div>
+  <h1>Yarış</h1>
+  <div class="cups pl" aria-label="Bölge yarışları"><div class="ctabs" role="tablist" aria-label="Kupalar"></div><div class="rlists"></div>
+    <div class="selc"><span class="sl" aria-live="polite"></span><button type="button" class="go">Çizgiye geç ›</button></div></div>
   <div class="rr"><button type="button" class="row lvl" aria-haspopup="dialog"><span class="t"></span><span class="s"></span><span class="ch">›</span></button>
-  <button type="button" class="row cusr" aria-haspopup="dialog"><span class="t">Custom race <b></b></span><span class="s"></span><span class="ch">›</span></button></div>
-  <button type="button" class="back">Back · Esc</button>
+  <button type="button" class="row cusr" aria-haspopup="dialog"><span class="t">Özel yarış <b></b></span><span class="s"></span><span class="ch">›</span></button></div>
+  <button type="button" class="back">Geri · Esc</button>
 </div>
-<div class="adj pl" role="dialog" aria-label="Level" hidden>
-  <h2>Level</h2>
-  <section><h3>Preset <b class="pv"></b></h3>${seg('preset', LEVEL_IDS, (id) => LEVELS[id].label)}</section>
-  <section><h3>Rivals’ skill <b class="sv"></b></h3>${seg('skill', SKILL_IDS, (id) => SKILL_LABEL[id])}</section>
-  <section><h3>Your aids <b class="av"></b></h3>${seg('aids', LEVEL_IDS, (id) => LEVELS[id].label)}</section>
-  <section class="ll" hidden><h3>Laylines <b class="lv"></b></h3>${seg('laylines', ['off', 'on'], (v) => (v === 'on' ? 'On' : 'Off'))}</section>
-  <button type="button" class="done">Done</button>
+<div class="adj pl" role="dialog" aria-label="Seviye" hidden>
+  <h2>Seviye</h2>
+  <section><h3>Hazır ayar <b class="pv"></b></h3>${seg('preset', LEVEL_IDS, (id) => LEVELS[id].label)}</section>
+  <section><h3>Rakip seviyesi <b class="sv"></b></h3>${seg('skill', SKILL_IDS, (id) => SKILL_LABEL[id])}</section>
+  <section><h3>Yardımlar <b class="av"></b></h3>${seg('aids', LEVEL_IDS, (id) => LEVELS[id].label)}</section>
+  <section class="ll" hidden><h3>Yaklaşma çizgisi <b class="lv"></b></h3>${seg('laylines', ['off', 'on'], (v) => (v === 'on' ? 'Açık' : 'Kapalı'))}</section>
+  <button type="button" class="done">Tamam</button>
 </div>
 <div class="cscr" hidden></div>
-<div class="cus pl" role="dialog" aria-label="Custom race" hidden>
-  <div class="chd"><h2>Custom race</h2><span class="sub">Sailing instructions · every pick is remembered</span><button type="button" class="cback">‹ Regatta</button></div>
+<div class="cus pl" role="dialog" aria-label="Özel yarış" hidden>
+  <div class="chd"><h2>Özel yarış</h2><span class="sub">Yarış talimatları · tüm seçimler hatırlanır</span><button type="button" class="cback">‹ Yarış</button></div>
   <div class="rows"></div>
   <aside class="pv"><div class="pvh"><span class="k"></span><span class="f"></span></div><div class="pva"></div><dl class="pvf"></dl>
-    <div class="acts"><button type="button" class="go race">Race ›</button><button type="button" class="dfm">Deal for me</button></div></aside>
+    <div class="acts"><button type="button" class="go race">Yarış ›</button><button type="button" class="dfm">Bana seç</button></div></aside>
 </div>`;
   doc.body.appendChild(root);
   const $ = (s) => root.querySelector(s);
@@ -664,13 +664,13 @@ export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () 
       shape = key;
       const row = (r) => {
         const pk = r.cards
-          ? `<div class="cards" role="radiogroup" data-own-keys="arrows" data-dial="course" aria-label="Course">${r.cards.map((c) => `<button type="button" class="card" role="radio" aria-checked="false" data-v="${esc(c.v)}"><span class="art">${cardImg(c.v, 'tile')}</span><span class="cn">${esc(c.name)}${c.laps > 1 ? ` <span class="x">× ${c.laps}</span>` : ''}</span><span class="cf"></span></button>`).join('')}</div>`
+          ? `<div class="cards" role="radiogroup" data-own-keys="arrows" data-dial="course" aria-label="Parkur">${r.cards.map((c) => `<button type="button" class="card" role="radio" aria-checked="false" data-v="${esc(c.v)}"><span class="art">${cardImg(c.v, 'tile')}</span><span class="cn">${esc(c.name)}${c.laps > 1 ? ` <span class="x">× ${c.laps}</span>` : ''}</span><span class="cf"></span></button>`).join('')}</div>`
           : r.pickers.map((p) => `<div class="opts" role="radiogroup" data-own-keys="arrows" data-dial="${p.dial}" aria-label="${esc(r.label)}">${p.options.map((o) => `<button type="button" role="radio" aria-checked="false" data-v="${esc(o.v)}"></button>`).join('')}</div>`).join('');
         const face = r.cards ? `<span class="art"></span><span class="vv"></span><span class="vf"></span><span class="ch">›</span>` : `<span class="vl">${esc(r.label)}</span><span class="vv"></span><span class="ch">›</span>`;
-        return `<div class="r" data-row="${r.id}"><button type="button" class="val" aria-haspopup="true" aria-expanded="false" aria-label="${esc(r.label)}">${face}</button><div class="pk"><div class="pt"><span>${esc(r.label)}</span><button type="button" class="pick-x">Done</button></div>${pk}</div></div>`;
+        return `<div class="r" data-row="${r.id}"><button type="button" class="val" aria-haspopup="true" aria-expanded="false" aria-label="${esc(r.label)}">${face}</button><div class="pk"><div class="pt"><span>${esc(r.label)}</span><button type="button" class="pick-x">Tamam</button></div>${pk}</div></div>`;
       };
       const sec = (id, label) => `<section class="sec" data-sec="${id}"><h3>${esc(label)}</h3>${D.filter((r) => r.section === id).map(row).join('')}</section>`;
-      $('.rows').innerHTML = `<div class="cc">${sec('course', 'Course')}${sec('cond', 'Conditions')}</div><div class="cc">${sec('fleet', 'Fleet & aids')}</div>`;
+      $('.rows').innerHTML = `<div class="cc">${sec('course', 'Parkur')}${sec('cond', 'Koşullar')}</div><div class="cc">${sec('fleet', 'Filo ve yardımlar')}</div>`;
       pickRow(openRow);
     }
     for (const r of D) {
@@ -687,7 +687,7 @@ export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () 
     const S = model.setup ?? {}, h = customHand(S, 1), d = describeHand(h);
     set($('.pvh .k'), h.event && h.event !== 'fleet' ? `${d.event} · ${d.short}` : d.name); set($('.pvh .f'), `${d.length} · ${d.km.toFixed(1)} km`);
     if ($('.pva').dataset.c !== h.course) { $('.pva').dataset.c = h.course; $('.pva').innerHTML = cardImg(h.course, 'card'); }
-    const pf = [['About', `${d.mins} min`], ['Fleet', h.event === 'match' ? '1 v 1' : h.rivals ? `${h.rivals + 1} boats` : 'you alone'], ['Wind', d.wind], ['Shifts', d.shifts]];
+    const pf = [['Yaklaşık', `${d.mins} dk`], ['Filo', h.event === 'match' ? '1’e 1' : h.rivals ? `${h.rivals + 1} tekne` : 'tek başına'], ['Rüzgâr', d.wind], ['Dönüşler', d.shifts]];
     $('.pvf').innerHTML = pf.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   }
   for (const g of root.querySelectorAll('.adj .seg')) g.addEventListener('click', (e) => {
@@ -708,7 +708,7 @@ export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () 
     const s = model.setup, p = presetOf(s);
     const mark = (name, v) => { for (const b of root.querySelectorAll(`.adj .seg[data-seg=${name}] button`)) b.setAttribute('aria-checked', String(b.dataset.v === v)); };
     mark('preset', p); mark('skill', s.skill); mark('aids', s.aids); mark('laylines', s.laylines ? 'on' : 'off');
-    set($('.pv'), p ? LEVELS[p].label : 'Custom'); set($('.sv'), SKILL_LABEL[s.skill]); set($('.av'), LEVELS[s.aids].label); set($('.lv'), s.laylines ? 'On' : 'Off');
+    set($('.pv'), p ? LEVELS[p].label : 'Özel'); set($('.sv'), SKILL_LABEL[s.skill]); set($('.av'), LEVELS[s.aids].label); set($('.lv'), s.laylines ? 'Açık' : 'Kapalı');
     $('.adj .ll').hidden = s.aids !== 'pro';
   }
   // the cups from the model (places.js listCups: a race the device cannot run is left out); the cup shown is the player's pick, else the
@@ -727,8 +727,8 @@ export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () 
     if (!cups.some((c) => c.id === cupId)) cupId = cups[0]?.id ?? null;
     if (key !== cupsKey) {
       cupsKey = key;
-      $('.ctabs').innerHTML = cups.map((c) => `<button type="button" role="tab" class="ctab" data-cup="${esc(c.id)}" aria-selected="false"><span class="cx"><span class="cn">${esc(c.name)}</span><span class="cc">${c.races.length} ${c.races.length === 1 ? 'race' : 'races'}</span></span></button>`).join('');
-      $('.rlists').innerHTML = cups.map((c) => `<div class="rlist" role="listbox" aria-label="${esc(c.name)} races" data-cup="${esc(c.id)}" hidden>${c.races.map((r, i) => `<button type="button" role="option" aria-selected="false" class="rc" data-race="${esc(r.id)}" aria-label="${esc(r.name)}: select it; double-click or Enter to sail"><span class="no">${i + 1}</span><span class="rt">${esc(r.name)}</span><span class="rs">${esc(r.line)}</span><span class="rb"><span class="rk">${r.km.toFixed(1)} km · ${r.mins} min</span><span class="bt">${r.best ? `best ${mmss1(r.best.timeS)}` : 'new'}<i data-medal="${esc(r.best?.medal ?? '')}"${r.best?.medal ? '' : ' hidden'}></i></span></span><span class="rch" aria-hidden="true">›</span></button>`).join('')}${c.hunt ? `<button type="button" role="option" aria-selected="false" class="rc rx" data-kind="hunt" data-race="hunt:${esc(c.hunt.id)}" aria-label="${esc(huntTitle(c.hunt))}: select it; double-click or Enter to explore"><span class="no"><i class="dia"></i></span><span class="rt">${esc(huntTitle(c.hunt))}</span><span class="rs">${esc(huntLine(c))}</span><span class="rb"><span class="rk">${c.hunt.found} of ${c.hunt.of} found</span></span><span class="rch" aria-hidden="true">›</span></button>` : ''}<button type="button" role="option" aria-selected="false" class="rc rx" data-kind="cup" data-race="cup:${esc(c.id)}" aria-label="Race all ${c.races.length}: select it; double-click or Enter to sail them"><span class="no">${c.races.length}×</span><span class="rt">Race all ${c.races.length === 3 ? 'three' : c.races.length}</span><span class="rs">The ${c.races.length === 3 ? 'three' : c.races.length} races back to back; lowest total points wins.</span><span class="rb"><span class="rk">cup points</span></span><span class="rch" aria-hidden="true">›</span></button></div>`).join('');
+      $('.ctabs').innerHTML = cups.map((c) => `<button type="button" role="tab" class="ctab" data-cup="${esc(c.id)}" aria-selected="false"><span class="cx"><span class="cn">${esc(c.name)}</span><span class="cc">${c.races.length} yarış</span></span></button>`).join('');
+      $('.rlists').innerHTML = cups.map((c) => `<div class="rlist" role="listbox" aria-label="${esc(c.name)} yarışları" data-cup="${esc(c.id)}" hidden>${c.races.map((r, i) => `<button type="button" role="option" aria-selected="false" class="rc" data-race="${esc(r.id)}" aria-label="${esc(r.name)}: seç; başlamak için çift tıkla veya Enter"><span class="no">${i + 1}</span><span class="rt">${esc(r.name)}</span><span class="rs">${esc(r.line)}</span><span class="rb"><span class="rk">${r.km.toFixed(1)} km · ${r.mins} dk</span><span class="bt">${r.best ? `en iyi ${mmss1(r.best.timeS)}` : 'yeni'}<i data-medal="${esc(r.best?.medal ?? '')}"${r.best?.medal ? '' : ' hidden'}></i></span></span><span class="rch" aria-hidden="true">›</span></button>`).join('')}${c.hunt ? `<button type="button" role="option" aria-selected="false" class="rc rx" data-kind="hunt" data-race="hunt:${esc(c.hunt.id)}" aria-label="${esc(huntTitle(c.hunt))}: seç; keşfetmek için çift tıkla veya Enter"><span class="no"><i class="dia"></i></span><span class="rt">${esc(huntTitle(c.hunt))}</span><span class="rs">${esc(huntLine(c))}</span><span class="rb"><span class="rk">${c.hunt.found} / ${c.hunt.of} bulundu</span></span><span class="rch" aria-hidden="true">›</span></button>` : ''}<button type="button" role="option" aria-selected="false" class="rc rx" data-kind="cup" data-race="cup:${esc(c.id)}" aria-label="Tümünü yarış (${c.races.length}): seç; başlamak için çift tıkla veya Enter"><span class="no">${c.races.length}×</span><span class="rt">${c.races.length} yarışı birden yap</span><span class="rs">Yarışları art arda tamamla; en düşük toplam puan kazanır.</span><span class="rb"><span class="rk">kupa puanı</span></span><span class="rch" aria-hidden="true">›</span></button></div>`).join('');
     }
     for (const b of root.querySelectorAll('.ctab')) b.setAttribute('aria-selected', String(b.dataset.cup === cupId));
     for (const b of root.querySelectorAll('.rc')) b.setAttribute('aria-selected', String(b.dataset.race === selId));
@@ -740,18 +740,18 @@ export function createHub({ onGo = () => {}, onSelect = () => {}, onAdjust = () 
     model = m;
     paintCups();
     const { hand, desc } = m;
-    set($('.e1'), 'Lake Tahoe'); set($('.e2'), ''); set($('.e3'), ` · ${m.boat ?? 'Halcyon 28 ft'}`);   // the cup tab names the bay: the eyebrow does not repeat it
+    set($('.e1'), 'Salda Gölü'); set($('.e2'), ''); set($('.e3'), ` · ${m.boat ?? 'MSA gözlem teknesi'}`);   // the cup tab names the bay: the eyebrow does not repeat it
     // one card (owner 2026-11-20): under the races, the selected race's one line and To the line; the lake behind the hub is its preview
     const ri = m.cups?.flatMap((c) => c.races).find((r) => r.id === (m.selected ?? '').replace(/^(cup|hunt):.*$/, hand.place)) ?? null;
-    const bestW = ri?.best ? `best ${mmss1(ri.best.timeS)}${ri.best.medal ? ` · ${ri.best.medal}` : ''}` : 'no best yet';
+    const bestW = ri?.best ? `en iyi ${mmss1(ri.best.timeS)}${ri.best.medal ? ` · ${ri.best.medal}` : ''}` : 'henüz kayıt yok';
     const kind = (m.selected ?? '').split(':')[0], huntSel = kind === 'hunt' ? m.cups?.map((c) => c.hunt).find((h) => h && `hunt:${h.id}` === m.selected) : null;
-    set($('.selc .go'), huntSel ? 'Explore ›' : 'To the line ›');
-    set($('.sl'), huntSel ? `${huntSel.of} corners · ${huntSel.found} of ${huntSel.of} found · free sailing, no clock`
-      : ri ? `${kind === 'cup' ? `${m.cups.find((c) => `cup:${c.id}` === m.selected)?.races.length ?? 3} races · starts here · ` : ''}${ri.km.toFixed(1)} km · ${ri.mins} min${kind === 'cup' ? '' : ` · ${hand.rivals} ${hand.rivals === 1 ? 'rival' : 'rivals'} · ${bestW}`}` : `${desc.name} · about ${desc.mins} min`);
+    set($('.selc .go'), huntSel ? 'Keşfet ›' : 'Çizgiye geç ›');
+    set($('.sl'), huntSel ? `${huntSel.of} nokta · ${huntSel.found} / ${huntSel.of} bulundu · serbest seyir, süre yok`
+      : ri ? `${kind === 'cup' ? `${m.cups.find((c) => `cup:${c.id}` === m.selected)?.races.length ?? 3} yarış · buradan başlar · ` : ''}${ri.km.toFixed(1)} km · ${ri.mins} dk${kind === 'cup' ? '' : ` · ${hand.rivals} rakip · ${bestW}`}` : `${desc.name} · yaklaşık ${desc.mins} dk`);
     const p = presetOf(m.setup);
-    set($('.lvl .t'), `Level · ${p ? LEVELS[p].label : 'Custom'}`);
-    { const c = clampCustom(m.setup?.custom); set($('.cusr .t b'), m.custom ? '· yours' : ''); set($('.cusr .s'), `${courseOf(c.course).short} · ${WINDS.find((w) => w.level === c.wind)?.name} · ${shiftOf(c.shifts).label.toLowerCase()}`); }
-    set($('.lvl .s'), `${desc.skill} rivals · ${desc.aids} aids · pace ${desc.pace}`);
+    set($('.lvl .t'), `Seviye · ${p ? LEVELS[p].label : 'Özel'}`);
+    { const c = clampCustom(m.setup?.custom); set($('.cusr .t b'), m.custom ? '· senin' : ''); set($('.cusr .s'), `${courseOf(c.course).short} · ${WINDS.find((w) => w.level === c.wind)?.name} · ${shiftOf(c.shifts).label.toLowerCase()}`); }
+    set($('.lvl .s'), `${desc.skill} rakipler · ${desc.aids} yardımlar · tempo ${desc.pace}`);
     root.dataset.hand = String(hand.seed);
     if (!adj.hidden) paintAdjust();
     paintCustom();

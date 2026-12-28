@@ -49,7 +49,7 @@ export function recordPlaceRace(pc, places) {
 }
 function placeStandings(pc, names = {}) {
   if (!pc) return [];
-  const fleet = IDS.length, rows = IDS.map((id) => { const places = pc.results.map((r) => r[id] ?? null); return { id, name: id === 'me' ? 'You' : names[id] ?? id, places, pts: places.reduce((a, p) => a + points(p, fleet), 0) }; });
+  const fleet = IDS.length, rows = IDS.map((id) => { const places = pc.results.map((r) => r[id] ?? null); return { id, name: id === 'me' ? 'Sen' : names[id] ?? id, places, pts: places.reduce((a, p) => a + points(p, fleet), 0) }; });
   const by = (a, b) => {
     const sa = a.places.map((p) => points(p, fleet)).sort((x, y) => x - y), sb = b.places.map((p) => points(p, fleet)).sort((x, y) => x - y);
     for (let i = 0; i < sa.length; i++) if (sa[i] !== sb[i]) return sa[i] - sb[i];
@@ -59,7 +59,7 @@ function placeStandings(pc, names = {}) {
   rows.sort((a, b) => a.pts - b.pts || by(a, b)); rows.forEach((r, i) => { r.rank = i + 1; });
   return rows;
 }
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+const ORD = ['1.', '2.', '3.', '4.', '5.', '6.'];
 export function placeCupState(pc, names = {}) {
   if (!pc) return { none: true, done: false, raceN: 0, of: 0, next: null, rows: [], me: null };
   const rows = placeStandings(pc, names), me = rows.find((r) => r.id === 'me'), n = pc.results.length, done = n >= pc.races.length;

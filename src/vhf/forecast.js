@@ -41,23 +41,23 @@ const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eig
   'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty'];
 const numberWords = (n) => (n < 20 ? NUM[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + NUM[n % 10] : ''));
-export const DIRS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+export const DIRS = ['kuzey', 'kuzeydoğu', 'doğu', 'güneydoğu', 'güney', 'güneybatı', 'batı', 'kuzeybatı'];
 export const VOCAB = {
-  hdr: 'Lake forecast for',
-  morning: 'this morning', afternoon: 'this afternoon', evening: 'this evening', tonight: 'tonight',
-  ...Object.fromEntries(DIRS.map((d) => [`w_${d}`, `${d[0].toUpperCase()}${d.slice(1)} wind`])),
-  variable: 'Variable wind', fiveless: 'five knots or less',
-  to: 'to', knots: 'knots', gusts: 'gusts to',
-  ease_sunset: 'easing after sunset', ease_tonight: 'easing tonight', ease_later: 'easing later', rise_later: 'increasing later',
-  waves1: 'Waves one foot or less', waves2: 'Waves one to two feet', waves3: 'Waves two to three feet', waves4: 'Waves three to four feet',
-  inbay: 'in the bay',
-  shifts: 'Shifts up to', degrees: 'degrees', points: 'more near the points',
-  adv_on: 'A lake wind advisory is in effect.', adv_off: 'A lake wind advisory is not in effect.',
+  hdr: 'Göl hava durumu tahmini:',
+  morning: 'bu sabah', afternoon: 'bu öğleden sonra', evening: 'bu akşam', tonight: 'bu gece',
+  ...Object.fromEntries(DIRS.map((d) => [`w_${d}`, `${d[0].toLocaleUpperCase('tr-TR')}${d.slice(1)} yönünden rüzgâr`])),
+  variable: 'Değişken rüzgâr', fiveless: 'beş knot veya daha az',
+  to: '-', knots: 'knot', gusts: 'sağanaklar',
+  ease_sunset: 'gün batımından sonra hafifleyecek', ease_tonight: 'bu gece hafifleyecek', ease_later: 'daha sonra hafifleyecek', rise_later: 'daha sonra güçlenecek',
+  waves1: 'Dalgalar 30 cm veya altında', waves2: 'Dalgalar 30-60 cm', waves3: 'Dalgalar 60-90 cm', waves4: 'Dalgalar 90-120 cm',
+  inbay: 'koy içinde',
+  shifts: 'Rüzgâr yön değişimi en fazla', degrees: 'derece', points: 'burunlarda daha fazla',
+  adv_on: 'Göl rüzgâr uyarısı yürürlüktedir.', adv_off: 'Göl rüzgâr uyarısı bulunmamaktadır.',
   ...Object.fromEntries(Array.from({ length: 45 }, (_, i) => [`n${i + 1}`, numberWords(i + 1)])),
 };
 // what the LCD prints for a clip (the radio's own short forms)
 const SHOW = { ...Object.fromEntries(Array.from({ length: 45 }, (_, i) => [`n${i + 1}`, String(i + 1)])),
-  waves1: 'Waves 1 foot or less', waves2: 'Waves 1 to 2 feet', waves3: 'Waves 2 to 3 feet', waves4: 'Waves 3 to 4 feet', fiveless: '5 knots or less' };
+  waves1: 'Dalga ≤ 30 cm', waves2: 'Dalga 30–60 cm', waves3: 'Dalga 60–90 cm', waves4: 'Dalga 90–120 cm', fiveless: '5 kn veya altı' };
 
 import { clampT as clamp } from '../sim/core/math.js';
 const quantile = (xs, q) => { const s = [...xs].sort((a, b) => a - b), i = (s.length - 1) * q, lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo); };

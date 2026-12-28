@@ -8,13 +8,12 @@
 //   if (call) radio.play(radio.plan(call.tokens));                    // call: { id, text, tokens }
 //   hm.ask('hm_storm')                                                  // a call the game asks for (it still waits its turn)
 export const HM_VOCAB = {
-  hm_anchor:   'Harbour master to the sailing vessel. Your anchor is holding. Welcome in, skipper.',
-  hm_gust:     'Harbour master to all vessels. Gusts are building on the lake. Reef early, and keep a hand on the sheet.',
-  hm_advisory: 'Harbour master to all vessels. A lake wind advisory is now in effect. Take care out there.',
-  // the staged first visit's storm (src/ui/firstStage.js): the advisory before the afternoon storm arc (src/weather/)
-  hm_storm:    'Harbour master to all vessels. Thunderstorm building over the west ridge. Strong gusts and lightning soon. Reef early.',
+  hm_anchor:   'Liman kontrolünden yelkenliye: Demiriniz tutuyor. Hoş geldiniz.',
+  hm_gust:     'Liman kontrolünden tüm teknelere: Gölde sağanaklar güçleniyor. Yelkenleri erken küçültün (camadan) ve ıskotayı elden bırakmayın.',
+  hm_advisory: 'Liman kontrolünden tüm teknelere: Göl rüzgâr uyarısı yürürlüktedir. Dikkatli seyredin.',
+  hm_storm:    'Liman kontrolünden tüm teknelere: Batı sırtları üzerinde fırtına bulutları yükseliyor. Sert sağanak ve şimşek bekleniyor.',
 };
-const SHOW = { hm_anchor: 'Anchor holding. Welcome in.', hm_gust: 'Gusts building. Reef early.', hm_advisory: 'Lake wind advisory in effect.', hm_storm: 'Thunderstorm building over the west ridge.' };
+const SHOW = { hm_anchor: 'Demir tutuyor. Hoş geldiniz.', hm_gust: 'Sağanaklar güçleniyor. Yelkeni erken küçültün.', hm_advisory: 'Göl rüzgâr uyarısı yürürlükte.', hm_storm: 'Batı sırtları üzerinde fırtına oluşuyor.' };
 export const HM = {
   warmS: 40,          // the mean needs this long before a gust can be called
   meanS: 30,          // the slow mean's time constant

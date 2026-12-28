@@ -22,23 +22,22 @@ const DEG = 180 / Math.PI;
 const KN = 0.514444;
 const pad3 = (d) => String(Math.round(d) % 360).padStart(3, '0');
 const nm1 = (nm) => (nm < 10 ? nm.toFixed(1) : String(Math.round(nm)));
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = (s) => s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1);
+const NUM = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on'];
 
-// the passage block's MARK: "WP 1 · 3", or the place's name on the last leg
-export const markName = (i, n, name) => (name && i === n - 1 ? name : `WP ${i + 1} · ${n}`);
-const wpWord = (i, name) => (name ? cap(name) : `Waypoint ${i + 1}`);
+export const markName = (i, n, name) => (name && i === n - 1 ? name : `Nokta ${i + 1} · ${n}`);
+const wpWord = (i, name) => (name ? cap(name) : `${i + 1}. ara nokta`);
 
 export function courseLine(kind, { i = 0, name = null, leg = null, n = 0, minutes = null, touch = false } = {}) {
-  const how = leg?.point === 'beat' ? ' A beat: tack on the laylines.' : leg?.point === 'run' ? ' A run: gybe down it.' : '';
+  const how = leg?.point === 'beat' ? ' Rüzgâra karşı: kılavuz hatlarda tramola at.' : leg?.point === 'run' ? ' Pupa seyri: dikkatli kavança at.' : '';
   switch (kind) {
-    case 'first': return touch ? 'Tap the water to add a waypoint. Tap a name to sail there.' : 'Click the water to add a waypoint. Click a name to sail there.';
-    case 'set': return `Course set. ${wpWord(i, name)} bears ${pad3(leg.brg)}°, ${nm1(leg.distNm ?? leg.nm)} nm.${how}`;
-    case 'advance': return `${wpWord(i, name)} astern. Next bears ${pad3(leg.brg)}°, ${nm1(leg.distNm ?? leg.nm)} nm.${how}`;
-    case 'arrive': return name ? `Arrived: ${name}. Course done.` : 'Arrived at the last waypoint. Course done.';
-    case 'cleared': return 'Course cleared.';
-    case 'cruise': return n <= 1 ? (name ? `Aye. Making for ${name}.` : 'Aye. Setting a course for your mark.')
-      : `Aye. ${cap(NUM[n] ?? String(n))} legs to ${name ?? 'your mark'}${minutes != null ? `, about ${Math.max(1, Math.round(minutes))} minute${Math.max(1, Math.round(minutes)) === 1 ? '' : 's'}` : ''}.`;
+    case 'first': return touch ? 'Ara nokta eklemek için suya dokun. Oraya gitmek için bir ada dokun.' : 'Ara nokta eklemek için suya tıkla. Oraya gitmek için bir ada tıkla.';
+    case 'set': return `Rota ayarlandı. ${wpWord(i, name)} yönü ${pad3(leg.brg)}°, ${nm1(leg.distNm ?? leg.nm)} nm.${how}`;
+    case 'advance': return `${wpWord(i, name)} geçildi. Sonraki hedef ${pad3(leg.brg)}°, ${nm1(leg.distNm ?? leg.nm)} nm.${how}`;
+    case 'arrive': return name ? `Varıldı: ${name}. Rota tamamlandı.` : 'Son ara noktaya varıldı. Rota tamamlandı.';
+    case 'cleared': return 'Rota temizlendi.';
+    case 'cruise': return n <= 1 ? (name ? `Anlaşıldı. ${name} yönüne gidiliyor.` : 'Anlaşıldı. İşaretlediğiniz hedefe rota çiziliyor.')
+      : `Anlaşıldı. ${name ?? 'Hedef'} için ${NUM[n] ?? String(n)} etap${minutes != null ? `, yaklaşık ${Math.max(1, Math.round(minutes))} dakika` : ''}.`;
     default: return '';
   }
 }
@@ -122,7 +121,7 @@ export function createPlanner({ core, cp, course, mode = 'sail', navChart = null
       const leg = legCue && data.leg.minutes == null ? { ...data.leg, point: null } : data.leg;
       return say(courseLine(kind, { ...data, leg }));
     }
-    const prefix = kind === 'set' ? 'Course set.' : `${wpWord(data.i, data.name)} astern.`;
+    const prefix = kind === 'set' ? 'Rota ayarlandı.' : `${wpWord(data.i, data.name)} geçildi.`;
     say(`${prefix} ${cue}.`);
   };
   const wind = () => {
@@ -157,7 +156,7 @@ export function createPlanner({ core, cp, course, mode = 'sail', navChart = null
       if (mode === 'sail' && L) report('set', { i: 0, name: w.name, leg: L });
       return;
     }
-    if (p.op === 'clear') { if (course.clear()) say(mode === 'cruise' ? 'Mark cleared. Back to the scenic round.' : courseLine('cleared')); onEdit?.(p); return; }
+    if (p.op === 'clear') { if (course.clear()) say(mode === 'cruise' ? 'Hedef temizlendi. Serbest tura dönülüyor.' : courseLine('cleared')); onEdit?.(p); return; }
     if (p.op === 'add' || p.op === 'insert' || p.op === 'move') {
       const r = course.route, i = p.op === 'move' ? p.index : p.index ?? r.length, prev = i > 0 ? r[i - 1] : s;
       const c = checkDestination(chart(), p.x, p.z, { from: prev ? [prev.x, prev.z] : null, snapM: p.name ? 260 : 0 });

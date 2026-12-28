@@ -11,12 +11,12 @@
 //   loadLevel(store) → { level, laylines, chosen }   saveLevel(store, { level, laylines })
 export const LEVEL_IDS = Object.freeze(['beginner', 'club', 'pro']);
 export const LEVELS = Object.freeze({
-  beginner: Object.freeze({ id: 'beginner', label: 'Beginner', helper: true, ghost: true, ghostPath: true, laylines: true, zone: true, turnArrow: true, coach: 'all', forgiving: true, tier: 'easy', pace: 2,
-    line: 'Every aid: the helper, the gold boat, the laylines, the coach.' }),
-  club: Object.freeze({ id: 'club', label: 'Club', helper: false, ghost: true, ghostPath: false, laylines: true, zone: true, turnArrow: false, coach: 'mistakes', forgiving: false, tier: 'medium', pace: 2,
-    line: 'No helper. The coach speaks up for mistakes. Penalty turns count.' }),
-  pro: Object.freeze({ id: 'pro', label: 'Pro', helper: false, ghost: false, ghostPath: false, laylines: 'option', zone: true, turnArrow: false, coach: 'off', forgiving: false, tier: 'hard', pace: 1.5,
-    line: 'The line, the zone and the marks. Sharp rivals.' }),
+  beginner: Object.freeze({ id: 'beginner', label: 'Başlangıç', helper: true, ghost: true, ghostPath: true, laylines: true, zone: true, turnArrow: true, coach: 'all', forgiving: true, tier: 'easy', pace: 2,
+    line: 'Tüm yardımcılar açık: kılavuz tekne, hatlar ve eğitmen.' }),
+  club: Object.freeze({ id: 'club', label: 'Orta', helper: false, ghost: true, ghostPath: false, laylines: true, zone: true, turnArrow: false, coach: 'mistakes', forgiving: false, tier: 'medium', pace: 2,
+    line: 'Yardımcı yok. Eğitmen hataları bildirir. Ceza dönüşleri geçerli.' }),
+  pro: Object.freeze({ id: 'pro', label: 'İleri', helper: false, ghost: false, ghostPath: false, laylines: 'option', zone: true, turnArrow: false, coach: 'off', forgiving: false, tier: 'hard', pace: 1.5,
+    line: 'Yalnızca çizgi ve şamandıralar. Zorlu rakipler.' }),
 });
 export const DEFAULT_LEVEL = 'beginner';
 export const LEVEL_KEY = 'lakeshore.regatta.level.v1';

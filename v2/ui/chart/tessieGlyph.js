@@ -5,8 +5,9 @@
 export const TESSIE_GLYPH = Object.freeze({
   w: 24, h: 14,        // the drawing's own units
   stroke: 1.25,        // px at any size (non-scaling in the DOM; divided by the scale on the canvas)
-  title: "Tessie's water",
-  d: 'M7 10 C6.4 6.6 6.8 4.2 5.7 3.1 C4.6 2.2 3 2.5 2.3 3.7 L3.7 4.3 M9.6 10 C9.9 6.5 13.3 6.5 13.6 10 M15.2 10 C15.5 7.5 18.1 7.5 18.4 10 M1 11.7 q1.9 -1.5 3.8 0 t3.8 0 t3.8 0 t3.8 0 t3.8 0 t3.8 0',
+  title: 'Derin gözlem bölgesi',
+  // Su altı batimetri / sonar dalgası simgesi (canavar silüeti kaldırıldı)
+  d: 'M2 4.2 q2.5 -1.8 5 0 t5 0 t5 0 t5 0 M12 5.6 v3 M8.6 8.4 q3.4 2.8 6.8 0 M6.2 11.1 q5.8 3.6 11.6 0',
 });
 // the DOM mark: an inline svg 11 px tall in the text's ink, titled and labelled for assistive tech
 export const tessieGlyphSvg = (cls = 'tg', hPx = 11, sw = 1.25) => {
@@ -25,15 +26,13 @@ export function drawTessieGlyph(g, x, y, hPx, style = null, lwPx = TESSIE_GLYPH.
 }
 export const tessieGlyphWidth = (hPx) => (hPx * TESSIE_GLYPH.w) / TESSIE_GLYPH.h;
 
-// Tessie from above about (0, 0), head up: a head dot and three humps trailing behind it on her spine, about the sloop's length, amber
-// over the same dark under-stroke (edge: its colour) (a top view that turns with her heading; no ring, no notch)
+// Dalgıç / su altı gözlemcisi üstten görünüm (yön oku + eş merkezli sonar halkaları)
 export function drawTessieTop(g, k, edge, A) {
-  const spine = () => { g.beginPath(); g.moveTo(0, -6.5 * k); g.quadraticCurveTo(0.9 * k, -1 * k, 0, 7.5 * k); };
-  const humps = [[-1.6, 1.9, 1.25], [2.3, 1.7, 1.1], [5.6, 1.35, 0.95]];
-  spine(); g.lineCap = 'round'; g.strokeStyle = edge; g.lineWidth = 3.4; g.stroke();
-  for (const [y, w, hh] of humps) { g.beginPath(); g.ellipse(0.3 * k, y * k, w * k, hh * k * 1.25, 0, 0, Math.PI * 2); g.lineWidth = 3.2; g.stroke(); }
-  g.beginPath(); g.arc(0, -6.6 * k, 1.7 * k, 0, Math.PI * 2); g.lineWidth = 3.2; g.stroke();
-  spine(); g.strokeStyle = A(0.95); g.lineWidth = 1.2; g.stroke();
-  for (const [y, w, hh] of humps) { g.beginPath(); g.ellipse(0.3 * k, y * k, w * k, hh * k * 1.25, 0, 0, Math.PI * 2); g.fillStyle = A(0.35); g.fill(); g.strokeStyle = A(1); g.lineWidth = 1.4; g.stroke(); }
-  g.beginPath(); g.arc(0, -6.6 * k, 1.7 * k, 0, Math.PI * 2); g.fillStyle = A(1); g.fill();
+  const chev = () => { g.beginPath(); g.moveTo(0, -6.4 * k); g.lineTo(4.2 * k, 4.2 * k); g.lineTo(0, 1.6 * k); g.lineTo(-4.2 * k, 4.2 * k); g.closePath(); };
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.arc(0, 0, 7.6 * k, 0, Math.PI * 2); g.strokeStyle = edge; g.lineWidth = 2.8; g.stroke();
+  g.strokeStyle = A(0.55); g.lineWidth = 1.2; g.stroke();
+  chev(); g.strokeStyle = edge; g.lineWidth = 3.2; g.stroke();
+  g.fillStyle = A(0.92); g.fill();
+  g.strokeStyle = A(1); g.lineWidth = 1.2; g.stroke();
 }

@@ -27,8 +27,8 @@
 //   sky.update(t)                 // every frame (the storm's system): the deck eases to the chosen sky; t: the scene clock, s
 //   sky.holdClear(on)             // the staged first visit's opening minute (R0): on puts the deck at Clear at once
 //                                 // and holds it there whatever the choice; off lets it ease back to the choice (the clouds gather)
-export const WEATHER_ROWS = Object.freeze([{ id: 'clear', name: 'Clear' }, { id: 'fair', name: 'Fair' }, { id: 'storm', name: 'Storm' }]);
-export const WAVE_ROW = Object.freeze({ id: 'wave', name: 'Wave' });
+export const WEATHER_ROWS = Object.freeze([{ id: 'clear', name: 'Açık' }, { id: 'fair', name: 'Az Bulutlu' }, { id: 'storm', name: 'Fırtına' }]);
+export const WAVE_ROW = Object.freeze({ id: 'wave', name: 'Dalga' });
 export const WEATHER = {
   clear: 0.12,     // the deck's coverage under Clear (Fair is the page's own, 0.6 by default): a few small clouds, blue between
   cloudy: 0.85,    // Cruise's Cloudy

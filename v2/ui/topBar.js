@@ -42,25 +42,23 @@ import { pageFocus } from '../../src/ui/focusStack.js';
 
 export const BAR_ORDER = { sail: ['menu', 'fullscreen', 'photo', 'act', 'mode', 'views', 'cond'], cruise: ['menu', 'fullscreen', 'photo', 'act', 'mode', 'views', 'cond'] };
 export const PARKED = ['settings', 'sound', 'wind', 'weather', 'clock', 'take', 'locker'];
-const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const COMPASS = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
 export const compass8 = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
-// the pill's words: the time (always), then the wind as a sailor says it ("15 kn SW": the speed and where it blows from)
 export function condWords({ hour, date = null, kn = null, fromDeg = null } = {}) {
   const time = Number.isFinite(hour) ? shipClock({ hour, date }).time : '';
   const wind = Number.isFinite(kn) ? `${Math.round(kn)} kn${Number.isFinite(fromDeg) ? ` ${compass8(fromDeg)}` : ''}` : '';
-  return { time, wind, label: `Conditions · ${[time, wind].filter(Boolean).join(' · ')}` };
+  return { time, wind, label: `Koşullar · ${[time, wind].filter(Boolean).join(' · ')}` };
 }
-// the fireworks' mark on the sun arc: the show's clock time and its words
 export function fwMark(hour = SHOW_START_HOUR) {
   const m = Math.round(hour * 60), time = `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-  return { hour, time, label: `Fireworks ${time}` };
+  return { hour, time, label: `Gece gösterisi ${time}` };
 }
 
 const svg = (ic, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`;
 // the sub-modes a bar switches in place, [[id, word, icon]]: the home first (Just sail: the helm's wheel, you sail her), then its swap
 // partner (Cruise: the autopilot's compass card, its lubber line on the course it holds); home, other: mode ids (other null: none)
 const AUTOPILOT = '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><path d="M12 8.2l2.4 6.3L12 13.2l-2.4 1.3Z"/>';
-export const subRows = (home, other) => [[home, 'Just sail', ICONS.helm], ...(other ? [[other, MODE_NAMES.find((r) => r.id === other)?.label ?? other, AUTOPILOT]] : [])];
+export const subRows = (home, other) => [[home, 'Serbest Yelken', ICONS.helm], ...(other ? [[other, MODE_NAMES.find((r) => r.id === other)?.label ?? other, AUTOPILOT]] : [])];
 const NOTE = '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>';
 // the sound row's icons, in the layer icons' hand (a 20-unit drawing; condChart.js iconSvg scales it to the 24 px grid)
 const SI = { play: '<path d="M6.8 4.4v11.2L15.8 10Z"/>', pause: '<path d="M7.2 4.6v10.8M12.8 4.6v10.8"/>', next: '<path d="M4.8 4.6v10.8l7.6-5.4ZM15.2 4.6v10.8"/>',
@@ -184,10 +182,10 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
   if (craftBtn) craftBtn.hidden = true;
   // sky → water → ear: the time, the weather beside it, the wind, the note only while music plays; no caret (the pill is the button,
   // aria-expanded says the sheet is open)
-  const condBtn = mk(`<button type="button" class="xt" data-x="cond" aria-haspopup="dialog" aria-expanded="false" aria-label="Conditions"><b class="ct"></b>${svg(WEATHER_ICONS.fair, 'wx')}<span class="w"></span><span class="ns" hidden>·${svg(NOTE, 'nt')}</span></button>`);
+  const condBtn = mk(`<button type="button" class="xt" data-x="cond" aria-haspopup="dialog" aria-expanded="false" aria-label="Koşullar"><b class="ct"></b>${svg(WEATHER_ICONS.fair, 'wx')}<span class="w"></span><span class="ns" hidden>·${svg(NOTE, 'nt')}</span></button>`);
   if (!wxRows0(weather)) condBtn.querySelector('.wx').style.display = 'none';   // no Weather rows (a phone, owner 2026-11-21): no sky icon in the pill
   // Photo (Sail and Cruise; not a phone): Full's style, an icon and its word, right after Full
-  const photoBtn = photo ? mk(`<button type="button" class="xt" data-x="photo" aria-label="Photo" data-tip="Photo: a clean frame, no buttons">${svg(ICONS.photo)}<span class="w">Photo</span></button>`) : null;
+  const photoBtn = photo ? mk(`<button type="button" class="xt" data-x="photo" aria-label="Fotoğraf" data-tip="Fotoğraf: temiz kare, düğmesiz">${svg(ICONS.photo)}<span class="w">Fotoğraf</span></button>`) : null;
   // Menu · Full · Photo │ the mode │ the view │ Conditions
   const order = [menuBtn, fsBtn, photoBtn, ...(swap || craftBtn ? [modeDv, ...(swap ? [modeBtn] : []), craftBtn] : []), ...(where ? [dv(), where] : []), dv(), condBtn].filter(Boolean);
   for (const n of order) lay.appendChild(n);
@@ -196,7 +194,7 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
   const camPill = lay.querySelector('.pill');
   let thumb = null;
   if (camPill) {
-    camPill.classList.add('cam'); camPill.setAttribute('role', 'radiogroup'); camPill.setAttribute('data-own-keys', 'arrows'); camPill.setAttribute('aria-label', 'Camera');
+    camPill.classList.add('cam'); camPill.setAttribute('role', 'radiogroup'); camPill.setAttribute('data-own-keys', 'arrows'); camPill.setAttribute('aria-label', 'Kamera');
     camPill.insertAdjacentHTML('afterbegin', `<span class="ci" aria-hidden="true">${CAM}</span><span class="thumb" aria-hidden="true"></span>`);
     thumb = camPill.querySelector('.thumb');
     for (const sg of camPill.querySelectorAll('.seg')) sg.setAttribute('role', 'radio');
@@ -219,8 +217,8 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
   // the menus: Just sail · Cruise (a pick of the other swaps in place: the same boat, Sail ⇄ Cruise), the flown thing's crafts (a pick flies it
   // from where the craft is); a race, the one sub-mode that cannot start mid-sail, is not listed (it starts from the menu card or a race pin)
   const subs = () => (swap?.home ? subRows(mode, swap.to?.()) : subRows(swap?.to?.(), mode));   // swap.home: this bar's own mode is the home (Sail's bar)
-  const modeM = pickMenu({ button: modeBtn, host: el, name: 'Mode', doc, rows: subs, current: () => mode, pick: () => swap?.go?.(), eaten });
-  const craftM = craftBtn ? pickMenu({ button: craftBtn, host: el, name: 'Craft', doc,
+  const modeM = pickMenu({ button: modeBtn, host: el, name: 'Mod', doc, rows: subs, current: () => mode, pick: () => swap?.go?.(), eaten });
+  const craftM = craftBtn ? pickMenu({ button: craftBtn, host: el, name: 'Araç', doc,
     rows: () => craft.list?.() ?? [],
     current: () => craft.now?.() ?? null,
     pick: (id) => craft.go?.(id), eaten }) : null;
@@ -240,17 +238,17 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
     if (craftBtn) {
       craftBtn.hidden = at < 0;
       if (at < 0) craftM.close();
-      else { const [, word, icon] = list[at]; paintGrp(craftBtn, { icon: icon ?? '', word, label: `Craft · ${word}` }); craftBtn.dataset.craft = now; }
+      else { const [, word, icon] = list[at]; paintGrp(craftBtn, { icon: icon ?? '', word, label: `Araç · ${word}` }); craftBtn.dataset.craft = now; }
     }
     modeBtn.hidden = !show;   // a race, another thing played, a phone (no swap): not shown
     if (!show) { modeM.close(); return; }
     const r = subs().find((x) => x[0] === mode);
-    if (r) { paintGrp(modeBtn, { icon: r[2], word: r[1], label: `Mode · ${r[1]}` }); modeBtn.dataset.mode = mode; }
+    if (r) { paintGrp(modeBtn, { icon: r[2], word: r[1], label: `Mod · ${r[1]}` }); modeBtn.dataset.mode = mode; }
   };
 
   // ---- the sheet ----
   const sheet = doc.createElement('div'); sheet.className = 'lk-cond'; sheet.hidden = true;
-  sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Conditions');
+  sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Koşullar');
   sheet.classList.add('cc');
   const isTurkiye = CURRENT_WATERS.id !== 'tahoe-emerald';
   const timeRows = clockMenu?.rows ?? [], wxRows = weather?.rows ?? [];
@@ -336,7 +334,7 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
       condBtn.querySelector('.w').textContent = cw.wind ? `· ${cw.wind}` : '';
       condBtn.querySelector('.ns').hidden = !playing;
       const wxName = !wxRows.length ? '' : wxRows.find((r) => r.id === wx)?.name ?? (wx ? wx[0].toUpperCase() + wx.slice(1) : '');
-      const label = `${cw.label}${wxName ? ` · ${wxName}` : ''}${m ? ` · music ${playing ? 'on' : 'paused'}` : ''}`;
+      const label = `${cw.label}${wxName ? ` · ${wxName}` : ''}${m ? ` · müzik ${playing ? 'açık' : 'duraklatıldı'}` : ''}`;
       condBtn.setAttribute('aria-label', label); condBtn.dataset.tip = label;
     }
     paintMode();
@@ -350,7 +348,7 @@ export function mountTopBar(vs, { mode = 'sail', swap = null, hour = () => null,
     $('.tnow').textContent = selected == null ? cw.time : shipClock({ hour: selected / 60 }).time;
     for (const b of $$('[data-t]')) { const on = selected == null && b.dataset.t === tnow; b.classList.toggle('on', on); if (b !== fwBtn) b.setAttribute('aria-checked', String(on)); }
     for (const b of $$('[data-m]')) { const on = b.dataset.m === mnow; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }
-    if (fwBtn) { const show = selected == null && tnow === 'fireworks'; fwBtn.classList.toggle('on', show); fwBtn.textContent = show ? 'Fireworks now' : fw.label; }
+    if (fwBtn) { const show = selected == null && tnow === 'fireworks'; fwBtn.classList.toggle('on', show); fwBtn.textContent = show ? 'Gösteri başladı' : fw.label; }
     drawSky(skyEl, { hour: selected == null ? hr : selected / 60, instrument: true, chosen: selected == null ? tnow : null,
       show: selected == null && tnow === 'fireworks', fw: fw?.hour ?? null });
     const DIR_TR = { N: 'K', S: 'G', E: 'D', W: 'B', NE: 'KD', NW: 'KB', SE: 'GD', SW: 'GB' };

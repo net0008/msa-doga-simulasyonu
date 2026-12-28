@@ -9,79 +9,72 @@ export const HANDS = ['drag', 'wheel', 'click', 'tap', 'pinch'];
 
 // the five to learn first
 export const ESSENTIALS = [
-  { k: ['A', 'D'], v: 'steer' },
-  { k: ['W', 'S'], v: 'sails in, out' },
-  { k: ['C'], v: 'change view' },
-  { k: ['Esc'], v: 'menu' },
-  { k: ['H'], v: 'this list; tap: cockpit' },   // a tap lowers or raises the cockpit, as its fold button (calmHud.js)
+  { k: ['A', 'D'], v: 'dümen / yön' },
+  { k: ['W', 'S'], v: 'yelkenleri çek / gevşet' },
+  { k: ['C'], v: 'görünüm değiştir' },
+  { k: ['Esc'], v: 'menü' },
+  { k: ['H'], v: 'bu liste; dokunuş: kokpit' },
 ];
 
 export const GROUPS = [
-  { id: 'sailing', title: 'Sailing', rows: [
-    { k: ['A', 'D'], v: 'steer', g: 'let go: the pilot holds; through the wind she keeps turning', a: 'click the water' },
-    { k: ['W', 'S'], v: 'sails in, sails out', g: '{trim}', a: 'drag up, down' },
-    { k: ['Space'], v: '{tack} or {gybe}', g: 'the whole turn for you', a: 'the Tack button' },
-    { k: ['W'], v: 'sails in, then turn', g: '{gybe}', a: 'drag in, then click' },
+  { id: 'sailing', title: 'Yelken', rows: [
+    { k: ['A', 'D'], v: 'dümen / yön', g: 'bırakıldığında otopilot tutar; rüzgârı geçerken dönmeye devam eder', a: 'suya tıkla' },
+    { k: ['W', 'S'], v: 'yelken içeri / dışarı', g: '{trim}', a: 'yukarı / aşağı sürükle' },
+    { k: ['Space'], v: '{tack} veya {gybe}', g: 'dönüşü otomatik tamamlar', a: 'Tramola düğmesi' },
+    { k: ['W'], v: 'yelkeni al, sonra dön', g: '{gybe}', a: 'içeri çek, sonra tıkla' },
   ] },
-  { id: 'views', title: 'Views', rows: [
-    { k: ['C'], v: 'boat or {helm|helm|wheel} view', a: 'tap Boat | Helm' },
-    { k: ['V'], v: 'the boat from above' },
-    { k: ['drag'], v: 'look around', a: 'two fingers' },
-    { k: ['wheel'], v: 'zoom', a: 'pinch' },
-    { k: ['B'], v: 'binoculars up, down', a: 'the mouse aims' },
-    { k: ['H'], v: 'cockpit down, up', a: 'the mark on the wheel' },
+  { id: 'views', title: 'Görünümler', rows: [
+    { k: ['C'], v: 'tekne veya {helm|dümen|çark} görünümü', a: 'Tekne | Dümen' },
+    { k: ['V'], v: 'kuş bakışı tekne' },
+    { k: ['drag'], v: 'etrafına bak', a: 'iki parmakla' },
+    { k: ['wheel'], v: 'yakınlaş / uzaklaş', a: 'kıstırarak' },
+    { k: ['B'], v: 'dürbünü aç / kapat', a: 'fare ile hedefle' },
+    { k: ['H'], v: 'kokpiti indir / kaldır', a: 'dümen işareti' },
   ] },
-  { id: 'boat', title: 'The boat', rows: [
-    { k: ['I'], v: 'engine on, off' },
-    { k: ['+', '−'], v: 'ahead, {astern|astern|back}' },
-    { k: ['0'], v: 'neutral' },
-    { k: ['J'], v: '{anchor} down, up' },
-    { k: ['U'], v: 'moor: ball or pier' },
-    { k: ['Y'], v: 'sails up, down' },
-    { k: ['`'], v: 'let her sail herself', g: 'Cruise: any key steers again' },
+  { id: 'boat', title: 'Tekne', rows: [
+    { k: ['I'], v: 'motor açık / kapalı' },
+    { k: ['+', '−'], v: 'ileri, {astern|geri}' },
+    { k: ['0'], v: 'boşta' },
+    { k: ['J'], v: '{anchor} at / al' },
+    { k: ['U'], v: 'bağla: şamandıra veya iskele' },
+    { k: ['Y'], v: 'yelkenleri aç / indir' },
+    { k: ['`'], v: 'otomatik seyir', g: 'Herhangi bir tuş kontrolü geri alır' },
   ] },
-  { id: 'tools', title: 'Tools', rows: [
-    { k: ['N'], v: 'chart', g: 'tap opens the whole bay, tap again closes; or hold' },
-    { k: ['L'], v: 'logbook' },
-    { k: ['O'], v: 'VHF weather, now', g: 'the radio is on; its button is on the pro panel' },
-    { k: ['M'], v: 'sound on, off' },
+  { id: 'tools', title: 'Araçlar', rows: [
+    { k: ['N'], v: 'harita', g: 'dokununca tüm gölü açar, tekrar dokununca kapatır' },
+    { k: ['L'], v: 'seyir defteri' },
+    { k: ['O'], v: 'hava durumu raporu', g: 'pro panelinde bulunur' },
+    { k: ['M'], v: 'sesi aç / kapat' },
   ] },
-  { id: 'wind', title: 'Wind', rows: [
-    { k: ['1', '2', '3', '4'], v: 'wind level', g: 'light to strong' },
+  { id: 'wind', title: 'Rüzgâr', rows: [
+    { k: ['1', '2', '3', '4'], v: 'rüzgâr şiddeti', g: 'hafiften kuvvetliye' },
   ] },
 ];
 
-// shown folded on the page and listed under H only once trim is learned or pro is on (controlsHint.js)
-export const PRO = { id: 'pro', title: 'Pro trim', rows: [
-  { k: ['Q', 'E'], v: '{traveller} down, up' },
-  { k: ['Z', 'X'], v: '{twist} open, closed' },
-  { k: ['⇧Z', '⇧X'], v: '{backstay} ease, on' },
-  { k: ['R', 'F'], v: '{jib-lead|jib lead} forward, aft' },
+export const PRO = { id: 'pro', title: 'İleri Yelken', rows: [
+  { k: ['Q', 'E'], v: '{traveller} aşağı / yukarı' },
+  { k: ['Z', 'X'], v: '{twist} aç / kapat' },
+  { k: ['⇧Z', '⇧X'], v: '{backstay} gevşet / ger' },
+  { k: ['R', 'F'], v: '{jib-lead|flok makarası} ileri / geri' },
   { k: ['K'], v: '{reef}' },
   { k: ['G'], v: '{wing-on-wing}' },
 ] };
-const PAD_LINE = 'pad: d-pad ◀ ▶ {traveller} · LB RB {twist} · hold A / B with ◀ ▶ lead / {backstay}';
+const PAD_LINE = 'oyun kolu: yön tuşları ◀ ▶ {traveller} · LB RB {twist} · A/B + ◀ ▶ makara / {backstay}';
 
-const cap = (k) => `<span class="cap${k.length > 2 ? ' wide' : ''}" data-k="${k}">${k}</span>`;
+const CAP_TR_MAP = { Space: 'Boşluk', drag: 'sürükle', wheel: 'tekerlek', click: 'tıkla', tap: 'dokun', pinch: 'kıstır' };
+const cap = (k) => { const t = CAP_TR_MAP[k] ?? k; return `<span class="cap${t.length > 2 ? ' wide' : ''}" data-k="${k}">${t}</span>`; };
 const capsHtml = (ks) => `<span class="caps">${ks.map(cap).join('')}</span>`;
 
-// The finger's sheet (owner, 2026-10-31: iOS showed keys): what to tap or drag, never a cap. It is the first tab of the Keys card
-// on a touch device (keysPageHtml({ touch: true }), home.js asks the input modality) and replaces the Mouse, touch tab.
 export const TOUCH_ROWS = [
-  ['Steer', 'drag the wheel, or slide the helm strip'],
-  ['{tack|Tack}, {gybe|gybe}', 'tap the Tack or Gybe button'],
-  ['{trim|Trim}', 'drag a {winch}: down pulls in, up eases'],
-  ['View', 'tap Boat | Helm; two fingers to look, pinch to zoom'],
-  ['Chart', 'tap the chart, top right'],
-  ['Menu', 'tap ≡, top left'],
+  ['Dümen', 'dümeni sürükle veya şeridi kaydır'],
+  ['{tack|Tramola}, {gybe|kavança}', 'Tramola veya Kavança düğmesine dokun'],
+  ['{trim|Yelken ayarı}', '{winch|vinci} sürükle: aşağı çeker, yukarı gevşetir'],
+  ['Görünüm', 'Tekne | Dümen dokun; iki parmakla bak, kıstırarak yakınlaş'],
+  ['Harita', 'sağ üstteki haritaya dokun'],
+  ['Menü', 'sol üstteki ≡ simgesine dokun'],
 ];
 const touchRows = (rows = TOUCH_ROWS) => rows.map(([a, b]) => `<div class="tr"><span class="kv">${a}</span><span class="ka">${b}</span></div>`).join('');
 
-// The Keys page is a cheat card (owner, 2026-10-30: compact, no scroll), in tabs. Keys: the groups in two columns, one row =
-// caps | a plain verb (+ the sailing word, which glosses on hover); a plain note rides on the row's title; the wind and the
-// two keys to remember sit in the foot; the first five to learn have filled caps. Mouse, touch: the other hand's way for each
-// row that has one. Pro trim: the pro rows and the pad line (its tab is lit while Pro is on). A phone shows the second column
-// as its own tab (Boat), so its card stays in the lower half.
 const COLUMNS = [['sailing', 'views'], ['boat', 'tools']];
 const isEssential = (r) => ESSENTIALS.some((e) => e.k.join(' ') === r.k.join(' ') && (r.k.length > 1 || r.k[0] === 'C'));
 const filled = (ks) => `<span class="caps ess">${ks.map(cap).join('')}</span>`;
@@ -95,19 +88,19 @@ export const rowHtml = (r, seen = new Set()) => {
 const tab = (k, name, on, extra = '') => `<button class="tab${extra}" type="button" role="tab" id="tab-keys-${k}" aria-controls="tp-keys-${k}" aria-selected="${on}" data-tab="${k}">${name}</button>`;
 const panel = (k, body, on) => `<div class="tp" role="tabpanel" id="tp-keys-${k}" aria-labelledby="tab-keys-${k}" data-tp="${k}"${on ? '' : ' hidden'}>${body}</div>`;
 const two = (wide, narrow) => `<span class="lw">${wide}</span><span class="ln">${narrow}</span>`;
-export function keysPageHtml({ pro = false, touch = false, rows = TOUCH_ROWS, proRows: proList = PRO.rows } = {}) {   // proRows: a page's own Pro rows (v1's card)
+export function keysPageHtml({ pro = false, touch = false, rows = TOUCH_ROWS, proRows: proList = PRO.rows } = {}) {
   const byId = Object.fromEntries(GROUPS.map((g) => [g.id, g])), seen = new Set();
   const group = (id) => `<section class="ks"><h3 class="kh">${byId[id].title}</h3>${byId[id].rows.map((r) => rowHtml(r, seen)).join('')}</section>`;
   const cols = COLUMNS.map((c) => `<div class="kcol">${c.map(group).join('')}</div>`).join('');
   const wind = byId.wind.rows[0];
-  const foot = `<p class="kfoot">${filled(['Esc'])}<span>menu</span>${filled(['H'])}<span>this list</span>${capsHtml(wind.k)}<span title="${plain(wind.g ?? '')}">${wind.v}</span></p>`;
+  const foot = `<p class="kfoot">${filled(['Esc'])}<span>menü</span>${filled(['H'])}<span>bu liste</span>${capsHtml(wind.k)}<span title="${plain(wind.g ?? '')}">${wind.v}</span></p>`;
   const hands = GROUPS.flatMap((g) => g.rows).filter((r) => r.a).map((r) => `<div class="hr">${capsHtml(r.k)}<span class="kv">${r.v}</span><span class="ka">${r.a}</span></div>`).join('');
   const proRows = proList.map((r) => rowHtml(r)).join('') + `<p class="kpad">${PAD_LINE}</p>`;
   const boat = `<div class="kcols one"><div class="kcol">${COLUMNS[1].map((id) => `<section class="ks"><h3 class="kh">${byId[id].title}</h3>${byId[id].rows.map((r) => rowHtml(r)).join('')}</section>`).join('')}</div></div>`;
-  const head = touch ? tab('touch', 'Touch', true) + tab('keys', two('Keys', 'Sailing'), false) : tab('keys', two('Keys', 'Sailing'), true);
-  const hand = touch ? '' : tab('hand', two('Mouse, touch', 'Touch'), false);
+  const head = touch ? tab('touch', 'Dokunmatik', true) + tab('keys', two('Tuşlar', 'Yelken'), false) : tab('keys', two('Tuşlar', 'Yelken'), true);
+  const hand = touch ? '' : tab('hand', two('Fare / Dokunmatik', 'Dokunmatik'), false);
   const tp = touch ? panel('touch', `<div class="hands">${touchRows(rows)}</div>`, true) : '';
-  return `<span class="tabs" role="tablist" aria-label="Keys">${head}${tab('boat', 'Boat', false, ' phone')}${hand}${tab('pro', two(PRO.title, 'Pro'), false, pro ? ' lit' : '')}</span>`
+  return `<span class="tabs" role="tablist" aria-label="Tuşlar">${head}${tab('boat', 'Tekne', false, ' phone')}${hand}${tab('pro', two(PRO.title, 'Pro'), false, pro ? ' lit' : '')}</span>`
     + `<div class="kpage">${tp}${panel('keys', `<div class="kcols">${cols}</div>${foot}`, !touch)}${panel('boat', boat, false)}${touch ? '' : panel('hand', `<div class="hands">${hands}</div>`, false)}${panel('pro', `<div class="kpro">${proRows}</div>`, false)}</div>`;
 }
 

@@ -115,10 +115,10 @@ export const PLAY = Object.freeze({
 // "Got them!" and "Next time…" are gone). Plain text; [K] marks a key cap (the player draws it as the hint line's .cap; a tablet's
 // lines name no key). Whole short sentences.
 export const LINES = Object.freeze({
-  tip: 'Drag to look. [W][A][S][D] to swim, [⇧] or [1] to dash, [SPC] or click to bite.', tipTouch: 'Use the stick to swim and drag to look. Tap DASH to dash and Bite to bite.',
-  fast: 'Faster below the surface. Hold [Q] to dive.', fastTouch: 'Faster below the surface. Hold ▼ to dive.',
-  dash: '[⇧] or [1] gives a burst of speed.', dashTouch: 'Tap DASH for a burst of speed.', look: 'Look up to see the boats.',
-  story: 'Locals call her Tessie. Nobody has proved she\u2019s real. Stay out of sight.' });   // story: her legend in one line, once ever, at her first entry (tessiePlayer.js)
+  tip: 'Bakmak için sürükle. Yüzmek için [W][A][S][D], hızlanmak için [⇧] veya [1], incelemek için [SPC] veya tıkla.', tipTouch: 'Yüzmek için kolu kullan, bakmak için sürükle. Hızlan ve İncele düğmelerine dokun.',
+  fast: 'Su altında daha hızlısın. Dalmak için [Q] tuşunu basılı tut.', fastTouch: 'Su altında daha hızlısın. Dalmak için ▼ düğmesini basılı tut.',
+  dash: '[⇧] veya [1] kısa bir hız patlaması sağlar.', dashTouch: 'Hızlanmak için Hızlan düğmesine dokun.', look: 'Tekneleri görmek için yukarı bak.',
+  story: 'Salda Gölü su altı gözlem modundasın. Göldeki yapıları ve tekneleri yakından incele.' });
 const DEG = Math.PI / 180;
 import { clampT as clamp } from '../../src/sim/core/math.js';
 import { wrap } from '../../src/sim/core/math.js';

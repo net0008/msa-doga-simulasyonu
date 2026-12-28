@@ -6,11 +6,11 @@
 //   about   the end of About: the skipper's line, then the button "Buy the skipper a coffee"
 // A press counts once, as support_click with its source (src/metrics.js; home.js fires it): no id, nothing typed.
 export const SUPPORT = {
-  url: 'https://ko-fi.com/lucidlake',
-  label: 'Support Velia',
-  cardLine: 'A coffee keeps the lake open.',
-  aboutLine: 'The wind is free. The skipper runs on coffee.',
-  aboutLink: 'Buy the skipper a coffee',
+  url: 'https://modernsoruatlasi.com.tr',
+  label: 'Modern Soru Atlası',
+  cardLine: 'Eğitim amaçlı açık erişimli 3B doğa simülatörü.',
+  aboutLine: 'Türkiye coğrafyasını 3B ortamda keşfetmek için hazırlanmıştır.',
+  aboutLink: 'Modern Soru Atlası',
 };
 // the cup, on our 24 grid in the icons' hairline (the CSS sets the 1.7 px stroke): a mug, its handle, two curls of steam
 export const CUP_ICON = '<path d="M4.5 10h11.5v4.2a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.4a2.6 2.6 0 0 1 0 5.2H15.6"/><path class="st" d="M8.6 3.6c-.9 1.1.9 2.1 0 3.4M12 3.6c-.9 1.1.9 2.1 0 3.4"/>';

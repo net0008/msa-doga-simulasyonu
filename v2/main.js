@@ -418,7 +418,7 @@ async function boot() {
   let nightOn = true;
   night.moon.setMode(flags.moon === 'full' ? 'full' : 'tonight');   // ?moon=full: the full moon at the same hour (sim/moon.js)
   // the Time of day sheet's Moon pick (v2/ui/topBar.js through the day clock's menu): the real phase, or the full moon's night
-  const moonPick = { rows: [{ id: 'tonight', name: 'Tonight\'s moon' }, { id: 'full', name: 'Full moon' }], current: () => night.moon.mode, pick: (id) => night.moon.setMode(id) };
+  const moonPick = { rows: [{ id: 'tonight', name: 'Bu gecenin ayı' }, { id: 'full', name: 'Dolunay' }], current: () => night.moon.mode, pick: (id) => night.moon.setMode(id) };
   let spumeOn = true;   // the spume (render/spume.js); hook.setSpume, the in-page A/B
   const laneD = [0, 0, 0];   // the lanes' drift so far (x, z m) and the clock it was integrated to (render/spume.js laneDrift)
   const mistD = [0, 0, 0];   // the spray mist's drift so far (x, z m) and its clock (sim/mist.js mistDrift)
@@ -1745,7 +1745,13 @@ async function boot() {
   // the groups the card waits for (the race kit's: raceKitG) and their shaders: one list
   const cardGroups = () => coverGroups(coverTier(), { order: PIPES, view: viewGroups(), extra: [plugins.has('glider') && 'glider', raceKitG].filter(Boolean) });
   const viewPipes = () => coverCount(reg, cardGroups(), (g) => pipeQ.has(g));
-  function firstViewOpen() { viewOpened = true; const fv = firstView.state(); lmFact('firstView', { why: fv.why, ms: fv.ms, late: fv.late, at: fv.at }); window.__veliaLoading?.ready?.(); }
+  function firstViewOpen() {
+    viewOpened = true;
+    const fv = firstView.state();
+    lmFact('firstView', { why: fv.why, ms: fv.ms, late: fv.late, at: fv.at });
+    window.__veliaLoading?.ready?.();
+    if (!P.headless && pipesDefer) setTimeout(() => { if (!plug('glider')?.prewarmed) plugins.run('pipes.held'); }, 1200);
+  }
   const viewGroups = () => firstViewGroups(buildFirst ? PHONE_ORDER : PIPES, { modeGroups: modePipes(), now: { night: nightOn && sunNow.elevDeg < 2, storm: storm.weather.on > 0.01, [RACE_PIPE]: !!regatta?.on || !!raceProps?.active, fireworks: plugins.has('fireworks') && eveningBoot } });
   firstView
     // a phone (buildFirst): its modes stay dimmed until every pipeline is built and the lake's whole grids, her models, the forest and the
@@ -2148,6 +2154,7 @@ async function boot() {
     const now = driver.now(), dtMs = now - prev, dt = Math.min(0.25, dtMs / 1000); prev = now;
     const flying = player.as === 'glider', covering = activities.covering;
     audio.setFlight(flying, covering);
+    if (cardUp() && m4?.ui?.services?.get?.('vesselPick')?.get?.() === 'glider' && !plug('glider')?.prewarmed) plugins.run('pipes.held');
     // Keep the last lake frame under the loading still. Only advance the switch,
     // uploads and glider readiness. Retry and cancellation use this same switch.
     if (covering && !flying) {

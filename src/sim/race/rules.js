@@ -25,10 +25,10 @@ const KN = 0.514444;
 export function atFault(a, b, windFrom) {
   const tack = (s) => (wrap(windFrom - s.heading) > 0 ? 'stbd' : 'port');
   const ta = tack(a), tb = tack(b);
-  if (ta !== tb) return { fault: ta === 'port' ? 0 : 1, rule: 'port and starboard' };
+  if (ta !== tb) return { fault: ta === 'port' ? 0 : 1, rule: 'iskele–sancak geçiş üstünlüğü' };
   const up = [Math.sin(windFrom), -Math.cos(windFrom)];
   const wa = a.x * up[0] + a.z * up[1], wb = b.x * up[0] + b.z * up[1];
-  return { fault: wa > wb ? 0 : 1, rule: 'windward and leeward' };
+  return { fault: wa > wb ? 0 : 1, rule: 'rüzgâr üstü–rüzgâr altı kuralı' };
 }
 
 // meetM: the centre distance a meeting is judged at (v1's 8 m; v2's fleet passes 0 and judges real hull contact through touch(): with 6
@@ -141,7 +141,7 @@ export function createRace({ course, boats, marks = null, prestartS = PRESTART_S
 
   function touch(id, kind = 'mark') {
     const b = B.get(id); if (forgiving || !b || b.penalty || clock < 0 || b.status === 'finished') return null;
-    b.penalty = { rule: kind === 'mark' ? 'touching a mark' : 'contact', since: clock, turn: 0, done: false };
+    b.penalty = { rule: kind === 'mark' ? 'şamandıraya temas' : 'tekne teması', since: clock, turn: 0, done: false };
     return { type: 'penalty', id, rule: b.penalty.rule };
   }
   // retire(id): out of the race (a place race's second knockdown: v2/regatta/knocks.js); she ranks last, 'dnf'

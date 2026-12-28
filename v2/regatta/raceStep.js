@@ -80,7 +80,7 @@ export function installRaceStep(R) {
     const d = R.pattern.deg(B.t), from = windFromAt(s.x, s.z), x = from - s.heading, tack = Math.atan2(Math.sin(x), Math.cos(x)) > 0 ? 'stbd' : 'port';
     if (Math.abs(d) < SHIFT_COACH.deg || shiftTo(d, tack) !== 'header') return;
     R.shiftSaid.at = r.clock;
-    R.coach.moment(`Headed ${Math.round(Math.abs(d))}°: tack onto the lift.`, 4, 'header'); stats.shiftLines.push({ id: 'header', at: +r.clock.toFixed(1), deg: +d.toFixed(1), tack });
+    R.coach.moment(`Rüzgâr ${Math.round(Math.abs(d))}° kafadan geldi: uygun kontraya (lift) tramola at.`, 4, 'header'); stats.shiftLines.push({ id: 'header', at: +r.clock.toFixed(1), deg: +d.toFixed(1), tack });
   }
   // behind the hub the boat stays in her box (she drifts, so she is put back when she has moved a few metres or turned)
   function holdBox() {
@@ -122,8 +122,8 @@ export function installRaceStep(R) {
     }
     if (R.S.place) for (const e of ev) {
       if (e.id !== 'me') continue;
-      if (e.type === 'gateMissed') R.coach?.note(`Missed gate ${markNumbers(R.course).get(e.mark) ?? ''}: go back through it, red to port.`, 5, 'gateMissed', true);
-      else if (e.type === 'gateWrong') R.coach?.note('Through the gate the wrong way: red to port, going out.', 5, 'gateWrong', true);
+      if (e.type === 'gateMissed') R.coach?.note(`Kapı ${markNumbers(R.course).get(e.mark) ?? ''} kaçırıldı: kırmızı solda (iskele) kalacak şekilde geri dön.`, 5, 'gateMissed', true);
+      else if (e.type === 'gateWrong') R.coach?.note('Kapıdan ters geçildi: çıkışta kırmızı solda (iskele) olmalı.', 5, 'gateWrong', true);
     }
     R.officer.feed(ev, R.S.race.clock);
     for (const h of R.officer.horns(ev)) R.horn?.play(h, B.phys.state);
@@ -132,20 +132,20 @@ export function installRaceStep(R) {
       const delayS = ownStart ? e.delayS - (R.S.slots?.me ?? 0) : null;
       R.coach.event(e);
       R.review.event(ownStart ? { ...e, delayS } : e);
-      if (e.type === 'helperOff') { if (B.ctl) B.ctl.jibFree = false; if (!R.auto && B.driven) B.drive(null); R.coach.note(e.why === 'hands' ? 'You have the helm. The helper is off.' : 'Clean start. You have the helm: sail for the mark.', 5, 'helperOff', e.why === 'hands'); if (e.why === 'hands' && R.aids.helper) R.ui?.helperButton(R.S.race.clock < 0); }
+      if (e.type === 'helperOff') { if (B.ctl) B.ctl.jibFree = false; if (!R.auto && B.driven) B.drive(null); R.coach.note(e.why === 'hands' ? 'Dümen sende. Yardımcı kapalı.' : 'Temiz başlangıç. Dümen sende: şamandıraya yönel.', 5, 'helperOff', e.why === 'hands'); if (e.why === 'hands' && R.aids.helper) R.ui?.helperButton(R.S.race.clock < 0); }
       else if (e.type === 'helperOn') R.ui?.helperButton(false);
       else if (e.type === 'gun') R.ui?.helperButton(false);
       else if (ownStart) {
         stats.start = +e.delayS.toFixed(2);
-        if (!R.S.helper && delayS >= -PURSUIT.earlyS) R.coach.note(delayS < 3 ? 'A clean start!' : `Started ${Math.round(delayS)} s late.`, 4, 'started');
+        if (!R.S.helper && delayS >= -PURSUIT.earlyS) R.coach.note(delayS < 3 ? 'Temiz başlangıç!' : `${Math.round(delayS)} sn geç çıkış.`, 4, 'started');
       }
       else if (e.type === 'finished' && e.id === 'me') R.finishAt = R.S.t;
       else if (e.type === 'rounded' && e.id === 'me') {   // the moment (owner 2026-11-17): the watch's tick, the chime, the new leg lit
         const n = markNumbers(R.course).get(e.mark) ?? '';
-        R.flash = `${R.course.byId[e.mark]?.kind === 'gate' ? 'Gate' : 'Mark'} ${n} \u2713`; R.flashUntil = R.realT + ROUND_FX.flashS; R.legLitUntil = R.realT + LEG.litS; R.lastKey = '';
+        R.flash = `${R.course.byId[e.mark]?.kind === 'gate' ? 'Kapı' : 'Şamandıra'} ${n} \u2713`; R.flashUntil = R.realT + ROUND_FX.flashS; R.legLitUntil = R.realT + LEG.litS; R.lastKey = '';
         R.chime?.play();
         stats.rounds.push({ mark: e.mark, n, at: +e.clock.toFixed(2), close: !!e.close }); if (stats.rounds.length > 20) stats.rounds.shift();
-        if (e.close) R.coach.note(`Mark ${n} counts. Next time keep it on your ${(R.course.byId[e.mark]?.rounding ?? 'port') === 'starboard' ? 'right' : 'left'}.`, 5, 'close');
+        if (e.close) R.coach.note(`Şamandıra ${n} sayıldı. Bir dahaki sefere ${(R.course.byId[e.mark]?.rounding ?? 'port') === 'starboard' ? 'sağında (sancak)' : 'solunda (iskele)'} bırak.`, 5, 'close');
       }
       if (R.trial && e.type === 'rounded' && e.id === 'me') {   // a time trial's split at each mark, against the best run's
         const k = R.trial.splits.length, n = legMark(R.course, k).text, best = R.trial.best?.splits?.[k] ?? null, d = splitDelta(e.clock, best);

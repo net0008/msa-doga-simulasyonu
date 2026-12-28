@@ -25,9 +25,9 @@ export const TESSIE_MARK = Object.freeze({
   ringS: 4.2,                // s per ring: a faint water ring widens from the mark and fades, two at once, until the first visit
   ringA: 0.34,               // the ring's alpha at its start (cream ink)
   storeKey: 'lakeshore.tessieWaters.v1',
-  line: 'Locals say she likes the deep water by the island.',
+  line: 'Derin göl tabanı ve stromatolit gözlemi için uygun nokta.',
   lineEveryS: 60,
-  label: "Tessie's water",
+  label: 'Dalış gözlem alanı',
 });
 const CREAM = '#efe6d2', GOLD = '#c9a45a', NAVY = '#1c2340';
 const f1 = (v) => +v.toFixed(2);

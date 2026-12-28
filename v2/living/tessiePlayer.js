@@ -113,34 +113,25 @@ export const RPG = Object.freeze({ seenS: 45, splashS: 45, kinds: BOUNTY_KIND,  
   stillV: 0.3, readS: 0.25 });   // m/s over her drift: still (the waiting line's 2 s); s between two reads of the save (the halo, the ranks)
 // Pounce's slap's reasons when it tipped nothing (the Tail Surge's lines; once ever each on the skipper's line, v2/ui/leanSkipper.js)
 export const SURGE_LINES = Object.freeze({
-  upright: Object.freeze({ kind: 'tip.tessie.surge.upright', text: 'It only heeled. Slap closer, or a boat leaning in the wind.' }),
-  light: Object.freeze({ kind: 'tip.tessie.surge.light', text: 'Light wind: the wave only heels them.' }),
+  upright: Object.freeze({ kind: 'tip.tessie.surge.upright', text: 'Dalga hafif etki etti. Daha yakından gözlem yap.' }),
+  light: Object.freeze({ kind: 'tip.tessie.surge.light', text: 'Hafif rüzgâr: dalga yalnızca hafifçe eğim oluşturur.' }),
 });
-// a slot press that did nothing, and why (the RPG; once ever): a locked skill with no free try left
 export const SKILL_LINES = Object.freeze({
-  locked: Object.freeze({ kind: 'tip.tessie.locked', text: (name) => `${name} is locked. Level up to pick it.` }),
+  locked: Object.freeze({ kind: 'tip.tessie.locked', text: (name) => `${name} kilitli. Açmak için seviye atla.` }),
 });
-// skills v2: the first press ever of a passive's slot (one line, once ever, whichever is pressed first); the first Pounce; an older save's
-// ranks refunded as points (the bounty's moved)
-export const PASSIVE_LINE = Object.freeze({ kind: 'tip.tessie.passive', nimble: 'Nimble is always on: she turns tighter.', pounce: 'Pounce is always on: Dash at a boat and she pounces.' });
-export const POUNCE_LINE = Object.freeze({ kind: 'tip.tessie.pounce', text: 'Dash at a boat and she pounces.' });
-export const MOVED_LINE = Object.freeze({ kind: 'tip.tessie.skills.v3', text: (n) => `Tessie's skills changed: your ${n} point${n === 1 ? ' is' : 's are'} back.` });
-// the first wreck of a boat wrecked within BOUNTY.repeatS before (the RPG; once ever): why the bounty paid less
-export const REPEAT_LINE = Object.freeze({ kind: 'tip.tessie.repeat', text: 'Same boat again: half the bounty. Find a fresh one.' });
-// the first wreck of a boat Sonar marked or Lure called (BOUNTY.marked, within BOUNTY.markedS; once ever): why it paid more
-// the first wreck (or splash) of each boat type (the bounty's × 3; once ever each, a TIP): a short line to mark it. Said after the
-// level-up line when the same wreck reached a level (the level line is never pushed back by it)
-export const FIRST_LINES = Object.freeze({ sail: 'First sailboat over.', halcyon: 'First Halcyon. Sorry, skipper.', glass: 'First glass boat.',
-  kayak: 'First kayak pair. Just wet.', rival: 'First Regatta rival.', still: 'First boat at anchor.', paddle: 'First paddle-wheeler. Soaked decks.',
-  runabout: 'First runabout.', jetski: 'First jet ski. He ducked.' });
+export const PASSIVE_LINE = Object.freeze({ kind: 'tip.tessie.passive', nimble: 'Çeviklik hep açık: dönüşler daha dar.', pounce: 'Hızlı yaklaşma hep açık: tekneye doğru hızlan.' });
+export const POUNCE_LINE = Object.freeze({ kind: 'tip.tessie.pounce', text: 'Gözlem noktasına hızlanarak yaklaş.' });
+export const MOVED_LINE = Object.freeze({ kind: 'tip.tessie.skills.v3', text: (n) => `Yetenekler güncellendi: ${n} puanın geri verildi.` });
+export const REPEAT_LINE = Object.freeze({ kind: 'tip.tessie.repeat', text: 'Aynı gözlem noktası: yarım Kazanım Puanı (KP). Yeni bir nokta bul.' });
+export const FIRST_LINES = Object.freeze({ sail: 'İlk yelkenli gözlemi.', halcyon: 'İlk MSA gözlem teknesi incelemesi.', glass: 'İlk cam tabanlı tekne gözlemi.',
+  kayak: 'İlk kano ekibi gözlemi.', rival: 'İlk yarış teknesi gözlemi.', still: 'Demirdeki ilk tekne gözlemi.', paddle: 'İlk gezi teknesi gözlemi.',
+  runabout: 'İlk sürat teknesi gözlemi.', jetski: 'İlk su aracı gözlemi.' });
 export const firstKind = (type) => `tip.tessie.first.${type}`;
-// the paddle-wheeler soaked (every hit: she never goes over, so the line is how the player knows it counted): its kind is the
-// answer to the player's own strike (v2/ui/leanSkipper.js 'tessie.paddle'); xp: the bounty's (null: no RPG, no number)
-export const PADDLE_LINE = Object.freeze({ kind: 'tessie.paddle', text: (xp) => (xp != null ? `Paddle-wheeler soaked. +${xp} XP` : 'Paddle-wheeler soaked.') });
+export const PADDLE_LINE = Object.freeze({ kind: 'tessie.paddle', text: (xp) => (xp != null ? `Gezi teknesi gözlemlendi. +${xp} KP` : 'Gezi teknesi gözlemlendi.') });
 // her leader kept out of the paddle-wheeler's hull (m beyond its box; only while her nose is shallower than underM: deeper she passes under)
 export const PADDLE_HOLD = Object.freeze({ marginM: 0.5, underM: 2.5 });
 const PADDLE_DECKS = Object.freeze(PADDLE.decks.slice(0, 2));   // m: the main and second deck edges the soak runs off
-export const MARKED_LINE = Object.freeze({ kind: 'tip.tessie.marked', text: 'Sonar or Lure first: that boat pays half again.' });
+export const MARKED_LINE = Object.freeze({ kind: 'tip.tessie.marked', text: 'Önce Sonar Taraması veya Akustik İşaret: +%50 Kazanım Puanı (KP).' });
 const HALCYON = { L: 8.5, B: 3.0 }, BUSY_HULL = { L: 8.5, B: 3.0 }, GLASS = { L: 12.2, B: 3.8 };
 export const PLAYER = Object.freeze({ offM: 150, veilOut: 0.22, veilIn: 0.4, reachDelayS: 2, reachM: [100, 90, 115, 80, 125], reachConeDeg: 20, nextDelayS: 6, nextNearM: 220, nextM: Object.freeze([170, 150, 190, 130, 210]), holdNearM: 30, dialM: 20, arrowV: 0.2, lookUpM: 6, fastS: 3, chevV: Object.freeze([1.5, 6.5, 15]), dashLineS: 2 });   // nextDelayS, nextNearM, nextM: the RPG's next boat after a wreck (6 s on, none upright and fresh within 220 m: one laid 130–210 m ahead)   // dashLineS: a boat in her corners out of reach this long, once ever: the dash's line   //: the fast line after 3 s swimming at the surface; the speed chevrons lit past 1.5, 6.5 and 15 m/s   // phase 2a: the dial's 0–20 m, its ▲/▼ past 0.2 m/s, the first dive's line, the first time past 6 m
 

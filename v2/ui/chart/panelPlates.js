@@ -5,17 +5,16 @@
 // The starts are no plate: listed on the card itself as tiles (startsHtml below), only those the activity and mode picked can use.
 // The glider's courses are no plate: they are listed on the card itself under the crafts (coursesHtml below, mounted by panelPlan.js).
 export const KIND_OF = Object.freeze({ cond: 'cond' });   // cond: the one conditions row; the activity row has no plate
-export const CAPTIONS = Object.freeze({ time: 'Time of day', weather: 'Weather', wind: 'Wind', courses: 'Courses' });
-// a course's kind, its tile's italic (or the crafts it allows when the craft picked is not one of them)
-export const COURSE_KINDS = Object.freeze({ free: 'Fly anywhere', ring: 'Ring run', prox: 'Proximity run', spot: 'Spot landing' });
+export const CAPTIONS = Object.freeze({ time: 'Günün Saati', weather: 'Hava Durumu', wind: 'Rüzgâr', courses: 'Parkurlar' });
+export const COURSE_KINDS = Object.freeze({ free: 'Serbest uçuş', ring: 'Halka parkuru', prox: 'Alçak uçuş', spot: 'Nokta inişi' });
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 import { tessieGlyphSvg } from './tessieGlyph.js';
 import { startPinSvg } from './startPin.js';
 import { skyHtml, weatherHtml, windHtml, COND_CSS } from './condChart.js';
 // each region's shore, the start list's second line (the region table's ids, v2/sim/regions.js)
-export const SHORES = Object.freeze({ 'emerald-bay': 'Emerald Bay', 'south-lake': 'South Lake', 'zephyr-cove': 'East shore', 'tahoe-city': 'North shore',
-  'sand-harbor': 'East shore' });
+export const SHORES = Object.freeze({ 'emerald-bay': 'Salda Gölü', 'south-lake': 'Güney Kıyısı', 'zephyr-cove': 'Doğu Kıyısı', 'tahoe-city': 'Kuzey Kıyısı',
+  'sand-harbor': 'Batı Kıyısı' });
 const attr = (k, id) => `data-pc="${esc(k)}:${esc(id)}"`;
 const head = (k, label) => `<h3><span>${esc(label)}</span></h3>`;
 // the starts on the card: a tile per start the activity can use (its pin as the chart draws it: the harbour's cleat at a berth start, the
@@ -28,14 +27,14 @@ const startTile = (r, on, tab) => `<button type="button" class="st" role="radio"
 export function startsHtml({ rows = [], chosen = null, fixed = null } = {}) {
   if (fixed) return `<p class="sfx">${pin({})}<span class="nm"><b>${esc(fixed.name)}</b><i>${esc(fixed.line)}</i></span></p>`;
   const lit = rows.some((r) => r.id === chosen) ? chosen : null;
-  return `<div class="sts" role="radiogroup" data-own-keys="arrows" aria-label="Where she starts">`
+  return `<div class="sts" role="radiogroup" data-own-keys="arrows" aria-label="Başlangıç noktası">`
     + `${rows.map((r, i) => startTile(r, r.id === lit, lit ? r.id === lit : i === 0)).join('')}</div>`;   // none lit: the first is the tab stop
 }
 
 // the glider's courses on the card: the head (Courses), then one tile per course in the list's order, Free flight last. rows: [{ id
 // ('free' for free flight), name, line (its kind and where it is flown), medal (a metal, '' none yet: no disc, null free flight), best (its
 // words, '' none) }]; chosen: the tile lit (its id)
-const tileWords = (r) => (r.medal == null ? '' : `${r.medal ? `${r.medal} medal` : 'no medal yet'}${r.best ? `, best ${r.best}` : ''}`);
+const tileWords = (r) => (r.medal == null ? '' : `${r.medal ? `${r.medal} madalya` : 'henüz madalya yok'}${r.best ? `, en iyi ${r.best}` : ''}`);
 const resultHtml = (r) => `<span class="bt">${esc(r.best || '')}</span>${r.medal ? `<i class="mw" data-medal="${esc(r.medal)}"></i>` : ''}`;
 const tile = (r, on) => `<button type="button" class="cs" role="radio" data-cs="${esc(r.id)}" aria-checked="${on}" tabindex="${on ? 0 : -1}"`
   + ` aria-label="${esc(`${r.name}, ${r.line}`)}"${r.medal == null ? '' : ` aria-description="${esc(tileWords(r))}"`}>`
@@ -44,7 +43,7 @@ const tile = (r, on) => `<button type="button" class="cs" role="radio" data-cs="
   + `<span class="rs" aria-hidden="true">${r.medal == null ? '' : resultHtml(r)}</span></button>`;
 export function coursesHtml({ chosen = '', rows = [] } = {}) {
   return `<div class="ct"><span class="cap">${esc(CAPTIONS.courses)}</span></div>`
-    + `<div class="css" role="radiogroup" data-own-keys="arrows" aria-label="Course">${rows.map((r) => tile(r, r.id === chosen)).join('')}</div>`;
+    + `<div class="css" role="radiogroup" data-own-keys="arrows" aria-label="Parkur">${rows.map((r) => tile(r, r.id === chosen)).join('')}</div>`;
 }
 
 // kind: 'cond'; d: { times, weather, levels } (the conditions rows as the plan reads them: levels [{ name, range }])

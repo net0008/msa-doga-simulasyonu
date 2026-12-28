@@ -47,26 +47,24 @@ const TILE_W = 300, TILE_H = 188; // px, the stored image (2× the 1280×720 til
 // The entries. Places get a sound memory (the audio postcard, replayable from the page); moments do not.
 // Trigger rules (what Sail must detect) are; here only what the page needs.
 export const ENTRIES = [
-  { id: 'island',    kind: 'place',  name: 'the island',        sound: 'wind in the ruin' },
-  { id: 'waterfall', kind: 'place',  name: 'the waterfall',     sound: 'the fall' },
-  { id: 'house',     kind: 'place',  name: 'the stone house',   sound: 'the creek, a screen door' },
-  { id: 'narrows',   kind: 'place',  name: 'the narrows',       sound: 'swell on the rocks' },
-  { id: 'harbour',   kind: 'place',  name: 'the harbour',       sound: 'halyards on masts' },
-  { id: 'light',     kind: 'place',  name: 'the light',         sound: 'wind on the point' },
-  { id: 'ruin',      kind: 'place',  name: 'the ruin',          sound: 'wind in the stones' },
-  { id: 'gust',      kind: 'moment', name: 'first gust' },
-  { id: 'tack',      kind: 'moment', name: 'first tack' },
-  { id: 'round',     kind: 'moment', name: 'round the island' },
-  { id: 'sunset',    kind: 'moment', name: 'past sunset' },
-  { id: 'milkyway',  kind: 'moment', name: 'the Milky Way' },
-  { id: 'anchor',    kind: 'moment', name: 'at anchor' },
-  { id: 'aground',   kind: 'moment', name: 'aground' },
-  { id: 'sail',      kind: 'moment', name: 'a far sail' },
+  { id: 'island',    kind: 'place',  name: 'ada',               sound: 'kıyı rüzgârı' },
+  { id: 'waterfall', kind: 'place',  name: 'şelale',            sound: 'şelale sesi' },
+  { id: 'house',     kind: 'place',  name: 'taş ev',            sound: 'dere ve rüzgâr sesi' },
+  { id: 'narrows',   kind: 'place',  name: 'dar geçit',         sound: 'kayalara vuran dalga' },
+  { id: 'harbour',   kind: 'place',  name: 'liman',             sound: 'direk halatlarının sesi' },
+  { id: 'light',     kind: 'place',  name: 'fener burnu',       sound: 'burunda rüzgâr' },
+  { id: 'ruin',      kind: 'place',  name: 'eski yapı',         sound: 'taşlarda rüzgâr' },
+  { id: 'gust',      kind: 'moment', name: 'ilk sağanak' },
+  { id: 'tack',      kind: 'moment', name: 'ilk tramola' },
+  { id: 'round',     kind: 'moment', name: 'göl turu' },
+  { id: 'sunset',    kind: 'moment', name: 'gün batımı sonrası' },
+  { id: 'milkyway',  kind: 'moment', name: 'Samanyolu' },
+  { id: 'anchor',    kind: 'moment', name: 'demirde' },
+  { id: 'aground',   kind: 'moment', name: 'karaya oturma' },
+  { id: 'sail',      kind: 'moment', name: 'uzaktaki yelken' },
 ];
-// the July 4th show (S3): an entry only on the show's evening (?fireworks=1 on the highlight day; src/sail/logbook.js)
-export const FIREWORKS_ENTRY = Object.freeze({ id: 'fireworks', kind: 'moment', name: 'the Fourth of July show' });
-// a kayak bumped (feat/kayaks-lake step 3): a quiet entry, with the kayaks on (the default; src/sail/logbook.js)
-export const KAYAK_ENTRY = Object.freeze({ id: 'kayak', kind: 'moment', name: 'a bump with a kayak' });
+export const FIREWORKS_ENTRY = Object.freeze({ id: 'fireworks', kind: 'moment', name: 'gece ışık gösterisi' });
+export const KAYAK_ENTRY = Object.freeze({ id: 'kayak', kind: 'moment', name: 'kano ile karşılaşma' });
 
 // The unfound silhouettes: one stroke drawing each, viewBox 0 0 160 100, the pen the cream at low opacity.
 export const SIL = {
@@ -90,9 +88,7 @@ export const SIL = {
 };
 
 const CSS = `
-@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-style:italic;font-weight:300 500;font-display:swap;src:url(/fonts/jost-italic-latin.woff2) format('woff2')}
-@font-face{font-family:'Velia Sub A';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/sub/fraunces-soft.woff2) format('woff2')}
+/* Jost loaded via Google Fonts latin-ext */
 /* The logbook is a card over a corner of the live world (owner, 2026-10-30): about a third of the width at 1280 x 720, no
    veil, no scroll; the entries in pages of eight (Tab, or the arrows by the page number). A real log's page: navy board,
    cream ink, a double rule round the edge. */
@@ -106,7 +102,7 @@ const CSS = `
 .lk-log[data-state=open] .card,.lk-log[data-state=opening] .card{opacity:1;transform:none;pointer-events:auto;transition:opacity var(--lk-in) var(--ease),transform var(--lk-in) var(--ease)}
 .lk-log .head{display:flex;align-items:baseline;justify-content:space-between;gap:1em;padding-bottom:calc(5*var(--s));border-bottom:1px solid rgb(var(--c)/.4)}
 .lk-log .title{font:var(--lk-regular) calc(14*var(--s))/1.3 var(--lk-ui);letter-spacing:.04em;color:var(--lk-ink-soft);white-space:nowrap}
-.lk-log .title b,.lk-log .title [data-tab].on{font:500 calc(19*var(--s))/1.3 'Velia Sub A',var(--lk-font);letter-spacing:.01em;color:var(--lk-ink)}
+.lk-log .title b,.lk-log .title [data-tab].on{font:500 calc(19*var(--s))/1.3 'Playfair Display',Georgia,serif;letter-spacing:.01em;color:var(--lk-ink)}
 .lk-log .title [data-tab]{cursor:pointer;transition:color .3s}
 .lk-log .title [data-tab]:not(.on):hover{color:var(--lk-ink)}
 .lk-log .title .dot{margin:0 .45em;color:var(--lk-ink-faint)}
@@ -351,9 +347,9 @@ export function createLogbook({
   // ---- DOM: a card; the entries in views of eight, one view shown (no scroll, owner 2026-10-30) ----
   const PER = 8, WORDS_PER = 4;
   const el = document.createElement('div'); el.className = 'lk-log'; el.dataset.state = 'closed'; root.appendChild(el);
-  el.innerHTML = `<div class="card" role="dialog" aria-label="Logbook">
-    <div class="head"><span class="title">${seamanship || words || corners || tessie ? ['<span data-tab="log" class="on">Logbook</span>', seamanship && '<span data-tab="sea">seamanship</span>', words && '<span data-tab="words">sailor’s words</span>', corners && '<span data-tab="corners">corners</span>', tessie && `<span data-tab="tessie">${tessie.name ?? 'Tessie'}</span>`].filter(Boolean).join('<span class="dot">·</span>') : '<b>Logbook</b>'}</span><button class="close" type="button" data-close aria-label="close the logbook"><span class="cap">L</span><span>close</span><span class="xx" aria-hidden="true">×</span></button></div>
-    <div class="pager"><span class="plabel"></span><span class="pnav"><span class="cap wide">Tab</span><button class="pv" type="button" data-step="-1" aria-label="previous page">‹</button><span class="pn"></span><button class="pv" type="button" data-step="1" aria-label="next page">›</button></span></div>
+  el.innerHTML = `<div class="card" role="dialog" aria-label="Keşif Günlüğü">
+    <div class="head"><span class="title">${seamanship || words || corners || tessie ? ['<span data-tab="log" class="on">Keşif Günlüğü</span>', seamanship && '<span data-tab="sea">denizcilik</span>', words && '<span data-tab="words">terimler</span>', corners && '<span data-tab="corners">keşif noktaları</span>', tessie && `<span data-tab="tessie">${tessie.name ?? 'Dalgıç'}</span>`].filter(Boolean).join('<span class="dot">·</span>') : '<b>Keşif Günlüğü</b>'}</span><button class="close" type="button" data-close aria-label="keşif günlüğünü kapat"><span class="cap">L</span><span>kapat</span><span class="xx" aria-hidden="true">×</span></button></div>
+    <div class="pager"><span class="plabel"></span><span class="pnav"><span class="cap wide">Tab</span><button class="pv" type="button" data-step="-1" aria-label="önceki sayfa">‹</button><span class="pn"></span><button class="pv" type="button" data-step="1" aria-label="sonraki sayfa">›</button></span></div>
     <div class="body"></div></div>`;
   el.dataset.tabs = String(el.querySelectorAll('.title [data-tab]').length);
   const card = el.querySelector('.card'), body = el.querySelector('.body'), plabel = el.querySelector('.plabel'), pnav = el.querySelector('.pnav'), pn = el.querySelector('.pn');
@@ -362,35 +358,35 @@ export function createLogbook({
   const chunk = (list, n) => { const out = []; for (let k = 0; k < list.length; k += n) out.push(list.slice(k, k + n)); return out.length ? out : [[]]; };
   const tiles = new Map();
   let i = 0;
-  const count = (kind) => { const l = entries.filter((x) => x.kind === kind); return `${l.filter((x) => found(x.id)).length} of ${l.length}`; };
+  const count = (kind) => { const l = entries.filter((x) => x.kind === kind); return `${l.filter((x) => found(x.id)).length} / ${l.length}`; };
   for (const kind of ['place', 'moment']) {
     const pages = chunk(entries.filter((x) => x.kind === kind), PER);
     pages.forEach((list, pi) => {
-      const name = kind === 'place' ? 'places' : 'moments';
+      const name = kind === 'place' ? 'yerler' : 'anlar';
       const v = addView(pages.length > 1 ? `${name}-${pi + 1}` : name, 'log', 'entries log', () => `${name}<i>${count(kind)}</i>`);
       const grid = document.createElement('div'); grid.className = 'grid'; v.appendChild(grid);
       for (const e of list) {
         const t = document.createElement('div'); t.className = 'tile'; t.dataset.id = e.id; t.style.setProperty('--d', `${0.06 + (i++ % PER) * 0.03}s`);
         t.innerHTML = `<div class="pic"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet"><path d="${SIL[e.id] ?? SIL.island}"/></svg><canvas width="${TILE_W}" height="${TILE_H}"></canvas></div>
-          <div class="name"><span>${e.name}</span>${e.sound ? `<button class="play" type="button" aria-label="listen: ${e.sound}">${PLAY_SVG}<span>listen</span></button>` : ''}</div>`;
+          <div class="name"><span>${e.name}</span>${e.sound ? `<button class="play" type="button" aria-label="dinle: ${e.sound}">${PLAY_SVG}<span>dinle</span></button>` : ''}</div>`;
         grid.appendChild(t); tiles.set(e.id, t);
         t.querySelector('.play')?.addEventListener('click', (ev) => { ev.stopPropagation(); play(e.id); });
       }
     });
   }
   // the chart page: the bay, today's line and the places; the key beside it
-  const chartView = addView('chart', 'log', 'chartv', () => `the bay<i>${todayLine()}</i>`);
-  chartView.innerHTML = `<div class="chart"><canvas></canvas></div><div class="legend"><span class="lg"><i></i>today, bright where fast</span><span class="lg"><i class="y"></i>last sail</span><span class="lg"><i class="p"></i>place, filled when found</span><span class="foot"></span><span class="note" hidden></span></div>`;
+  const chartView = addView('chart', 'log', 'chartv', () => `harita<i>${todayLine()}</i>`);
+  chartView.innerHTML = `<div class="chart"><canvas></canvas></div><div class="legend"><span class="lg"><i></i>bugün, hızlı yerler parlak</span><span class="lg"><i class="y"></i>son seyir</span><span class="lg"><i class="p"></i>nokta, bulunduğunda dolu</span><span class="foot"></span><span class="note" hidden></span></div>`;
   const canvas = chartView.querySelector('canvas'), foot = chartView.querySelector('.foot'), noteEl = chartView.querySelector('.note'), legend = chartView.querySelector('.legend');
   // the seamanship page: the skills and the challenges, the same tiles, drawn (no pictures)
   const seaTiles = new Map();
   if (seamanship) {
     let j = 0;
-    for (const [label, list] of [['skills', seamanship.skills ?? []], ['challenges', seamanship.challenges ?? []]]) {
+    for (const [label, trLabel, list] of [['skills', 'beceriler', seamanship.skills ?? []], ['challenges', 'görevler', seamanship.challenges ?? []]]) {
       const pages = chunk(list, PER);
       pages.forEach((part, pi) => {
         const from = pi * PER + 1, to = pi * PER + part.length;
-        const v = addView(pages.length > 1 ? `${label}-${pi + 1}` : label, 'sea', 'entries sea', () => `${label}<i>${pages.length > 1 ? `${from}–${to} of ${list.length}` : `${list.length}`}</i>`);
+        const v = addView(pages.length > 1 ? `${label}-${pi + 1}` : label, 'sea', 'entries sea', () => `${trLabel}<i>${pages.length > 1 ? `${from}–${to} / ${list.length}` : `${list.length}`}</i>`);
         const grid = document.createElement('div'); grid.className = 'grid'; v.appendChild(grid);
         for (const e of part) {
           const t = document.createElement('div'); t.className = 'tile drawn'; t.dataset.id = e.id; t.style.setProperty('--d', `${0.06 + (j++ % PER) * 0.03}s`);
@@ -406,11 +402,11 @@ export function createLogbook({
     if (!words) return;
     const keep = views.filter((v) => v.tab !== 'words'); for (const v of views.filter((x) => x.tab === 'words')) v.el.remove(); views.length = 0; views.push(...keep);
     const met = words.met().sort((a, b) => (words.metAt(a.id) ?? '').localeCompare(words.metAt(b.id) ?? ''));
-    const pages = chunk(met, WORDS_PER), head = () => `sailor’s words<i>${met.length} of ${words.total} met</i>`;
+    const pages = chunk(met, WORDS_PER), head = () => `denizcilik terimleri<i>${met.length} / ${words.total} öğrenildi</i>`;
     pages.forEach((list, pi) => {
       const v = addView(`words-${pi + 1}`, 'words', 'entries words', head);
       v.innerHTML = list.length ? `<div class="wl">${list.map((t, k) => { const w = words.gloss(t.id); return `<div class="w" style="--d:${0.06 + k * 0.03}s"><span class="t">${w.term}</span><span class="g">${w.gloss}</span><span class="y">${w.why}</span></div>`; }).join('')}</div>`
-        : '<div class="none">words appear here as you meet them on the water</div>';
+        : '<div class="none">suda karşılaştığınız terimler burada görünür</div>';
     });
     if (pageNow === 'words') showView(views.find((v) => v.tab === 'words' && v.id === viewNow) ?? views.find((v) => v.tab === 'words'));
   }
@@ -419,11 +415,11 @@ export function createLogbook({
     if (!corners) return;
     const keep = views.filter((v) => v.tab !== 'corners'); for (const v of views.filter((x) => x.tab === 'corners')) v.el.remove(); views.length = 0; views.push(...keep);
     let list = []; try { list = corners.pages?.() ?? []; } catch { list = []; }
-    if (!list.length) list = [{ id: 'none', name: 'corners', found: 0, of: 0, rows: [] }];
+    if (!list.length) list = [{ id: 'none', name: 'keşif noktaları', found: 0, of: 0, rows: [] }];
     for (const h of list) {
-      const v = addView(`corners-${h.id}`, 'corners', 'entries words corners', () => `${h.name}<i>${h.found} of ${h.of} found</i>`);
-      v.innerHTML = h.rows.length ? `<div class="wl">${h.rows.map((r, k) => `<div class="w${r.foundAt != null ? ' got' : ''}" style="--d:${0.06 + k * 0.03}s"><span class="t">${r.foundAt != null ? '◆' : '◇'} ${r.name}</span><span class="g">${r.foundAt != null ? (r.foundAt ? `found ${r.foundAt}` : 'found') : r.clue}</span></div>`).join('')}</div>`
-        : '<div class="none">corners appear here as you find them</div>';
+      const v = addView(`corners-${h.id}`, 'corners', 'entries words corners', () => `${h.name}<i>${h.found} / ${h.of} bulundu</i>`);
+      v.innerHTML = h.rows.length ? `<div class="wl">${h.rows.map((r, k) => `<div class="w${r.foundAt != null ? ' got' : ''}" style="--d:${0.06 + k * 0.03}s"><span class="t">${r.foundAt != null ? '◆' : '◇'} ${r.name}</span><span class="g">${r.foundAt != null ? (r.foundAt ? `bulundu ${r.foundAt}` : 'bulundu') : r.clue}</span></div>`).join('')}</div>`
+        : '<div class="none">bulduğunuz keşif noktaları burada görünür</div>';
     }
     if (pageNow === 'corners') showView(views.find((v) => v.tab === 'corners' && v.id === viewNow) ?? views.find((v) => v.tab === 'corners'));
   }
@@ -432,7 +428,7 @@ export function createLogbook({
     if (!tessie) return;
     const keep = views.filter((v) => v.tab !== 'tessie'); for (const v of views.filter((x) => x.tab === 'tessie')) v.el.remove(); views.length = 0; views.push(...keep);
     let list = []; try { list = tessie.views?.() ?? []; } catch { list = []; }
-    if (!list.length) list = [{ id: 'none', label: tessie.name ?? 'Tessie', lead: '', rows: [] }];
+    if (!list.length) list = [{ id: 'none', label: tessie.name ?? 'Dalgıç', lead: '', rows: [] }];
     for (const h of list) {
       const v = addView(`tessie-${h.id}`, 'tessie', 'entries words tessie', () => h.label);
       v.innerHTML = `${h.lead ? `<div class="lead">${h.lead}</div>` : ''}<div class="wl">${(h.rows ?? []).map((r, k) => `<div class="w${r.got ? ' got' : ''}" data-row="${r.id}"${r.press ? ' data-press role="button" tabindex="0"' : ''} style="--d:${0.06 + k * 0.03}s"><span class="t">${r.t}</span><span class="g">${r.g}</span></div>`).join('')}</div>`;

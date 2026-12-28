@@ -34,7 +34,7 @@ import { drawFlight } from './chart/flightLayer.js';
 
 const DEG = Math.PI / 180, KN = 1.852 / 3.6, KMH = 1 / 3.6;
 // a unit's factor (m/s per unit) and its word on the face
-export const SPEED_UNITS = Object.freeze({ kn: Object.freeze({ ms: KN, word: 'KNOTS' }), kmh: Object.freeze({ ms: KMH, word: 'KM/H' }) });
+export const SPEED_UNITS = Object.freeze({ kn: Object.freeze({ ms: KN, word: 'KNOT' }), kmh: Object.freeze({ ms: KMH, word: 'KM/S' }) });
 // a craft's face: its activity mark, the scale per unit (max, a heavy tick and number each major, a fine tick each minor), the
 // variometer's end (m/s), the map's rim (m)
 export const AIRCRAFT = Object.freeze({
@@ -163,7 +163,7 @@ const CSS = `${dialSpotCss({ scope: '#lk-fly', left: '.fd-map', right: '.fd-air'
 #lk-fly .fd-map .nn text{font:800 7.2px/1 var(--lk-ui,system-ui);fill:rgb(var(--lk-amber,240 172 64));text-anchor:middle}
 #lk-fly .fd-map .me path{fill:none;stroke:rgb(var(--lk-cream));stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #lk-fly .fd-map .me .ho{stroke:rgb(var(--lk-brand-navy) / .85);stroke-width:4.4}
-#lk-fly .fd-map .pl{position:absolute;left:14%;right:14%;bottom:13%;text-align:center;font:500 7.6cqw/1.1 var(--lk-font,var(--lk-ui,system-ui));font-variant:small-caps;letter-spacing:.08em;color:rgb(var(--lk-cream));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
+#lk-fly .fd-map .pl{position:absolute;left:14%;right:14%;bottom:13%;text-align:center;font:500 7.6cqw/1.1 var(--lk-font,var(--lk-ui,system-ui));text-transform:uppercase;letter-spacing:.08em;color:rgb(var(--lk-cream));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
 `;
 // the craft's mark at the map's centre (heading up): its activity mark, a navy halo under its cream line so it reads on any ground
 const markSvg = (id) => { const d = [...(MARKS[id] ?? MARKS.glider).matchAll(/ d="([^"]+)"/g)].map((m) => m[1]); const p = d.map((x) => `<path d="${x}"/>`).join(''); return `<g class="me" transform="translate(54 54)"><g class="ho">${p}</g>${p}</g>`; };

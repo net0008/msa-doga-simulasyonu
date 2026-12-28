@@ -84,29 +84,29 @@ function cardHtml(rep, text) {
   const pc = (ms) => `${Math.max(0, Math.min(100, (100 * ms) / end)).toFixed(2)}%`;
   const rows = rep.stages.map((s) => `<span class="n${s.crit ? ' c' : ''}" title="${esc(s.label)}">${esc(s.label)}</span><span class="t"><i class="b${s.crit ? ' c' : ''}${s.name === rep.blocker.name ? ' top' : ''}${s.open ? ' o' : ''}" style="left:${pc(s.start)};width:${pc(s.dur)}"></i><span class="d">${sec(s.dur)}</span></span>`).join('');
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => `<span>${(end * f / 1000).toFixed(1)}</span>`).join('');
-  const conn = d.conn ? [d.conn.type, d.conn.downlink != null ? `${d.conn.downlink} Mbps` : '', d.conn.rtt != null ? `${d.conn.rtt} ms` : ''].filter(Boolean).join(' ') : 'not told';
-  const gpu = d.gpu ? [d.gpu.vendor, d.gpu.architecture, d.gpu.description].filter(Boolean).join(' ') || 'not told' : 'not told';
-  const main = rep.main.source === 'none' ? 'not recorded on this load (Record a fresh load)' : `${rep.main.count} ${rep.main.source === 'longtask' ? 'long tasks' : 'stalls'}, ${sec(rep.main.totalMs)} held`;
+  const conn = d.conn ? [d.conn.type, d.conn.downlink != null ? `${d.conn.downlink} Mbps` : '', d.conn.rtt != null ? `${d.conn.rtt} ms` : ''].filter(Boolean).join(' ') : 'bilinmiyor';
+  const gpu = d.gpu ? [d.gpu.vendor, d.gpu.architecture, d.gpu.description].filter(Boolean).join(' ') || 'bilinmiyor' : 'bilinmiyor';
+  const main = rep.main.source === 'none' ? 'Bu yüklemede kaydedilmedi (Yeni yüklemeyi kaydet)' : `${rep.main.count} ${rep.main.source === 'longtask' ? 'uzun görev' : 'takılma'}, ${sec(rep.main.totalMs)} bekleme`;
   return `<div class="lr-card" role="dialog" aria-modal="true" aria-labelledby="lr-h">
-  <h2 id="lr-h">Loading report</h2>
+  <h2 id="lr-h">Yükleme Raporu</h2>
   <div class="lr-sub">${esc(d.ua)} · ${esc(d.viewport)}${d.dpr ? ` @${+(+d.dpr).toFixed(2)}` : ''} · ${esc(rep.at)}</div>
-  <div class="lr-total">${t.done ? `<span>Ready to play <b>${sec(t.playable ?? t.card ?? t.firstFrame)}</b></span><span>First frame <b>${sec(t.firstFrame)}</b></span>${t.modes != null ? `<span>Modes ready <b>${sec(t.modes)}</b></span>` : ''}` : `<span>Not ready after <b>${sec(t.at)}</b></span>`}<span>First paint <b>${sec(t.firstPaint)}</b></span></div>
-  <div class="lr-blocker">Likely blocker: <b>${esc(rep.blocker.text)}</b></div>
-  <h3>Timeline</h3>
+  <div class="lr-total">${t.done ? `<span>Oynanabilir <b>${sec(t.playable ?? t.card ?? t.firstFrame)}</b></span><span>İlk kare <b>${sec(t.firstFrame)}</b></span>${t.modes != null ? `<span>Modlar hazır <b>${sec(t.modes)}</b></span>` : ''}` : `<span>Hazır değil <b>${sec(t.at)}</b></span>`}<span>İlk çizim <b>${sec(t.firstPaint)}</b></span></div>
+  <div class="lr-blocker">Olası gecikme kaynağı: <b>${esc(rep.blocker.text)}</b></div>
+  <h3>Zaman Çizelgesi</h3>
   <div class="lr-wf">${rows}<span></span><span class="lr-axis">${ticks}</span></div>
   <div class="lr-cols">
-    <div><h3>Slowest stages</h3><ol>${rep.slowStages.map((s) => `<li>${esc(s.label)} <b>${sec(s.dur)}</b></li>`).join('')}</ol></div>
-    <div><h3>Slowest files</h3><ol>${rep.slowFiles.map((r) => `<li>${esc(r.path)} <b>${sec(r.dur)}</b> · ${r.sentKB} kB${r.cache === 'hit' ? ' · cache' : ''}</li>`).join('') || '<li>none recorded</li>'}</ol></div>
+    <div><h3>En yavaş aşamalar</h3><ol>${rep.slowStages.map((s) => `<li>${esc(s.label)} <b>${sec(s.dur)}</b></li>`).join('')}</ol></div>
+    <div><h3>En yavaş dosyalar</h3><ol>${rep.slowFiles.map((r) => `<li>${esc(r.path)} <b>${sec(r.dur)}</b> · ${r.sentKB} kB${r.cache === 'hit' ? ' · önbellek' : ''}</li>`).join('') || '<li>kayıt yok</li>'}</ol></div>
   </div>
-  <h3>This device</h3>
-  <p class="lr-facts">Network ${esc(conn)} · ${d.cores ?? '?'} cores${d.memGB ? ` · ${d.memGB} GB` : ''} · ${d.standalone ? 'Home Screen app' : 'browser tab'}<br />GPU ${esc(gpu)}${d.quality ? ` · quality ${esc(qualityWords(d.quality))}` : ''}<br />Main thread: ${esc(main)} · ${t.requests} files, ${(t.sentKB / 1024).toFixed(1)} MB downloaded, ${t.cached} from cache${rep.heap ? ` · heap ${Math.round(rep.heap.usedMB)} MB` : ''}${rep.pipes ? `<br />Shaders: ${rep.pipes.n} before the first frame, ${sec(rep.pipes.ms)}${rep.pipes.slowest ? ` (${esc(rep.pipes.slowest)})` : ''} · ${rep.pipes.late ? `${rep.pipes.late.n} after the card, ${sec(rep.pipes.late.ms)}` : `${rep.pipes.deferred} after the card`}${rep.pipes.build ? `<br />This phone built all ${rep.pipes.build.built} of ${rep.pipes.build.n} shaders before the modes lit, ${sec(rep.pipes.build.ms)} after the first frame` : ''}` : ''}</p>
-  <details><summary>The text that Copy sends</summary><textarea readonly data-lr="text">${esc(text)}</textarea></details>
+  <h3>Bu Cihaz</h3>
+  <p class="lr-facts">Ağ ${esc(conn)} · ${d.cores ?? '?'} çekirdek${d.memGB ? ` · ${d.memGB} GB` : ''} · ${d.standalone ? 'Ana Ekran uygulaması' : 'tarayıcı sekmesi'}<br />Donanım ${esc(gpu)}${d.quality ? ` · kalite ${esc(qualityWords(d.quality))}` : ''}<br />Ana iş parçacığı: ${esc(main)} · ${t.requests} dosya, ${(t.sentKB / 1024).toFixed(1)} MB indirildi, ${t.cached} önbellekten${rep.heap ? ` · bellek ${Math.round(rep.heap.usedMB)} MB` : ''}</p>
+  <details><summary>Kopyalanacak rapor metni</summary><textarea readonly data-lr="text">${esc(text)}</textarea></details>
   <div class="lr-bar">
-    <button class="go" type="button" data-lr="copy">Copy report</button>
-    <button type="button" data-lr="share">Share</button>
-    <button type="button" data-lr="json">Download JSON</button>
-    <button type="button" data-lr="again">Record a fresh load</button>
-    <button type="button" data-lr="close">Close</button>
+    <button class="go" type="button" data-lr="copy">Raporu kopyala</button>
+    <button type="button" data-lr="share">Paylaş</button>
+    <button type="button" data-lr="json">JSON indir</button>
+    <button type="button" data-lr="again">Yeni yüklemeyi kaydet</button>
+    <button type="button" data-lr="close">Kapat</button>
     <span class="lr-said" role="status" aria-live="polite" data-lr="said"></span>
   </div>
 </div>`;
@@ -149,15 +149,15 @@ export function openLoadReport({ rec = null, doc = globalThis.document, win = gl
     if (e.target === root) { close(); return; }
     const b = e.target.closest?.('[data-lr]'); if (!b) return;
     const k = b.dataset.lr;
-    if (k === 'copy') say((await copyText(text, doc)) ? 'Copied' : 'Select the text below');
-    else if (k === 'share') { try { await win.navigator.share({ title: 'Velia loading report', text }); say('Shared'); } catch (err) { if (err?.name !== 'AbortError') say('Share failed: use Copy'); } }
+    if (k === 'copy') say((await copyText(text, doc)) ? 'Kopyalandı' : 'Aşağıdaki metni seçin');
+    else if (k === 'share') { try { await win.navigator.share({ title: 'Yükleme raporu', text }); say('Paylaşıldı'); } catch (err) { if (err?.name !== 'AbortError') say('Paylaşım başarısız: Kopyala düğmesini kullanın'); } }
     else if (k === 'json') {
       const blob = new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' });
-      const a = doc.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `velia-load-${report.at.replace(/[^0-9]/g, '').slice(0, 12)}.json`;
-      doc.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say('Downloaded');
+      const a = doc.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `msa-load-${report.at.replace(/[^0-9]/g, '').slice(0, 12)}.json`;
+      doc.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say('İndirildi');
     } else if (k === 'again') win.location.href = recordUrl(win.location.href);
     else if (k === 'close') close();
-    if (k === 'copy' && !said.textContent.startsWith('Copied')) { const d = root.querySelector('details'); d.open = true; root.querySelector('textarea').select(); }
+    if (k === 'copy' && !said.textContent.startsWith('Kopyalandı')) { const d = root.querySelector('details'); d.open = true; root.querySelector('textarea').select(); }
   });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   root.querySelector('[data-lr=copy]').focus({ preventScroll: true });

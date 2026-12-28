@@ -89,13 +89,10 @@ export const POLICIES = Object.freeze({
   loadPhoneAdvice: { fixed: true, axes: 'form', aliases: '?profile=form:phone',
     why: 'the loading page\'s advice on a phone: Add to Home Screen, or a computer for the best performance and every feature',
     tier: (p) => (p.form === 'phone' ? 'on' : 'off') },
-  // --- Tessie (owner, 2026-11-17: desktop only; 2026-11-18: a tablet is a desktop; her code is a separate chunk loaded only when this is on) ---
-  tessie: { fixed: true, axes: 'form, gpu', aliases: '?tessie=0|off (off), ?tessie=1|now|<s> (on in a capture)',
-    why: 'Tessie on a desktop or a tablet at L0-L2 (a phone never loads her model, sounds or pipelines); never in a capture unless ?tessie= asks',
-    tier: (p, c) => { const f = c.flags.tessie == null ? '' : String(c.flags.tessie).toLowerCase();
-      if (f === '0' || f === 'off' || f === 'false') return 'off';
-      if (!desktopLike(p) || (p.gpu != null && p.gpu >= 3)) return 'off';
-      return c.headless && (f === '' || f === 'true') ? 'off' : 'on'; } },
+  // --- Dalgıç (Tessie) modu kullanıcı isteğiyle kaldırıldı (playTessie, tessieUnder, tessieSkillFx, tessieTouch otomatik kapanır) ---
+  tessie: { fixed: true, axes: 'form, gpu', aliases: '?tessie=0|off (off)',
+    why: 'Tessie/Dalgıç mode disabled by project requirement',
+    tier: () => 'off' },
   // play as Tessie (owner, 2026-11-20): she is a vessel where she exists at all (a desktop or a tablet at L0-L2); a phone
   // never sees her in the panel's activity row, never gets the swap line or "Be Tessie" (it never loads her)
   playTessie: { fixed: true, axes: 'form, gpu', aliases: '?tessie=0 (off)',

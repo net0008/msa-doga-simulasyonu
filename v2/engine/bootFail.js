@@ -77,8 +77,8 @@ export function saveResume(storage, { pickKey, enterKey, mode, whole, hour, pick
 // Reload (a frame-loop end saved the voyage: the reload comes back at the same pick). `why` is the small print (the diag panel has more).
 export const CLASSIC_URL = '/classic/';
 export const GATE_TEXT = Object.freeze({
-  nogpu: Object.freeze({ head: 'This browser can’t draw the lake', msg: 'Velia draws the lake with WebGPU, the web’s new graphics engine. This browser doesn’t have it yet.' }),
-  failed: Object.freeze({ head: 'Velia couldn’t start here', msg: 'Velia could not start its graphics on this device. The classic version may run better.' }),
+  nogpu: Object.freeze({ head: 'Bu tarayıcı göl sahnesini açamıyor', msg: 'Simülasyon, modern 3B grafik motoru gerektirir. Tarayıcınız henüz bu özelliği desteklemiyor.' }),
+  failed: Object.freeze({ head: 'Simülasyon bu cihazda başlatılamadı', msg: 'Grafik motoru bu cihazda çalıştırılamadı. Lütfen güncel bir tarayıcı ile tekrar deneyin.' }),
 });
 export function showGate(kind, why, env = globalThis) {
   const doc = env.document, el = doc?.getElementById?.('nogpu');
@@ -93,13 +93,9 @@ export function showGate(kind, why, env = globalThis) {
     if (r) { r.hidden = card !== 'failed'; r.onclick = () => env.location.reload(); }
   }
   doc?.getElementById?.('veil')?.remove();
-  if (doc && card !== 'failed') doc.title = 'Velia · needs a WebGPU browser';
+  if (doc && card !== 'failed') doc.title = 'Salda Gölü 3B Simülasyon · güncel tarayıcı gerekli';
 }
-
-// A load that cannot go on (the engine's chunk or the card's UI chunk failed, and the one reload is spent or not a chunk error): the
-// page's first paint is already the menu card (tools/loading_shell.py), so it stands on its own (data-load-failed: the film and the bar
-// away, its controls dimmed) with one line and a Reload button, never a half-built card. Returns true when it showed it.
-export const FAILED_LINE = 'Couldn’t load Velia.';
+export const FAILED_LINE = 'Simülasyon yüklenemedi.';
 export function showLoadFailed(env = globalThis) {
   try {
     const doc = env.document, root = doc?.getElementById?.('lk-load');
@@ -107,7 +103,7 @@ export function showLoadFailed(env = globalThis) {
     const p = root.querySelector('p.lk-failed[hidden]') ?? root.querySelector('.lk-status')?.appendChild(doc.createElement('p'));
     if (p) {
       p.className = 'lk-failed'; p.hidden = false; p.setAttribute('role', 'alert'); p.textContent = `${FAILED_LINE} `;
-      const b = doc.createElement('button'); b.type = 'button'; b.textContent = 'Reload';
+      const b = doc.createElement('button'); b.type = 'button'; b.textContent = 'Yeniden Yükle';
       b.addEventListener('click', () => { try { env.sessionStorage?.removeItem(KEY); } catch { /* no store */ } env.location.reload(); });
       p.appendChild(b);
     }

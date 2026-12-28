@@ -58,10 +58,10 @@ export const HUD = Object.freeze({
 // the RPG's skills after the dash, in their slots' order (skills v2): the actives Sonar and Lure (keys 2, 3), then the passives Nimble
 // and Pounce (round tiles marked AUTO, no key)
 export const RPG_SKILLS = Object.freeze([
-  Object.freeze({ id: 'sonar', name: 'Sonar', short: 'SONAR', word: 'Sonar', caps: Object.freeze(['2']), codes: Object.freeze(['Digit2']), slot: 2 }),
-  Object.freeze({ id: 'lure', name: 'Lure', short: 'LURE', word: 'Lure', caps: Object.freeze(['3']), codes: Object.freeze(['Digit3']), slot: 3 }),
-  Object.freeze({ id: 'nimble', name: 'Nimble', short: 'NIMBLE', word: 'Nimble', caps: Object.freeze([]), codes: Object.freeze([]), slot: 4, passive: true }),
-  Object.freeze({ id: 'pounce', name: 'Pounce', short: 'POUNCE', word: 'Pounce', caps: Object.freeze([]), codes: Object.freeze([]), slot: 5, passive: true }),
+  Object.freeze({ id: 'sonar', name: 'Sonar Taraması', short: 'SONAR', word: 'Sonar', caps: Object.freeze(['2']), codes: Object.freeze(['Digit2']), slot: 2 }),
+  Object.freeze({ id: 'lure', name: 'Akustik İşaret', short: 'İŞARET', word: 'İşaret', caps: Object.freeze(['3']), codes: Object.freeze(['Digit3']), slot: 3 }),
+  Object.freeze({ id: 'nimble', name: 'Çeviklik', short: 'ÇEVİK', word: 'Çeviklik', caps: Object.freeze([]), codes: Object.freeze([]), slot: 4, passive: true }),
+  Object.freeze({ id: 'pounce', name: 'Hızlı Yaklaşma', short: 'YAKLAŞ', word: 'Yaklaş', caps: Object.freeze([]), codes: Object.freeze([]), slot: 5, passive: true }),
 ]);
 // a slot pip row's state (pure): rank → four pips, true = filled; a locked skill (rank 0) shows none
 export const pipsOf = (rank) => (rank > 0 ? [0, 1, 2, 3].map((i) => i < rank) : []);
@@ -115,8 +115,8 @@ export function xpLayout(skills, X = HUD.xp) {
 export function xpBar({ level = 1, k = 0, xp = 0, at = 0, next = null, points = 0 } = {}) {
   const max = next == null, have = Math.max(0, Math.round(xp - at)), need = max ? 0 : Math.max(1, Math.round(next - at));
   const share = max ? 1 : Math.min(1, Math.max(0, Number.isFinite(k) ? k : have / need)), p = Math.max(0, points | 0);
-  const text = max ? 'MAX' : `${have} / ${need} XP`;
-  return { level, k: share, have, need, max, points: p, text, label: `Level ${level}, ${max ? 'top level' : text}${p ? `, ${p} point${p > 1 ? 's' : ''} to spend` : ''}` };
+  const text = max ? 'MAKS' : `${have} / ${need} KP`;
+  return { level, k: share, have, need, max, points: p, text, label: `Seviye ${level}, ${max ? 'en yüksek seviye' : text}${p ? `, harcanabilir ${p} puan` : ''}` };
 }
 
 // the two dials' spots (2026-12-02: swapped): the SONAR in the left corner over Sail's chart ground, the dive dial in the right
@@ -183,21 +183,21 @@ export function wipeHand(share = 0) {
 // jet ski a small open chevron, a kayak a slim dash, a paddleboard a shorter one, the glass boat a long rounded bar, the paddle-
 // wheeler a big block, your Halcyon an outlined triangle in a ring; name: the hover label; hollow: drawn as an outline
 export const SONAR_GLYPH = Object.freeze({
-  sail: Object.freeze({ shape: 'tri', s: 1, name: 'Sailboat' }), rival: Object.freeze({ shape: 'tri', s: 1, name: 'Regatta rival' }),
-  anchored: Object.freeze({ shape: 'tri', s: 0.85, name: 'Boat at anchor' }), halcyon: Object.freeze({ shape: 'ring', s: 1, name: 'Your Halcyon' }),
-  power: Object.freeze({ shape: 'arrow', s: 1, name: 'Runabout' }), jetski: Object.freeze({ shape: 'chev', s: 0.85, name: 'Jet ski' }),
-  kayak: Object.freeze({ shape: 'lens', s: 0.9, name: 'Kayak' }), sup: Object.freeze({ shape: 'lens', s: 0.7, name: 'Paddleboard' }),
-  glass: Object.freeze({ shape: 'bar', s: 1.15, name: 'Glass boat' }), paddle: Object.freeze({ shape: 'block', s: 1.25, name: 'Paddle-wheeler' }),
+  sail: Object.freeze({ shape: 'tri', s: 1, name: 'Yelkenli' }), rival: Object.freeze({ shape: 'tri', s: 1, name: 'Yarış teknesi' }),
+  anchored: Object.freeze({ shape: 'tri', s: 0.85, name: 'Demirli tekne' }), halcyon: Object.freeze({ shape: 'ring', s: 1, name: 'MSA teknesi' }),
+  power: Object.freeze({ shape: 'arrow', s: 1, name: 'Motorlu tekne' }), jetski: Object.freeze({ shape: 'chev', s: 0.85, name: 'Su motosikleti' }),
+  kayak: Object.freeze({ shape: 'lens', s: 0.9, name: 'Kano' }), sup: Object.freeze({ shape: 'lens', s: 0.7, name: 'Kürek tahtası' }),
+  glass: Object.freeze({ shape: 'bar', s: 1.15, name: 'Cam tabanlı tekne' }), paddle: Object.freeze({ shape: 'block', s: 1.25, name: 'Gezi teknesi' }),
 });
 export const BLIP_SHAPE = Object.freeze(Object.fromEntries(Object.entries(SONAR_GLYPH).map(([k, g]) => [k, g.shape])));
 const HOLLOW = new Set(['ring', 'chev']);
-// a kind's glyph (pure): { shape, s, name, hollow, xp (the bounty's XP for a wreck of it; null: no bounty) }; an unknown kind a sailboat
+// a kind's glyph (pure): { shape, s, name, hollow, xp (the bounty's KP for a wreck of it; null: no bounty) }; an unknown kind a sailboat
 export function blipGlyph(kind) {
   const g = SONAR_GLYPH[kind] ?? SONAR_GLYPH.sail, xp = BOUNTY.xp[BOUNTY_KIND[kind]] ?? null;
   return { shape: g.shape, s: g.s, name: g.name, hollow: HOLLOW.has(g.shape), xp };
 }
-// a blip's hover label (pure): its name, and the bounty's XP for it when the RPG scores it
-export const blipLabel = (kind, rpg = false) => { const g = blipGlyph(kind); return rpg && g.xp ? `${g.name} · ${g.xp} XP` : g.name; };
+// a blip's hover label (pure): its name, and the bounty's KP for it when the RPG scores it
+export const blipLabel = (kind, rpg = false) => { const g = blipGlyph(kind); return rpg && g.xp ? `${g.name} · ${g.xp} KP` : g.name; };
 // the sonar's key (pure): the kinds on the dial now → one row each { kind, shape, s, hollow, label }, in SONAR_GLYPH's order, one row
 // per glyph (a sailboat and a rival share the triangle: the first name wins)
 export function sonarKey(kinds = [], rpg = false) {

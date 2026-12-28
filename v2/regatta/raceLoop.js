@@ -71,7 +71,7 @@ export function installRaceLoop(R) {
     // ?autoplay=1: v1's pro sails her after the start; R4: &autotier=easy|medium|hard puts her in the pack for the stills and the film
     const autoOn = flags.autoplay === '1' || flags.autoplay === true, autoTier = autoOn ? (['easy', 'medium', 'hard'].includes(flags.autotier) ? flags.autotier : 'pro') : null;
     floats.reset(); R.floatT = null;   // the new fleet's floats start on the water
-    R.S = createRegattaSession({ course: R.course, me: { phys: B.phys, name: 'You' }, rivals: R.hand?.rivals ?? rivals, windAt: R.baseWind, depthAt, seed: R.hand?.raceSeed ?? seed, prestartS: R.hand?.prestartS || RACE.prestartS, t0: B.t, tier: R.aids.tier, forgiving: R.aids.forgiving, helper: R.aids.helper,
+    R.S = createRegattaSession({ course: R.course, me: { phys: B.phys, name: 'Sen' }, rivals: R.hand?.rivals ?? rivals, windAt: R.baseWind, depthAt, seed: R.hand?.raceSeed ?? seed, prestartS: R.hand?.prestartS || RACE.prestartS, t0: B.t, tier: R.aids.tier, forgiving: R.aids.forgiving, helper: R.aids.helper,
       flying, pace: R.aids.pace ?? R.hand?.pace ?? 2, gunWaits: flying && R.aids.level !== 'pro', event: R.hand?.event ?? 'fleet', meSkill: FLEET_TIER[PRESETS[R.aids.level]?.skill] ?? FLEET_TIER.medium, round: R.aids.level, meAuto: autoOn,
       onPlace: (p) => { B.place({ x: p.x, z: p.z, headingDeg: p.heading / DEG, speed: p.speed }); R.S && (R.S.t = B.t); } });
     B.place({ x: R.S.me0.x, z: R.S.me0.z, headingDeg: R.S.me0.heading / DEG, speed: R.S.me0.speed });
@@ -214,7 +214,7 @@ export function installRaceLoop(R) {
     armPattern();
     fresh();
   }
-  function helperOn() { if (R.aids.helper && R.S?.helperOn()) { B.drive(driveHelper); R.coach?.note('The helper has her until the gun.', 4, 'helperOn'); } }
+  function helperOn() { if (R.aids.helper && R.S?.helperOn()) { B.drive(driveHelper); R.coach?.note('Start işaretine kadar yardımcı dümende.', 4, 'helperOn'); } }
   function paintClock() { R.ui?.watch({ clock: R.S.race.clock, status: 'prestart', ocs: false, line: { distM: 0, timeS: null, burnS: null }, wind: null, next: null, layline: null, helper: R.S.helper, finish: null }); }
   Object.assign(R, { driveHelper, build, armPattern, relay, startUi, enter, leave, quit, inProgress, restart, helperOn, paintClock });
 }

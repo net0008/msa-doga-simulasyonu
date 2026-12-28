@@ -17,7 +17,6 @@
 // Each act's motion stays in its own module (living/, sim/); the act modules are thin adapters ("cheat on where and when,
 // never on motion").
 import * as kayaks from './act-kayaks.js';
-import * as tessie from './act-tessie.js';
 import * as ospreyDive from './act-osprey.js';
 
 export const ACTS = [
@@ -27,13 +26,7 @@ export const ACTS = [
   // on the water from the start: v2/sim/tourBoat.js)
   { id: 'kayaks', feature: 'stagedKayaks', opening: null, random: { weight: 2, cooldownS: 240 },   // owner 2026-11-19: retired where the regions' kayakers live (src/core/features.js stagedKayaks: a phone keeps it)
     where: 'inView', durationS: [40, 60], budget: { deskMs: 0.2, phoneMs: 0.15 }, load: () => import('../living/kayaks.js'), start: kayaks.start },
-  // Tessie: the humps break about 25 s into play (owner); her sighting starts 4 s before (the rise, TESSIE.lead). Where: her
-  // water when the boat is near it (the sim's placement), else in view. How often (owner: "she most likely
-  // stays in an area so the player can go and explore it"): near her water every 60–120 s, she may come back to back; elsewhere
-  // rarer (a 4 min cooldown on top of the pool's gap)
-  { id: 'tessie', feature: 'tessie', opening: { order: 1, atS: 25, leadS: 4, jitterS: 1.5 }, random: { weight: 3, cooldownS: 240 },
-    nearby: { area: 'tessieWaters', withinM: 300, weight: 9, cooldownS: 60, gapS: [60, 120], repeat: true },
-    where: 'tessieWaters', durationS: [30, 40], budget: { deskMs: 0.3, phoneMs: 0 }, load: () => import('../living/tessie.js'), start: tessie.start },
+  // Göl canavarı sahnesi kaldırıldı: gerçekçi Türkiye göllerinde rastgele canavar çıkışı devre dışı.
   // the osprey's dive: the strike about 95 s into play; the cue 12 s before it (the approach, the hover, the stoop)
   { id: 'ospreyDive', feature: 'ospreyDive', opening: { order: 2, atS: 95, leadS: 12, jitterS: 3 }, random: { weight: 3, cooldownS: 120 },
     where: 'inView', durationS: [15, 20], budget: { deskMs: 0.05, phoneMs: 0.05 }, load: null, start: ospreyDive.start },

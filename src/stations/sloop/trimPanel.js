@@ -15,12 +15,12 @@
 import { wheelPx } from './helmInput.js';
 
 export const TRIM = [
-  { id: 'traveller', word: 'TRAVELLER', kind: 'track', lo: -1, hi: 1, ends: ['DOWN', 'UP'], frames: 11 },
-  { id: 'twist', word: 'TWIST', kind: 'knob', lo: -1, hi: 1, ends: ['CLOSED', 'OPEN'], frames: 13 },
-  { id: 'wing', word: 'WING', kind: 'toggle' },
-  { id: 'jibLead', word: 'JIB LEAD', kind: 'track', lo: -1, hi: 1, ends: ['FWD', 'AFT'], frames: 11 },
-  { id: 'backstay', word: 'BACKSTAY', kind: 'knob', lo: 0, hi: 1, ends: ['EASE', 'ON'], frames: 13 },
-  { id: 'vhf', word: 'VHF', kind: 'push' },   // owner 2026-10-30: the radio's switch lives here; on by default, the ring is amber while it is on
+  { id: 'traveller', word: 'ARABA RAYI', kind: 'track', lo: -1, hi: 1, ends: ['AŞAĞI', 'YUKARI'], frames: 11 },
+  { id: 'twist', word: 'BÜKÜLME', kind: 'knob', lo: -1, hi: 1, ends: ['KAPALI', 'AÇIK'], frames: 13 },
+  { id: 'wing', word: 'KELEBEK', kind: 'toggle' },
+  { id: 'jibLead', word: 'FLOK MAK.', kind: 'track', lo: -1, hi: 1, ends: ['İLERİ', 'GERİ'], frames: 11 },
+  { id: 'backstay', word: 'İSTRALYA', kind: 'knob', lo: 0, hi: 1, ends: ['GEVŞEK', 'GERGİN'], frames: 13 },
+  { id: 'vhf', word: 'TELSİZ', kind: 'push' },
 ];
 export const STEP = 0.1;   // a click or a scroll notch: a tenth of the range
 import { clampT as clamp } from '../../sim/core/math.js';
@@ -63,11 +63,11 @@ const CSS = `
 
 export function createTrimPanel({ get = () => ({}), set = () => {}, wing = () => {}, vhf = () => true, onVhf = () => {}, shown = () => false, onUse = () => {}, root = document.body, step = STEP, wingKey = 'G' } = {}) {   // step: a click, a scroll notch or a key (v2: 0.2); wingKey: the wing switch's key ('' on v2: no G)
   if (!document.getElementById('lk-tp-css')) { const st = document.createElement('style'); st.id = 'lk-tp-css'; st.textContent = CSS; document.head.appendChild(st); }
-  const el = document.createElement('div'); el.className = 'lk-tp'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'pro trim');
-  const rows = vhf === null ? TRIM.filter((t) => t.kind !== 'push') : TRIM;   // vhf: null (v2): no VHF switch (the radio speaks by itself)
+  const el = document.createElement('div'); el.className = 'lk-tp'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'ileri yelken ayarı');
+  const rows = vhf === null ? TRIM.filter((t) => t.kind !== 'push') : TRIM;
   el.innerHTML = rows.map((t) => `<div class="c" data-id="${t.id}"><span class="w">${t.word}</span>`
-    + (t.kind === 'push' ? `<button type="button" class="pb" aria-pressed="true" aria-label="VHF radio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8.5" width="8.5" height="13" rx="2"/><path d="M12.2 8.5V2.8M8 11.5H6.6v4H8"/><rect x="10" y="11" width="4.4" height="3" rx=".6"/></svg></button>`
-    : t.kind === 'toggle' ? `<span class="tg" role="switch" tabindex="0" aria-label="wing on wing${wingKey ? ` (${wingKey})` : ''}"></span>`
+    + (t.kind === 'push' ? `<button type="button" class="pb" aria-pressed="true" aria-label="Telsiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8.5" width="8.5" height="13" rx="2"/><path d="M12.2 8.5V2.8M8 11.5H6.6v4H8"/><rect x="10" y="11" width="4.4" height="3" rx=".6"/></svg></button>`
+    : t.kind === 'toggle' ? `<span class="tg" role="switch" tabindex="0" aria-label="kelebek seyri${wingKey ? ` (${wingKey})` : ''}"></span>`
       : `<span class="${t.kind === 'track' ? 'tk' : 'kn'}" role="slider" tabindex="0" aria-label="${t.word.toLowerCase()}">${t.kind === 'knob' ? '<i></i>' : ''}</span><span class="ends"><button type="button" data-d="-1">${t.ends[0]}</button><button type="button" data-d="1">${t.ends[1]}</button></span>`)
     + '</div>').join('');
   // the order on the grid: TRAVELLER TWIST WING / JIB LEAD BACKSTAY

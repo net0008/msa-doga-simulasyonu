@@ -148,13 +148,13 @@ export function installPicture(R) {
     let w = null;
     if (ev === 'match') {
       const rid = R.S.rivals[0]?.id, rv = rid ? r.view(rid) : null;
-      w = r.clock < 0 || !rv || v.status === 'finished' || rv.status === 'finished' || (v.status !== 'racing' && rv.status !== 'racing') ? (v.status === 'finished' ? (v.place === 1 ? 'Match won' : 'Match lost') : matchChip(null)) : matchChip((v.progressM ?? 0) - (rv.progressM ?? 0));
+      w = r.clock < 0 || !rv || v.status === 'finished' || rv.status === 'finished' || (v.status !== 'racing' && rv.status !== 'racing') ? (v.status === 'finished' ? (v.place === 1 ? 'Eşleşme kazanıldı' : 'Eşleşme kaybedildi') : matchChip(null)) : matchChip((v.progressM ?? 0) - (rv.progressM ?? 0));
     } else if (ev === 'trial') {
       const ls = R.trial?.lastSplit;
-      w = ls && R.realT < ls.until ? (ls.d == null ? `Mark ${ls.n} \u00b7 first run` : `Mark ${ls.n} \u00b7 ${ls.d > 0 ? '+' : '\u2212'}${Math.abs(ls.d).toFixed(1)} s`) : R.trial?.best ? `Best ${mmss1(R.trial.best.t)}` : 'Time trial';
+      w = ls && R.realT < ls.until ? (ls.d == null ? `Şamandıra ${ls.n} · ilk deneme` : `Şamandıra ${ls.n} · ${ls.d > 0 ? '+' : '−'}${Math.abs(ls.d).toFixed(1)} sn`) : R.trial?.best ? `En iyi ${mmss1(R.trial.best.t)}` : 'Zamana karşı';
     } else if (ev === 'pursuit') {
       const sl = R.S.slots?.me ?? 0;
-      if (v.status !== 'racing' && v.status !== 'finished' && sl - r.clock > 0.5) w = `Start in ${Math.ceil(sl - r.clock)} s`;
+      if (v.status !== 'racing' && v.status !== 'finished' && sl - r.clock > 0.5) w = `Çıkışa ${Math.ceil(sl - r.clock)} sn`;
     }
     R.chip = w; stats.chip = w;
     return w;
@@ -191,13 +191,13 @@ export function installPicture(R) {
       holding: R.S.helper && ['luff', 'hold'].includes(R.S.helperBrain?.state?.phase),
       sog: s.sog, compact: R.ui.compactScreen,
       next: v.status === 'racing' ? { text: legLine(R.course, v.leg, R.ui.compactScreen) } : null,
-      flash: R.realT < R.flashUntil ? R.flash : null, cue: sit.cue && v.status === 'racing' ? `Round mark ${legMark(R.course, v.leg).text} \u2192` : null,
+      flash: R.realT < R.flashUntil ? R.flash : null, cue: sit.cue && v.status === 'racing' ? `Şamandıra ${legMark(R.course, v.leg).text} dön →` : null,
       layline: R.aids.laylines && laylinesShown(pic).includes(pic.layTarget) ? pic.tack : null, helper: R.S.helper, finish: v.status === 'finished' ? v.finishedAt : null });
     if (full) {   // R4: the ladder with the gaps (metres on a beat, seconds after a mark), the chips
       const order = r.order(); ladder.length = order.length;
       for (let i = 0; i < order.length; i++) {
         const id = order[i], b = R.boatById.get(id), row = ladder[i] ?? (ladder[i] = {});
-        row.id = id; row.name = id === 'me' ? 'You' : b?.name ?? id; row.sail = b?.sail ?? null; row.hull = b?.hull ?? null;
+        row.id = id; row.name = id === 'me' ? 'Sen' : b?.name ?? id; row.sail = b?.sail ?? null; row.hull = b?.hull ?? null;
         if (r.clock < 0 || i === 0) row.gap = '';
         else { const vb = r.view(id), lg = R.course.legs[Math.min(vb.leg, R.course.legs.length - 1)]; row.gap = vb.status === 'finished' ? '' : ladderGap(r.liveGap(id), !!lg && legKind(lg.from, lg.to, windFrom) === 'beat'); }
       }
@@ -205,9 +205,9 @@ export function installPicture(R) {
     }
     const tag = (id, x, y, z, text, sub, amber = false) => { proj(vp, x, y, z, cw, ch, P0); R.ui.tag(id, P0.vis ? P0.px : null, P0.py, text, sub, amber, null, amber ? 3 : 2); };
     if (r.clock < 0) {
-      tag('pin', L.pin[0], 8, L.pin[1], 'Pin', 'start end');
-      tag('committee', L.committee[0], 8, L.committee[1], 'Committee boat', 'start end');
-      if (R.aids.ghost) tag('ghost', R.S.ghost[0], 2.5, R.S.ghost[1], 'Be here at 0:00', null, true); else R.ui.tag('ghost', null);
+      tag('pin', L.pin[0], 8, L.pin[1], 'Şamandıra', 'başlangıç ucu');
+      tag('committee', L.committee[0], 8, L.committee[1], 'Hakem teknesi', 'başlangıç ucu');
+      if (R.aids.ghost) tag('ghost', R.S.ghost[0], 2.5, R.S.ghost[1], '0:00 anında burada ol', null, true); else R.ui.tag('ghost', null);
     } else { R.ui.tag('pin', null); R.ui.tag('committee', null); R.ui.tag('ghost', null); }
     // R4: the rivals' tags: the name and the colour chip only (owner 2026-11-16, one voice per fact: the ladder has the gaps)
     for (const b of R.S.rivals) {

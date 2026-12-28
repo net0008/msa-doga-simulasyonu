@@ -12,7 +12,7 @@ import { SHIFT_IDS } from './shifts.js';
 
 export const CUP_KEY = 'lakeshore.regatta.cup.v1';
 // the fleet: the player and 5 rivals (the full fleet, owner 2026-11-14); four races, none of them the long Bay Tour (14 min) nor at Full
-export const CUP = Object.freeze({ name: 'Emerald Cup', races: 4, rivals: 5, ids: Object.freeze(['me', 'wren', 'tern', 'kestrel', 'heron', 'plover']) });
+export const CUP = Object.freeze({ name: 'Salda Kupası', races: 4, rivals: 5, ids: Object.freeze(['me', 'wren', 'tern', 'kestrel', 'heron', 'plover']) });
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
 const int = (v) => fin(v) && Math.floor(v) === v;
 // the races' picks as stored (the dials only; the rivals' skill and the aids are the setup's at each race)
@@ -86,7 +86,7 @@ export function standings(cup, names = {}) {
   if (!cup) return [];
   const fleet = CUP.ids.length, rows = CUP.ids.map((id) => {
     const places = cup.results.map((r) => r[id] ?? null);
-    return { id, name: id === 'me' ? 'You' : names[id] ?? id, places, pts: places.reduce((a, p) => a + points(p, fleet), 0) };
+    return { id, name: id === 'me' ? 'Sen' : names[id] ?? id, places, pts: places.reduce((a, p) => a + points(p, fleet), 0) };
   });
   const byPlaces = (a, b) => {
     const sa = a.places.map((p) => points(p, fleet)).sort((x, y) => x - y), sb = b.places.map((p) => points(p, fleet)).sort((x, y) => x - y);
@@ -98,7 +98,7 @@ export function standings(cup, names = {}) {
   rows.forEach((r, i) => { r.rank = i + 1; });
   return rows;
 }
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+const ORD = ['1.', '2.', '3.', '4.', '5.', '6.'];
 export function cupState(cup, names = {}) {
   if (!cup) return { none: true, done: false, raceN: 0, of: CUP.races };
   const st = standings(cup, names), me = st.find((r) => r.id === 'me'), n = cup.results.length, done = n >= cup.races.length;
@@ -117,9 +117,9 @@ export function cupHand(cup, setup = {}) {
 // the hub's words for the Cup card
 export function cupWords(cup, names = {}) {
   const s = cupState(cup, names);
-  if (s.none) return { state: 'none', title: CUP.name, line: `${CUP.races} races, low points win`, button: 'Start the Cup ›', compact: CUP.name };
-  if (s.done) return { state: 'done', title: `${CUP.name} · complete`, line: `You finished ${s.me.ord} on ${s.me.pts} pts`, button: 'Start a new Cup ›', compact: `${CUP.name} · ${s.me.ord}` };
+  if (s.none) return { state: 'none', title: CUP.name, line: `${CUP.races} yarış, en düşük puan kazanır`, button: 'Kupayı Başlat ›', compact: CUP.name };
+  if (s.done) return { state: 'done', title: `${CUP.name} · tamamlandı`, line: `${s.me.ord} sırada bitirdin (${s.me.pts} puan)`, button: 'Yeni Kupa Başlat ›', compact: `${CUP.name} · ${s.me.ord}` };
   const nx = s.next, w = WINDS.find((x) => x.level === nx.wind)?.name ?? '';
-  const st = s.sailed ? `you are ${s.me.ord} on ${s.me.pts} pts` : 'no races sailed yet';
-  return { state: 'on', title: `${CUP.name} · race ${s.raceN} of ${s.of}`, line: `${st[0].toUpperCase()}${st.slice(1)}`, next: `Next: ${nx.name} · ${w}`, button: s.sailed ? 'Continue the Cup ›' : 'Start the Cup ›', compact: `Cup · race ${s.raceN}/${s.of}` };
+  const st = s.sailed ? `${s.me.ord} sıradasın (${s.me.pts} puan)` : 'Henüz yarış yapılmadı';
+  return { state: 'on', title: `${CUP.name} · ${s.raceN}/${s.of}. yarış`, line: st, next: `Sıradaki: ${nx.name} · ${w}`, button: s.sailed ? 'Kupaya Devam Et ›' : 'Kupayı Başlat ›', compact: `Kupa · ${s.raceN}/${s.of}. yarış` };
 }

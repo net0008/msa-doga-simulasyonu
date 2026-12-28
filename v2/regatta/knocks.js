@@ -4,7 +4,7 @@
 //   const K = createKnocks();  K.knock(id, t, cause) → { kind: 'hold', until, n } | { kind: 'dnf', n } | null (already held: the same knock)
 //   K.holding(id, t) → bool;  K.left(id, t) → s still held;  K.count(id);  K.reset();  K.log  ([{ id, t, cause, kind }])
 //   holdControls(ctl) → the controls of a boat being righted: both sheets let fly, the rudder amidships (the crew's hands off)
-export const KNOCK = Object.freeze({ holdS: 12, maxKnocks: 2, line: 'Knocked down: 12 s to right her. One more and you are out.' });
+export const KNOCK = Object.freeze({ holdS: 12, maxKnocks: 2, line: 'Tekne yattı: doğrulmak için 12 sn. Bir kez daha olursa yarış biter.' });
 
 export function createKnocks({ holdS = KNOCK.holdS, maxKnocks = KNOCK.maxKnocks } = {}) {
   const st = new Map(), log = [];

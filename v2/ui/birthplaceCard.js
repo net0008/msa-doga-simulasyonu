@@ -23,10 +23,10 @@ import { BIRTH } from '../sim/birthplace.js';
 import { HARBOUR_GLYPH } from './chart/harbourGlyph.js';   // the harbour's pin (a start tied up in a slip): the cleat in its ring   // Tessie's tiny logo on a pin that carries her flag (Off Fannette)
 
 export const REFUSALS = Object.freeze({
-  race: 'Not during a race. Finish or leave it first.',
-  knockdown: 'Get her upright first.',
-  moving: 'One move at a time.',
-  unknown: 'That place is not on the chart.',
+  race: 'Yarış sırasında yapılamaz. Önce yarışı bitir veya çık.',
+  knockdown: 'Önce tekneyi doğrult.',
+  moving: 'Bir seferde tek hareket.',
+  unknown: 'Bu yer haritada bulunamadı.',
 });
 // the desktop chart's window in the world's metres (x0, z0, width, height; x east, z south, Fannette's summit 0, 0), framed on every
 // birthplace of the region table (owner, 2026-11-24: the default view includes the new birthplace): 900 m round them east and west for the
@@ -131,7 +131,7 @@ export function mountBirthplaceCard(root, { service, home = null, touch = () => 
     const place = doc.createElement('span'); place.className = 'v b p'; place.dataset.v = 'place'; place.hidden = true;
     vessel.after(dot, place);
   }
-  const box = doc.createElement('div'); box.className = 'lk-bp'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Where to start');
+  const box = doc.createElement('div'); box.className = 'lk-bp'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Nereden başlansın');
   const rows = service.list();
   const spots = rows.map((r, i) => SPOT[r.id] ?? [10 + (80 * i) / Math.max(1, rows.length - 1), 20 + (i % 3) * 20, 'r']);
   // the desktop card: the chart in the sheet's column; a pin's place is its birthplace's x, z in the chart's window (--ux, --uy: 0 to 1)
@@ -142,8 +142,8 @@ export function mountBirthplaceCard(root, { service, home = null, touch = () => 
   const unit = (r, i) => { const e = edge(r); return e.x != null ? [(e.x - bx) / bw, (e.z - bz) / bh] : [spots[i][0] / 100, spots[i][1] / 100]; };
   const nameOf = (r) => (desk && edge(r).far ? farName(r.name) : r.name);
   const lbl = (cls, text, x, z) => `<span class="lk-bp-lbl ${cls}" aria-hidden="true" style="--ux:${(x - bx) / bw};--uy:${(z - bz) / bh}">${text}</span>`;
-  box.innerHTML = (desk ? '<div class="lk-bp-plate" aria-hidden="true"></div>' + lbl('isl', 'Fannette Island', 0, -70) : '')
-    + rows.map((r, i) => { const u = unit(r, i); return `<button class="lk-bp-pin" type="button" data-id="${esc(r.id)}" data-side="${desk ? DESK_SIDE[r.id] ?? spots[i][2] : spots[i][2]}" style="--x:${spots[i][0]}%;--y:${spots[i][1]}%;--ux:${u[0].toFixed(4)};--uy:${u[1].toFixed(4)}" aria-pressed="false" aria-label="${esc(r.name)}${r.mark ? ", Tessie's water" : ''}${r.berth ? ', harbour' : ''}. ${esc(r.why)}">${r.berth ? GLYPH_HARBOUR : GLYPH}<span class="n">${esc(nameOf(r))}${r.mark ? tessieGlyphSvg('tg') : ''}</span></button>`; }).join('')
+  box.innerHTML = (desk ? '<div class="lk-bp-plate" aria-hidden="true"></div>' + lbl('isl', 'Salda Açıkları', 0, -70) : '')
+    + rows.map((r, i) => { const u = unit(r, i); return `<button class="lk-bp-pin" type="button" data-id="${esc(r.id)}" data-side="${desk ? DESK_SIDE[r.id] ?? spots[i][2] : spots[i][2]}" style="--x:${spots[i][0]}%;--y:${spots[i][1]}%;--ux:${u[0].toFixed(4)};--uy:${u[1].toFixed(4)}" aria-pressed="false" aria-label="${esc(r.name)}${r.berth ? ', liman' : ''}. ${esc(r.why)}">${r.berth ? GLYPH_HARBOUR : GLYPH}<span class="n">${esc(nameOf(r))}${r.mark ? tessieGlyphSvg('tg') : ''}</span></button>`; }).join('')
     + '<p class="lk-bp-say" role="status" aria-live="polite"></p>';
   if (desk) { box.classList.add('flow'); const sheet = card.querySelector('.lk-sheet'); sheet.insertBefore(box, sheet.querySelector('.lk-plan')); } else card.appendChild(box);
   const plate = box.querySelector('.lk-bp-plate');

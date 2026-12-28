@@ -12,10 +12,10 @@ export const OSC = Object.freeze({ ampDeg: 10, periodS: 90 });
 export const PERSIST = Object.freeze({ deg: 12, minS: 240 });
 export const SHIFT_IDS = Object.freeze(['steady', 'oscillating', 'left', 'right']);
 export const SHIFTS = Object.freeze([
-  Object.freeze({ id: 'steady', label: 'Steady', word: 'steady wind', coach: 'A steady wind today: sail the shorter tack first, then the long one.' }),
-  Object.freeze({ id: 'oscillating', label: 'Oscillating', word: 'oscillating shifts', coach: 'The wind swings 10° each way: tack when it heads you.' }),
-  Object.freeze({ id: 'left', label: 'Persistent left', word: 'persistent left shift', coach: 'The wind will turn left all race: the left side pays.' }),
-  Object.freeze({ id: 'right', label: 'Persistent right', word: 'persistent right shift', coach: 'The wind will turn right all race: the right side pays.' }),
+  Object.freeze({ id: 'steady', label: 'Sabit', word: 'sabit rüzgâr', coach: 'Bugün rüzgâr sabit: önce kısa kontrayı, sonra uzun kontrayı seyret.' }),
+  Object.freeze({ id: 'oscillating', label: 'Salınımlı', word: 'salınımlı değişimler', coach: 'Rüzgâr iki yöne 10° salınıyor: kafadan geldiğinde tramola at.' }),
+  Object.freeze({ id: 'left', label: 'Sürekli sola', word: 'sürekli sola dönme', coach: 'Rüzgâr yarış boyunca sola dönüyor: sol taraf avantajlı.' }),
+  Object.freeze({ id: 'right', label: 'Sürekli sağa', word: 'sürekli sağa dönme', coach: 'Rüzgâr yarış boyunca sağa dönüyor: sağ taraf avantajlı.' }),
 ]);
 export const shiftOf = (id) => SHIFTS.find((s) => s.id === id) ?? SHIFTS[1];
 

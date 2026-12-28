@@ -97,9 +97,9 @@ export function createBinocularsHud({ terrain = null, root = document.body } = {
     const x = geo.cr[0], y = H / 2 - geo.r * 0.72, fs = geo.fs, b = extra?.bearing;
     const txt = b == null ? fmtRange(m) : fmtBearingRange(b, m), hw = b == null ? 4.2 : 6.2;   // with a bearing (v2): the plate widens
     gRng.innerHTML = `<rect class="win" x="${x - fs * hw}" y="${y - fs * 1.1}" width="${fs * hw * 2}" height="${fs * 1.6}" rx="3"/>`
-      + `<text x="${x - fs * (hw - 0.4)}" y="${y + fs * 0.12}" font-size="${fs * 0.7}" opacity=".75">RNG</text><text x="${x + fs * (hw - 0.4)}" y="${y + fs * 0.15}" text-anchor="end" font-size="${fs}" font-weight="600">${txt}</text>`;
+      + `<text x="${x - fs * (hw - 0.4)}" y="${y + fs * 0.12}" font-size="${fs * 0.7}" opacity=".75">MSF</text><text x="${x + fs * (hw - 0.4)}" y="${y + fs * 0.15}" text-anchor="end" font-size="${fs}" font-weight="600">${txt}</text>`;
     const mx = geo.cr[0] + geo.r * 0.42, my = H / 2 + geo.r * 0.52;
-    gMag.innerHTML = `<text x="${mx}" y="${my}" text-anchor="middle" font-size="${fs * 0.78}">${extra?.mag ? Math.round(extra.mag) : 7}×50</text><text x="${mx}" y="${my + fs * 1.05}" text-anchor="middle" font-size="${fs * 0.72}" opacity=".8">FOCUS ${m == null || m > 3000 ? '∞' : `${(m / 1000).toFixed(1)} km`}</text>`;
+    gMag.innerHTML = `<text x="${mx}" y="${my}" text-anchor="middle" font-size="${fs * 0.78}">${extra?.mag ? Math.round(extra.mag) : 7}×50</text><text x="${mx}" y="${my + fs * 1.05}" text-anchor="middle" font-size="${fs * 0.72}" opacity=".8">ODAK ${m == null || m > 3000 ? '∞' : `${(m / 1000).toFixed(1)} km`}</text>`;
   };
   // the caller's extras (v2's binoculars: ui/binoAim.js): the power (the 7×50 label reads it), the range along its own ray, and under
   // the reticle the name of what it rests on; the RNG plate then reads its bearing too ("229°T · 1,575 m"); v1 never sets them (nothing changes there)

@@ -37,7 +37,7 @@ import { uniqueFaces } from './fontFaces.js';   // one @font-face per family and
 
 export { ICONS };
 // the boat on the card's summary line: "Halcyon · 28 ft" (tools/loading_shell.py boat_line writes the same at first paint)
-export const boatLine = (v) => { const m = /^([\d.]+)-ft/.exec(v?.short ?? ''); return m ? `${v.name} · ${m[1]} ft` : (v?.name ?? ''); };
+export const boatLine = (v) => { const m = /^([\d.]+)-ft/.exec(v?.short ?? ''); return m ? `${v.name} · ${(parseFloat(m[1]) * 0.3048).toFixed(1).replace('.', ',')} m` : (v?.name ?? ''); };
 export const MODES = pickRows().map(({ id, label }) => ({ id, label }));   // the card's picks (src/modes/registry.js)
 
 const MARK_CSS = `
@@ -95,11 +95,11 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
   pgs.innerHTML = pagesHtml({ waters: WATERS, vessels: VESSELS, wChosen, vChosen, wSoon: WATERS_SOON, vSoon: VESSELS_SOON, mark: markSvg, playtest: !!exportSession, features: featureSettings(FLAGS), news });   // the features' Setup rows (src/features/index.js)
   card.appendChild(pgs);
   const fade = createScrollFade(pgs);   // the scrolling pages' bottom fade while more is below
-  const mark = document.createElement('button'); mark.className = 'lk-menu-mark lk-rd sm'; mark.setAttribute('aria-label', 'Menu (Esc)'); mark.type = 'button';
+  const mark = document.createElement('button'); mark.className = 'lk-menu-mark lk-rd sm'; mark.setAttribute('aria-label', 'Menü (Esc)'); mark.type = 'button';
   mark.innerHTML = `<span class="glass"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.mark}</svg></span>`;
   body.appendChild(mark);
-  const tips = sharedTips(); tips.add(mark, { side: 'down' });   // "Menu · Esc" on a hover or a long-press (tips.js), not a browser title
-  root.setAttribute('aria-label', 'Velia');
+  const tips = sharedTips(); tips.add(mark, { side: 'down' });   // "Menü · Esc" on a hover or a long-press (tips.js), not a browser title
+  root.setAttribute('aria-label', 'Salda Gölü 3B');
 
   let hl = null;   // the desktop's highlighted mode on the first card (null: the plan's default)
   let openedWith = null;   // the mode played when the in-play menu opened (the go word shows a changed pick)
@@ -121,10 +121,10 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
     if (E.mode) root.dataset.queued = E.mode; else delete root.dataset.queued;
     for (const t of qa('.tile[data-waters]')) t.setAttribute('aria-checked', String(t.dataset.waters === wChosen));
     for (const t of qa('.tile[data-vessel]')) t.setAttribute('aria-checked', String(t.dataset.vessel === vChosen));
-    if (!stillCaptioned()) { q('.lk-plabel b').textContent = `${w.place} · ${w.region}`; q('.lk-plabel span').textContent = `${dm(w.lat, 'N', 'S')} ${dm(w.lon, 'E', 'W')}`; }
+    if (!stillCaptioned()) { q('.lk-plabel b').textContent = `${w.place} · ${w.region}`; q('.lk-plabel span').textContent = `${dm(w.lat, 'K', 'G')} ${dm(w.lon, 'D', 'B')}`; }
     for (const b of qa('.lk-link[data-go=logbook],.lk-link[data-go=chart]')) {
       const ok = can[b.dataset.go]?.() ?? true;
-      b.setAttribute('aria-disabled', String(!ok)); b.title = ok ? '' : 'in Sail'; b.style.fontStyle = ok ? '' : 'italic';
+      b.setAttribute('aria-disabled', String(!ok)); b.title = ok ? '' : 'Yelken modunda'; b.style.fontStyle = ok ? '' : 'italic';
     }
     if (settings) for (const b of qa('.opt[data-t]')) b.setAttribute('aria-checked', String(!!settings.get(b.dataset.t)));
     const wv = wind?.get?.(), wOk = can.wind?.() ?? !!wind;
@@ -155,8 +155,8 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
     const qn = q('[data-qnow]'); if (qn) { const a = (quality?.active?.() ?? '').replace(/^(?:auto|otomatik): /, ''); qn.textContent = a ? `Şu an: ${a}` : ''; }
     const inMenu = state() === 'menu', gm = inMenu ? P.plan : selected();
     const gw = typeof goWord === 'function' ? goWord({ mode: gm, menu: inMenu, changed: inMenu && openedWith != null && P.plan !== openedWith }) : inMenu ? null : goWord;
-    const go1 = q('.lk-go .pq'); if (go1 && go1.textContent !== (gw ?? 'Resume')) go1.textContent = gw ?? 'Resume';
-    const gb = q('.lk-go'); if (gb) { gb.title = gw == null ? 'or press Esc' : 'enter the mode picked'; if (modeSelects()) gb.setAttribute('aria-label', gw == null ? 'Resume (Esc)' : typeof goWord === 'function' ? gw : `${gw}: ${MODE_LABELS[gm] ?? gm}`); else gb.removeAttribute('aria-label'); }
+    const go1 = q('.lk-go .pq'); if (go1 && go1.textContent !== (gw ?? 'Devam')) go1.textContent = gw ?? 'Devam';
+    const gb = q('.lk-go'); if (gb) { gb.title = gw == null ? 'veya Esc tuşuna basın' : 'seçili modu başlat'; if (modeSelects()) gb.setAttribute('aria-label', gw == null ? 'Devam (Esc)' : typeof goWord === 'function' ? gw : `${gw}: ${MODE_LABELS[gm] ?? gm}`); else gb.removeAttribute('aria-label'); }
   }
   const state = () => root.dataset.state;
   const live = () => ['home', 'menu', 'attract'].includes(state());
@@ -364,7 +364,7 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
   const E = createEnter({
     ready: () => state() === 'home' && canEnter(),
     enter: (m) => { if (handOff(m)) return; P.pick(m); if (modeSelects()) settings?.set?.('lastMode', m); enterPlay(); dispatchEvent(new Event('lakeshore:entered')); },
-    queued: (m) => { P.pick(m); window.__veliaLoading?.say?.(`${MODE_LABELS[m] ?? m} picked. Entering when she is ready…`); },
+    queued: (m) => { P.pick(m); window.__veliaLoading?.say?.(`${MODE_LABELS[m] ?? m} seçildi. Hazır olunca başlıyor…`); },
     dropped: () => { P.reset(); },
   });
   const enterPlay = () => { if (state() === 'home') { track('set_sail', { mode: P.plan });   // the event name is kept for the stats; it fires on entering any mode   // once a page load: the card goes and does not come back as 'home'
@@ -472,8 +472,8 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
       const r = document.createRange(); r.selectNodeContents(q('.addr .mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       try { document.execCommand('copy'); } catch { /* selected: the player can copy it */ }
     }
-    b.textContent = 'copied'; b.classList.add('done'); clearTimeout(copied);
-    copied = setTimeout(() => { b.textContent = 'copy'; b.classList.remove('done'); }, 1800);
+    b.textContent = 'kopyalandı'; b.classList.add('done'); clearTimeout(copied);
+    copied = setTimeout(() => { b.textContent = 'kopyala'; b.classList.remove('done'); }, 1800);
   }
   // the feedback form: the five quick rows (1–5, each may be skipped), and the technical details shown exactly as the mail carries them
   const techOn = () => !!q('input[name=scene]')?.checked;
@@ -481,7 +481,7 @@ export function createHome({ root = document.getElementById('lk-load'), body = d
     const pre = q('[data-fbtech]'); if (!pre) return;
     const on = techOn();
     snap = scene() ?? {};
-    pre.textContent = on ? techLines(snap).join('\n') : 'Nothing technical is sent.';
+    pre.textContent = on ? techLines(snap).join('\n') : 'Hiçbir teknik veri gönderilmez.';
     pre.classList.toggle('off', !on);
   }
   root.addEventListener('change', (e) => { if (e.target?.name === 'scene') paintTech(); });

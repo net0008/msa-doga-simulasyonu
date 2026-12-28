@@ -61,7 +61,7 @@ const CSS = `.lk-air{position:absolute;inset:0;background:rgb(var(--lk-brand-nav
   .lk-air .lk-air-cs{list-style:none;margin:3.2vh auto 0;padding:0;width:min(340px,calc(100% - 48px));color:var(--lk-ink)}
   .lk-air .lk-air-cs li{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:12px;padding:7px 0;border-top:1px solid rgb(239 230 210 / .22)}
   .lk-air .lk-air-cs li:last-child{border-bottom:1px solid rgb(239 230 210 / .22)}
-  .lk-air .lk-air-cs .nm{font:500 15px/1.2 var(--lk-font);font-variant:small-caps;letter-spacing:.05em}
+  .lk-air .lk-air-cs .nm{font:500 13.5px/1.2 var(--lk-font);text-transform:uppercase;letter-spacing:.05em}
   .lk-air .lk-air-cs .kd{font:italic 400 15px/1.2 var(--lk-font);opacity:.8}
   .lk-air .lk-air-cs .mw{width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgb(239 230 210 / .6)}
   .lk-air .lk-air-cs .mw[data-medal]{border-color:rgb(239 230 210 / .85)}
@@ -72,9 +72,9 @@ const CSS = `.lk-air{position:absolute;inset:0;background:rgb(var(--lk-brand-nav
   @media (prefers-reduced-motion:reduce){.lk-air .lk-psloop svg{animation:none}.lk-air .lk-air-pic img{transition:none}}`;
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const medalWord = (m) => (m ? `${m[0].toUpperCase()}${m.slice(1)} medal` : 'No medal yet');
-// the course list's markup: one row a course
-export const courseListHtml = (rows) => (rows.length ? `<ul class="lk-air-cs" aria-label="Courses">${rows.map((r) => `<li${r.on ? ' data-on' : ''}>`
+const MEDAL_TR = { gold: 'Altın', silver: 'Gümüş', bronze: 'Bronz' };
+const medalWord = (m) => (m ? `${MEDAL_TR[m] ?? m} madalya` : 'Henüz madalya yok');
+export const courseListHtml = (rows) => (rows.length ? `<ul class="lk-air-cs" aria-label="Parkurlar">${rows.map((r) => `<li${r.on ? ' data-on' : ''}>`
   + `<span class="nm">${esc(r.name)}</span><i class="kd">${esc(r.kind)}</i><i class="mw"${r.medal ? ` data-medal="${esc(r.medal)}"` : ''} role="img" aria-label="${medalWord(r.medal)}"></i></li>`).join('')}</ul>` : '');
 
 export function createAirLoading({ host, phase, courses = () => [], craft = () => null, rand = Math.random, doc = globalThis.document, now = () => globalThis.performance?.now?.() ?? 0,
@@ -84,7 +84,7 @@ export function createAirLoading({ host, phase, courses = () => [], craft = () =
     if (!doc.getElementById('lk-air-css')) { const st = doc.createElement('style'); st.id = 'lk-air-css'; st.textContent = CSS; doc.head.appendChild(st); }
     el = doc.createElement('div'); el.className = 'lk-air';
     el.innerHTML = '<div class="lk-air-pic" aria-hidden="true"></div><div class="lk-air-place" aria-hidden="true"><b></b><span></span></div>'
-      + '<div class="lk-air-line" role="progressbar" aria-label="Loading the glider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
+      + '<div class="lk-air-line" role="progressbar" aria-label="Uçuş hazırlanıyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">'
       + `${voyageBarHtml()}<p class="lk-air-say" aria-live="polite"></p><div class="lk-air-list"></div></div>`;
     say = el.querySelector('.lk-air-say'); prog = el.querySelector('.lk-air-line'); pic = el.querySelector('.lk-air-pic');
     h.appendChild(el);

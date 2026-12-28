@@ -22,8 +22,8 @@ export function waryOf(level = 1) {
 // the two chatter lines (on the skipper's line, once ever each): the one off Fannette (the world's origin) while she is within nearM
 // of it, the other anywhere else
 export const CHATTER = Object.freeze([
-  Object.freeze({ kind: 'tip.tessie.chatter.fannette', text: 'Something big off Fannette, keep east.', at: Object.freeze([0, 0]), nearM: 1500 }),
-  Object.freeze({ kind: 'tip.tessie.chatter.lake', text: 'Big swirl out there and no boat in it. Keep clear.' }),
+  Object.freeze({ kind: 'tip.tessie.chatter.fannette', text: 'Ada açıklarında derin akıntı var, doğudan geç.', at: Object.freeze([0, 0]), nearM: 1500 }),
+  Object.freeze({ kind: 'tip.tessie.chatter.lake', text: 'Açık suda belirgin bir yüzey dalgası var.' }),
 ]);
 export function chatterLine(her, seen = () => false) {
   if (!her) return null;

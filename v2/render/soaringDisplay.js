@@ -56,7 +56,9 @@ export function soaringTrace() {
 export const chartShader = (row, gridRow) => `
 fn insetSample(p: vec2i) -> f32 {
   let i = p.y * ${W} + p.x;
-  return GI[${gridRow} + i / 4][i % 4];
+  let r = GI[${gridRow} + i / 4];
+  let c = i % 4;
+  return select(select(r.x, r.y, c == 1), select(r.z, r.w, c == 3), c >= 2);
 }
 fn insetColor(uv: vec2f, hdg: vec2f) -> vec3f {
   // Margin allows three cells of motion and one extra cell for interpolation.
@@ -77,7 +79,7 @@ fn insetColor(uv: vec2f, hdg: vec2f) -> vec3f {
   let ground = uv * vec2f(23.0, -18.0) * ${CELL}.0;
   let origin = vec2f(GI[0].w, GI[2].w);
   var tip = vec2f(0.0);
-  let count = i32(GI[${row}].z);
+  let count = clamp(i32(GI[${row}].z), 0, ${TRACE_POINTS});
   if (length(ground) < ${TRACE_POINTS * STEP_M + 120}.0) {
     for (var i = 0; i < count; i++) {
       let mark = GI[${gridRow + CHART_FLOATS / 4} + i];

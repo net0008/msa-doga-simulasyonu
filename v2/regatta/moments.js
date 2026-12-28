@@ -14,8 +14,8 @@ import { atFault } from '../../src/sim/race/rules.js';
 import { cpa } from './fleet.js';
 
 export const MOMENTS = Object.freeze({ crossM: 17, crossS: 10, crossQuietS: 20, overlapM: 12, overlapQuietS: 20, placeHoldS: 4, placeQuietS: 8, gustRatio: 1.15, gustQuietS: 30, leaderQuietS: 10, idleS: 18, statusQuietS: 20 });
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
-export const ordinal = (i) => ORD[i] ?? `${i + 1}th`;
+const ORD = ['1.', '2.', '3.', '4.', '5.', '6.'];
+export const ordinal = (i) => ORD[i] ?? `${i + 1}.`;
 
 export function createMoments({ names = {}, M = MOMENTS } = {}) {
   const out = [], last = {};
@@ -29,20 +29,20 @@ export function createMoments({ names = {}, M = MOMENTS } = {}) {
     if (!c.me || !c.view) return out;
     const racing = c.view.status === 'racing', me = c.me;
     // the leader rounding a mark (rules.js 'rounded' with place 1), not the player
-    for (const e of c.events ?? []) if (e.type === 'rounded' && e.place === 1 && e.id !== 'me' && quiet('leader', now, M.leaderQuietS)) say('leader', now, `${name(e.id)} rounds ${e.mark} first.`, 3.5);
+    for (const e of c.events ?? []) if (e.type === 'rounded' && e.place === 1 && e.id !== 'me' && quiet('leader', now, M.leaderQuietS)) say('leader', now, `${name(e.id)} ${e.mark} şamandırasını ilk döndü.`, 3.5);
     if (!racing) return out;
     // a crossing or an overlap with the nearest converging rival
     const windFrom = c.windFrom;
     for (const r of c.rivals) {
       const q = r.state, d = Math.hypot(q.x - me.x, q.z - me.z);
       if (d > 45) continue;
-      if (c.inZone && d < M.overlapM && quiet('overlap', now, M.overlapQuietS)) { say('overlap', now, `${name(r.id)} is alongside at the mark: hold your line, no touching.`, 4); break; }
+      if (c.inZone && d < M.overlapM && quiet('overlap', now, M.overlapQuietS)) { say('overlap', now, `${name(r.id)} şamandıra yanında: rotanı koru, temas etme.`, 4); break; }
       const k = cpa(me, q, M.crossS);
       if (k.d < M.crossM && k.t > 1 && quiet('cross', now, M.crossQuietS)) {
         const f = atFault(me, q, windFrom), port = f.rule === 'port and starboard';
         say('cross', now, f.fault === 0
-          ? (port ? `${name(r.id)} is on starboard: she has right of way. Duck behind her or tack.` : `${name(r.id)} is to leeward: keep clear, head up.`)
-          : (port ? `You are on starboard: ${name(r.id)} must keep clear. Hold your course.` : `You are to leeward: ${name(r.id)} must keep clear.`), 4.5);
+          ? (port ? `${name(r.id)} sancak kontrasında: yol hakkı onda. Arkasından geç veya tramola at.` : `${name(r.id)} rüzgâr altında: uzak dur, rüzgâra dön.`)
+          : (port ? `Sancak kontrasındasın: ${name(r.id)} yol vermeli. Rotanı koru.` : `Rüzgâr altındasın: ${name(r.id)} yol vermeli.`), 4.5);
         if (f.fault === 0) out[out.length - 1].giveWay = true;   // she must keep clear: the lean skipper's MUST (v2/ui/leanSkipper.js)
         break;
       }
@@ -55,7 +55,7 @@ export function createMoments({ names = {}, M = MOMENTS } = {}) {
         if (cand !== i) { cand = i; candAt = now; }
         else if (now - candAt >= M.placeHoldS && quiet('place', now, M.placeQuietS)) {
           const won = i < place, other = won ? c.order[i + 1] : c.order[i - 1];
-          say('place', now, won ? `You passed ${name(other)}: ${ordinal(i)} of ${c.order.length}.` : `${name(other)} got past you: ${ordinal(i)} of ${c.order.length}.`, 4);
+          say('place', now, won ? `${name(other)} geçildi: ${c.order.length} içinde ${ordinal(i)}.` : `${name(other)} önüne geçti: ${c.order.length} içinde ${ordinal(i)}.`, 4);
           place = i; cand = null;
         }
       } else cand = null;
@@ -65,7 +65,7 @@ export function createMoments({ names = {}, M = MOMENTS } = {}) {
       lastLeg = true;
       const ahead = i > 0 ? c.rivals.find((r) => r.id === c.order[i - 1]) : null;
       const gap = ahead ? (c.progress && c.progress[ahead.id] != null && c.progress.me != null ? Math.round(Math.abs(c.progress[ahead.id] - c.progress.me)) : Math.round(Math.hypot(ahead.state.x - me.x, ahead.state.z - me.z))) : null;
-      say('lastLeg', now, i === 0 ? 'Last leg, and you lead! Hold it to the finish.' : `Last leg! ${ordinal(i)} of ${c.order.length}, ${name(c.order[i - 1])} ${gap} m ahead.`, 5);
+      say('lastLeg', now, i === 0 ? 'Son etap ve öndesin! Bitişe kadar koru.' : `Son etap! ${c.order.length} içinde ${ordinal(i)}, ${name(c.order[i - 1])} ${gap} m önde.`, 5);
     }
     // a gust coming down the course: the wind upwind of her against hers
     if (c.windAt && quiet('gust', now, M.gustQuietS)) {
@@ -74,15 +74,15 @@ export function createMoments({ names = {}, M = MOMENTS } = {}) {
         const ux = -w0.vx / v0, uz = -w0.vz / v0;   // toward where the wind comes from
         let best = 0;
         for (const dd of [40, 80, 120]) { const w = c.windAt(me.x + ux * dd, me.z + uz * dd); best = Math.max(best, Math.hypot(w.vx, w.vz) / v0); }
-        if (best >= M.gustRatio) say('gust', now, 'A gust is coming down the course: dark water ahead. Ease a little as it hits.', 4);
+        if (best >= M.gustRatio) say('gust', now, 'Parkura sağanak yaklaşıyor: ileride koyu su var. Geldiğinde ıskotayı hafifçe gevşet.', 4);
       }
     }
     // nothing on the card for a while (a long board): the race in one line, the mark's distance, her place, the gap ahead or behind
     if (!out.length && (c.cardIdleS ?? 0) >= M.idleS && quiet('status', now, M.statusQuietS) && c.markM != null) {
       const ahead = i > 0 ? c.order[i - 1] : null, behind = i >= 0 && i < c.order.length - 1 ? c.order[i + 1] : null;
       const q = (id) => { if (c.progress && c.progress[id] != null && c.progress.me != null) return Math.round(Math.abs(c.progress[id] - c.progress.me)); const r = c.rivals.find((x) => x.id === id); return r ? Math.round(Math.hypot(r.state.x - me.x, r.state.z - me.z)) : null; };   // along the course when the caller gives the progress
-      const who = ahead ? `${name(ahead)} ${q(ahead)} m ahead` : behind ? `${name(behind)} ${q(behind)} m behind` : '';
-      say('status', now, `${c.markName ?? 'The mark'} in ${Math.round(c.markM)} m. You are ${ordinal(i)} of ${c.order.length}${who ? `, ${who}` : ''}.`, 4);
+      const who = ahead ? `${name(ahead)} ${q(ahead)} m önde` : behind ? `${name(behind)} ${q(behind)} m geride` : '';
+      say('status', now, `${c.markName ?? 'Şamandıra'} ${Math.round(c.markM)} m ileride. ${c.order.length} içinde ${ordinal(i)} sıradasın${who ? `, ${who}` : ''}.`, 4);
     }
     return out;
   }

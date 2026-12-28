@@ -18,12 +18,12 @@ test('the hang glider\'s row: the face from AIRCRAFT, the speeds from its polar 
 
 test('airspeed: the number in the unit, the needle on the scale (0 at the lower left, the scale\'s top at the lower right)', () => {
   const r = airReading(H, { iasMs: 20 * KN }, 'kn');
-  assert.equal(r.speed, 20); assert.equal(r.unit, 'KNOTS');
+  assert.equal(r.speed, 20); assert.equal(r.unit, 'KNOT');
   assert.equal(r.angle, +(DIAL.a0 + DIAL.sweep * 20 / H.scale.kn.max).toFixed(1));
   assert.equal(airReading(H, { iasMs: 0 }).angle, DIAL.a0);
   assert.equal(airReading(H, { iasMs: 99 }).angle, DIAL.a0 + DIAL.sweep, 'pinned at the stop past the scale');
   const k = airReading(H, { iasMs: 10 }, 'kmh');
-  assert.equal(k.speed, 36); assert.equal(k.unit, 'KM/H'); assert.equal(k.angle, +(DIAL.a0 + DIAL.sweep * 36 / H.scale.kmh.max).toFixed(1));
+  assert.equal(k.speed, 36); assert.equal(k.unit, 'KM/S'); assert.equal(k.angle, +(DIAL.a0 + DIAL.sweep * 36 / H.scale.kmh.max).toFixed(1));
 });
 
 test('the band the needle is in: slow just above the stall, normal, caution past the smooth-air top, over past Vne', () => {
@@ -55,7 +55,7 @@ test('the face: the arcs from the row (normal solid, caution dashed, the Vne lin
   for (const c of ['ab ok', 'ab cau', 'ab slow', 'vne', 'vk', 'vb', 'nd', 'win']) assert.ok(svg.includes(`class="${c}"`), c);
   const nums = [...svg.matchAll(/class="sl"[^>]*>(\d+)</g)].map((m) => +m[1]);
   assert.deepEqual(nums, [0, 10, 20, 30, 40, 50, 60]);
-  assert.ok(svg.includes('KNOTS'));
+  assert.ok(svg.includes('KNOT'));
   assert.deepEqual([...aircraftSvg(H, 'kmh').matchAll(/class="sl"[^>]*>(\d+)</g)].map((m) => +m[1]), [0, 20, 40, 60, 80, 100]);
 });
 

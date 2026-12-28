@@ -21,17 +21,18 @@ export function markNumbers(course) {
 export function legMark(course, leg) {
   const legs = course?.legs ?? [], i = Math.max(0, Math.min(legs.length - 1, leg | 0)), g = legs[i];
   const laps = course?.laps ?? 1, perLap = Math.max(1, (legs.length - 1) / laps);
-  if (!g || g.toId === 'finish') return { num: 'F', text: 'FINISH', lap: laps, laps, finish: true, rounding: null, id: 'finish', leg: i };
-  const n = markNumbers(course).get(g.toId) ?? i + 1, lap = Math.floor(i / perLap) + 1;
-  return { num: String(n), text: lap > 1 ? `${n} (lap ${lap})` : String(n), lap, laps, finish: false, rounding: g.rounding ?? 'port', id: g.toId, leg: i };
+  if (!g || g.toId === 'finish') return { num: 'F', text: 'BİTİŞ', lap: laps, laps, finish: true, rounding: null, id: 'finish', leg: i };
+  const n2 = markNumbers(course).get(g.toId) ?? i + 1, lap2 = Math.floor(i / perLap) + 1;
+  return { num: String(n2), text: lap2 > 1 ? `${n2} (${lap2}. tur)` : String(n2), lap: lap2, laps, finish: false, rounding: g.rounding ?? 'port', id: g.toId, leg: i };
 }
 
 export function legLine(course, leg, compact = false) {
   const n = course?.legs?.length ?? 1, k = legMark(course, leg), L = k.leg + 1;
-  if (k.finish) return compact ? `Leg ${L}/${n} · F` : `Leg ${L} of ${n} · Finish`;
-  if (course?.byId?.[k.id]?.kind === 'gate') return compact ? `Leg ${L}/${n} · Gate ${k.text}` : `Leg ${L} of ${n} · Gate ${k.text} · red to port`;   // a place race's gate
-  const side = k.rounding === 'starboard' ? 'starboard' : 'port';
-  return compact ? `Leg ${L}/${n} · ${ROUND_SYMBOL[side]} ${k.text}` : `Leg ${L} of ${n} · Mark ${k.text} · round to ${side}`;
+  if (k.finish) return compact ? `Etap ${L}/${n} · Bitiş` : `Etap ${L} / ${n} · Bitiş`;
+  if (course?.byId?.[k.id]?.kind === 'gate') return compact ? `Etap ${L}/${n} · Kapı ${k.text}` : `Etap ${L} / ${n} · Kapı ${k.text} · kırmızı iskelede`;
+  const side = k.rounding === 'starboard' ? 'sancağa' : 'iskeleye';
+  const sideRaw = k.rounding === 'starboard' ? 'starboard' : 'port';
+  return compact ? `Etap ${L}/${n} · ${ROUND_SYMBOL[sideRaw]} ${k.text}` : `Etap ${L} / ${n} · Şamandıra ${k.text} · ${side} dön`;
 }
 
 // the boat at bearing angle a from the mark (atan2(z, x) on the water, x east, z south). Rounding to port the boat goes round the

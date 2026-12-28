@@ -30,17 +30,17 @@ export const STORE_KEY = 'lakeshore.keylegend.v1';
 
 // The always lines (a sailor cannot guess them). W S is "sails in, out" as the Keys sheet says (keysContent.js) while the crew
 // trims; with ?autotrim=0 it is the main sheet alone and R F the jib sheet.
-const MAIN = { id: 'main', caps: ['W', 'S'], word: 'sails in, out' }, MAIN_RAW = { id: 'main', caps: ['W', 'S'], word: 'main sheet' };
-const JIB = { id: 'jib', caps: ['R', 'F'], word: 'jib sheet' }, TACK = { id: 'tack', caps: ['Space'], word: 'tack' }, VIEW = { id: 'view', caps: ['C'], word: 'view' };
+const MAIN = { id: 'main', caps: ['W', 'S'], word: 'yelkenleri çek / gevşet' }, MAIN_RAW = { id: 'main', caps: ['W', 'S'], word: 'ana ıskota' };
+const JIB = { id: 'jib', caps: ['R', 'F'], word: 'flok ıskotası' }, TACK = { id: 'tack', caps: ['Boşluk'], word: 'tramola' }, VIEW = { id: 'view', caps: ['C'], word: 'görünüm' };
 export const LINES = [MAIN, JIB, TACK, VIEW];
 // Pro's trim lines (src/sail/keys.js PRO rows); ⇧ is Shift
-const L = { traveller: { id: 'traveller', caps: ['Q', 'E'], word: 'traveller' }, twist: { id: 'twist', caps: ['Z', 'X'], word: 'twist' },
-  backstay: { id: 'backstay', caps: ['⇧', 'Z', 'X'], word: 'backstay' }, lead: { id: 'lead', caps: ['R', 'F'], word: 'jib lead' },
-  leadShift: { id: 'lead', caps: ['⇧', 'R', 'F'], word: 'jib lead' } };
+const L = { traveller: { id: 'traveller', caps: ['Q', 'E'], word: 'araba rayı' }, twist: { id: 'twist', caps: ['Z', 'X'], word: 'bükülme' },
+  backstay: { id: 'backstay', caps: ['⇧', 'Z', 'X'], word: 'pupa istralyası' }, lead: { id: 'lead', caps: ['R', 'F'], word: 'flok makarası' },
+  leadShift: { id: 'lead', caps: ['⇧', 'R', 'F'], word: 'flok makarası' } };
 // The moments' lines (keys.js words: reef, wing on wing, the anchor, the engine, the binoculars)
-const C = { reef: { id: 'reef', caps: ['K'], word: 'reef', ctx: true }, shake: { id: 'shake', caps: ['K'], word: 'shake out', ctx: true },
-  wing: { id: 'wing', caps: ['G'], word: 'wing on wing', ctx: true }, anchor: { id: 'anchor', caps: ['J'], word: 'anchor', ctx: true },
-  engine: { id: 'engine', caps: ['I'], word: 'engine', ctx: true }, bino: { id: 'bino', caps: ['B'], word: 'binoculars', ctx: true } };
+const C = { reef: { id: 'reef', caps: ['K'], word: 'camadan', ctx: true }, shake: { id: 'shake', caps: ['K'], word: 'camadan çöz', ctx: true },
+  wing: { id: 'wing', caps: ['G'], word: 'kelebek seyri', ctx: true }, anchor: { id: 'anchor', caps: ['J'], word: 'demir', ctx: true },
+  engine: { id: 'engine', caps: ['I'], word: 'motor', ctx: true }, bino: { id: 'bino', caps: ['B'], word: 'dürbün', ctx: true } };
 const MODE_LINES = {
   basic: [MAIN, JIB, TACK, VIEW], raw: [MAIN_RAW, JIB, TACK, VIEW],
   'pro-basic': [MAIN, L.lead, TACK, VIEW, L.traveller, L.twist, L.backstay],                 // R/F move the lead; the crew has the jib sheet

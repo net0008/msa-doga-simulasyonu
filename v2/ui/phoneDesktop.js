@@ -34,7 +34,7 @@ export function desktopInvitation(card, root, doc) {
   const url = doc.querySelector('meta[property="og:url"]').content;
   const teaser = doc.createElement('div');
   teaser.className = 'lk-pdemo';
-  teaser.innerHTML = '<button type="button" aria-haspopup="dialog">Fly on desktop</button>';
+  teaser.innerHTML = '<button type="button" aria-haspopup="dialog">Masaüstünde aç</button>';
   const trigger = teaser.firstChild;
   const panel = doc.createElement('section');
   panel.className = 'lk-desktop';
@@ -42,11 +42,11 @@ export function desktopInvitation(card, root, doc) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-labelledby', 'lk-desktop-title');
-  panel.innerHTML = `<button type="button" class="secondary dismiss" aria-label="Back to sailing">×</button>
-    <small>VELIA ON DESKTOP</small><h2 id="lk-desktop-title">Above Lake Tahoe</h2>
-    <p>Open Velia on your computer to fly through clouds, race a regatta or dive with Tessie.</p>
-    <input aria-label="Velia website" readonly>
-    <div class="actions"><button type="button" class="copy">Copy link</button><button type="button" class="secondary share">Share</button></div>
+  panel.innerHTML = `<button type="button" class="secondary dismiss" aria-label="Geri dön">×</button>
+    <small>MASAÜSTÜ GÖRÜNÜMÜ</small><h2 id="lk-desktop-title">Salda Gölü 3B</h2>
+    <p>Bulutların arasında uçmak, yarışmak ve su altı gözlemi için bu sayfayı bilgisayarınızda açın.</p>
+    <input aria-label="Modern Soru Atlası adresi" readonly>
+    <div class="actions"><button type="button" class="copy">Bağlantıyı kopyala</button><button type="button" class="secondary share">Paylaş</button></div>
     <div role="status" class="notice"></div>`;
   const address = panel.querySelector('input'), notice = panel.querySelector('.notice');
   const back = panel.querySelector('.dismiss'), copy = panel.querySelector('.copy'), share = panel.querySelector('.share');
@@ -78,19 +78,19 @@ export function desktopInvitation(card, root, doc) {
   const manual = () => {
     address.focus();
     address.select();
-    notice.textContent = 'Select the address to copy it.';
+    notice.textContent = 'Kopyalamak için adresi seçin.';
   };
   copy.onclick = async () => {
     const id = generation;
     try {
       await nav.clipboard.writeText(url);
-      if (id === generation) notice.textContent = 'Link copied';
+      if (id === generation) notice.textContent = 'Bağlantı kopyalandı';
     } catch { if (id === generation) manual(); }
   };
   if (!nav.share) share.remove();
   else share.onclick = async () => {
     const id = generation;
-    try { await nav.share({ title: 'Velia · Lake Tahoe', url }); }
+    try { await nav.share({ title: 'Salda Gölü 3B · Modern Soru Atlası', url }); }
     catch (e) { if (id === generation && e.name !== 'AbortError') manual(); }
   };
   function key(e) {

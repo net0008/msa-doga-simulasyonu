@@ -10,7 +10,7 @@ export const DEG = Math.PI / 180;
 export const RACE_CAM = Object.freeze({ back: 24, height: 7.5, ahead: 30, fov: 50, portraitBack: 34, portraitHeight: 10, easeS: 3, beatLift: 5, beatBack: 8, beatYawDeg: 40, beatYawK: 0.6, beatLookM: 15, nearM: 60, nearBack: 0.45, squareM: 10, blendM: 15 });
 import { smooth as smoothstep } from '../../src/sim/core/math.js'; export { smoothstep };
 export const RESULTS = Object.freeze({ afterS: 2.5, saluteS: 11 });   // saluteS: real s the card waits while the salute plays (it must be seen first)   // the results card this long after she crosses the finish
-export const ROUND_FX = Object.freeze({ flashS: 2.2 });   // the watch's "Mark 1 ✓" after a rounding, real seconds (owner 2026-11-17)
+export const ROUND_FX = Object.freeze({ flashS: 2.2 });   // the watch's "1. Şamandıra ✓" after a rounding, real seconds (owner 2026-11-17)
 // behind the hub (step D1): yaw0 rad round toward the committee boat's end (the fleet's end of the line, so the boats sit in the hub's gap,
 // the line foreshortened), then ±yaw rad about the start area and mark 1's middle (mid: that share of the way up the leg), at 0.12 rad/s,
 // the eye back0 + backK × the leg behind the middle and up0 + upK × the leg high (±bob m of slow rise and fall), lens fov°; lead: the aim

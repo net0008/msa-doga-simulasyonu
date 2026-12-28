@@ -236,14 +236,14 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
     toolsEl = document.createElement('div'); toolsEl.className = 'tools';
     const btn = (label, fn, key, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (key) b.dataset.key = key; if (cls) b.className = cls; b.addEventListener('pointerdown', (e) => e.stopPropagation()); b.addEventListener('click', (e) => { e.stopPropagation(); fn(); dirty = true; }); toolsEl.appendChild(b); return b; };
     if (planOn) {
-      planBtns.set = btn('Set course', () => routePick({ op: 'set' }), 'set', 'pl go');
-      planBtns.clear = btn('Clear', () => routePick({ op: 'clear' }), 'clearRoute', 'pl');
-      if (course) planBtns.race = btn('Race ▾', () => { raceOpen = !raceOpen; }, 'race', 'pl');
+      planBtns.set = btn('Rotayı ayarla', () => routePick({ op: 'set' }), 'set', 'pl go');
+      planBtns.clear = btn('Temizle', () => routePick({ op: 'clear' }), 'clearRoute', 'pl');
+      if (course) planBtns.race = btn('Yarış ▾', () => { raceOpen = !raceOpen; }, 'race', 'pl');
       for (const b of Object.values(planBtns)) b.hidden = true;
     }
     if (course) {
-      for (const k of course.kinds) raceBtns.push(btn(`Lay ${k.label.toLowerCase()}`, () => { course.lay(k.id); }, k.id));
-      raceBtns.push(btn('Clear course', () => course.clear(), 'clear'));
+      for (const k of course.kinds) raceBtns.push(btn(`Parkur: ${k.label.toLowerCase()}`, () => { course.lay(k.id); }, k.id));
+      raceBtns.push(btn('Parkuru temizle', () => course.clear(), 'clear'));
       sayEl = document.createElement('span'); sayEl.className = 'say'; toolsEl.appendChild(sayEl);
     }
     big.appendChild(toolsEl);
@@ -256,10 +256,10 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
     show(planBtns.set, has && routeActive < 0 && !routeLive);
     show(planBtns.clear, has);
     show(planBtns.race, has);
-    if (planBtns.race) { const w = raceOpen ? 'Race ▴' : 'Race ▾'; if (planBtns.race.textContent !== w) planBtns.race.textContent = w; }
+    if (planBtns.race) { const w = raceOpen ? 'Yarış ▴' : 'Yarış ▾'; if (planBtns.race.textContent !== w) planBtns.race.textContent = w; }
     const race = !has || raceOpen;
     for (const b of raceBtns) show(b, race && (b.dataset.key !== 'clear' || !!course?.laid));
-    if (sayEl) { const t = race && course.laid ? `${course.label}${course.done ? ' · sailed' : ''}` : ''; if (sayEl.textContent !== t) sayEl.textContent = t; }
+    if (sayEl) { const t = race && course.laid ? `${course.label}${course.done ? ' · tamamlandı' : ''}` : ''; if (sayEl.textContent !== t) sayEl.textContent = t; }
   }
   const cvS = small.querySelector('canvas'), cvB = big.querySelector('canvas');
   const readEl = el.querySelector('.small .win'), hdgEl = readEl.querySelector('.hdg'), sogEl = readEl.querySelector('.sog'), depEl = readEl.querySelector('.dep'), poiRow = readEl.querySelector('.poi'), placeEl = readEl.querySelector('.place'), poiK = readEl.querySelector('.pk'), poiD = readEl.querySelector('.pd'), poiB = readEl.querySelector('.pb'), cogRow = readEl.querySelector('.cogr'), cogEl = readEl.querySelector('.cog');
@@ -274,8 +274,8 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
   const breakwaters = (harbour?.breakwaters ?? []).map((b) => b.path);
   const docks = (harbour?.docks ?? []).filter((d) => d.a && d.b).map((d) => [d.a[0], d.a[1], d.b[0], d.b[1]]);
   const labels = [
-    ['island', 'the island'], ['waterfall', 'the waterfall'], ['house', 'the stone house'], ['narrows', 'the narrows'],
-    ['harbour', 'the harbour'], ['light', 'the light'], ['moorings', 'the moorings'], ['teahouse', 'the tea house'],
+    ['island', 'ada'], ['waterfall', 'şelale'], ['house', 'taş ev'], ['narrows', 'dar geçit'],
+    ['harbour', 'liman'], ['light', 'fener'], ['moorings', 'bağlama alanı'], ['teahouse', 'gözlem evi'],
   ].filter(([id]) => places[id]).map(([id, name]) => ({ id, name: places[id].name ?? name, x: places[id].x, z: places[id].z }));
   const sill = terrain.mouth ? [(terrain.mouth.a[0] + terrain.mouth.b[0]) / 2, (terrain.mouth.a[1] + terrain.mouth.b[1]) / 2] : null;
   // the sill's own shallowest crossing, for its label: the shoal along the channel's axis
@@ -378,7 +378,7 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
   const onKeyUp = (e) => { if (chartKey && e.code === chartKey) tog.up(now()); };
   const onBlur = () => { if (tog.downAt != null) { tog.downAt = null; tog.held = false; } };
   addEventListener('keydown', onKeyDown); addEventListener('keyup', onKeyUp); addEventListener('blur', onBlur);
-  small.title = chartKey ? `Open the chart (${chartKey.replace(/^Key/, '')})` : 'Open the chart'; small.setAttribute('aria-label', 'chart: open it large');   // round 4: the circle is a button for the big chart
+  small.title = chartKey ? `Haritayı aç (${chartKey.replace(/^Key/, '')})` : 'Haritayı aç'; small.setAttribute('aria-label', 'harita: büyük aç');   // round 4: the circle is a button for the big chart
   small.addEventListener('pointerdown', (e) => { e.stopPropagation(); tog.pin(); dirty = true; });
   const touchUi = () => document.documentElement.dataset.input === 'touch';   // a finger: the opener opens the enlarged chart (the small one has no room; a tap outside closes both)
   opener.addEventListener('pointerdown', (e) => { e.stopPropagation(); tog.shown = true; if (touchUi()) tog.pin(); dirty = true; });
@@ -387,9 +387,9 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
   const pcard = pins ? document.createElement('div') : null;
   if (pcard) {
     pcard.className = 'pcard'; pcard.hidden = true; pcard.setAttribute('role', 'dialog');
-    pcard.innerHTML = '<b class="t"></b><span class="w"></span><button type="button" class="go">Sail from here</button><i class="say" role="status" aria-live="polite"></i>';
+    pcard.innerHTML = '<b class="t"></b><span class="w"></span><button type="button" class="go">Buradan yola çık</button><i class="say" role="status" aria-live="polite"></i>';
     el.appendChild(pcard);
-    big.setAttribute('aria-label', 'Chart: Tab walks the places, Enter opens one');
+    big.setAttribute('aria-label', 'Harita: Tab yerleri gezer, Enter seçer');
     for (const ty of ['pointerdown', 'click']) pcard.addEventListener(ty, (e) => e.stopPropagation());
   }
   const pinAtPx = (px, py) => { let hit = null, hd = touchUi() ? 24 : 16; for (const r of pinRows) { const d = Math.hypot(r.px - px, r.py - py); if (d < hd) { hd = d; hit = r; } } return hit; };
@@ -412,7 +412,7 @@ export function createChartplotter({ root = document.body, terrain, shoreline = 
   pcard?.querySelector('.go').addEventListener('click', async () => {
     const p = pins?.()?.find((q) => q.id === selPin); if (!p || pinBusy) return;
     pinBusy = true;
-    let r = null; try { r = await onPin?.(p); } catch { r = { ok: false, text: 'That did not work.' }; }
+    let r = null; try { r = await onPin?.(p); } catch { r = { ok: false, text: 'İşlem tamamlanamadı.' }; }
     pinBusy = false;
     if (r?.ok) { closePinCard(); tog.unpin(); if (touchUi()) tog.shown = false; dirty = true; }
     else if (pcard) pcard.querySelector('.say').textContent = r?.text ?? '';

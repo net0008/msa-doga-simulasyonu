@@ -76,20 +76,19 @@ export function createReview(R = REVIEW) {
 // the one tip: the biggest measured loss, in the coach's plain words; a clean race gets the next step
 export function tipFor(faults = [], { level = 'beginner', place = 1 } = {}) {
   const f = faults.slice().sort((a, b) => b.costS - a.costS)[0];
-  if (!f) return place === 1 ? { id: 'clean', text: level === 'pro' ? 'A clean race. Race again and beat your time.' : `A clean race. Try ${level === 'beginner' ? 'Club' : 'Pro'} next.` }
-    : { id: 'clean', text: 'A clean race. Hold your speed through each tack to catch up.' };
+  if (!f) return place === 1 ? { id: 'clean', text: level === 'pro' ? 'Temiz yarış. Kendi süreni geliştirmeyi dene.' : `Temiz yarış. Bir sonraki seviyeyi dene.` }
+    : { id: 'clean', text: 'Temiz yarış. Yetişmek için tramolalarda hızını koru.' };
   switch (f.id) {
-    case 'overEarly': return { id: f.id, text: 'You crossed early. Stay below the white line until the clock hits 0:00.' };
-    case 'lateStart': return { id: f.id, text: `You started ${Math.round(f.delayS)} s late. Aim to be at the gold boat at 0:00.` };
-    case 'overstood': return { id: f.id, text: `You sailed ${f.m} m past the layline. Tack at the glowing line.` };
-    case 'slowTack': return { id: f.id, text: `A tack took ${Math.round(f.s)} s to get back up to speed. Turn smoothly and ease the sails out of the tack.` };
-    case 'wideRounding': return { id: f.id, text: `You rounded ${f.m} m from the mark. Come in wide and leave close: pass a boat length away.` };
-    case 'penalty': return { id: f.id, text: 'A penalty cost you a turn. Keep clear of boats on starboard and of the marks.' };
-    default: return { id: f.id, text: 'Race again and sail a little cleaner.' };
+    case 'overEarly': return { id: f.id, text: 'Erken geçtin. Saat 0:00 olana kadar beyaz çizginin gerisinde kal.' };
+    case 'lateStart': return { id: f.id, text: `Startta ${Math.round(f.delayS)} sn geciktin. Saat 0:00’da çizgide olmayı hedefle.` };
+    case 'overstood': return { id: f.id, text: `Kılavuz hattı ${f.m} m geçtin. Parlayan çizgide tramola at.` };
+    case 'slowTack': return { id: f.id, text: `Tramoladan sonra hızlanmak ${Math.round(f.s)} sn sürdü. Yumuşak dön ve yelkenleri gevşet.` };
+    case 'wideRounding': return { id: f.id, text: `Şamandırayı ${f.m} m genişten döndün. Daha yakın dönerek zaman kazan.` };
+    case 'penalty': return { id: f.id, text: 'Ceza bir dönüş kaybettirdi. Sancak kontrasındaki teknelere ve şamandıralara dikkat et.' };
+    default: return { id: f.id, text: 'Tekrar dene ve daha temiz seyret.' };
   }
 }
 
-// the card's model: me and the winner from v1's race views
 export function resultCard({ order, views, names = {}, me = 'me', level = 'beginner', faults = [] }) {
   const v = views[me], place = v?.place ?? (order.indexOf(me) + 1), boats = order.length, finished = v?.finishedAt != null;
   const wid = order[0], w = views[wid], winnerDone = w?.finishedAt != null;
@@ -97,11 +96,11 @@ export function resultCard({ order, views, names = {}, me = 'me', level = 'begin
   const second = order[1] != null ? views[order[1]] : null;
   const leadS = place === 1 && second?.finishedAt != null ? second.finishedAt - v.finishedAt : null;
   const medal = medalFor({ place, boats, finished, gapS });
-  const ord = ['1st', '2nd', '3rd', '4th', '5th', '6th'][place - 1] ?? `${place}th`;
+  const ord = ['1.', '2.', '3.', '4.', '5.', '6.'][place - 1] ?? `${place}.`;
   return {
     place, ord, boats, finished, medal, time: finished ? mmss1(v.finishedAt) : '–', timeS: finished ? v.finishedAt : null,
-    winner: wid === me ? 'You' : names[wid] ?? wid, gapS, leadS,
-    gap: wid === me ? (leadS != null ? `Won by ${leadS.toFixed(1)} s` : 'You won') : gapS != null ? `+${gapS.toFixed(1)} s behind ${names[wid] ?? wid}` : `${names[wid] ?? wid} leads`,
+    winner: wid === me ? 'Sen' : names[wid] ?? wid, gapS, leadS,
+    gap: wid === me ? (leadS != null ? `${leadS.toFixed(1)} sn farkla kazandın` : 'Kazandın') : gapS != null ? `${names[wid] ?? wid} ardından +${gapS.toFixed(1)} sn` : `${names[wid] ?? wid} önde`,
     tip: tipFor(faults, { level, place }), level,
   };
 }

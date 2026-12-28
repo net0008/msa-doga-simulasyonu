@@ -17,12 +17,12 @@ export function installResults(R) {
     const order = r.order(), views = Object.fromEntries(order.map((id) => [id, r.view(id)])), names = Object.fromEntries(R.S.boats.map((b) => [b.id, b.name]));
     const m = resultCard({ order, views, names, me: 'me', level: R.level, faults: R.review.faults }), ev = R.hand?.event ?? 'fleet', first = R.result == null;
     m.event = ev;
-    if (R.knocked) Object.assign(m, { finished: false, medal: null, mark: 'DNF', ord: 'DNF', time: '\u2013', timeS: null, gapS: null, title: 'Knocked down \u00b7 DNF', gap: R.knocked.line ?? '', tip: { id: 'knockdown', text: R.knocked.tip ?? '' }, knocked: true });   // K3: a DNF in this race (the Cup scores it as one, cupPlaces below)
+    if (R.knocked) Object.assign(m, { finished: false, medal: null, mark: 'TY', ord: 'TY', time: '\u2013', timeS: null, gapS: null, title: 'Yarış dışı', gap: R.knocked.line ?? '', tip: { id: 'knockdown', text: R.knocked.tip ?? '' }, knocked: true });
     if (ev === 'trial') return trialResult(m, first);
     if (R.hand?.place) {   // a place race: its best time and medal (places.js; the hub's row reads it)
-      if (m.finished && first && persist) { const b = recordPlace(store, R.hand.place, { timeS: m.timeS, medal: m.medal ?? null, at: dayOf() }); m.best = b.isNew ? 'a new best' : `best ${mmss1(b.best.timeS)}`; stats.best = m.best; }
+      if (m.finished && first && persist) { const b = recordPlace(store, R.hand.place, { timeS: m.timeS, medal: m.medal ?? null, at: dayOf() }); m.best = b.isNew ? 'yeni rekor' : `en iyi ${mmss1(b.best.timeS)}`; stats.best = m.best; }
       m.kicker = `${placeRow()?.name ?? ''} \u00b7 ${LEVELS[R.level]?.label ?? ''}`;
-      if (hooked('glass')) { const c = stats.chase?.caughtAt; m.gap = `${m.gap ? `${m.gap} \u00b7 ` : ''}${c != null ? `Caught Velia Travel at ${mmss1(Math.max(0, c))}` : 'Velia Travel stayed ahead'}`; }
+      if (hooked('glass')) { const c = stats.chase?.caughtAt; m.gap = `${m.gap ? `${m.gap} \u00b7 ` : ''}${c != null ? `Gezi Teknesini ${mmss1(Math.max(0, c))} anında yakaladın` : 'Gezi Teknesi önde kaldı'}`; }
       // Sail the cup: this race's places into the series (once), the standings after it, the cup's result after the last
       const sc = R.hand.placeCup;
       if (sc && R.placeCup && R.placeCup.cup === sc.cup) {
@@ -30,23 +30,23 @@ export function installResults(R) {
           const fin = Object.fromEntries(order.map((id) => [id, views[id]?.status === 'finished']));
           R.placeCup = recordPlaceRace(R.placeCup, placesOf(order, fin)); if (persist) R.placeCup = savePlaceCup(store, R.placeCup) ?? R.placeCup;
         }
-        const st = placeCupState(R.placeCup, NAMES), cname = CUPS.find((c) => c.id === sc.cup)?.name ?? 'Cup';
+        const st = placeCupState(R.placeCup, NAMES), cname = CUPS.find((c) => c.id === sc.cup)?.name ?? 'Kupa';
         m.cup = { name: cname, rows: st.rows.map((x) => ({ ...x, chip: HULLS[x.id] ?? null })), sailed: st.sailed, of: st.of, done: st.done };
-        m.kicker = `${cname} \u00b7 race ${sc.i + 1} of ${sc.of}`;
+        m.kicker = `${cname} \u00b7 ${sc.i + 1} / ${sc.of}`;
         stats.placeCup = { cup: sc.cup, sailed: st.sailed, of: st.of, done: st.done, me: st.me };
       }
       return m;
     }
     if (ev === 'fleet' && !R.hand?.cup) {   // a course's best per level: a fleet race's (a match or a pursuit's time is not the course's)
-      if (m.finished && live && first) { const b = recordBest(store, { course: bestKey(), tier: R.level, t: m.timeS }); m.best = b.isNew ? (b.prev == null ? 'first time round' : 'a new best') : `best ${mmss1(b.best)}`; stats.best = m.best; }
+      if (m.finished && live && first) { const b = recordBest(store, { course: bestKey(), tier: R.level, t: m.timeS }); m.best = b.isNew ? (b.prev == null ? 'ilk derece' : 'yeni rekor') : `en iyi ${mmss1(b.best)}`; stats.best = m.best; }
       else if (R.result?.best) m.best = R.result.best;
-      else if (live) { const b = loadBest(store, bestKey(), R.level); if (b != null) m.best = `best ${mmss1(b)}`; }
+      else if (live) { const b = loadBest(store, bestKey(), R.level); if (b != null) m.best = `en iyi ${mmss1(b)}`; }
     }
-    if (ev === 'match') {   // 1 v 1: who won the match, by how much; gold for the win
-      Object.assign(m, matchCard(m, names[R.S.rivals[0]?.id] ?? 'Your rival'), { kicker: `Match race \u00b7 ${LEVELS[R.level]?.label ?? ''}` });
+    if (ev === 'match') {
+      Object.assign(m, matchCard(m, names[R.S.rivals[0]?.id] ?? 'Rakip'), { kicker: `İkili yarış \u00b7 ${LEVELS[R.level]?.label ?? ''}` });
     } else if (ev === 'pursuit') {
-      m.kicker = `Pursuit \u00b7 ${LEVELS[R.level]?.label ?? ''}`;
-      if (m.finished) m.title = m.place === 1 ? 'First home' : `${m.ord} of ${m.boats} home`;
+      m.kicker = `Takip yarışı \u00b7 ${LEVELS[R.level]?.label ?? ''}`;
+      if (m.finished) m.title = m.place === 1 ? 'Birinci' : `${m.boats} içinde ${m.ord}`;
     }
     // the Emerald Cup: this race's places into the series (once), the standings after it, the podium after the last
     if (R.hand?.cup && R.cup && R.cup.id === R.hand.cup.id) {
@@ -55,18 +55,18 @@ export function installResults(R) {
       }
       const st = cupState(R.cup, NAMES);
       m.cup = { name: CUP.name, rows: st.rows.map((x) => ({ ...x, chip: HULLS[x.id] ?? null })), sailed: st.sailed, of: st.of, done: st.done };
-      m.kicker = `${CUP.name} \u00b7 race ${R.hand.cup.i + 1} of ${R.hand.cup.of}`;
+      m.kicker = `${CUP.name} \u00b7 ${R.hand.cup.i + 1}/${R.hand.cup.of}. yarış`;
       stats.cup = { sailed: st.sailed, done: st.done, me: st.me };
     }
     return m;
   }
   // the time trial's card: the time, the best (kept with its splits and path when beaten), the splits against the best
   function trialResult(m, first) {
-    m.title = m.finished ? `Time ${m.time}` : 'Did not finish'; m.kicker = 'Time trial';
+    m.title = m.finished ? `Süre ${m.time}` : 'Tamamlanamadı'; m.kicker = 'Zamana karşı';
     if (m.finished && first) {
       const run = { t: m.timeS, splits: R.trial.splits.map((x) => x.t), path: R.trial.rec };
       const b = persist ? recordTrial(store, R.trial.key, run) : (() => { const prev = memTrial.get(R.trial.key) ?? null, isNew = !prev || run.t < prev.t; if (isNew) memTrial.set(R.trial.key, { ...run, splits: [...run.splits], path: run.path.map((p) => [...p]) }); return { best: isNew ? run : prev, isNew, prev }; })();
-      R.trial.verdict = b.isNew ? (b.prev ? `New best, was ${mmss1(b.prev.t)}` : 'First time round: your best') : `Best ${mmss1(b.best.t)} \u00b7 ${(m.timeS - b.best.t).toFixed(1)} s off`;
+      R.trial.verdict = b.isNew ? (b.prev ? `Yeni rekor, önceki ${mmss1(b.prev.t)}` : 'İlk tur: en iyi derecen') : `En iyi ${mmss1(b.best.t)} \u00b7 ${(m.timeS - b.best.t).toFixed(1)} sn fark`;
       R.trial.newBest = b.isNew; stats.trial = { ...stats.trial, newBest: b.isNew, t: m.timeS, best: b.best?.t ?? null };
     }
     m.medal = R.trial.newBest ? 'gold' : null; m.mark = R.trial.newBest ? '\u2605' : m.finished ? '\u23f1' : '\u2013';

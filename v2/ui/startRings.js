@@ -27,7 +27,7 @@ export function nameAt(cam, aspect, ring) {
 
 const CSS = `#lk-gstart{position:fixed;z-index:2;inset:0;pointer-events:none;overflow:hidden}
 #lk-gstart .r{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.45em;white-space:nowrap;color:rgb(var(--lk-cream));
-  font:500 var(--lk-fs-caption,15px)/1 var(--lk-font);font-variant:small-caps;letter-spacing:.08em;
+  font:500 var(--lk-fs-caption,13.5px)/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;
   text-shadow:0 1px 2px rgb(var(--lk-brand-navy) / .9),0 0 10px rgb(var(--lk-brand-navy) / .55)}
 #lk-gstart .r[hidden]{display:none}
 #lk-gstart .mw{width:8px;height:8px;border-radius:50%}

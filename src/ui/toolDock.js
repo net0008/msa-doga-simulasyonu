@@ -89,7 +89,7 @@ export function lockerMenu({ dock, lit = {}, name = {}, go = {}, extra = [] } = 
 // tackle | sails | passage). What belongs to the game (chart, helm view, wind, keys, pro) is registered here too (the registry is the one
 // place the keys live) but shows in the top capsule, not in this row (data-g="top").
 export const GROUP = { logbook: 'tools', chart: 'tools', binoculars: 'tools', radio: 'tools', engine: 'prop', anchor: 'tackle', dawn: 'tackle', lines: 'tackle', sails: 'sails', cruise: 'passage' };
-export const WORD = { logbook: 'Log', chart: 'Chart', binoculars: 'Binoculars', radio: 'VHF', engine: 'Engine', anchor: 'Anchor', dawn: 'Dawn', lines: 'Moor', sails: 'Sails', cruise: 'Cruise' };   // the crew's label tape prints them in capitals
+export const WORD = { logbook: 'Günlük', chart: 'Harita', binoculars: 'Dürbün', radio: 'Telsiz', engine: 'Motor', anchor: 'Demir', dawn: 'Şafak', lines: 'Bağlan', sails: 'Yelken', cruise: 'Otomatik' };   // the crew's label tape prints them in capitals
 // The sprites (round 3, owner 2026-10-30: "the switches don't feel real"): offline PBR renders (blender/dash_switches.py, packed by tools/dash/pack_sprites.py)
 // of sealed marine hardware on a small navy mounting plate: a rocker with a panel LED for a toggle (off, on, pressed), a turned stainless button for a
 // momentary key (up, pressed); the word is a placard (an engraved laminate plate, an image) with the word as live text on it. One strict grid:

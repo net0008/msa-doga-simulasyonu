@@ -288,6 +288,6 @@ export function trafficCue(me, others, windFrom, prestart) {
   if (!risk || risk.tCpa > 8) return null;
   const b = risk.other, dx = b.x - me.x, dz = b.z - me.z, closing = closure(me, b);
   const bearing = dx * Math.cos(me.heading) + dz * Math.sin(me.heading);
-  const where = Math.abs(bearing) < 1 ? 'In line' : bearing > 0 ? 'Right' : 'Left';
-  return where + ' · ' + (risk.standOn ? 'Close' : 'Give way') + ' · ' + (closing / KN).toFixed(1) + ' kn closing';
+  const where = Math.abs(bearing) < 1 ? 'Hatta' : bearing > 0 ? 'Sağda' : 'Solda';
+  return where + ' · ' + (risk.standOn ? 'Yakın' : 'Yol ver') + ' · ' + (closing / KN).toFixed(1) + ' kn yaklaşıyor';
 }

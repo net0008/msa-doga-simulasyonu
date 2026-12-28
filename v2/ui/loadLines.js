@@ -11,9 +11,9 @@
 //   milestones(table)          the bar's floors and caps from WEIGHTS[table] ('desk' | 'phone')
 //   createCaption({ put, now, set, clear })   the cadence: a stage line stands MIN_LINE_MS; counters update in place; a stage
 //                              that ends before its turn is dropped, never queued
-export const MAX_CHARS = 44;
+export const MAX_CHARS = 48;
 export const MIN_LINE_MS = 700;
-export const NET_WAIT_LINE = 'The connection · trying again';
+export const NET_WAIT_LINE = 'Bağlantı · yeniden deneniyor';
 
 // each stage's share of the load (to ready), measured on a production build (dist-v2 on tools/serve_dist.mjs, a first visit, no
 // cache, 2 runs each, 2026-12-01): desk = Chrome 1280 × 720, no throttle (ready 2.7 to 2.9 s); phone = a 390 × 844 touch page,
@@ -52,58 +52,52 @@ export const viewFloor = (table = 'desk') => floors(table).view[0];
 const fit = (s) => (s.length <= MAX_CHARS ? s : `${s.slice(0, MAX_CHARS - 1)}…`);
 const MB = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
 const gpuName = (g) => {
-  if (!g) return 'WebGPU';
+  if (!g) return '3B grafik';
   const v = g.vendor ? g.vendor[0].toUpperCase() + g.vendor.slice(1) : '';
   const a = (g.architecture ?? '').replace(/-/g, ' ');
-  return [v, a].filter(Boolean).join(' ') || g.description || 'WebGPU';
+  return [v, a].filter(Boolean).join(' ') || g.description || '3B grafik';
 };
 // facts: lmFacts() plus the counts start.js and main.js told (gpuWait: { on }, netWait: { on }, pipes: { built, n }, terrain: { files, bytes })
 export function lineFor(stage, facts = {}) {
-  if (facts.netWait?.on) return NET_WAIT_LINE;   // a boot fetch retrying past engine/bootFetch.js BOOT_SLOW_MS: the stage's own line comes back after
+  if (facts.netWait?.on) return NET_WAIT_LINE;
   const q = facts.quality?.name?.split(' ')[0];
   switch (stage) {
-    // start.js asks for WebGPU next; a slow driver's wait (engine/gpuCheck.js GATE_SLOW_MS) says so
-    case 'js': return facts.gpuWait?.on ? 'Your browser · starting graphics' : 'Your browser · checking WebGPU';
-    case 'gate': return 'The game engine · downloading';
-    case 'gpu': return fit(`Your GPU · ${gpuName(facts.gpu)}${q ? ` · quality ${q}` : ''}`);
+    case 'js': return facts.gpuWait?.on ? 'Tarayıcı · grafikler başlatılıyor' : 'Tarayıcı · grafik desteği kontrol ediliyor';
+    case 'gate': return '3B sahne motoru · indiriliyor';
+    case 'gpu': return fit(`Grafik donanımı · hazır${q ? ` · kalite ${q}` : ''}`);
     case 'terrain': {
-      const p = facts.pipes; if (!p?.n) return 'The shaders · compiling';
-      return fit(`The shaders · ${p.built ?? 0}/${p.n} compiled`);
+      const p = facts.pipes; if (!p?.n) return 'Gökyüzü ve yüzeyler · hazırlanıyor';
+      return fit(`Yüzeyler · ${p.built ?? 0}/${p.n} hazırlandı`);
     }
-    case 'water': return "The sky · baking its scattering tables";
+    case 'water': return 'Gökyüzü · atmosfer katmanları hazırlanıyor';
     case 'sky': {
       const t = facts.terrain;
-      return t?.files ? fit(`The lake bed · ${t.files} height grids${t.bytes ? `, ${MB(t.bytes)}` : ''}`) : 'The lake bed · height grids';
+      return t?.files ? fit(`Göl tabanı · ${t.files} yükselti katmanı${t.bytes ? `, ${MB(t.bytes)}` : ''}`) : 'Göl tabanı · yükselti katmanları';
     }
-    case 'boat': return 'The boat · hull, sails and crew';
+    case 'boat': return 'Tekne · gövde, yelkenler ve ekip';
     default: return null;
   }
 }
-// the first view's checks (engine/firstView.js names) in plain words: the noun the caption names, and what it says while a check
-// has no count of its own yet
-export const VIEW_NOUN = Object.freeze({ pipelines: 'The shaders', 'terrain+boat': 'The lake bed', forest: 'The forest', ground: 'The ground photo',
-  towns: 'The towns', landmarks: 'The landmarks', buildings: 'The buildings', shore: 'The surf', harbour: 'The harbour', crew: 'The crew', kayaks: 'The kayaks' });
-const VIEW_VERB = { pipelines: 'compiling', 'terrain+boat': 'uploading', harbour: 'building', crew: 'boarding', kayaks: 'launching' };
-const num = (n) => Math.round(n).toLocaleString('en-US');
-// a count in plain units: bytes as MB (one decimal), anything else as whole numbers with the unit after
+export const VIEW_NOUN = Object.freeze({ pipelines: 'Görsel katmanlar', 'terrain+boat': 'Göl tabanı', forest: 'Bitki örtüsü', ground: 'Arazi yüzeyi',
+  towns: 'Yerleşimler', landmarks: 'Nirengi noktaları', buildings: 'Yapılar', shore: 'Kıyı dalgaları', harbour: 'İskele', crew: 'Ekip', kayaks: 'Kanolar' });
+const VIEW_VERB = { pipelines: 'hazırlanıyor', 'terrain+boat': 'yükleniyor', harbour: 'kuruluyor', crew: 'yerleşiyor', kayaks: 'hazırlanıyor' };
+const num = (n) => Math.round(n).toLocaleString('tr-TR');
 export function countText({ done, total, unit } = {}) {
   if (!(total > 0) || !Number.isFinite(done)) return null;
   if (unit === 'bytes') return `${(done / 1048576).toFixed(1)}/${MB(total)}`;
   return `${num(done)}/${num(total)}${unit ? ` ${unit}` : ''}`;
 }
-// one pending check's line: "The ground photo · 34/80 tiles · 8/11"; the n/m of the checks drops first when the line is long
 export function viewItemLine({ name, done = null, total = null, unit = null } = {}, { landed = 0, of = 0 } = {}) {
-  const noun = VIEW_NOUN[name] ?? (name ? name[0].toUpperCase() + name.slice(1) : 'The shore');
-  const what = countText({ done, total, unit }) ?? VIEW_VERB[name] ?? 'loading';
+  const noun = VIEW_NOUN[name] ?? (name ? name[0].toUpperCase() + name.slice(1) : 'Kıyı');
+  const what = countText({ done, total, unit }) ?? VIEW_VERB[name] ?? 'yükleniyor';
   const head = `${noun} · ${what}`;
   const tail = of > 0 ? ` · ${Math.min(landed, of)}/${of}` : '';
   return fit(head.length + tail.length <= MAX_CHARS ? head + tail : head);
 }
-// the first view's line with no pending check named (none left, or none known): what streams now, n of m
 export function viewLine({ landed = 0, total = 0, item = null } = {}) {
   if (item) return viewItemLine(item, { landed, of: total });
-  if (!(total > 0)) return 'The shore · streaming';
-  return fit(`The shore · ${Math.min(landed, total)}/${total}`);
+  if (!(total > 0)) return 'Kıyı · yükleniyor';
+  return fit(`Kıyı · ${Math.min(landed, total)}/${total}`);
 }
 // each check's share of the first view (the bar's), measured on a production build, a first visit on a fresh origin (no shader
 // cache: a returning visit compiles far faster), 2026-12-02, 4 desk runs and 2 phone runs (the marina and Off Fannette): the time

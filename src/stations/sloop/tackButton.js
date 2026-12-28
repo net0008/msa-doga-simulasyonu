@@ -22,7 +22,7 @@ const CSS = `
 .lk-tackb[data-form=cockpit].go{background:none}
 `;
 const ICON = { tack: '<path d="M5 18 12 5l7 13"/><path d="M8 14.5h8"/>', gybe: '<path d="M5 6l7 13 7-13"/><path d="M8 9.5h8"/>' };
-const WORD = { tack: 'Tack', gybe: 'Gybe' };
+const WORD = { tack: 'Tramola', gybe: 'Kavança' };
 
 // where the pill stands: centred over the wheel, a gap above it, kept inside the window
 export function tackButtonPos(wheel, w, h, bw = 96, bh = 44, gap = 6) {
@@ -35,8 +35,8 @@ export function tackButtonPos(wheel, w, h, bw = 96, bh = 44, gap = 6) {
 export function createTackButton({ pads, state = () => null, rects = () => null, shown = () => true, onUse = () => {}, root = document.body } = {}) {
   ensureTokens();
   if (!document.getElementById('lk-tackb-css')) { const st = document.createElement('style'); st.id = 'lk-tackb-css'; st.textContent = CSS; document.head.appendChild(st); }
-  const el = document.createElement('button'); el.type = 'button'; el.className = 'lk-tackb'; el.setAttribute('aria-label', 'Tack');
-  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.tack}</svg><span class="w">Tack</span>`;
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'lk-tackb'; el.setAttribute('aria-label', 'Tramola');
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.tack}</svg><span class="w">Tramola</span>`;
   root.appendChild(el);
   const icon = el.querySelector('svg'), word = el.querySelector('.w');
   const assist = new TackAssist();

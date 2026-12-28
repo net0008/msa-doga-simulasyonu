@@ -14,9 +14,9 @@
 // card's side of the screen (a navy radial wash, no blur; the world past it stays clear, as the 2026-10-30 ruling wants) fades in and out
 // with the card, and the camera drifts gently while the card is up (ui/menuDrift.js).
 //   const m = mountMenuCard(root, home);   m.dispose()
-export const CLOSE_LABEL = 'Close menu (Esc)';
-export const CLOSE_LABEL_TOUCH = 'Close menu';
-export const HOME_LINE = 'Ready to cast off. Pick a mode.';
+export const CLOSE_LABEL = 'Menüyü kapat (Esc)';
+export const CLOSE_LABEL_TOUCH = 'Menüyü kapat';
+export const HOME_LINE = 'Yola çıkmaya hazır. Bir mod seç.';
 
 const CSS = `#lk-load .lk-links{grid-template-columns:repeat(4,1fr)}
 /* every selected or lit state on the card: amber fill, navy ink (the nav row, the tabs, an option, a choice) */
@@ -43,7 +43,7 @@ html #lk-load :is(.hn[aria-current=page],.pg .tab[aria-selected=true],.opt[aria-
 // row after the finish) leaves: race.leave() (Sail where she is) and the card closes.
 //   mountMenuCard(root, home, { race: { now, leave } })   m.refresh() (on each open: the row shown or not), m.escTaken() (home.js's
 //   menuEsc: true when Esc answered the question)
-export const LEAVE_WORD = 'Leave race', LEAVE_ASK = 'Leave race?';
+export const LEAVE_WORD = 'Yarıştan çık', LEAVE_ASK = 'Yarıştan çıkılsın mı?';
 const LEAVE_CSS = `#lk-load .lk-leave{display:none}
 #lk-load[data-state=menu][data-race]:not([data-pg]) .lk-card .lk-leave{display:flex;grid-column:1 / -1;order:-1;align-items:center;justify-content:center;gap:10px;margin:-8px 0 18px;min-height:44px}
 #lk-load .lk-leave button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 1.2em;border-radius:999px;border:1px solid var(--hair,rgb(var(--lk-cream) / .4));color:inherit;cursor:pointer;font-family:var(--lk-font);font-size:15px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
@@ -74,7 +74,7 @@ export function mountMenuCard(root, home, { doc = globalThis.document, race = nu
   card.appendChild(x);
   // KEYS: Controls for a finger (both words in the button; the CSS above shows the hand's)
   const keys = root.querySelector('.lk-links [data-go=keys]');
-  if (keys && !keys.querySelector('.hk-k')) keys.innerHTML = '<span class="hk-k">Keys</span><span class="hk-t">Controls</span>';
+  if (keys && !keys.querySelector('.hk-k')) keys.innerHTML = '<span class="hk-k">Tuşlar</span><span class="hk-t">Kontroller</span>';
   const onHand = () => x.setAttribute('aria-label', touch() ? CLOSE_LABEL_TOUCH : CLOSE_LABEL);
   const win = doc.defaultView ?? globalThis;
   win.addEventListener?.('lk-hand', onHand);

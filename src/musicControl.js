@@ -6,9 +6,9 @@
 
 // the titles in ATTRIBUTION.md § Music (both takes of a brief share one) and § Fireworks music ("Full Moon": v2's song library)
 export const TITLES = {
-  first_light: 'Lake at first light', over_the_ridge: 'Over the ridge', wind_rising: 'Wind rising on the water',
-  golden_hour: 'Golden hour on the lake', dusk_water: 'Dusk over the water', race_main: 'Close reach', race_prestart: 'Ten minutes to the gun',
-  full_moon: 'Full Moon',
+  first_light: 'Gölün ilk ışığı', over_the_ridge: 'Sırtların ardında', wind_rising: 'Suda yükselen rüzgâr',
+  golden_hour: 'Göl üzerinde altın saat', dusk_water: 'Suyun üzerinde gün batımı', race_main: 'Dar apaz yarışı', race_prestart: 'Starta on dakika',
+  full_moon: 'Dolunay',
 };
 // "/audio/music/over_the_ridge_a.opus" → "Over the ridge"; a piece with no entry gets a short name from its file, never the raw filename
 export function songTitle(url) {

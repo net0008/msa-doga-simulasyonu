@@ -286,6 +286,16 @@ export function editCockpit(a, { trim = true } = {}) {
   if (trim) hardware.push(fascia(a));
   out.fittings = fitControls(a, hardware);
   if (trim) { out.trim = trimCockpit(a); out.lens = addLens(a); out.plate = addPlate(a); }   // ?dials=cockpit|top: the old coaming
+  // Hide all baked English console word meshes while keeping node indices, rig updates, and hit projections intact.
+  const R = a.json.roles ?? {};
+  const hideWordNodes = new Set();
+  for (const L of R.labels ?? []) if (L?.mesh != null) hideWordNodes.add(L.mesh);
+  for (const n of R.reefWords ?? []) if (n != null) hideWordNodes.add(n);
+  if (R.moor?.lines != null) hideWordNodes.add(R.moor.lines);
+  if (R.moor?.dawn != null) hideWordNodes.add(R.moor.dawn);
+  if (R.tack?.tack != null) hideWordNodes.add(R.tack.tack);
+  if (R.tack?.gybe != null) hideWordNodes.add(R.tack.gybe);
+  for (const m of a.json.meshes ?? []) if (hideWordNodes.has(m.node)) m.count = 0;
   return out;
 }
 // the peek: what the binoculars' eyepieces show (owner, 2026-11-27: "make the lens face user so we can see through view from it and
@@ -410,7 +420,7 @@ export function createCockpit({ device, reg, frameBGL, frameStruct, sky, hdrTarg
     gpu.kind[R.inst.chart.faceMat] = CK_KIND.faceChart; gpu.kind[R.inst.wind.faceMat] = CK_KIND.faceWind;
     // the draw lists: opaque first; the blended by renderOrder, then far to near from the camera (three's order)
     const camZ = 8, nodeZ = (i) => json.nodes[i].p[2];
-    json.meshes.forEach((m, i) => { const mt = json.materials[m.mat]; (mt.transparent ? blendList : opaqueList).push(i); });
+    json.meshes.forEach((m, i) => { if (!m.count) return; const mt = json.materials[m.mat]; (mt.transparent ? blendList : opaqueList).push(i); });
     blendList.sort((x, y) => (json.meshes[x].renderOrder - json.meshes[y].renderOrder) || (nodeZ(json.meshes[x].node) - nodeZ(json.meshes[y].node)) || (x - y));
     void camZ;
     maxDraws = nM;

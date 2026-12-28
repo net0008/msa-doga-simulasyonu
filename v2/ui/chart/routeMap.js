@@ -48,17 +48,14 @@ const NAVY_REF = [28, 35, 64], CREAM_REF = [239, 230, 210];   // the measure's i
 export const legKey = (text, dpr, ink, halo) => `leg|${text}|${dpr}|${ink.join(',')}|${halo ? halo.join(',') : '-'}`;
 export function createRouteLayer({ el, rgba, uiFont, nameSprite, sprites, dpr, inkForBox, ctlKeep, reduced, onPill }) {
   // the pill (bottom middle, while a route exists): the totals, Sail route while planned, Clear
-  const pillEl = document.createElement('div'); pillEl.className = 'lkc-rt'; pillEl.hidden = true; pillEl.setAttribute('role', 'group'); pillEl.setAttribute('aria-label', 'Route');
-  // on touch the pill is compact: the count and the distance, and the two actions as icons (a bow's triangle, a cross), each 44 px,
-  // their words kept as the buttons' and the totals' accessible names
-  pillEl.innerHTML = '<span class="t" role="status"></span><button type="button" class="go" data-ra="go" aria-label="Sail route"></button>'
-    + '<button type="button" data-ra="clear" aria-label="Clear route"></button>';
+  const pillEl = document.createElement('div'); pillEl.className = 'lkc-rt'; pillEl.hidden = true; pillEl.setAttribute('role', 'group'); pillEl.setAttribute('aria-label', 'Rota');
+  pillEl.innerHTML = '<span class="t" role="status"></span><button type="button" class="go" data-ra="go" aria-label="Rotayı başlat"></button>'
+    + '<button type="button" data-ra="clear" aria-label="Rotayı temizle"></button>';
   el.appendChild(pillEl);
   const pillT = pillEl.querySelector('.t'), pillGo = pillEl.querySelector('.go'), pillClr = pillEl.querySelector('[data-ra=clear]');
-  // the buttons' faces: words, or on touch the icons (sized inline: the page's own svg rule outranks a class rule)
   const ICON = (d, fill) => '<svg viewBox="0 0 24 24" aria-hidden="true" style="display:block;width:20px;height:20px;'
     + `fill:${fill};stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="${d}"/></svg>`;
-  const faces = (tc) => { pillGo.innerHTML = tc ? ICON('M8.5 5.5v13l10-6.5z', 'currentColor') : 'Sail route'; pillClr.innerHTML = tc ? ICON('M7 7l10 10M17 7L7 17', 'none') : 'Clear'; };
+  const faces = (tc) => { pillGo.innerHTML = tc ? ICON('M8.5 5.5v13l10-6.5z', 'currentColor') : 'Rotayı başlat'; pillClr.innerHTML = tc ? ICON('M7 7l10 10M17 7L7 17', 'none') : 'Temizle'; };
   pillEl.addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (!b) return; e.stopPropagation(); onPill(b.dataset.ra === 'go' ? 'sailRoute' : 'endRoute'); });
   for (const ty of ['pointerdown', 'pointerup', 'wheel', 'dblclick']) pillEl.addEventListener(ty, (e) => e.stopPropagation(), { passive: ty !== 'wheel' });
 

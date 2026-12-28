@@ -1,8 +1,8 @@
 {
   "id": "harbour-dash",
   "waters": "tahoe-emerald",
-  "blurb": "windward–leeward",
-  "name": "Harbour Dash",
+  "blurb": "rüzgâr üstü–rüzgâr altı",
+  "name": "Kıyı Koşusu",
   "designWindFrom": 210,
   "line": { "committee": [221, -242.5], "pin": [299, -197.5] },
   "marks": [

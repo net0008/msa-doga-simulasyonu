@@ -66,11 +66,11 @@ const DEG = Math.PI / 180;
 export const FLEET = Object.freeze([
   // R4: each rival's place on the line (a: 0 the pin, 1 the committee boat; the player's lane is at 0.62), its box's depth (× the
   // player's), its hull's colour (sRGB: the topsides; the tag's chip) and its sail number
-  { id: 'wren', name: 'Osprey', sail: 17, a: 0.40, back: 1.0, hull: '#1f2c4a' },
-  { id: 'tern', name: 'Tern', sail: 4, a: 0.80, back: 1.32, hull: '#8a2a24' },
-  { id: 'kestrel', name: 'Kestrel', sail: 9, a: 0.24, back: 1.05, hull: '#2f5a3c' },
-  { id: 'heron', name: 'Heron', sail: 21, a: 0.92, back: 0.95, hull: '#3d6f9e' },
-  { id: 'plover', name: 'Plover', sail: 12, a: 0.08, back: 1.2, hull: '#b9842c' },
+  { id: 'wren', name: 'Yeşilova', sail: 17, a: 0.40, back: 1.0, hull: '#1f2c4a' },
+  { id: 'tern', name: 'Doğanbaba', sail: 4, a: 0.80, back: 1.32, hull: '#8a2a24' },
+  { id: 'kestrel', name: 'Kayadibi', sail: 9, a: 0.24, back: 1.05, hull: '#2f5a3c' },
+  { id: 'heron', name: 'Burdur', sail: 21, a: 0.92, back: 0.95, hull: '#3d6f9e' },
+  { id: 'plover', name: 'Teke', sail: 12, a: 0.08, back: 1.2, hull: '#b9842c' },
 ]);
 export const PLAYER = Object.freeze({ id: 'me', a: 0.6, back: 60 });
 export const HELPER = Object.freeze({ afterStartS: 4 });
@@ -206,7 +206,7 @@ export function createRegattaSession({ course, me, rivals = RACE.rivals, windAt,
   const meWind = shadowed(windAt, () => states('me'));
   const lay = flying ? flyLay(HELP.a, slotOf('me')) : startLay(line, fromL, HELP.a, back, alpha0);
   const helperBrain = place ? createLaneHold({ heading: hP, windAt: meWind, vessel: me.phys.vessel, seed: seed * 7 }) : createStartHelper({ line, windFrom, windAt: meWind, vessel: me.phys.vessel, seed: seed * 7, ghost: lay.ghost, flying: !!flying, coast: true });   // the lane aims at the crossing point; coast: never over early (helper.js COAST)
-  const boats = [{ id: 'me', kind: 'player', name: me.name ?? 'You' }, ...list.map((r) => ({ id: r.id, kind: 'ai', name: r.name, sail: r.sail, hull: r.hull }))];
+  const boats = [{ id: 'me', kind: 'player', name: me.name ?? 'Sen' }, ...list.map((r) => ({ id: r.id, kind: 'ai', name: r.name, sail: r.sail, hull: r.hull }))];
   // R4: a meeting is judged on a real touch (meetM 0: v1's 8 m centre distance gave a turn to every overlapped pair in a fleet start);
   // a 360 has 120 s to close (a keelboat's turn here takes 55–90 s)
   // the rounding (owner 2026-11-17, rounding.js): round 'beginner' | 'club' counts a crossing of the mark's rounding line, the same rule
@@ -328,7 +328,7 @@ export function createRegattaSession({ course, me, rivals = RACE.rivals, windAt,
       // a pursuit: over her own line before her time (more than PURSUIT.earlyS) owes a penalty turn (Club, Pro: rules.js touch; Beginner forgives)
       if (slots && e.type === 'started' && e.delayS < slotOf(e.id) - PURSUIT.earlyS) {
         S.events.push({ type: 'earlyStart', id: e.id, byS: +(slotOf(e.id) - e.delayS).toFixed(1), clock: r.clock });
-        const pe = r.touch(e.id, 'boat'); if (pe) S.events.push({ ...pe, rule: 'early start', clock: r.clock });
+        const pe = r.touch(e.id, 'boat'); if (pe) S.events.push({ ...pe, rule: 'erken çıkış', clock: r.clock });
       }
     }
     // the helper's hand-back after a clean start

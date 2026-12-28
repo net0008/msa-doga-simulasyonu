@@ -22,12 +22,12 @@ import { sharedTips } from '../../ui/tips.js';
 // its engine start / stop key at its base (ENGINE left the grid). Emphasis by size, place and brightness, never colour.
 // [id in the dock's registry, the engraved word, the kind, the weight, the rocker's halves or the cap's icon]
 export const PANEL = [
-  ['sails', 'SAILS', 'rocker', 'big', { up: 'Up · hoist the sails', down: 'Down · lower and furl' }],
-  ['binoculars', 'BINOCULARS', 'push', 'mid', 'binoculars'],
-  ['pro', 'TRIM', 'push', 'mid', 'trim'],   // owner 2026-10-30: TRIM took VHF's slot; VHF moved to the pro trim panel (trimPanel.js)
-  ['anchor', 'ANCHOR', 'rocker', 'mid', { up: 'Up · weigh the anchor', down: 'Down · drop the anchor' }],
-  ['lines', 'MOOR', 'push', 'small', 'lines'],
-  ['reef', 'REEF', 'push', 'mid', 'reef'],   // K: a reef in, a second, shaken out (the keyboard-only gap, owner 2026-10-30)
+  ['sails', 'YELKENLER', 'rocker', 'big', { up: 'Yukarı · yelkenleri aç', down: 'Aşağı · indir ve topla' }],
+  ['binoculars', 'DÜRBÜN', 'push', 'mid', 'binoculars'],
+  ['pro', 'AYAR', 'push', 'mid', 'trim'],
+  ['anchor', 'DEMİR', 'rocker', 'mid', { up: 'Yukarı · demiri al', down: 'Aşağı · demir at' }],
+  ['lines', 'BAĞLA', 'push', 'small', 'lines'],
+  ['reef', 'CAMADAN', 'push', 'mid', 'reef'],
 ];
 // a finger's tap on the cockpit's hit layer: the finger may drift slopPx between down and up; the browser's click that follows within
 // clickMs is the same tap (swallowed)
@@ -38,17 +38,17 @@ export const PANEL_MORE = ['binoculars', 'radio', 'reef', 'lines', 'pro', 'logbo
 // the phone's own cells: PANEL and CHART on the bottom row, VHF and LOG in the PANEL row (on a desktop VHF is in the pro trim panel, LOG in the bar)
 export const PHONE_CELLS = [
   ['more', 'PANEL', 'push', 'mid', 'panel'],
-  ['chart', 'CHART', 'push', 'mid', 'chart'],
-  ['radio', 'VHF', 'push', 'mid', 'radio'],
-  ['logbook', 'LOG', 'push', 'mid', 'log'],
-  ['engine', 'ENGINE', 'push', 'mid', 'engine'],   // the cockpit's key switch (COCKPIT_CELLS)
+  ['chart', 'HARİTA', 'push', 'mid', 'chart'],
+  ['radio', 'TELSİZ', 'push', 'mid', 'radio'],
+  ['logbook', 'DEFTER', 'push', 'mid', 'log'],
+  ['engine', 'MOTOR', 'push', 'mid', 'engine'],
 ];
 // the cockpit (cockpit3d.js, a desktop): the panel's DOM is the invisible hit layer over the 3D switches, each cell placed on its
 // part; the engine's key switch is a cell of its own there (I: start / stop), as the 3D panel has one. BINOCULARS, TRIM (PRO), VHF
 // and LOG are the PRO recess's own (stage 2: proRecess.js)
 // the cockpit's own MOOR toggle (v2, 2026-11-28): a rocker like ANCHOR's on the switch panel; DOWN moors to a ball or a pier in reach (or the
 // skipper says how), UP lets go (in the slip: casts off). The grid and the phone keep MOOR as the small push ('lines').
-export const COCKPIT_ONLY = [['moor', 'MOOR', 'rocker', 'mid', { up: 'Up · let go the lines', down: 'Down · moor to a ball or a pier' }]];
+export const COCKPIT_ONLY = [['moor', 'BAĞLA', 'rocker', 'mid', { up: 'Yukarı · halatları çöz', down: 'Aşağı · şamandıraya veya iskeleye bağla' }]];
 export const COCKPIT_CELLS = ['sails', 'moor', 'anchor', 'reef', 'engine', 'lines'];   // the cap's MOOR / DAWN push ('lines') only while DAWN is up
 // which cells a layout shows: { main: ids on the panel, more: ids in the PANEL row (null: no row) }
 export function panelCells(form) {

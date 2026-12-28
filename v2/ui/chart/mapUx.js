@@ -108,7 +108,7 @@ const CSS = `
   color:rgb(239 230 210);background:rgb(28 35 64 / .9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:inset 0 0 0 1px rgb(239 230 210 / .16),0 6px 18px rgb(14 20 40 / .3);opacity:0;transform:translate(4px,-50%);transition:opacity .15s ease,transform .15s ease}
 .lkc .lkc-tip[data-on]{opacity:1;transform:translate(0,-50%)}
-.lkc .lkc-tip b{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em}
+.lkc .lkc-tip b{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em}
 .lkc .lkc-tip .d{font:italic 400 13px/1 var(--lk-font);letter-spacing:.02em;color:rgb(239 230 210 / .72)}
 .lkc .lkc-tip .d::before{content:'—';margin-right:7px;opacity:.45;font-style:normal}
 .lkc .lkc-tip i{font:italic 400 12px/1 var(--lk-font);letter-spacing:.05em;color:rgb(239 230 210 / .5);margin-left:2px}
@@ -226,9 +226,9 @@ export function mountMapUx(ctx, { wake = null, layers = true, cursor = true, sai
   function clear() { if (!only) return false; only = null; n = 0; syncBar(); ctx.closeCard?.(); ctx.redraw(); return true; }   // the choice's card goes with it
   if (layers) {
     sw = document.createElement('div'); sw.className = 'lkc-lsw'; sw.setAttribute('role', 'radiogroup');
-    sw.setAttribute('data-own-keys', 'arrows'); sw.setAttribute('aria-label', 'Chart layers');
+    sw.setAttribute('data-own-keys', 'arrows'); sw.setAttribute('aria-label', 'Harita katmanları');
     if (sailor) {
-      tgBox = document.createElement('div'); tgBox.className = 'lkc-tg'; tgBox.setAttribute('role', 'group'); tgBox.setAttribute('aria-label', 'Chart marks');
+      tgBox = document.createElement('div'); tgBox.className = 'lkc-tg'; tgBox.setAttribute('role', 'group'); tgBox.setAttribute('aria-label', 'Harita işaretleri');
       for (const r of TOGGLES) {
         const b = document.createElement('button'); b.type = 'button'; b.dataset.sailor = r.id; b.setAttribute('aria-label', r.word); b.dataset.word = r.word; b.tabIndex = -1;
         b.innerHTML = layerIconSvg(r.id);
@@ -237,14 +237,14 @@ export function mountMapUx(ctx, { wake = null, layers = true, cursor = true, sai
       syncSailor();
     }
     if (full) {   // Full screen: the top bar's Full (src/ui/fullscreen.js, one shared instance); hidden where the API is missing (an iPhone)
-      fsBox = document.createElement('div'); fsBox.className = 'lkc-fs'; fsBox.setAttribute('role', 'group'); fsBox.setAttribute('aria-label', 'Full screen');
+      fsBox = document.createElement('div'); fsBox.className = 'lkc-fs'; fsBox.setAttribute('role', 'group'); fsBox.setAttribute('aria-label', 'Tam ekran');
       fsBtn = document.createElement('button'); fsBtn.type = 'button'; fsBtn.dataset.full = ''; fsBtn.tabIndex = -1;
-      fsBtn.dataset.word = 'Full screen'; fsBtn.dataset.hint = 'whole window';
+      fsBtn.dataset.word = 'Tam ekran'; fsBtn.dataset.hint = 'tüm pencere';
       fsBox.appendChild(fsBtn);
       const paintFs = () => {
         const on = fullscreen.active(), ok = fullscreen.supported();
         fsBox.hidden = fsBtn.hidden = !ok;
-        fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+        fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.setAttribute('aria-label', on ? 'Tam ekrandan çık' : 'Tam ekran');
         fsBtn.innerHTML = fullIconSvg(on);
         if (tipFor === fsBtn) tipText(fsBtn);
         fit();

@@ -67,7 +67,6 @@ ${P} .lk-card .lk-sup{height:44px;min-height:44px;border:0;border-radius:8px;pad
 ${P} .lk-card .lk-news{height:44px;min-height:44px;justify-content:flex-start;justify-self:stretch;grid-area:auto;margin:0;padding:0 14px;text-align:left}
 ${P} .lk-card .lk-supl,${P} .lk-card .lk-ver{display:none}
 /* one family with the desktop panel (owner, 2026-11-19: "audit the phone card as well"): one edge (16 px), one scale (8 / 16), the panel's pills and foot style */
-@font-face{font-family:'Velia Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-400.woff2) format('woff2')}
 ${P} .lk-card .lk-word{left:16px;top:10px;height:44px;display:flex;align-items:center;line-height:1;font-size:26px}
 ${P} .lk-card .lk-row.lk-sum{left:16px;top:56px;min-height:44px;font-size:15px;letter-spacing:.01em;padding:0;margin:0;max-width:calc(100% - var(--lk-rc) - 48px)}
 ${P} .lk-card .lk-row.lk-sum .ch{font-size:20px;opacity:.8}
@@ -96,7 +95,7 @@ ${P} .lk-card .lk-news .t{font:inherit;letter-spacing:inherit}
 ${P} .lk-card .lk-gh{height:44px;min-height:44px;justify-content:flex-start;gap:7px;padding:0 14px;border-radius:8px;font:400 16px/1 var(--lk-ui);letter-spacing:.04em;color:var(--navy)}
 ${P} .lk-card .lk-gh .lk-ghm{width:14px;height:14px}
 /* the slogan, where the header has the room: right of VELIA, the script, the brass wave, the tracked caps (the desktop panel's treatment, smaller) */
-${P} .lk-card .lk-hero .hs1{display:block;font:400 23px/1 'Velia Script','Snell Roundhand',Georgia,serif;font-style:italic;font-synthesis:none;white-space:nowrap}
+${P} .lk-card .lk-hero .hs1{display:block;font:500 23px/1 'Dancing Script','Playfair Display',Georgia,serif;font-style:normal;font-synthesis:none;white-space:nowrap}
 ${P} .lk-card .lk-hero .hs2{display:block;font:var(--lk-brand) 11px/1 var(--lk-font);letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;opacity:.92}   /* Jost, the wordmark's face: three faces on the card, as on the panel (2026-11-24) */
 ${P} .lk-card .lk-hero .hw{display:block;width:96px;height:7px;margin:3px 0 4px 2px;fill:none;stroke:var(--brass);stroke-width:1;stroke-linecap:round;opacity:.9;overflow:visible}
 /* the header (2026-12-02, as the desktop panel): VELIA, then LAKE TAHOE SIM on the wordmark's line; the script hero and its wave stay off the
@@ -114,12 +113,12 @@ export function mountPhoneCard(root, { doc = globalThis.document, liveChart = fa
   card.classList.add('pc');
   // the page's first paint is the desktop panel's card (tools/loading_shell.py): its pill reads Just sail; the phone's thumb pill says Sail
   const sail = card.querySelector('.lk-pick[data-mode=sail]'), sailWord = sail?.textContent ?? null;
-  if (sail && sailWord !== 'Sail') sail.textContent = 'Sail';
-  doc.defaultView?.document?.fonts?.load?.("23px 'Velia Script'", 'The real Lake Tahoe, in your browser.')?.catch?.(() => {});
+  if (sail && sailWord !== 'Yola Çık') sail.textContent = 'Yola Çık';
+  doc.defaultView?.document?.fonts?.load?.("23px 'Dancing Script'", 'Salda Gölü 3B')?.catch?.(() => {});
   const onKey = () => root.setAttribute('data-kbd', ''), onPtr = () => root.removeAttribute('data-kbd');   // the focus ring is for a keyboard player (as on the desktop panel)
   doc.addEventListener('keydown', onKey, true); doc.addEventListener('pointerdown', onPtr, true);
   if (liveChart) root.dataset.pcLive = '';   // the live map will take the box: the card drops its engraving now (one chart on the card)
-  const b = doc.createElement('button'); b.type = 'button'; b.className = 'lk-pmore'; b.setAttribute('aria-label', 'More'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'true');
+  const b = doc.createElement('button'); b.type = 'button'; b.className = 'lk-pmore'; b.setAttribute('aria-label', 'Daha fazla'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'true');
   b.innerHTML = '<span aria-hidden="true">⋯</span>';
   card.appendChild(b);
   const disposeInvitation = desktopInvitation(card, root, doc);

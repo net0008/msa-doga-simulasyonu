@@ -146,10 +146,10 @@ const PHOTOBOOK_CSS = `
 .lk-photobook .pb-words{display:flex;flex-direction:column;gap:calc(4px*var(--s));width:var(--cw);min-width:0}
 .lk-photobook .pb-mount[data-at=r] .pb-words{text-align:right;align-items:flex-end}
 .lk-photobook .pb-mount[data-at=below] .pb-words{width:var(--pw);text-align:center;align-items:center;gap:calc(2px*var(--s))}
-.lk-photobook .pb-cap{font:italic 400 max(16px,calc(19px*var(--s)))/1.3 'Velia Hand',Georgia,serif;color:var(--pb-ink)}
-.lk-photobook .pb-geo{display:block;font:600 max(15px,calc(15px*var(--s)))/1.25 'Velia SC',Georgia,serif;letter-spacing:.06em;color:rgb(28 35 64/.8)}
+.lk-photobook .pb-cap{font:italic 400 max(16px,calc(19px*var(--s)))/1.3 'Playfair Display',Georgia,serif;color:var(--pb-ink)}
+.lk-photobook .pb-geo{display:block;font:600 max(15px,calc(15px*var(--s)))/1.25 'Playfair Display',Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:rgb(28 35 64/.8)}
 .lk-photobook .pb-mount[data-at=below] .pb-geos{display:flex;column-gap:.9em;justify-content:center;flex-wrap:wrap}
-.lk-photobook .pb-note{margin-top:calc(14px*var(--s));font:italic 400 15px/1.4 'Velia Hand',Georgia,serif;color:rgb(28 35 64/.8)}
+.lk-photobook .pb-note{margin-top:calc(14px*var(--s));font:italic 400 15px/1.4 'Playfair Display',Georgia,serif;color:rgb(28 35 64/.8)}
 /* the foot: the credit line, quiet, then the pager */
 .lk-photobook .lb-foot{height:var(--pb-foot,48px);align-items:center;white-space:normal;font-size:15px}
 .lk-photobook[data-form=one] .lb-foot{height:36px}
@@ -157,7 +157,7 @@ const PHOTOBOOK_CSS = `
 .lk-photobook .lb-book{z-index:1}   /* its own layer, so the tabs tucked under the cover stay above the phone's backdrop */
 .lk-photobook[data-form=one]::before{content:'';position:fixed;inset:0;background:#1C2340;opacity:0;transition:opacity .25s ease}
 .lk-photobook[data-form=one]:is([data-state=open],[data-state=opening])::before{opacity:1;pointer-events:auto}
-.lk-photobook .pb-credit{flex:1;min-width:0;font:italic 400 max(15px,calc(15px*var(--s)))/1.35 'Velia Hand',Georgia,serif;color:rgb(28 35 64/.8)}
+.lk-photobook .pb-credit{flex:1;min-width:0;font:italic 400 max(15px,calc(15px*var(--s)))/1.35 'Playfair Display',Georgia,serif;color:rgb(28 35 64/.8)}
 .lk-photobook .pb-cred{all:unset;cursor:pointer;font:500 max(15px,calc(15px*var(--s)))/1 'Jost',sans-serif;font-style:normal;letter-spacing:.03em;color:rgb(28 35 64/.75);text-decoration:underline;text-decoration-color:rgb(28 35 64/.3);text-underline-offset:3px;margin-left:.5em}
 .lk-photobook .pb-cred:focus-visible{outline:2px solid var(--lb-focus);outline-offset:2px}
 .lk-photobook .lb-pg{flex:none;color:rgb(28 35 64/.8)}
@@ -181,7 +181,7 @@ const PHOTOBOOK_CSS = `
 .lk-photobook .pb-full:focus{outline:none}
 .lk-photobook .pb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .lk-photobook .pb-geoline{position:absolute;right:max(20px,2.2vw);bottom:max(18px,3vh);text-align:right;text-shadow:0 0 3px rgb(0 0 0/.9),0 1px 12px rgb(0 0 0/.8);pointer-events:none}
-.lk-photobook .pb-geoline b{display:block;font:500 max(15px,1.15vw)/1.2 'Velia Sub A',Georgia,serif;letter-spacing:.02em}
+.lk-photobook .pb-geoline b{display:block;font:500 max(15px,1.15vw)/1.2 'Playfair Display',Georgia,serif;letter-spacing:.02em}
 .lk-photobook .pb-geoline span{display:block;font:300 max(13px,.95vw)/1.3 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
 .lk-photobook .pb-pills{position:absolute;left:max(20px,2.2vw);bottom:max(14px,2.6vh);display:flex;gap:10px;flex-wrap:wrap}
 .lk-photobook .pb-pill{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgb(28 35 64/.55);border-radius:999px;background:#F6F1E7;color:#1C2340;

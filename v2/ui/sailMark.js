@@ -27,10 +27,10 @@ export const SAIL_MARK = Object.freeze({
 // What the mark says: NAV on (it turns itself on for a new mark in Sail) "Mark set. NAV is sailing there."; NAV off (it could not
 // turn on) says what comes next and NAV pulses once, calm: "Mark set. Click NAV to sail there." ("Tap" on a touch screen); the mark
 // moved says the same; the marina's pilot still motoring her out (later): NAV takes her there once she is clear
-export function markLine(was = false, { on = false, touch = false, later = false } = {}) {   // on: NAV is on now
-  const head = was ? 'Mark moved.' : 'Mark set.';
+export function markLine(was = false, { on = false, touch = false, later = false } = {}) {
+  const head = was ? 'Hedef taşındı.' : 'Hedef belirlendi.';
   if (on && later) return `${head} ${LATER_LINE}`;
-  return on ? `${head} NAV is sailing there.` : `${head} ${touch ? 'Tap' : 'Click'} NAV to sail there.`;
+  return on ? `${head} Otopilot hedefe ilerliyor.` : `${head} Gitmek için otopilota ${touch ? 'dokun' : 'tıkla'}.`;
 }
 
 // nav(): { on, touch } the pilot's state and the hand now (markLine); onSet(navOn): a mark was set or moved: the page turns NAV on for it
@@ -70,11 +70,11 @@ export function createSailMark({ waterAt, depthAt, boat = () => null, active = (
       const b = boat();
       const pt = b ? pushOutOk(b, pt0, (q) => depthAt(q.x, q.z) >= K.minDepthM, K.nearM) : pt0;
       const on = (q) => !!q && Math.hypot(q.x - mark.x, q.z - mark.z) < K.clearM;
-      if (mark && (on(pt0) || on(pt))) { mark = null; say('Mark cleared.'); return 'cleared'; }   // the spot tapped, or where it put the mark
-      if (!pt) return null;   // on the boat
+      if (mark && (on(pt0) || on(pt))) { mark = null; say('Hedef kaldırıldı.'); return 'cleared'; }
+      if (!pt) return null;
       const d = b ? Math.hypot(pt.x - b.x, pt.z - b.z) : Infinity;
-      if (d > K.maxM) { say('Too far to mark. Pick a spot nearer.', 'refuse.mark'); return 'refused'; }
-      if (!(depthAt(pt.x, pt.z) >= K.minDepthM)) { say('Too shallow there. Mark open water.', 'refuse.mark'); return 'refused'; }
+      if (d > K.maxM) { say('Hedef çok uzakta. Daha yakın bir nokta seç.', 'refuse.mark'); return 'refused'; }
+      if (!(depthAt(pt.x, pt.z) >= K.minDepthM)) { say('Burası fazla sığ. Açık suyu işaretle.', 'refuse.mark'); return 'refused'; }
       const was = !!mark;
       api.set(pt.x, pt.z);
       const n = nav() ?? {}, navOn = onSet(!!n.on) === true || !!n.on;   // the page may turn NAV on for the mark (main.js navAuto)

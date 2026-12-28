@@ -126,29 +126,24 @@ export const PLAY = Object.freeze({ downS: 2.0, downDeg: 100,   // the paraglide
 // the first flight's lines on the skipper's line (once ever each, ui/leanSkipper.js): how to bank 0.8 s after the launch, how to flare the
 // first time below 40 m over land; a finger's words where the flying finger is on
 export const TIPS = Object.freeze({
-  bank: Object.freeze({ kind: 'tip.glider.bank', keys: 'A and D to bank. Circle where the eagle circles.', touch: 'Drag on the right to bank. Circle where the eagle circles.', afterS: 0.8 }),
-  flare: Object.freeze({ kind: 'tip.glider.flare', keys: 'Near the ground, hold S to flare.', touch: 'Near the ground, drag down to flare.', belowM: 40 }),
-  // after the first climb of 100 m from a ridge-line or a ramp launch: the trees are the way down to speed
-  dive: Object.freeze({ kind: 'tip.glider.dive', keys: 'W to dive. The pines are below.', touch: 'Drag up to dive. The pines are below.', climbM: 100 }),
-  // standing on a hill launch's ramp: how to run it (from the first time on, R or Space starts already flying)
-  run: Object.freeze({ kind: 'tip.glider.run', keys: 'Run: hold W.', touch: 'Run: drag up.', again: 'Run: hold W. R or Space: already flying.', afterS: 0.8 }),
-  // lined up on the runway for the winch, from the second launch on (the first is seen whole)
-  winch: Object.freeze({ kind: 'tip.glider.winch', keys: 'R or Space: already flying.', touch: 'Tap: already flying.', afterS: 0.8 }),
-  // a course's start ring within reach in free flight, once the bank's line has had its time
-  ring: Object.freeze({ kind: 'tip.glider.ring', keys: 'Fly through a ring to start its course.', touch: 'Fly through a ring to start its course.', afterS: 5, withinM: 600 }),
-  // the craft's descent tool (glide.js DESCENT: its word stands for {tool}), once the bank's line has had its time
-  brake: Object.freeze({ kind: 'tip.glider.brake', keys: 'Hold Space for the {tool}, to come down.', touch: 'Hold a second finger down for the {tool}, to come down.', afterS: 9 }),
+  bank: Object.freeze({ kind: 'tip.glider.bank', keys: 'Yatmak için A ve D. Kuşun süzüldüğü yerde dön.', touch: 'Yatmak için sağa/sola sürükle. Kuşun süzüldüğü yerde dön.', afterS: 0.8 }),
+  flare: Object.freeze({ kind: 'tip.glider.flare', keys: 'Yere yaklaşınca yumuşak iniş için S tuşunu tut.', touch: 'Yere yaklaşınca yumuşak iniş için aşağı sürükle.', belowM: 40 }),
+  dive: Object.freeze({ kind: 'tip.glider.dive', keys: 'Hızlanmak için W tuşuna bas. Ağaçlar aşağıda.', touch: 'Hızlanmak için yukarı sürükle. Ağaçlar aşağıda.', climbM: 100 }),
+  run: Object.freeze({ kind: 'tip.glider.run', keys: 'Koşu: W tuşunu tut.', touch: 'Koşu: yukarı sürükle.', again: 'Koşu: W tuşunu tut. R veya Boşluk: doğrudan uçuş.', afterS: 0.8 }),
+  winch: Object.freeze({ kind: 'tip.glider.winch', keys: 'R veya Boşluk: doğrudan uçuş.', touch: 'Dokun: doğrudan uçuş.', afterS: 0.8 }),
+  ring: Object.freeze({ kind: 'tip.glider.ring', keys: 'Parkura başlamak için halkanın içinden geç.', touch: 'Parkura başlamak için halkanın içinden geç.', afterS: 5, withinM: 600 }),
+  brake: Object.freeze({ kind: 'tip.glider.brake', keys: 'Alçalmak için {tool} (Boşluk) tuşunu tut.', touch: 'Alçalmak için ikinci parmakla {tool} uygula.', afterS: 9 }),
 });
 // the descent tip in the craft's own word
 export const brakeTip = (craft) => { const w = DESCENT[craft] ?? DESCENT.hang; return { ...TIPS.brake, keys: TIPS.brake.keys.replace('{tool}', w), touch: TIPS.brake.touch.replace('{tool}', w) }; };
 // the views' words and the bar's icons (ui/sail.js: a camera's id, an activity's mark, or the icon's own 24 px paths): the chase shows
 // the craft's mark (ui/crafts.js CRAFT_MARKS), the pilot's eye the helm's eye; the top bar's camera ▾ lists the flown craft's rig in its order (viewsOf)
 export const VIEW_ROWS = Object.freeze({
-  chase: Object.freeze(['Chase', null]),
+  chase: Object.freeze(['Takip', null]),
   eye: Object.freeze(['Pilot', 'helm']),
-  tip: Object.freeze(['Wingtip', '<path d="M3.5 7.4 20.5 4.8"/><rect x="2" y="9.2" width="5" height="3.6" rx=".8"/><path d="M7 11h1.8M14 6.4l-2 7.6h4.4Z"/>']),
-  front: Object.freeze(['Front', '<path d="M4 10C5.8 6.4 8.6 4.8 12 4.8s6.2 1.6 8 5.2"/><circle cx="12" cy="15" r="2.6"/><path d="M8.8 20.4h6.4"/>']),
-  side: Object.freeze(['Side', '<path d="M5 15.6A8 4 0 1 0 8.4 9"/><path d="M8.6 6.2 8.4 9l-2.7.6"/><path d="M9.4 12.4 12 11l2.6 1.4"/>']),
+  tip: Object.freeze(['Kanat ucu', '<path d="M3.5 7.4 20.5 4.8"/><rect x="2" y="9.2" width="5" height="3.6" rx=".8"/><path d="M7 11h1.8M14 6.4l-2 7.6h4.4Z"/>']),
+  front: Object.freeze(['Ön', '<path d="M4 10C5.8 6.4 8.6 4.8 12 4.8s6.2 1.6 8 5.2"/><circle cx="12" cy="15" r="2.6"/><path d="M8.8 20.4h6.4"/>']),
+  side: Object.freeze(['Yan', '<path d="M5 15.6A8 4 0 1 0 8.4 9"/><path d="M8.6 6.2 8.4 9l-2.7.6"/><path d="M9.4 12.4 12 11l2.6 1.4"/>']),
 });
 export const viewsOf = (craft) => (RIGS[craft] ?? RIGS.hang).views.map((id) => Object.freeze([id, VIEW_ROWS[id][0], VIEW_ROWS[id][1] ?? CRAFT_MARKS[craft] ?? CRAFT_MARKS.hang]));
 // the ring under the flying finger: Tessie's tablet stick's look (living/tessiePlayer.js .tp-stick), shown only while the finger is down

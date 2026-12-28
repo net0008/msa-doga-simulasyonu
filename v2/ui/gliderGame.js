@@ -10,25 +10,24 @@
 // The HUD: the clock (a ring run) or the score with its chain (×3, a proximity run), the gate count ("4 / 8"), and the next medal's
 // mark to beat ("Gold 1:19.7"); a missed gate's line under it until it is flown through. The countdown's 3, 2, 1 in its place. No plate:
 // cream type on the scene with a navy shadow, as the crash's word (ui/crashWord.js).
-export const MEDAL_WORDS = Object.freeze({ gold: 'Gold', silver: 'Silver', bronze: 'Bronze', best: 'Best' });
+export const MEDAL_WORDS = Object.freeze({ gold: 'Altın', silver: 'Gümüş', bronze: 'Bronz', best: 'En iyi' });
 export const clockWords = (s) => { const t = Math.max(0, s ?? 0), m = Math.floor(t / 60), r = t - 60 * m; return m ? `${m}:${r.toFixed(1).padStart(4, '0')}` : r.toFixed(1); };
 export const bestKey = (course, craft) => `${course}:${craft}`;
-const scoreWords = (n) => Math.round(n ?? 0).toLocaleString('en-US');
+const scoreWords = (n) => Math.round(n ?? 0).toLocaleString('tr-TR');
 const valueWords = (course, v) => (course.type === 'ring' ? clockWords(v) : scoreWords(v));
-// a result in a few words: a ring run's time, else its points ('1:12.4', '860 pts'; the menu card's course tiles)
-export const resultWords = (course, v) => (course.type === 'ring' ? clockWords(v) : `${scoreWords(v)} pts`);
+export const resultWords = (course, v) => (course.type === 'ring' ? clockWords(v) : `${scoreWords(v)} puan`);
 
 export function hudWords(course, view, goal) {
   const aim = goal ? `${MEDAL_WORDS[goal.medal]} ${valueWords(course, goal.value)}` : '';
   if (view.state === 'countdown') return { big: String(Math.max(1, Math.ceil(view.wait))), small: course.name, note: aim };
   if (course.type === 'ring') {
-    return { big: clockWords(view.clock), small: `${Math.min(view.next + (view.state === 'end' ? 0 : 1), view.count)} / ${view.count}`, note: view.missed != null ? `Missed gate ${view.missed + 1}. Go back through it.` : aim };
+    return { big: clockWords(view.clock), small: `${Math.min(view.next + (view.state === 'end' ? 0 : 1), view.count)} / ${view.count}`, note: view.missed != null ? `${view.missed + 1}. kapı atlandı. Geri dönüp geç.` : aim };
   }
   if (course.type === 'prox') {
-    const small = view.next === 0 ? 'Dive to the start banner' : view.score ? 'Low and close' : 'Within 15 m of the pines';
+    const small = view.next === 0 ? 'Başlangıç afişine dalış yap' : view.score ? 'Alçak ve yakın uçuş' : 'Ağaçlara 15 m yakın uç';
     return { big: `${scoreWords(view.score)}${view.mult > 1 ? ` ×${view.mult}` : ''}`, small, note: aim };
   }
-  return { big: clockWords(view.clock), small: 'Land on the rings', note: aim };
+  return { big: clockWords(view.clock), small: 'Hedef halkalarına in', note: aim };
 }
 
 const CSS = `#lk-ghud{position:fixed;z-index:6;left:50%;top:var(--lk-cap-top,60px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;
@@ -59,8 +58,8 @@ export function createCourseHud({ doc = globalThis.document } = {}) {
 
 export function courseEndModel({ course, view, best = null, fresh = false, free = false }) {
   const done = view.ended === 'finish', medal = view.medal;
-  const title = course.type === 'ring' ? (done ? clockWords(view.result) : 'Down') : course.type === 'prox' ? `${scoreWords(view.result)} points` : view.result ? `${scoreWords(view.result)} points` : 'Missed the rings';
-  const bestLine = best == null ? '' : fresh ? ' New best.' : ` Best ${valueWords(course, best)}.`;
-  const line = `${medal ? `${MEDAL_WORDS[medal]} medal.` : 'No medal yet.'}${bestLine}`;
-  return { cause: 'glider', course: course.id, kicker: course.name, title, line, tip: course.tip, log: null, again: 'Retry (R)', others: [{ id: 'next', word: 'Next', label: free ? 'Free flight' : 'Next course' }] };
+  const title = course.type === 'ring' ? (done ? clockWords(view.result) : 'İniş') : course.type === 'prox' ? `${scoreWords(view.result)} puan` : view.result ? `${scoreWords(view.result)} puan` : 'Halkalar kaçırıldı';
+  const bestLine = best == null ? '' : fresh ? ' Yeni rekor.' : ` En iyi ${valueWords(course, best)}.`;
+  const line = `${medal ? `${MEDAL_WORDS[medal]} madalya.` : 'Henüz madalya yok.'}${bestLine}`;
+  return { cause: 'glider', course: course.id, kicker: course.name, title, line, tip: course.tip, log: null, again: 'Tekrar (R)', others: [{ id: 'next', word: 'Sonraki', label: free ? 'Serbest uçuş' : 'Sonraki parkur' }] };
 }

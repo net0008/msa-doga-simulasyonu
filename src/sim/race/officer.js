@@ -5,34 +5,34 @@
 //   const call = o.step(dt, { busy });    // at most one call, when the radio is quiet: { id, text, tokens, from } | null
 //   o.horns(raceEvents) → [{ n, long }]   // the committee boat's horn, to play now
 export const RACE_VOCAB = {
-  rc_one_min:  'Race committee to all boats. One minute to the start.',
-  rc_thirty:   'Race committee. Thirty seconds.',
-  rc_start:    'Race committee. The race is started. Good sailing.',
-  rc_ocs_me:   'Halcyon, over early. Return and restart.',
-  rc_ocs_easy: 'Halcyon, you are early. Dip back behind the line.',
-  rc_wrong:    'Halcyon, you missed the mark. Go back round it.',
-  rc_pen_pst:  'Halcyon, port and starboard. One turn.',
-  rc_pen_wl:   'Halcyon, windward and leeward. One turn.',
-  rc_pen_mark: 'Halcyon, mark touched. One turn.',
-  rc_w_me:     'Halcyon rounds the windward mark first.',
-  rc_w_wren:   'Osprey rounds the windward mark first.',
-  rc_i_me:     'Halcyon rounds the island mark first.',
-  rc_i_wren:   'Osprey rounds the island mark first.',
-  rc_fin_me:   'Halcyon finishes first.',
-  rc_fin_wren: 'Osprey finishes first.',
-  rc_photo:    'Race committee. Too close to call at the line. We are looking at the picture.',
-  wren_luck:   'Osprey to Halcyon. Good luck, skipper.',
-  wren_well:   'Osprey to Halcyon. Well sailed.',
-  wren_next:   'Osprey to Halcyon. Next time, Halcyon.',
+  rc_one_min:  'Yarış komitesinden tüm teknelere: Starta bir dakika.',
+  rc_thirty:   'Yarış komitesi: Otuz saniye.',
+  rc_start:    'Yarış komitesi: Yarış başladı. İyi seyirler.',
+  rc_ocs_me:   'MSA, erken çıkış. Geri dönüp yeniden başlayın.',
+  rc_ocs_easy: 'MSA, erken geçtiniz. Çizginin gerisine dönün.',
+  rc_wrong:    'MSA, şamandırayı kaçırdınız. Geri dönüp etrafından geçin.',
+  rc_pen_pst:  'MSA, iskele-sancak kuralı. Bir tam dönüş cezası.',
+  rc_pen_wl:   'MSA, rüzgârüstü-rüzgâraltı kuralı. Bir tam dönüş cezası.',
+  rc_pen_mark: 'MSA, şamandıraya temas. Bir tam dönüş cezası.',
+  rc_w_me:     'MSA rüzgârüstü şamandırasını ilk dönen tekne.',
+  rc_w_wren:   'Yeşilova rüzgârüstü şamandırasını ilk dönen tekne.',
+  rc_i_me:     'MSA ada şamandırasını ilk dönen tekne.',
+  rc_i_wren:   'Yeşilova ada şamandırasını ilk dönen tekne.',
+  rc_fin_me:   'MSA yarışı birinci bitirdi.',
+  rc_fin_wren: 'Yeşilova yarışı birinci bitirdi.',
+  rc_photo:    'Yarış komitesi: Çizgi çok yakın. Foto-finiş inceleniyor.',
+  wren_luck:   'Yeşilova’dan MSA’ya: Başarılar.',
+  wren_well:   'Yeşilova’dan MSA’ya: Tebrikler, iyi seyir.',
+  wren_next:   'Yeşilova’dan MSA’ya: Bir dahaki sefere, MSA.',
 };
 const SHOW = {
-  rc_one_min: 'One minute to the start.', rc_thirty: 'Thirty seconds.', rc_start: 'The race is started.', rc_ocs_me: 'Halcyon, over early. Return and restart.', rc_ocs_easy: 'Early. Dip back behind the line.', rc_wrong: 'Missed the mark. Go back round it.',
-  rc_pen_pst: 'Port and starboard. One turn.', rc_pen_wl: 'Windward and leeward. One turn.', rc_pen_mark: 'Mark touched. One turn.',
-  rc_w_me: 'Halcyon rounds the windward mark first.', rc_w_wren: 'Osprey rounds the windward mark first.', rc_i_me: 'Halcyon rounds the island mark first.', rc_i_wren: 'Osprey rounds the island mark first.',
-  rc_fin_me: 'Halcyon finishes first.', rc_fin_wren: 'Osprey finishes first.', rc_photo: 'Too close to call. Looking at the picture.',
-  wren_luck: 'Osprey: good luck, skipper.', wren_well: 'Osprey: well sailed.', wren_next: 'Osprey: next time, Halcyon.',
+  rc_one_min: 'Starta bir dakika.', rc_thirty: 'Otuz saniye.', rc_start: 'Yarış başladı.', rc_ocs_me: 'MSA, erken çıkış. Geri dönüp yeniden başla.', rc_ocs_easy: 'Erken çıkış. Çizginin gerisine dön.', rc_wrong: 'Şamandıra kaçırıldı. Geri dönüp etrafından geç.',
+  rc_pen_pst: 'İskele-sancak. Bir dönüş cezası.', rc_pen_wl: 'Rüzgârüstü-rüzgâraltı. Bir dönüş cezası.', rc_pen_mark: 'Şamandıraya temas. Bir dönüş cezası.',
+  rc_w_me: 'MSA rüzgârüstü şamandırasını ilk döndü.', rc_w_wren: 'Yeşilova rüzgârüstü şamandırasını ilk döndü.', rc_i_me: 'MSA ada şamandırasını ilk döndü.', rc_i_wren: 'Yeşilova ada şamandırasını ilk döndü.',
+  rc_fin_me: 'MSA yarışı birinci bitirdi.', rc_fin_wren: 'Yeşilova yarışı birinci bitirdi.', rc_photo: 'Bitiş çok yakın. Foto-finiş inceleniyor.',
+  wren_luck: 'Yeşilova: başarılar.', wren_well: 'Yeşilova: tebrikler.', wren_next: 'Yeşilova: bir dahaki sefere, MSA.',
 };
-export const OFFICER = { minGapS: 2.5, staleS: 14, from: { rc: 'Race committee', wren: 'Osprey' } };
+export const OFFICER = { minGapS: 2.5, staleS: 14, from: { rc: 'Yarış komitesi', wren: 'Yeşilova' } };
 export const call = (id) => ({ id, text: SHOW[id], from: id.startsWith('wren') ? OFFICER.from.wren : OFFICER.from.rc, tokens: [{ id, say: RACE_VOCAB[id], show: SHOW[id] }] });
 
 export function createOfficer({ R = OFFICER, forgiving: forgive = false } = {}) {   // forgiving: a boolean or () => boolean (Easy)

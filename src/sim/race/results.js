@@ -16,8 +16,8 @@ export function buildResult({ course, order, views, names, tier = 'medium', seed
 
 export function logLine(r, me = 'me') {
   const i = r.order.indexOf(me), row = r.rows[i], other = r.rows.find((x) => x.id !== me);
-  const ord = ['1st', '2nd', '3rd'][i] ?? `${i + 1}th`;
-  if (row.time === 'DNF') return `${r.courseName}: did not finish`;
+  const ord = `${i + 1}.`;
+  if (row.time === 'BİT' || row.time === 'DNF') return `${r.courseName}: tamamlanamadı`;
   return `${r.courseName}: ${ord}, ${mmss1(r.times[me])}${other ? `, ${other.name} ${i === 0 ? other.time : mmss1(r.times[other.id])}` : ''}`;
 }
 
@@ -30,4 +30,4 @@ export function recordBest(store, { course, tier, t }) {
   if (isNew) { all[k] = t; try { store?.setItem(KEY, JSON.stringify(all)); } catch { /* full or blocked */ } }
   return { best: isNew ? t : prev, isNew, prev };
 }
-export const bestLine = ({ best, isNew, prev }) => (isNew ? (prev == null ? `First time round: ${mmss1(best)}` : `New best: ${mmss1(best)} (was ${mmss1(prev)})`) : `Best: ${mmss1(best)}`);
+export const bestLine = ({ best, isNew, prev }) => (isNew ? (prev == null ? `İlk tur derecesi: ${mmss1(best)}` : `Yeni rekor: ${mmss1(best)} (önceki ${mmss1(prev)})`) : `En iyi: ${mmss1(best)}`);

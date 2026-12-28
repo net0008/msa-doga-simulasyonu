@@ -3,12 +3,12 @@
 //                               //   on a boundary does not flicker between two words
 //   POINTS                      // [{ id, label, from, to }] in |TWA| degrees, bow to stern
 export const POINTS = Object.freeze([
-  { id: 'irons', label: 'In irons', from: 0, to: 40 },
-  { id: 'close', label: 'Close-hauled', from: 40, to: 55 },
-  { id: 'closeReach', label: 'Close reach', from: 55, to: 80 },
-  { id: 'beam', label: 'Beam reach', from: 80, to: 100 },
-  { id: 'broad', label: 'Broad reach', from: 100, to: 150 },
-  { id: 'run', label: 'Running', from: 150, to: 180 },
+  { id: 'irons', label: 'Rüzgâra karşı (Ölü açı)', from: 0, to: 40 },
+  { id: 'close', label: 'Orsa seyri', from: 40, to: 55 },
+  { id: 'closeReach', label: 'Dar apaz', from: 55, to: 80 },
+  { id: 'beam', label: 'Apaz seyri', from: 80, to: 100 },
+  { id: 'broad', label: 'Geniş apaz', from: 100, to: 150 },
+  { id: 'run', label: 'Pupa seyri', from: 150, to: 180 },
 ]);
 export const HYST = 3;   // degrees
 

@@ -25,12 +25,12 @@ export function fingerNotch(i0, dy, moved = false) {
 // the notches, ahead to astern: v is the lever (engine.js; |v| < ENGINE.detent is neutral)
 // lit: the one word beside the knob while the engine runs
 export const NOTCHES = [
-  { id: 'full-ahead', label: 'FULL AHEAD', lit: 'FULL AHEAD', v: 1 },
-  { id: 'half', label: 'HALF', lit: 'HALF AHEAD', v: 0.6 },
-  { id: 'slow', label: 'SLOW', lit: 'SLOW AHEAD', v: 0.3 },
-  { id: 'stop', label: 'STOP', lit: 'NEUTRAL', v: 0 },
-  { id: 'slow-astern', label: 'SLOW ASTERN', lit: 'SLOW ASTERN', v: -0.35 },
-  { id: 'full-astern', label: 'FULL ASTERN', lit: 'FULL ASTERN', v: -1 },
+  { id: 'full-ahead', label: 'TAM İLERİ', lit: 'TAM İLERİ', v: 1 },
+  { id: 'half', label: 'YARIM', lit: 'YARIM İLERİ', v: 0.6 },
+  { id: 'slow', label: 'YAVAŞ', lit: 'YAVAŞ İLERİ', v: 0.3 },
+  { id: 'stop', label: 'DUR', lit: 'BOŞTA', v: 0 },
+  { id: 'slow-astern', label: 'YAVAŞ GERİ', lit: 'YAVAŞ GERİ', v: -0.35 },
+  { id: 'full-astern', label: 'TAM GERİ', lit: 'TAM GERİ', v: -1 },
 ];
 // the sprite: FRAMES frames for v = −1 … +1; the knob's centre at THETA·v from the slot's centre, R from the pivot
 // (blender/dash_throttle.py: the slot's centre at the cell's centre, the knob 50 mm out, ±40°, a 64 mm cell)
@@ -97,8 +97,8 @@ const ESC = `<svg class="esc" viewBox="0 0 64 128" preserveAspectRatio="none" ar
 <circle cx="12" cy="9" r="1.6" fill="#4A5056" stroke="#D5DADF" stroke-width=".5"/><circle cx="52" cy="119" r="1.6" fill="#4A5056" stroke="#D5DADF" stroke-width=".5"/>
 <rect x="36.5" y="17" width="7" height="96" rx="3.5" fill="url(#lkthr-sl)" stroke="#000" stroke-opacity=".6" stroke-width=".8"/>
 ${NOTCHES.map((n) => { const y = slotY(n.v).toFixed(1), long = n.id === 'stop'; return `<line x1="${long ? 22 : 27}" y1="${y}" x2="34" y2="${y}" stroke="#F2F4FA" stroke-opacity="${long ? 0.95 : 0.7}" stroke-width="${long ? 1.6 : 1}"/>`; }).join('')}
-<text class="e" x="32" y="13.2" text-anchor="middle">AHEAD</text>
-<text class="e" x="32" y="123" text-anchor="middle">ASTERN</text>
+<text class="e" x="32" y="13.2" text-anchor="middle">İLERİ</text>
+<text class="e" x="32" y="123" text-anchor="middle">GERİ</text>
 <text class="e n" x="14" y="${(slotY(0) + 4.2).toFixed(1)}" text-anchor="middle">N</text>
 </svg>`;
 const THROTTLE_CSS = `

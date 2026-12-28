@@ -64,7 +64,7 @@ export function createActivityWheel({ doc = globalThis.document ?? null, win = g
   function build() {
     if (el || !doc?.body) return el;
     if (!doc.getElementById('lk-awheel-css')) { const s = doc.createElement('style'); s.id = 'lk-awheel-css'; s.textContent = CSS; doc.head.appendChild(s); }
-    el = doc.createElement('div'); el.className = 'lk-awheel'; el.hidden = true; el.setAttribute('role', 'listbox'); el.setAttribute('aria-label', 'Activities');
+    el = doc.createElement('div'); el.className = 'lk-awheel'; el.hidden = true; el.setAttribute('role', 'listbox'); el.setAttribute('aria-label', 'Etkinlikler');
     doc.body.appendChild(el);
     el.addEventListener('pointermove', (e) => { if (!open) return; const b = el.querySelector('.aw').getBoundingClientRect(), i = slotAt(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2), b.width / 2); self.light(i != null && rows[i] ? i : null); });
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
@@ -84,9 +84,9 @@ export function createActivityWheel({ doc = globalThis.document ?? null, win = g
     const labels = rows.map((r, i) => {
       if (!r) return '';
       const a = slotAngle(i, n), x = 50 + (WHEEL.labelR / 2) * Math.sin(a), y = 50 - (WHEEL.labelR / 2) * Math.cos(a);
-      return `<div class="lb" data-i="${i}" role="option" aria-selected="false" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${MARKS[r.glyph] ?? ''}<b>${r.label}</b><span class="kc">${i + 1}</span>${r.id === currentId ? '<span class="now">now</span>' : ''}</div>`;
+      return `<div class="lb" data-i="${i}" role="option" aria-selected="false" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${MARKS[r.glyph] ?? ''}<b>${r.label}</b><span class="kc">${i + 1}</span>${r.id === currentId ? '<span class="now">aktif</span>' : ''}</div>`;
     }).join('');
-    el.innerHTML = `<div class="aw"><div class="blur"></div>${svg}${labels}<div class="hb"><span class="kc">T</span><small>let go to pick</small></div></div>`;
+    el.innerHTML = `<div class="aw"><div class="blur"></div>${svg}${labels}<div class="hb"><span class="kc">T</span><small>seçmek için bırak</small></div></div>`;
   }
   const self = {
     get el() { return el; }, get isOpen() { return open; }, get lit() { return lit; },
@@ -117,7 +117,7 @@ export function createActivityWheel({ doc = globalThis.document ?? null, win = g
 
 // ---- the top bar's activity control ----
 const markPaths = (row) => (MARKS[row.glyph] ?? '').replace(/^<svg[^>]*>|<\/svg>$/g, '');
-export const activityPick = (row) => ({ icon: markPaths(row), word: row.label, label: `Activity · ${row.label}` });
+export const activityPick = (row) => ({ icon: markPaths(row), word: row.label, label: `Etkinlik · ${row.label}` });
 const BTN_CSS = `.lk-view.nb .xt[data-x=act][hidden],.lk-view.nb .dv.act[hidden]{display:none!important}
 html[data-tessie-play] .lk-view.nb .lay.full > .dv:not(.act):not(:has(+ .xt[data-x=cond])){display:none!important}   /* as her the mode and view buttons go: one rule between the activity and the conditions */`;
 export function mountActivityButton({ doc = globalThis.document ?? null, current = () => null, listed = () => [], onPick = () => {}, can = () => true } = {}) {
@@ -136,7 +136,7 @@ export function mountActivityButton({ doc = globalThis.document ?? null, current
         const t = doc.createElement('span'); t.innerHTML = `<span class="dv act"></span>${grpHtml({ x: 'act', ...activityPick(row) })}`;
         const [dvEl, btn] = [...t.children];
         fs.after(dvEl, btn);
-        menus.push(pickMenu({ button: btn, host: bar.closest('.lk-view') ?? bar, name: 'Activity', doc, can,
+        menus.push(pickMenu({ button: btn, host: bar.closest('.lk-view') ?? bar, name: 'Etkinlik', doc, can,
           rows: () => listed().map((r) => [r.id, r.label, markPaths(r)]), current: () => current()?.id ?? null, pick: (id) => onPick(id) }));
         key = '';
       }

@@ -25,9 +25,8 @@ export const deg3 = (rad) => `${String(norm360(rad * DEG)).padStart(3, '0')}°`;
 
 // the rules. B: the boat (holdCourse, setPilot, holdHeading, handInput, phys); target(): the beacon's target ({ x, z, key, name }) or
 // null; nav(): sim/autoNav.js's (or a promise of it; null until loaded); tack: the assist (ui/assist.js createAssist: { press, active, offer, kind })
-export const PILOT_SAY = { plotting: 'Plotting a course to the mark.', beat: 'Beating up — tacking at the layline' };
-// the line as she starts to beat toward a new point (what: label(target): "point 2", a place's name, "the mark")
-export const beatLine = (what) => `Tacking up to ${what || 'the mark'}.`;
+export const PILOT_SAY = { plotting: 'Hedefe rota çiziliyor.', beat: 'Rüzgâra karşı — kılavuz hatta tramola atılıyor' };
+export const beatLine = (what) => `${what || 'Hedef'} yönüne rüzgâra karşı (tramola) ilerleniyor.`;
 // a point added (the double-tap mark, a chart target, a plan route point): NAV turns itself on so she heads there at once. Sail only:
 // a race is the player's to sail, Cruise has its own autopilot, Tessie has no boat. NAV already on takes the new point up by itself
 // (update); while the marina's pilot motors her out, NAV takes the point up once she is clear (pilot.later). → NAV on now
@@ -38,7 +37,7 @@ export function navForPoint({ pilot = null, sailing = true, race = false, played
   return !!pilot.engaged;
 }
 // the mark's line when NAV will take the point up only once the marina's pilot lets her go (ui/sailMark.js markLine)
-export const LATER_LINE = 'NAV takes her there once she is clear of the marina.';
+export const LATER_LINE = 'Otopilot, marina dışına çıkınca hedefe yönelecek.';
 // tip(id, text): a once-only tip (sail.js keeps it once per device): 'beat' at AUTO's first tack toward an upwind mark
 // note(text): the skipper's line for beatLine, once per point each time NAV takes her toward it; label(target): the point's words
 // harbour(): the harbour pilot (v2/sim/sailOut.js) or null: while it motors her out of the marina AUTO is lit ('harbour'); AUTO then
@@ -364,16 +363,16 @@ export function createHelmHud({ el, pilot, assist = null, onUse = () => {}, doc 
   const fitWord = () => {
     const cap = G.r - Math.max(1, Math.round(1.5 * G.k)) - Math.max(1.5, 2.25 * G.k), base = 10.5 * Math.max(1, G.k);
     pp.style.setProperty('--pd-fs', `${base}px`);
-    const was = cutK.textContent; cutK.textContent = 'FLOAT';
+    const was = cutK.textContent; cutK.textContent = 'TRAMOLA';
     let len = 0; try { len = cutK.getComputedTextLength?.() ?? 0; } catch { len = 0; }
     cutK.textContent = was;
-    const fs = len > 0 ? Math.min(base, base * (2 * cap - 5) / len) : Math.min(base, (2 * cap - 5) / (5 * 0.66));
+    const fs = len > 0 ? Math.min(base, base * (2 * cap - 5) / len) : Math.min(base, (2 * cap - 5) / (7 * 0.68));
     pp.style.setProperty('--pd-fs', `${fs.toFixed(2)}px`);
     pp.style.setProperty('--pd-fs2', `${Math.max(7, Math.min(fs * 0.82, G.moon * 0.62)).toFixed(2)}px`);
   };
   const build = () => {
     G = padGeometry(rimNow());
-    el.innerHTML = `<div class="pp">${padSvg(G, id)}<button type="button" data-id="key" class="key">TACK</button><button type="button" data-id="auto" class="moon" aria-label="${PILOT_LABEL}: autopilot">${PILOT_LABEL}</button></div>`;
+    el.innerHTML = `<div class="pp">${padSvg(G, id)}<button type="button" data-id="key" class="key">TRAMOLA</button><button type="button" data-id="auto" class="moon" aria-label="${PILOT_LABEL}: otopilot">${PILOT_LABEL}</button></div>`;
     pp = el.querySelector('.pp'); gkey = el.querySelector('g.key'); gmoon = el.querySelector('g.moon');
     cutK = gkey.querySelector('.cut'); lipK = gkey.querySelector('.lip');
     btn = { key: el.querySelector('button[data-id=key]'), auto: el.querySelector('button[data-id=auto]') };
@@ -400,14 +399,14 @@ export function createHelmHud({ el, pilot, assist = null, onUse = () => {}, doc 
     pilot.update();
     st = hudState({ mode: pilot.mode, assist });
     { const R = rimNow(); if (Math.abs(R - rAt) > 0.5) { rAt = R; build(); } }   // the wheel's size changed (a resize): redraw to it
-    if (st.word !== word) { word = st.word; const w = word === 'REFLOAT' ? 'FLOAT' : word; cutK.textContent = w; lipK.textContent = w; btn.key.textContent = word; }
+    if (st.word !== word) { word = st.word; const shortMap = { REFLOAT: 'YÜZDÜR', YÜZDÜR: 'YÜZDÜR', TRAMOLA: 'TRAMOLA', KAVANÇA: 'KAVANÇA', KURTAR: 'KURTAR', TACK: 'TRAMOLA', GYBE: 'KAVANÇA', FREE: 'KURTAR' }; const w = shortMap[word] ?? word; cutK.textContent = w; lipK.textContent = w; btn.key.textContent = w; }
     const k = `${st.auto}|${st.lit}|${st.dim}|${st.word}`;
     if (k !== key) {
       key = k;
       gmoon.classList.toggle('on', st.auto); btn.auto.setAttribute('aria-pressed', String(st.auto));
       gkey.classList.toggle('on', st.lit); gkey.classList.toggle('dim', st.dim); btn.key.classList.toggle('dim', st.dim); btn.key.setAttribute('aria-disabled', String(st.dim));
-      const name = { TACK: 'Tack', GYBE: 'Gybe', FREE: 'Free: get out of irons', REFLOAT: 'Refloat: kedge off' }[st.word] ?? st.word;
-      btn.key.setAttribute('aria-label', st.word === 'TACK' || st.word === 'GYBE' ? `${name} (Space)` : name);
+      const name = { TACK: 'Tramola', GYBE: 'Kavança', FREE: 'Rüzgârdan kurtul', REFLOAT: 'Sığlıktan kurtul', TRAMOLA: 'Tramola', KAVANÇA: 'Kavança', KURTAR: 'Rüzgârdan kurtul', YÜZDÜR: 'Sığlıktan kurtul' }[st.word] ?? st.word;
+      btn.key.setAttribute('aria-label', st.word === 'TACK' || st.word === 'GYBE' || st.word === 'TRAMOLA' || st.word === 'KAVANÇA' ? `${name} (Boşluk)` : name);
     }
     const cue = Math.round(st.cue * 50) / 50;
     if (cue !== cueAt) { cueAt = cue; pp.style.setProperty('--cue', String(cue)); }

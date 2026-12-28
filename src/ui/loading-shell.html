@@ -1,7 +1,6 @@
   <!-- lk-load:head — the loading page, the game's hero (design). The same block sits in demos/loading.html; tests/loading.test.mjs keeps them equal. -->
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Dancing+Script:wght@500;600&family=Jost:ital,wght@0,300..600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" />
   <link rel="preload" as="image" href="/brand/stills/reel-golden-1920.webp" imagesrcset="/brand/stills/reel-golden-960.webp 960w, /brand/stills/reel-golden-1280.webp 1280w, /brand/stills/reel-golden-1920.webp 1920w" imagesizes="(max-width:640px),(max-aspect-ratio:4/5) 420px, max(100vw, 177.8vh)" fetchpriority="high" />
   <script>
     (function () {
@@ -19,7 +18,7 @@
 __TOKENS__
   </style>
   <style>
-    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:block;src:url(/fonts/jost-latin.woff2) format('woff2')}
+    /* Jost loaded via Google Fonts latin-ext */
     @property --p{syntax:'<number>';inherits:true;initial-value:0}
     /* the page's own geometry: the column's left edge, its foot, the voyage's width; the cream, the ease and the rest are the tokens above */
     :root{--lk-col:clamp(32px,7.4vw,140px);--lk-top:clamp(36px,9vh,110px);--lk-foot:clamp(40px,9vh,100px);--lk-vw:clamp(220px,22vw,380px)}
@@ -101,7 +100,7 @@ __TOKENS__
     .lk-corner button:hover,.lk-corner button:focus-visible{background:rgb(var(--lk-brand-navy) / .55);border-color:rgb(var(--lk-cream) / .9);outline:none}
     .lk-sound .n{font-size:17px;line-height:1;transition:color .12s}
     #lk-load[data-sound=on] .lk-sound .n{color:rgb(var(--lk-amber))}   /* amber: the one state colour */
-    #lk-load[data-sound=on] .lk-sound .t::after{content:' on'}
+    #lk-load[data-sound=on] .lk-sound .t::after{content:' açık'}
     .lk-skip i{font-style:normal;font-size:1.3em;line-height:.7;opacity:.85}
     .lk-skip[data-on] i{display:none}
     .lk-skip[data-on] .t::before{content:'▸ '}

@@ -10,7 +10,7 @@ export const FIREWORKS_LEAD_H = 10 / 3600;     // the clock menu's Fireworks lan
 // in src/features/index.js's row order
 export const FEATURE_TIME_ROWS = {
   fireworks: [{
-    id: 'fireworks', name: 'Fireworks',
+    id: 'fireworks', name: 'Gece gösterisi',
     lit: (phase) => phase === 'lapse' || phase === 'show',
     // Cruise: its own Fireworks button (the trip to the viewing spot); no show on this page (another day): the share link's
     // page; else the clock to 10 game s before the show and the evening invited

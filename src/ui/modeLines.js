@@ -6,18 +6,18 @@
 //   cruiseLine('look', { touch: true, camera: 'Cinematic' })   // 'look round · tap Cinematic to change the camera · …'
 //   cruiseLine('above', { touch, northUp: true })
 export const CRUISE_LINES = {
-  look: { keys: 'look round · C the camera · A D to take the helm', touch: 'look round · tap {camera} to change the camera · Take the helm to steer' },
-  aboveNorth: { keys: 'From above · north up · V course up', touch: 'From above · north up' },
-  aboveCourse: { keys: 'From above · course up · V north up', touch: 'From above · course up' },
+  look: { keys: 'çevreye bak · kamera için C · dümeni almak için A D', touch: 'çevreye bak · kamerayı değiştirmek için {camera} · yön vermek için Dümeni al' },
+  aboveNorth: { keys: 'Kuş bakışı · kuzey yukarıda · rota yukarı için V', touch: 'Kuş bakışı · kuzey yukarıda' },
+  aboveCourse: { keys: 'Kuş bakışı · rota yukarıda · kuzey yukarı için V', touch: 'Kuş bakışı · rota yukarıda' },
 };
 export const REGATTA_WORDS = {
-  start: { keys: 'Start (Enter)', touch: 'Start' },
-  skipIntro: { keys: 'any key to skip', touch: 'tap to skip' },
+  start: { keys: 'Başlat (Enter)', touch: 'Başlat' },
+  skipIntro: { keys: 'atlamak için bir tuşa bas', touch: 'atlamak için dokun' },
 };
 
 export function cruiseLine(id, { touch = false, camera = null } = {}) {
   const l = CRUISE_LINES[id] ?? REGATTA_WORDS[id];
-  return l ? (touch ? l.touch : l.keys).replace('{camera}', camera || 'the camera button') : '';
+  return l ? (touch ? l.touch : l.keys).replace('{camera}', camera || 'kamera düğmesi') : '';
 }
 
 // the hand now: Sail's modality while its controls run (the 'modality' service in services), else the one given, else a coarse device

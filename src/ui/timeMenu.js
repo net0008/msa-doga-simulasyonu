@@ -13,13 +13,13 @@ import { featureTimeRows, FIREWORKS_LEAD_H } from '../features/timeRows.js';   /
 // normal day 2026-06-15: 05:34, 20:28, 21:00; golden hour from about 18:20, src/modes/chill/params.js). `hour` is where a pick puts the
 // clock (null: a period that is named but never picked); `from` is where the period starts. The clock menu offers four of them.
 export const TIMES = [
-  { id: 'dawn', name: 'Dawn', hour: 5.6, from: 4.75 },
-  { id: 'morning', name: 'Morning', hour: 8.5, from: 7 },
-  { id: 'noon', name: 'Noon', hour: 13, from: 11 },
-  { id: 'afternoon', name: 'Afternoon', hour: null, from: 16 },
-  { id: 'golden', name: 'Golden hour', hour: 19.25, from: 18.25 },
-  { id: 'dusk', name: 'Dusk', hour: 20.6, from: 20.25 },
-  { id: 'night', name: 'Night', hour: 22.5, from: 21.75 },
+  { id: 'dawn', name: 'Şafak', hour: 5.6, from: 4.75 },
+  { id: 'morning', name: 'Sabah', hour: 8.5, from: 7 },
+  { id: 'noon', name: 'Öğle', hour: 13, from: 11 },
+  { id: 'afternoon', name: 'Öğleden sonra', hour: null, from: 16 },
+  { id: 'golden', name: 'Altın saat', hour: 19.25, from: 18.25 },
+  { id: 'dusk', name: 'Gün batımı', hour: 20.6, from: 20.25 },
+  { id: 'night', name: 'Gece', hour: 22.5, from: 21.75 },
 ];
 // the period an hour of day falls in
 export function timeOf(hourOfDay) {
@@ -38,10 +38,10 @@ export function hourJump(unwrapped, target) {
 
 const at = (id) => TIMES.find((t) => t.id === id).hour;
 export const TIME_ROWS = Object.freeze([
-  { id: 'dawn', name: 'Dawn', hour: at('dawn') },
-  { id: 'midday', name: 'Midday', hour: at('noon') },
-  { id: 'golden', name: 'Golden hour', hour: at('golden') },
-  { id: 'night', name: 'Night', hour: at('night') },
+  { id: 'dawn', name: 'Şafak', hour: at('dawn') },
+  { id: 'midday', name: 'Öğle', hour: at('noon') },
+  { id: 'golden', name: 'Altın saat', hour: at('golden') },
+  { id: 'night', name: 'Gece', hour: at('night') },
   ...featureTimeRows().map(({ id, name }) => ({ id, name, hour: null })),
 ]);
 export { FIREWORKS_LEAD_H };   // the clock lands this far before the first shell's clock (game s; src/features/timeRows.js)

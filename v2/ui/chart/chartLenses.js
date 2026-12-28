@@ -42,12 +42,12 @@ const deepEnough = (row, env) => {
 
 export const LENSES = Object.freeze({
   sail: Object.freeze({
-    id: 'boat', name: 'Sail',
+    id: 'boat', name: 'Yelken',
     kinds: null, glyph: 'sloop', vector: true, wind: true, routes: true, flight: false, second: null, deepOnly: false,
     actions: () => undefined,
   }),
   tessie: Object.freeze({
-    id: 'tessie', name: 'Tessie', nearM: 2500,
+    id: 'tessie', name: 'Dalgıç', nearM: 2500,
     kinds: Object.freeze(['birthplace', 'place', 'second']),
     glyph: 'tessie', vector: false, wind: false, routes: false, flight: false, second: 'boat', deepOnly: true, depthLine: true,
     // one verb: "Dive in here" on her deep starts (the entrance picks it and dives in; in play the chart's way in); the boat's card goes back
@@ -62,7 +62,7 @@ export const LENSES = Object.freeze({
   // flight the starts ("Launch here": the boat moved there and a fresh Launch near it, in the craft picked: living/gliderPlayer.js
   // fromStart), the places and the boat as a quiet second mark, its card "Back to the boat": no Sail verb, no route, no boat speed
   glider: Object.freeze({
-    id: 'glider', name: 'Glider', menuMpp: 6,
+    id: 'glider', name: 'Yamaç Paraşütü', menuMpp: 6,
     kinds: (mode) => (mode === 'entrance' ? GLIDER_ENTRANCE : GLIDER_PLAY),
     glyph: 'craft', vector: false, wind: false, routes: false, flight: true, second: 'boat', deepOnly: false,
     actions: (kind, mode) => {
@@ -110,7 +110,7 @@ export function lensStarts(list, lens, env = {}) {
 // "Tessie seen here · today" for a sighting this session (when: 'today'), else as given ("Tessie often seen here")
 export function sightingNotes(list = []) {
   return (list ?? []).filter((t) => Number.isFinite(t?.x) && Number.isFinite(t?.z))
-    .map((t, i) => ({ id: `note-${i}`, x: t.x, z: t.z, text: t.text ?? (t.when ? `Tessie seen here · ${t.when}` : 'Tessie seen here') }));
+    .map((t, i) => ({ id: `note-${i}`, x: t.x, z: t.z, text: t.text ?? (t.when ? `Dalış gözlem noktası · ${t.when}` : 'Dalış gözlem noktası') }));
 }
 
 // The fireworks' places as notes with a starburst (Sail and Cruise): [{ id, x, z, text }] → notes; the words are the show's

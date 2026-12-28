@@ -92,7 +92,7 @@ import { createPhoneQuiet } from '../../src/ui/phoneQuiet.js';   // a phone's qu
 import { createLeanSkipper, textKind, helmLineAsk } from './leanSkipper.js';
 import { touchHand } from '../../src/ui/hand.js';
 import { createFirstHints, FIRST, KIND as FIRST_KIND, h2Line, h3Line } from './firstHints.js';   // the first sail's NAV and irons lines
-export const HELM_LINE = 'That\u2019s her ahead \u2014 the Halcyon. You\u2019re at her helm.';   // the two-boats cue's once-ever line (leanSkipper.js 'tip.helm.halcyon')   // the lean skipper (owner 2026-11-17): MUST at once, a tip once ever, no chatter, one line per 20 s
+export const HELM_LINE = 'İşte ileride — MSA gözlem teknesi. Dümen sizde.';   // the two-boats cue's once-ever line (leanSkipper.js 'tip.helm.halcyon')   // the lean skipper (owner 2026-11-17): MUST at once, a tip once ever, no chatter, one line per 20 s
 import { PILOT_SAY, navForPoint, LATER_LINE } from './autopilot.js';
 import { MARINA_ROUTE } from '../sim/sailOut.js';   // Lakeside Marina's mouth (Sail here home)
 import { SAIL_HOME } from '../sim/sailHome.js';
@@ -272,7 +272,7 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
     const planLoad = () => (planP ??= Promise.all([import('./plan.js'), import('./planChart.js')]).then(([{ mountPlan }, { loadPlanChart }]) => {
       plan = mountPlan({ services, cp, flags, clock, forecast: () => `${windField?.level}/${weather?.current?.()}`, chartP: loadPlanChart(), isTouch: () => document.documentElement.dataset.input === 'touch',
         cruisePick: (p) => services.get('cruisePick')?.(p) ?? null,   // Cruise's mark from the chart (v2/cruise/index.js)
-        offChart: (p, why) => world.sailMark?.()?.place(p, { line: why === 'route' ? 'No safe course there, so no route. The mark is lit.' : 'Past my chart, so no course. The mark is lit: sail to the light.' }) ?? null,   // Sail's mark (main.js: the beacon on it; drawn on the chart)
+        offChart: (p, why) => world.sailMark?.()?.place(p, { line: why === 'route' ? 'Oraya güvenli rota yok. İşaret yakıldı.' : 'Harita sınırı dışında. İşaret yakıldı: ışığa doğru yelken aç.' }) ?? null,   // Sail's mark (main.js: the beacon on it; drawn on the chart)
         onAdd: () => navToMark() });   // a route point added: NAV takes her there
       plan.setMode(mode);
       return plan.ready;
@@ -337,7 +337,7 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
       // the birthplaces (Phase 1b): the pins on the enlarged chart, "Sail from here" the veiled move (main.js's service)
       pins: () => { const svc = services.get('birthplace'); if (!svc || world.raceOn?.()) return []; const cur = svc.current; return svc.list().map((r) => ({ id: r.id, name: r.name, x: r.x, z: r.z, why: r.why, lit: r.id === cur })); },
       onPin: async (p) => { const r = await services.get('birthplace')?.moveTo(p.id); return r?.ok ? { ok: true } : { ok: false, text: REFUSALS[r?.why] ?? REFUSALS.unknown }; },
-      onAnchorage: (a) => { const m = world.sailMark?.(); if (!m) return; m.set(a.x, a.z); navToMark(); hint.flash?.(`${a.name}: the mark is set. ${services.get('pilot')?.later ? LATER_LINE : 'NAV takes her there.'}`, { secs: 5, kind: 'sea.anchorage' }); used(); },
+      onAnchorage: (a) => { const m = world.sailMark?.(); if (!m) return; m.set(a.x, a.z); navToMark(); hint.flash?.(`${a.name}: işaret konuldu. ${services.get('pilot')?.later ? LATER_LINE : 'Otopilot tekneyi oraya götürecek.'}`, { secs: 5, kind: 'sea.anchorage' }); used(); },
       ...(dialsV2 ? { glance: chartGlance(), mapGlance: chartGlance(), shoreWarn: Object.assign((h, x, z) => shoreArcs(h, x, z), { reach: DIALS_V2.shoreReachM }), cogOn: () => false, laylinesOn: proLayer, bezelOn: proLayer, poi: () => {   // the mini map: the nearest place
         const s = phys.state; if (!s) return null;
         const list = [], tg = world.navTarget?.(), mk = world.sailMark?.()?.mark;
@@ -397,7 +397,7 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
     if (cpSet) cp.setDestination = (d) => { cruiseDest = d && Number.isFinite(d.x) ? { x: d.x, z: d.z } : null; return cpSet(d); };
     const setWater = (p, line = null) => {   // a double-click on the water: "Mark set. Click NAV to sail there." (NAV does not start itself: owner 2026-11-15)
       const no = waterCheck(p); if (no) return { ok: false, text: no };
-      if (mode === 'cruise') { const r = services.get('cruisePick')?.({ op: 'add', x: p.x, z: p.z }); return r === 'set' ? { ok: true } : { ok: false, text: 'No safe way there for her. Pick another spot.' }; }
+      if (mode === 'cruise') { const r = services.get('cruisePick')?.({ op: 'add', x: p.x, z: p.z }); return r === 'set' ? { ok: true } : { ok: false, text: 'Oraya güvenli bir rota yok. Başka bir nokta seçin.' }; }
       return markAt(p, line);
     };
     // Lakeside Marina's mouth and the spot outside it where NAV hands her to the harbour pilot (v2/sim/sailOut.js MARINA_ROUTE, sailHome.js)
@@ -437,42 +437,42 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
         const pl = getPlan(); if (pl) await pl.ready;
         const c = pl?.check(p.x, p.z);
         if (!c) return { ok: false, text: 'The chart is still loading. Try again in a moment.' };
-        if (!c.ok && (c.reason === 'route' || c.reason === 'off')) return setWater(p, c.reason === 'route' ? 'No safe course there, so no route. The mark is lit.' : 'Past my chart, so no course. The mark is lit: sail to the light.');   // as the old chart: the mark instead
+        if (!c.ok && (c.reason === 'route' || c.reason === 'off')) return setWater(p, c.reason === 'route' ? 'Oraya güvenli rota yok. İşaret yakıldı.' : 'Harita sınırı dışında. İşaret yakıldı: ışığa doğru yelken aç.');   // as the old chart: the mark instead
         if (!c.ok) return { ok: false, text: c.say };
         pl.pick({ op: 'add', x: c.at[0], z: c.at[1] }); used();
         return { ok: true };
       },
       mode: () => mode,
-      clearTarget() { if (mode === 'cruise') { services.get('cruisePick')?.({ op: 'clear' }); return { ok: true }; } world.sailMark?.()?.clear?.(); hint.flash?.('Mark cleared.', { secs: 4, kind: 'chart.target' }); return { ok: true }; },
+      clearTarget() { if (mode === 'cruise') { services.get('cruisePick')?.({ op: 'clear' }); return { ok: true }; } world.sailMark?.()?.clear?.(); hint.flash?.('İşaret temizlendi.', { secs: 4, kind: 'chart.target' }); return { ok: true }; },
       canWaypoint(p) { const c = getPlan()?.check(p.x, p.z); return c ? c.ok : null; },   // the navigator's verdict now (null: its chart not in yet)
-      setCourse() { const pl = getPlan(); if (!pl?.course?.route.length) return { ok: false, text: 'Add a waypoint first.' }; pl.pick({ op: 'set' }); used(); return { ok: true }; },
-      clearRoute() { const pl = getPlan(); if (!pl) return { ok: false, text: 'No route to clear.' }; pl.pick({ op: 'clear' }); return { ok: true }; },
+      setCourse() { const pl = getPlan(); if (!pl?.course?.route.length) return { ok: false, text: 'Önce bir rota noktası ekleyin.' }; pl.pick({ op: 'set' }); used(); return { ok: true }; },
+      clearRoute() { const pl = getPlan(); if (!pl) return { ok: false, text: 'Temizlenecek rota yok.' }; pl.pick({ op: 'clear' }); return { ok: true }; },
       // the route, Google-Maps-like (owner, 2026-12-01): one destination and its stops. A lone Sail here is the mark; a stop added while
       // she sails to it makes a route of the two (the stop first), and NAV sails it leg by leg
       async addStop(p, index = null) {
         const no = waterCheck(p); if (no) return { ok: false, text: no };
         await planLoad(); const pl = getPlan(); if (pl) await pl.ready;
-        if (!pl?.course) return { ok: false, text: 'The chart is still loading. Try again in a moment.' };
+        if (!pl?.course) return { ok: false, text: 'Harita hâlâ yükleniyor. Birazdan tekrar deneyin.' };
         const m = world.sailMark?.(), mk = m?.mark ? { x: m.mark.x, z: m.mark.z } : null, n0 = pl.course.route.length;
         if (!n0 && mk) {   // sailing to the mark: [stop, mark], then go (strict: a refusal keeps the mark where it was)
           pl.pick({ op: 'add', x: mk.x, z: mk.z, strict: true });
-          if (pl.course.route.length !== 1) { pl.pick({ op: 'clear' }); return { ok: false, text: 'No safe course to your mark from here.' }; }
+          if (pl.course.route.length !== 1) { pl.pick({ op: 'clear' }); return { ok: false, text: 'Buradan işaretinize güvenli rota yok.' }; }
           pl.pick({ op: 'insert', index: 0, x: p.x, z: p.z, strict: true });
-          if (pl.course.route.length !== 2) { pl.pick({ op: 'clear' }); return { ok: false, text: 'No safe course through there.' }; }
+          if (pl.course.route.length !== 2) { pl.pick({ op: 'clear' }); return { ok: false, text: 'Bu noktadan güvenli rota yok.' }; }
           m.clear?.(); pl.pick({ op: 'set' }); navToMark(); used(); return { ok: true };
         }
-        if (!n0) return { ok: false, text: 'Pick a destination first.' };
+        if (!n0) return { ok: false, text: 'Önce bir varış noktası seçin.' };
         const lo = pl.course.active ? Math.max(0, pl.course.leg) : 0;
         const at = index ?? cheapestInsert(phys.state, pl.course.route, p, lo);
-        if (at < lo) return { ok: false, text: 'That leg is behind her.' };
+        if (at < lo) return { ok: false, text: 'Bu etap geride kaldı.' };
         pl.pick({ op: 'insert', index: at, x: p.x, z: p.z, strict: true });
-        if (pl.course.route.length !== n0 + 1) return { ok: false, text: 'No safe course through there.' };
+        if (pl.course.route.length !== n0 + 1) return { ok: false, text: 'Bu noktadan güvenli rota yok.' };
         used(); return { ok: true };
       },
       async planRoute(p) { world.sailMark?.()?.clear?.(); return this.addWaypoint(p); },   // the destination, nothing moves yet
       newDestination(p) { getPlan()?.pick({ op: 'clear' }); return this.sailHere(p); },   // while sailing: a fresh route, go now
       sailRoute() { const r = this.setCourse(); if (r.ok) { world.sailMark?.()?.clear?.(); navToMark(); } return r; },
-      removeStop(i) { const pl = getPlan(); if (!pl?.course?.route.length) return { ok: false, text: 'No route.' }; pl.pick({ op: 'remove', index: i }); return { ok: true }; },
+      removeStop(i) { const pl = getPlan(); if (!pl?.course?.route.length) return { ok: false, text: 'Aktif rota yok.' }; pl.pick({ op: 'remove', index: i }); return { ok: true }; },
       endRoute() { getPlan()?.pick({ op: 'clear' }); world.sailMark?.()?.clear?.(); return { ok: true }; },   // the planner says its own cleared line
       skipTo(i) { const pl = getPlan(), c = pl?.course; if (!c?.active || i <= c.leg) return { ok: false, text: '' }; for (let k = c.leg; k < i; k++) pl.pick({ op: 'remove', index: c.leg }); return { ok: true }; },
     });
@@ -499,7 +499,7 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
         if (!feature('playTessie').on) return [];
         const t = services.get('played')?.get?.('tessie'), s = t?.seen?.(), w = t?.water?.() ?? herWater;
         if (s) return [{ x: s.x, z: s.z, when: 'today' }];   // a note on the chart, not a point (ui/chart/chartLenses.js sightingNotes)
-        return w ? [{ x: w.x, z: w.z, text: 'Tessie often seen here' }] : [];
+        return w ? [{ x: w.x, z: w.z, text: 'Derin gözlem bölgesi' }] : [];
       };
       screen = mountMapScreen({ host, services, ux: wakeStore ? { wake: wakeStore, layers: true, cursor: true, sailor: parseV2Flags(globalThis.location?.search ?? '').chartlayers !== false } : null, mapHint: { seen: () => !!settings?.get('mapHintSeen'), done: () => settings?.set('mapHintSeen', true), sailSeen: () => !!settings?.get('sailHereSeen'), sailDone: () => settings?.set('sailHereSeen', true) }, box: feature('phoneCard').on, glass: feature('chartGlass').on, setupScene: feature('setupScene').on,
         sources: { boat: () => phys.state, track,
@@ -792,8 +792,8 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
   // (v2/sim/gennakerCrew.js) and says one quiet line as it goes up or comes down (leanSkipper.js 'gk.*': a phone once each a session)
   // the take-over (v2/sim/boat.js owned): the first W/S or R/F with crew trim on says it once a page
   let sheetsSaid = false;
-  B.onTakeOver = () => { if (sheetsSaid) return; sheetsSaid = true; hint.note?.('You have the sheets.', null, null, { kind: 'crew.sheets' }); };
-  B.onGennaker = (up, said) => { if (said?.said) hint.note?.(said.said === 'up' ? 'Gennaker up!' : 'Gennaker down.', null, null, { kind: `gk.${said.said}` }); };
+  B.onTakeOver = () => { if (sheetsSaid) return; sheetsSaid = true; hint.note?.('Yelken halatları sende.', null, null, { kind: 'crew.sheets' }); };
+  B.onGennaker = (up, said) => { if (said?.said) hint.note?.(said.said === 'up' ? 'Balon yelken açıldı!' : 'Balon yelken indirildi.', null, null, { kind: `gk.${said.said}` }); };
   // the gust field around the boat for the skill model (v1's sampleGust: at the boat and 150 m out at 45° either side of the bow)
   let gust = null, gustAt = -9;
   const sampleGust = () => {
@@ -816,22 +816,21 @@ export function createSailUi({ B, windField, clock, cockpit = null, terrain, can
     const crew = !!sea && (sea.crewHands || sea.crewEngine), crewHeld = a.phase === 'held' && !sea?.holdSaid;
     if (hints && station?.form === 'cockpit') { const h = hints.step(); hintCue = h.cue; if (h.say) seaUi?.say(h.say); } else hintCue = { sails: false, engine: false };   // the control hints: the desktop cockpit's switches only
     const line = status.step({ furl: s.furl ?? 0, furlWant: furlWantNow(), engine: crew ? 'off' : eng?.state, lever: crew ? 0 : eng?.lever ?? 0, anchor: { phase: crewHeld ? 'down' : a.phase, depth: a.depth },
-      tackle: sea?.tackle?.mode ?? 'free', bino: !!T && (!!T.latched || T.k > 0.5), radio: T?.channel, reef: s.reef ?? 0, reefing: s.reefing ?? 0, heel: s.heel, view: views.view, viewWord: `${VIEW_WORDS[views.view] ?? 'Chase'} view` }, t);
-    // the crew's own work on the same line: "Rounding up to anchor" while they stop her (said again each second, over the sails'
-    // and the lever's lines), and the skipper's "Anchor's holding." in place of v1's "Anchor holding"
+      tackle: sea?.tackle?.mode ?? 'free', bino: !!T && (!!T.latched || T.k > 0.5), radio: T?.channel, reef: s.reef ?? 0, reefing: s.reefing ?? 0, heel: s.heel, view: views.view, viewWord: `${VIEW_WORDS[views.view] ?? 'Takip'} görünümü` }, t);
+    // the crew's own work on the same line: "Demir için rüzgâra dönülüyor" while they stop her
     if (sea?.stopping) { if (t - crewSaidAt >= 1) { crewSaidAt = t; const said = `${sea.stopping.line ?? SEA_NOTES.rounding.speak.replace(/\.$/, '')}…`; viewSwitch?.say?.(said, { kind: 'sea.rounding' }); statusNow = { text: said, at: t }; } return; }   // the crew's own words for this stop (the depth, the chain, the breeze: v2/sim/seaCrew.js)
     crewSaidAt = -9;
-    if (line && t - upSaidAt < 2.2) return;   // "Anchor's up." stays up 2 s before the sails' own line
-    const out = line === 'Anchor holding' && sea?.holdSaid ? 'Anchor’s holding.' : line === 'Anchor up' ? 'Anchor’s up.' : line;
-    if (out === 'Anchor’s up.') upSaidAt = t;
-    if (out === 'Anchor’s holding.') holdTry = { until: t + HOLD_TRY_S, at: -9 };
-    if (out !== line) { viewSwitch?.say?.(out, { kind: out === 'Anchor’s up.' ? 'sea.up' : 'sea.holding' }); statusNow = { text: out, at: t }; seaUi?.armVoice?.(out === 'Anchor’s up.' ? 'up' : 'holding'); if (holdTry) holdTry.at = t; return; }   // the anchor's kinds (ui/seamanship.js SEA_KINDS)
-    // "Anchor's holding." is a tip (the lean skipper: once ever, never within 20 s of another line): dropped for the gap, it is offered
+    if (line && t - upSaidAt < 2.2) return;   // "Demir toplandı." stays up 2 s before the sails' own line
+    const out = line === 'Demir tuttu' && sea?.holdSaid ? 'Demir tutuyor.' : line === 'Demir toplandı' ? 'Demir toplandı.' : line;
+    if (out === 'Demir toplandı.') upSaidAt = t;
+    if (out === 'Demir tutuyor.') holdTry = { until: t + HOLD_TRY_S, at: -9 };
+    if (out !== line) { viewSwitch?.say?.(out, { kind: out === 'Demir toplandı.' ? 'sea.up' : 'sea.holding' }); statusNow = { text: out, at: t }; seaUi?.armVoice?.(out === 'Demir toplandı.' ? 'up' : 'holding'); if (holdTry) holdTry.at = t; return; }   // the anchor's kinds (ui/seamanship.js SEA_KINDS)
+    // "Demir tutuyor." is a tip (the lean skipper: once ever, never within 20 s of another line): dropped for the gap, it is offered
     // again each second while she still lies to it (up to HOLD_TRY_S), until the row shows it or the tip is spent
     if (holdTry) {
-      const lean = services.get('lean'), spent = !!lean?.state?.seen?.includes?.('sea.holding'), shown = (hint.el?.textContent ?? '').includes('Anchor’s holding');
+      const lean = services.get('lean'), spent = !!lean?.state?.seen?.includes?.('sea.holding'), shown = (hint.el?.textContent ?? '').includes('Demir tutuyor');
       if (spent || shown || t > holdTry.until || a.phase !== 'held' || !sea?.holdSaid) holdTry = null;
-      else if (!line && t - holdTry.at >= 1) { holdTry.at = t; viewSwitch?.say?.('Anchor’s holding.', { kind: 'sea.holding' }); seaUi?.armVoice?.('holding'); }
+      else if (!line && t - holdTry.at >= 1) { holdTry.at = t; viewSwitch?.say?.('Demir tutuyor.', { kind: 'sea.holding' }); seaUi?.armVoice?.('holding'); }
     }
     if (line) { viewSwitch?.say?.(line, { kind: status.kind ?? 'status' }); statusNow = { text: line, at: t }; }   // 'reply': the reef set with the sails down   // status: a phone keeps it (it answers the player's own tap)
   }

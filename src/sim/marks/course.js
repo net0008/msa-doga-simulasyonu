@@ -47,7 +47,7 @@ export function layCourse({ kind = 'windward-leeward', origin = { x: 0, z: 0 }, 
     seq = ['windward', 'leeward'];
   }
   const sequence = []; for (let i = 0; i < lapsN; i++) sequence.push(...seq);
-  const label = `${K.name === 'triangle' ? 'Triangle' : 'Windward-leeward'}, ${(L / NM).toFixed(2)} nm, ${rounding}`;
+  const label = `${K.name === 'triangle' ? 'Üçgen' : 'Rüzgâr üstü–altı'}, ${(L / NM).toFixed(2)} deniz mili, ${rounding === 'starboard' ? 'sancak' : 'iskele'}`;
   return { kind: K.name, rounding, laps: lapsN, lengthM: L, windFrom, origin: { ...origin }, marks, line: { a: 'committee', b: 'pin' }, sequence, label };
 }
 
@@ -122,11 +122,11 @@ export class CourseTracker {
 
 // a short line for the logbook / the quiet hint
 export function eventLine(ev, course) {
-  const name = { windward: 'the windward mark', leeward: 'the leeward mark', m1: 'the windward mark', m2: 'the wing mark', m3: 'the gybe mark' }[ev.mark] ?? 'a mark';
-  if (ev.type === 'rounded') return `Rounded ${name} to ${ev.side}`;
-  if (ev.type === 'wrongSide') return `${name[0].toUpperCase()}${name.slice(1)}: wrong side, go round again`;
-  if (ev.type === 'finished') { const m = Math.floor(ev.elapsed / 60), s = Math.round(ev.elapsed % 60); return `Course sailed: ${course?.label ?? 'practice'}, ${m} min ${String(s).padStart(2, '0')} s`; }
-  if (ev.type === 'markTouched') return 'Touched a mark';
+  const name = { windward: 'rüzgâr üstü şamandırası', leeward: 'rüzgâr altı şamandırası', m1: 'rüzgâr üstü şamandırası', m2: 'yan şamandıra', m3: 'kavança şamandırası' }[ev.mark] ?? 'şamandıra';
+  if (ev.type === 'rounded') return `${name} ${ev.side === 'starboard' ? 'sağdan (sancak)' : 'soldan (iskele)'} dönüldü`;
+  if (ev.type === 'wrongSide') return `${name}: yanlış taraf, tekrar dön`;
+  if (ev.type === 'finished') { const m = Math.floor(ev.elapsed / 60), s = Math.round(ev.elapsed % 60); return `Parkur tamamlandı: ${course?.label ?? 'alıştırma'}, ${m} dk ${String(s).padStart(2, '0')} sn`; }
+  if (ev.type === 'markTouched') return 'Şamandıraya dokunuldu';
   return '';
 }
 

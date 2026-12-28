@@ -231,8 +231,8 @@ const ICON = {
   restart: '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/>',
 };
 const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const WORD = { tack: 'Tack', gybe: 'Gybe', free: 'Free', refloat: 'Refloat' };
-const LABEL = { tack: 'Tack', gybe: 'Gybe', free: 'Free: get her out of irons', refloat: 'Refloat: kedge her off' };
+const WORD = { tack: 'Tramola', gybe: 'Kavança', free: 'Kurtar', refloat: 'Yüzdür' };
+const LABEL = { tack: 'Tramola', gybe: 'Kavança', free: 'Kurtar: rüzgâr üstüne çık', refloat: 'Yüzdür: sığlıktan kurtar' };
 
 // the top bar's material (src/ui/viewSwitch.js .isl): navy glass, the blur, one hairline, the shadow; its type and icon stroke
 export const FLAT_CSS = `
@@ -419,24 +419,24 @@ export function createFlat({ active = () => false, hidden = () => false, mode = 
   function build() {
     ensureTokens();
     if (!document.getElementById('lk-flat-css')) { const st = document.createElement('style'); st.id = 'lk-flat-css'; st.textContent = FLAT_CSS; document.head.appendChild(st); }
-    el = document.createElement('div'); el.className = 'lk-flat'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'boat controls'); el.hidden = true;
+    el = document.createElement('div'); el.className = 'lk-flat'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'tekne kontrolleri'); el.hidden = true;
     const pairRow = (id, icon, word, opts) => `<div class="row" data-row="${id}">${icon ? svg(icon) : ''}<span class="lbl">${word}</span><span class="pair" role="group" aria-label="${word.toLowerCase()}">`
       + opts.map((o, i) => `<button type="button" data-v="${i}">${o}</button>`).join('') + '</span></div>';
     el.innerHTML = '<div class="zone l" aria-hidden="true"></div><div class="zone r" aria-hidden="true"></div><div class="side l fl-plate"></div><div class="side r fl-plate"></div>'
-      + quarter('l auto', `${PILOT_LABEL}: hold this course, or sail to a mark`, 'auto', PILOT_LABEL, 'aria-pressed="false"')
-      + quarter('l take', 'Take the helm', null, 'Take the helm', 'hidden')
-      + quarter('r tack', 'Tack', 'tack', 'Tack')
-      + quarter('r stop gone', 'Stop: the engine to neutral', 'stop', 'Stop')
-      + `<button type="button" class="b more fl-plate" aria-label="more controls" aria-expanded="false">${svg('more')}</button>`
-      + '<button type="button" class="b moor fl-plate" aria-label="Moor: pick up the ball or tie up alongside; moored, let go" style="display:none">Moor</button>'
-      + '<button type="button" class="b dl fl-plate" data-k="chart" aria-label="chart: open the big chart"></button><button type="button" class="b dl fl-plate" data-k="wind" aria-label="Coach: raise it" aria-expanded="false"></button>'
-      + '<div class="ro race fl-plate" aria-live="off"></div><button type="button" class="b help fl-plate" hidden>Helper</button>'
+      + quarter('l auto', `${PILOT_LABEL}: bu rotayı tut veya hedefe git`, 'auto', PILOT_LABEL, 'aria-pressed="false"')
+      + quarter('l take', 'Dümeni devral', null, 'Dümeni devral', 'hidden')
+      + quarter('r tack', 'Tramola', 'tack', 'Tramola')
+      + quarter('r stop gone', 'Dur: motoru boşa al', 'stop', 'Dur')
+      + `<button type="button" class="b more fl-plate" aria-label="diğer kontroller" aria-expanded="false">${svg('more')}</button>`
+      + '<button type="button" class="b moor fl-plate" aria-label="Bağlan: şamandıraya veya iskeleye bağlan; bağlıyken çöz" style="display:none">Bağlan</button>'
+      + '<button type="button" class="b dl fl-plate" data-k="chart" aria-label="harita: büyük haritayı aç"></button><button type="button" class="b dl fl-plate" data-k="wind" aria-label="Rüzgâr göstergesi" aria-expanded="false"></button>'
+      + '<div class="ro race fl-plate" aria-live="off"></div><button type="button" class="b help fl-plate" hidden>Yardımcı</button>'
       + '<div class="clk" hidden></div><div class="mk" hidden></div>'
-      + `<button type="button" class="b rc fl-plate off" aria-label="Recentre view" tabindex="-1">${svg('recentre')}</button>`
+      + `<button type="button" class="b rc fl-plate off" aria-label="Görünümü ortala" tabindex="-1">${svg('recentre')}</button>`
       + '<div class="scrim" hidden></div>'
-      + `<div class="sheet drawer" role="dialog" aria-label="more controls" hidden><h3>Boat</h3>${pairRow('sails', 'sails', 'Sails', ['Up', 'Down'])}${pairRow('engine', 'engine', 'Engine', ['Off', 'On'])}`
-      + `${pairRow('anchor', 'anchor', 'Anchor', ['Up', 'Down'])}<div class="row" data-row="restart" hidden>${svg('restart')}<span class="lbl">Race</span><button type="button" class="act" data-act="restart">Restart</button></div>`
-      + `${pairRow('crew', 'crew', 'Crew', ['Off', 'On'])}</div>`;
+      + `<div class="sheet drawer" role="dialog" aria-label="diğer kontroller" hidden><h3>Tekne</h3>${pairRow('sails', 'sails', 'Yelken', ['Açık', 'Kapalı'])}${pairRow('engine', 'engine', 'Motor', ['Kapalı', 'Açık'])}`
+      + `${pairRow('anchor', 'anchor', 'Demir', ['Yukarı', 'Aşağı'])}<div class="row" data-row="restart" hidden>${svg('restart')}<span class="lbl">Yarış</span><button type="button" class="act" data-act="restart">Yeniden</button></div>`
+      + `${pairRow('crew', 'crew', 'Mürettebat', ['Kapalı', 'Açık'])}</div>`;
     root.appendChild(el);
     const q = (s) => el.querySelector(s);
     E = { zl: q('.zone.l'), zr: q('.zone.r'), sl: q('.side.l'), sr: q('.side.r'), auto: q('.auto'), take: q('.take'), tack: q('.tack'), tackW: q('.tack .w'), tackI: q('.tack svg'), stop: q('.stop'),
@@ -557,16 +557,16 @@ export function createFlat({ active = () => false, hidden = () => false, mode = 
     const S = L.steer, ol = bl;
     let st = '';
     for (let k = -3; k <= 3; k++) { const a = 45 + k * FLAT.steerDeg / 3; st += tick(L.pl, ol, S.r1 - (k ? 7 : 12), S.r1 - 2, a, k === 0 ? 'z' : k === -3 ? 's' : k === 3 ? 'p' : ''); }
-    E.sl.innerHTML = ring('steer', L.pl, ol, S.r0, S.r1, S.a0, S.a1, 'role="slider" aria-label="steer: drag round the corner, clockwise to starboard" aria-valuemin="-25" aria-valuemax="25" tabindex="0"')
+    E.sl.innerHTML = ring('steer', L.pl, ol, S.r0, S.r1, S.a0, S.a1, 'role="slider" aria-label="dümen: köşe boyunca sürükle, saat yönünde sancağa" aria-valuemin="-25" aria-valuemax="25" tabindex="0"')
       + `<svg class="eng" width="${ol.w}" height="${ol.h}" viewBox="0 0 ${ol.w} ${ol.h}">${hl(L.pl, ol, S.r0, S.r1, S.a0, S.a1)}${st}<line class="nd"/></svg>`;
     // the right side: one ring for the sheets (the throttle under motor)
     const o = br, span = R.a1 - R.a0;
     let sg = '', tg = '';
     for (let k = 0; k <= 6; k++) sg += tick(L.pr, o, R.r1 - 7, R.r1 - 2, R.a0 + span * k / 6);
-    sg += txt(L.pr, o, R.a0 + span * 0.82, R.r, 'Ease') + txt(L.pr, o, R.a0 + span * 0.16, R.r, 'In');   // down pulls in: In at the bottom end
+    sg += txt(L.pr, o, R.a0 + span * 0.82, R.r, 'Boşla') + txt(L.pr, o, R.a0 + span * 0.16, R.r, 'Kas');   // down pulls in: In at the bottom end
     sg += '<path class="ib main"/><line class="nd main"/>';
     for (const nt of NOTCHES) tg += tick(L.pr, o, R.r1 - (nt.v === 0 ? 14 : 8), R.r1 - 2, R.a0 + leverDeg(nt.v, span), nt.v === 0 ? 'z' : '');
-    tg += txt(L.pr, o, R.a0 + span * 0.8, R.r - 4, 'Ahead') + txt(L.pr, o, R.a0 + span * 0.5, R.r - 6, 'N') + txt(L.pr, o, R.a0 + span * 0.18, R.r - 4, 'Astern') + '<line class="nd thr"/>';
+    tg += txt(L.pr, o, R.a0 + span * 0.8, R.r - 4, 'İleri') + txt(L.pr, o, R.a0 + span * 0.5, R.r - 6, 'B') + txt(L.pr, o, R.a0 + span * 0.18, R.r - 4, 'Geri') + '<line class="nd thr"/>';
     // one ring for the main's sheet and, under motor, the throttle (its aria follows: see update)
     E.sr.innerHTML = ring('sheet', L.pr, o, R.r0, R.r1, R.a0, R.a1, 'role="slider" tabindex="0"')
       + `<svg class="eng" width="${o.w}" height="${o.h}" viewBox="0 0 ${o.w} ${o.h}">${hl(L.pr, o, R.r0, R.r1, R.a0, R.a1)}`
@@ -708,7 +708,7 @@ export function createFlat({ active = () => false, hidden = () => false, mode = 
       H.classList.toggle('lk-fl-race', m === 'race'); H.classList.toggle('lk-fl-res', results);
       if (!ctrls) setDrawer(false);
     }
-    if (motor !== shown.motor) { shown.motor = motor; cls(E.sr, 'motor', motor); E.sheetRing.setAttribute('aria-label', motor ? 'throttle: drag up for ahead, down for astern; N in the middle; tap an end for a notch' : 'sheets: drag down to pull in, up to ease; tap an end for a step'); E.sheetRing.setAttribute('aria-valuemin', motor ? '-1' : '0'); E.sheetRing.setAttribute('aria-valuemax', motor ? '1' : '100'); cls(E.tack, 'gone', motor); cls(E.stop, 'gone', !motor); E.tack.setAttribute('aria-hidden', String(motor)); E.stop.setAttribute('aria-hidden', String(!motor)); }
+    if (motor !== shown.motor) { shown.motor = motor; cls(E.sr, 'motor', motor); E.sheetRing.setAttribute('aria-label', motor ? 'gaz: ileri için yukarı, geri için aşağı sürükle; ortası boş' : 'ıskota: kasmak için aşağı, boşlamak için yukarı sürükle'); E.sheetRing.setAttribute('aria-valuemin', motor ? '-1' : '0'); E.sheetRing.setAttribute('aria-valuemax', motor ? '1' : '100'); cls(E.tack, 'gone', motor); cls(E.stop, 'gone', !motor); E.tack.setAttribute('aria-hidden', String(motor)); E.stop.setAttribute('aria-hidden', String(!motor)); }
     // MOOR: always there outside a race; lit while made fast or coming in
     const mo = ctrls && m !== 'race' && !!moor, mk = mo ? String(!!moor.lit?.()) : '';
     if (mk !== shown.moor) { shown.moor = mk; E.moor.style.display = mo ? '' : 'none'; if (mo) { cls(E.moor, 'lit', !!moor.lit?.()); E.moor.setAttribute('aria-pressed', String(!!moor.lit?.())); } }

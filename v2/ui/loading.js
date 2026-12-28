@@ -33,7 +33,7 @@ if (typeof document !== 'undefined') installHomeScreen({ flag: parseV2Flags(loca
 // the first card's words by the hand and the owner's rulings (2026-11-15), on the shell's markup (tools/loading_shell.py writes it
 // for v1 too, so v2 sets them here): no mode lit before a tap ("I need the enter mode gone"; home.js pickToEnter keeps it so), and
 // the start failure's line names the browsers that run v2 on any device (the no-WebGPU gate's list), not "desktop" ones
-export const FAIL_LINE = 'Try Chrome or Edge, Safari 26, or Firefox 141 or later.';
+export const FAIL_LINE = 'Güncel Chrome, Edge, Safari 26 veya Firefox 141 ve üzeri bir tarayıcı deneyin.';
 export function shellWords(root) {
   if (!root) return;
   for (const b of root.querySelectorAll('.lk-pick')) b.setAttribute('aria-checked', 'false');

@@ -67,15 +67,14 @@ export function placeLine(boat, { places = [], names = NAMES, regions = regionsO
   const bay = inBay(regions, x, z);
   if (bay && landM < GLANCE.midM) {
     for (const n of names) if (n.kind === 'water' && n.cls === 'B' && d(n) < GLANCE.atM && fits(n.text)) return n.text;   // the narrows
-    return 'Emerald Bay';
+    return 'Salda Gölü';
   }
-  if (!(landM < GLANCE.midM)) return 'Mid-lake';
+  if (!(landM < GLANCE.midM)) return 'Göl ortası';
   let off = null, od = GLANCE.offM;
-  for (const n of names) { if (n.kind !== 'land' || n.cls === 'A') continue; const q = d(n), t = `Off ${n.text}`; if (q < od && fits(t)) { od = q; off = t; } }
+  for (const n of names) { if (n.kind !== 'land' || n.cls === 'A') continue; const q = d(n), t = `${n.text} açıkları`; if (q < od && fits(t)) { od = q; off = t; } }
   if (off) return off;
-  // the region she is in: the nearest centre within its radius; its label, the open lake's own name past them
   let reg = null, rd = Infinity;
   for (const r of regions) { const q = Math.hypot(x - r.centre[0], z - r.centre[1]); if (q < r.radiusM && q < rd) { rd = q; reg = r; } }
-  const t = reg?.label?.text ?? reg?.name ?? 'Lake Tahoe';
-  return fits(t) ? t : reg?.name ?? 'Lake Tahoe';
+  const t = reg?.label?.text ?? reg?.name ?? 'Salda Gölü';
+  return fits(t) ? t : reg?.name ?? 'Salda Gölü';
 }

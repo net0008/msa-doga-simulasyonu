@@ -14,12 +14,9 @@ export const KIND = Object.freeze({ nav: 'tip.first.nav', irons: 'tip.first.iron
 const caps = (id) => { const r = KEY_ROWS.find((x) => x.id === id); if (!r) throw new Error(`firstHints: no key-map row "${id}"`); return r.k; };
 const and = (ks) => ks.join(' and ');
 
-// H1: "Steer with A and D. W and S trim the main; the crew trims for you." (a keyboard hand only; a finger keeps the wheel line)
-export const h1Line = () => `Steer with ${and(caps('steer'))}. ${and(caps('main'))} trim the main; the crew trims for you.`;
-// H2
-export const h2Line = ({ touch = false } = {}) => (touch ? `Tap ${PILOT_LABEL} and she holds her course.` : `Tired of steering? Click ${PILOT_LABEL} on the wheel and she holds her course.`);
-// H3: word, the round key's word now (assistState: FREE after ASSIST.ironsS in irons, before this line's FIRST.ironsS); Space presses it
-export const h3Line = ({ touch = false, word = 'FREE' } = {}) => (touch ? `In irons. Tap ${word}, or steer away.` : `In irons. Press ${and(caps('tack'))} (${word}), or bear away.`);
+export const h1Line = () => `${and(caps('steer'))} ile yön ver. ${and(caps('main'))} ana yelkeni ayarlar; ekip destek olur.`;
+export const h2Line = ({ touch = false } = {}) => (touch ? `${PILOT_LABEL} düğmesine dokun; tekne rotayı kendisi tutar.` : `Dümen tutmaktan yoruldun mu? Dümendeki ${PILOT_LABEL} düğmesine tıkla.`);
+export const h3Line = ({ touch = false, word = 'KURTAR' } = {}) => (touch ? `Ölü açıdasın. ${word} düğmesine dokun veya rüzgâr altına dön.` : `Ölü açıdasın. ${and(caps('tack'))} (${word}) tuşuna bas veya rüzgâr altına dön.`);
 
 // head to wind with the sails up and the engine off: inside ironsDeg of the true wind (the Coach's and FREE's own angle, ui/assist.js)
 export function headToWind(s, { engine = false, aground = false, held = false } = {}) {

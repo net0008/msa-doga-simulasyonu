@@ -3,12 +3,12 @@
 const DEG = Math.PI / 180;
 
 export const DIFFICULTY = [
-  { id: 'easy', label: 'Easy', tier: 'easy', forgiving: true, guide: true, line: 'Osprey sails gently. No penalties. A guide line shows the way.' },
-  { id: 'medium', label: 'Medium', tier: 'medium', forgiving: false, guide: true, line: 'Osprey races properly. Penalty turns count. The guide stays.' },
-  { id: 'hard', label: 'Hard', tier: 'hard', forgiving: false, guide: false, line: 'Osprey is sharp and covers you. No guide line.' },
+  { id: 'easy', label: 'Kolay', tier: 'easy', forgiving: true, guide: true, line: 'Rakip sakin seyreder. Ceza yok. Kılavuz çizgi yolu gösterir.' },
+  { id: 'medium', label: 'Orta', tier: 'medium', forgiving: false, guide: true, line: 'Rakip ciddi yarışır. Ceza dönüşleri geçerli. Kılavuz çizgi açık.' },
+  { id: 'hard', label: 'Zor', tier: 'hard', forgiving: false, guide: false, line: 'Rakip keskin yarışır ve rüzgârını kapatır. Kılavuz çizgi yok.' },
 ];
 export const diffById = (id) => DIFFICULTY.find((d) => d.id === id) ?? DIFFICULTY[0];
-export const RULES_TEXT = ['Cross the start line after the gun, not before.', 'Go round each mark the way the arrow shows.', "Don't hit the other boat."];
+export const RULES_TEXT = ['Başlangıç çizgisini işaretten sonra geç, önce değil.', 'Her şamandırayı okun gösterdiği yönden dön.', 'Diğer tekneye çarpma.'];
 export const BRIEF = { autoS: 20, introS: 4 };
 
 // the mini-chart: the course in a 200 x 140 box (north up, x east, z south), the start line, the marks with their side, the legs
@@ -17,9 +17,9 @@ export function briefModel(course, { w = 200, h = 140, pad = 16 } = {}) {
   const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
   const k = Math.min((w - 2 * pad) / (x1 - x0 || 1), (h - 2 * pad) / (z1 - z0 || 1));
   const P = (p) => [+(pad + (p[0] - x0) * k + ((w - 2 * pad) - (x1 - x0) * k) / 2).toFixed(1), +(pad + (p[1] - z0) * k + ((h - 2 * pad) - (z1 - z0) * k) / 2).toFixed(1)];
-  const side = (m) => (m.rounding === 'port' ? 'left' : 'right');
+  const side = (m) => (m.rounding === 'port' ? 'solunda (iskele)' : 'sağında (sancak)');
   const route = [P(course.line.centre), ...course.legs.slice(0, -1).map((l) => P(l.to)), P(course.line.centre)];
-  return { w, h, line: [P(course.line.committee), P(course.line.pin)], marks: course.marks.map((m) => ({ id: m.id, colour: m.colour, at: P(m.at), side: side(m), text: `Keep the ${m.colour} mark ${m.id} on your ${side(m)}` })),
+  return { w, h, line: [P(course.line.committee), P(course.line.pin)], marks: course.marks.map((m) => ({ id: m.id, colour: m.colour, at: P(m.at), side: side(m), text: `${m.id} şamandırasını ${side(m)} bırak` })),
     route, windArrow: { from: P([course.line.centre[0] + 200, course.line.centre[1] - 330]), dir: course.designWindFrom }, finish: P(course.line.centre) };
 }
 
@@ -29,7 +29,7 @@ export function guideModel({ pose, target, routeIdx = 0, reachM = 14 }) {
   let j = Math.min(routeIdx, target.route.length - 1);
   while (j < target.route.length - 1 && Math.hypot(target.route[j][0] - pose.x, target.route[j][1] - pose.z) < reachM) j++;
   const ccw = target.rounding === 'port';
-  return { mark: target.mark, routeIdx: j, wp: target.route[j], at: target.at, label: `Round ${ccw ? '⟲' : '⟳'} — keep it on your ${ccw ? 'left' : 'right'}` };
+  return { mark: target.mark, routeIdx: j, wp: target.route[j], at: target.at, label: `${ccw ? '⟲' : '⟳'} dön — ${ccw ? 'solunda (iskele)' : 'sağında (sancak)'} bırak` };
 }
 // a dashed line as segment pairs (a LineSegments geometry): dash m long, gap m between, from a to b
 export function dashSegments(a, b, dash = 3, gap = 3) {
@@ -50,10 +50,10 @@ export function edgeMarker({ x, y, w = 1 }, { width = 1280, height = 720, margin
   return { offscreen: true, x: px, y: py, angleDeg: Math.atan2(ex * width, ey * height) / DEG };   // 0 = up, 90 = right
 }
 // "Osprey is ahead 40 m": plain words for the plate. leadM > 0: the rival leads
-export function gapWords(leadM, name = 'Osprey') {
+export function gapWords(leadM, name = 'Yeşilova') {
   const m = Math.round(Math.abs(leadM) / 5) * 5;
-  if (m < 10) return `Level with ${name}`;
-  return leadM > 0 ? `${name} leads by ${m} m` : `You lead ${name} by ${m} m`;
+  if (m < 10) return `${name} ile başa baş`;
+  return leadM > 0 ? `${name} ${m} m önde` : `${name} önünde ${m} m öndesin`;
 }
 
 // the skipper's coaching: a few lines at the right moments, never two within 8 s, each once where it is a first (R.)
@@ -65,14 +65,14 @@ export function createCoach({ minGapS = 8 } = {}) {
     step(dt, { clock = -60, easy = true, events = [], covered = false, gustRatio = 1, lineS = null } = {}) {
       t += dt;
       for (const e of events) {
-        if (e.type === 'wrongSide' && e.id === 'me') return sayOnce(null, 'Wrong side of that one. Go back round it, the mark on your left.');
-        if (e.type === 'rounded' && e.id === 'me') return e.mark === 'W' ? sayOnce(null, 'Well rounded. Now the island mark, reaching, mark on your left.') : sayOnce(null, 'Good. Last stretch: straight for the line.');
-        if (e.type === 'ocs' && e.id === 'me' && !e.early && easy) return sayOnce(null, 'You were early. Dip back below the line.');
+        if (e.type === 'wrongSide' && e.id === 'me') return sayOnce(null, 'Yanlış taraftan geçtin. Geri dönüp şamandırayı solunda (iskele) bırak.');
+        if (e.type === 'rounded' && e.id === 'me') return e.mark === 'W' ? sayOnce(null, 'Güzel dönüş. Şimdi ada şamandırasına, solunda (iskele) bırak.') : sayOnce(null, 'Harika. Son etap: doğrudan bitiş çizgisine.');
+        if (e.type === 'ocs' && e.id === 'me' && !e.early && easy) return sayOnce(null, 'Erken çıktın. Çizginin gerisine dön.');
       }
-      if (clock < -45 && clock > -58) return sayOnce('s1', 'Stay below the line until the gun. I will call it.');
-      if (clock >= -22 && clock < -10 && easy) return sayOnce('s2', lineS != null ? `Line in ${Math.round(lineS)} seconds. Ease toward it.` : 'Ease toward the line. Gun in twenty.');
-      if (covered) return sayOnce('cover', 'Osprey is sitting on your wind. Tack away, or hold your lane.');
-      if (gustRatio > 1.25 && clock > 0) return sayOnce(`gust${Math.floor(t / 60)}`, 'Gust coming. Ease the sheet.');
+      if (clock < -45 && clock > -58) return sayOnce('s1', 'İşarete kadar çizginin gerisinde kal. Ben haber vereceğim.');
+      if (clock >= -22 && clock < -10 && easy) return sayOnce('s2', lineS != null ? `Çizgiye ${Math.round(lineS)} saniye. Yavaşça yaklaş.` : 'Çizgiye doğru yaklaş. Çıkışa yirmi saniye.');
+      if (covered) return sayOnce('cover', 'Rakip rüzgârını kapatıyor. Tramola at ya da hattını koru.');
+      if (gustRatio > 1.25 && clock > 0) return sayOnce(`gust${Math.floor(t / 60)}`, 'Sağanak geliyor. Iskotayı biraz boşla.');
       return null;
     },
     reset() { t = 0; last = -Infinity; done.clear(); },
@@ -80,10 +80,10 @@ export function createCoach({ minGapS = 8 } = {}) {
 }
 // the finish: always ends well (owner): the time, a personal best, a next step
 export function finishNote({ place, tierId, isNew, prev }) {
-  const next = tierId === 'easy' ? ' Try Medium next?' : tierId === 'medium' ? ' Try Hard next?' : '';
-  if (place === 1) return `You beat Osprey. Well sailed.${next}`;
-  if (isNew && prev == null) return `You finished your first race.${next || ' Beat Osprey next time?'}`;
-  return isNew ? `A personal best.${next}` : `Good race. Osprey is quick; one more go?`;
+  const next = tierId === 'easy' ? ' Orta seviyeyi denemek ister misin?' : tierId === 'medium' ? ' Zor seviyeyi denemek ister misin?' : '';
+  if (place === 1) return `Rakibi geçtin. Tebrikler.${next}`;
+  if (isNew && prev == null) return `İlk yarışını tamamladın.${next || ' Bir dahakine rakibi geçmeye ne dersin?'}`;
+  return isNew ? `Kişisel en iyi derecen.${next}` : `Güzel yarıştı. Bir tur daha ister misin?`;
 }
 // the briefing's step order: the card (auto-starts after 20 s), the rival intro (4 s, skippable), then the countdown
 export function createFlow({ show = true, S = BRIEF } = {}) {

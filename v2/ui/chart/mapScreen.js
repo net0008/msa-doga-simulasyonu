@@ -190,6 +190,73 @@ export function mountMapScreen({ host, root = globalThis.document?.getElementByI
   const offView = chart.on('view', (v) => { if (!entrance && st() === 'menu') lastMpp = v.mpp; });
 
   sync();   // the shell may be home already
+
+  // Açılış haritası yüklenirken (kıyı, yükselti ve derinlik katmanları hazırlanana dek) boş koyu ekran yerine ilerleme kartı göster
+  const mapLoad = (() => {
+    if (!ground.live || (ground.ready?.() ?? true)) return null;
+    if (!doc.getElementById('lk-mapload-css')) {
+      const stEl = doc.createElement('style');
+      stEl.id = 'lk-mapload-css';
+      stEl.textContent = `
+.lk-mapload{position:absolute;inset:0;left:var(--lk-panel-in,0px);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgb(12 34 62 / .78),rgb(4 12 24 / .92));z-index:4;pointer-events:none;transition:opacity .45s ease}
+.lk-mapload[data-done]{opacity:0}
+.lk-mapload .ml-card{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:240px;max-width:340px;padding:20px 24px;border-radius:18px;border:1px solid rgb(125 211 252 / .28);background:rgb(8 19 36 / .86);box-shadow:0 18px 48px rgb(0 0 0 / .45);backdrop-filter:blur(10px);color:#eef4fb;font-family:var(--lk-ui,sans-serif);text-align:center}
+.lk-mapload .ml-spin{width:32px;height:32px;border-radius:50%;border:2.5px solid rgb(125 211 252 / .2);border-top-color:#38bdf8;animation:lk-ml-spin .9s linear infinite}
+.lk-mapload .ml-top{display:flex;align-items:baseline;justify-content:space-between;width:100%;gap:12px}
+.lk-mapload .ml-title{font-size:13px;font-weight:700;letter-spacing:.02em;color:#f8fafc}
+.lk-mapload .ml-pct{font-size:14px;font-weight:800;color:#7dd3fc;font-variant-numeric:tabular-nums}
+.lk-mapload .ml-bar{width:100%;height:6px;border-radius:999px;background:rgb(255 255 255 / .12);overflow:hidden}
+.lk-mapload .ml-fill{height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#67e8f9);transition:width .25s ease}
+.lk-mapload .ml-sub{font-size:11.5px;color:#cbd5e1;line-height:1.4}
+@keyframes lk-ml-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lk-mapload .ml-spin{animation:none}}`;
+      doc.head.appendChild(stEl);
+    }
+    const el = doc.createElement('div');
+    el.className = 'lk-mapload';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.innerHTML = `<div class="ml-card"><div class="ml-spin" aria-hidden="true"></div><div class="ml-top"><span class="ml-title">Harita yükleniyor</span><span class="ml-pct">%8</span></div><div class="ml-bar"><div class="ml-fill"></div></div><div class="ml-sub">Kıyı çizgisi ve yükselti katmanları hazırlanıyor…</div></div>`;
+    host.appendChild(el);
+    const pctEl = el.querySelector('.ml-pct');
+    const fillEl = el.querySelector('.ml-fill');
+    const subEl = el.querySelector('.ml-sub');
+    const started = Date.now();
+    let done = false;
+    const isMapPainted = () => {
+      if (ground.ready?.()) return true;
+      const cv = host.querySelector('canvas');
+      if (!cv || cv.width < 40 || cv.height < 40) return false;
+      try {
+        const ctx = cv.getContext('2d');
+        if (!ctx) return false;
+        const cx = Math.floor(cv.width * 0.65), cy = Math.floor(cv.height * 0.5);
+        const px = ctx.getImageData(cx, cy, 1, 1).data;
+        // Koyu lacivert boş arka plan yerine harita rengi (göl mavisi / arazi tonu) çizildiğinde yüklemeyi kapat
+        return px[3] > 200 && (px[0] > 22 || px[1] > 42 || px[2] > 95);
+      } catch {
+        return false;
+      }
+    };
+    const stepText = (p) => (p < 35 ? 'Kıyı çizgisi ve yükselti verileri okunuyor…' : p < 68 ? 'Göl çanağı ve derinlik katmanları hazırlanıyor…' : p < 95 ? 'Yerleşim, yol ve bitki örtüsü yerleştiriliyor…' : 'Harita görünümü tamamlanıyor…');
+    const timer = win.setInterval(() => {
+      if (done) return;
+      const elapsed = (Date.now() - started) / 1000;
+      const isReady = isMapPainted() || elapsed >= 8.0;
+      const pct = isReady ? 100 : Math.min(94, Math.round(8 + (1 - Math.exp(-elapsed / 2.8)) * 86));
+      pctEl.textContent = `%${pct}`;
+      fillEl.style.width = `${pct}%`;
+      subEl.textContent = stepText(pct);
+      if (isReady) {
+        done = true;
+        win.clearInterval(timer);
+        el.setAttribute('data-done', '');
+        win.setTimeout(() => el.remove(), 450);
+      }
+    }, 180);
+    return { dispose() { done = true; win.clearInterval(timer); el.remove(); } };
+  })();
+
   const api = {
     chart, host, actions,
     get entrance() { return entrance; },
@@ -206,7 +273,7 @@ export function mountMapScreen({ host, root = globalThis.document?.getElementByI
     get lens() { return chart.lens?.id ?? LENSES.sail.id; },
     pickLens,
     insideHost: (t) => host.contains(t) || !!plan?.contains(t),
-    destroy() { plan?.dispose(); fact?.dispose(); mo?.disconnect(); ro?.disconnect(); offSel(); offAct(); offBoat(); offView(); chart.destroy(); lake(false); html.removeAttribute(LAKE_ATTR); host.remove(); delete html.dataset.mapCard; },
+    destroy() { mapLoad?.dispose(); plan?.dispose(); fact?.dispose(); mo?.disconnect(); ro?.disconnect(); offSel(); offAct(); offBoat(); offView(); chart.destroy(); lake(false); html.removeAttribute(LAKE_ATTR); host.remove(); delete html.dataset.mapCard; },
   };
   if (chart.keyLayer) chart.keyLayer.onEsc = () => api.escTaken();   // the map's layer (focus stack): its card or popover takes Esc before the menu
   return api;

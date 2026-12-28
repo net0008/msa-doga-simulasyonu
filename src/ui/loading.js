@@ -21,25 +21,25 @@ import { reelLink } from './deferLoad.js';   // the link as measured: the deskto
 
 // the sailor's status line on the card (owner, 2026-10-30; replaced the lake's invitation): it names the real stage,
 // so it moves with the bar: the wind and the water, then the boat's rigging, then the sails
-const WIND = 'Checking the wind…', RIG = `Rigging ${CURRENT_VESSEL.name}…`, HOIST = 'Hoisting the main…';
-export const READY_LINE = 'Ready to cast off.';
+const WIND = 'Rüzgâr ölçülüyor…', RIG = `${CURRENT_VESSEL.name} hazırlanıyor…`, HOIST = 'Ana yelken basılıyor…';
+export const READY_LINE = 'Yola çıkmaya hazır.';
 // the language picker (owner, 2026-10-30): English for now. P2 (Chinese): add 'zh' to LANGS here and in src/ui/settings.js,
 // enable its <li> in src/ui/loading-shell.html, put the strings in a table keyed by lang and make setLang() swap them.
-export const LANGS = ['en'];
+export const LANGS = ['tr', 'en'];
 export const STAGES = {   // name → [caption, fraction when the stage begins, the status line]; the line creeps toward the next stage between calls
-  modules: ['loading', 0.0, WIND],
-  gpu: ['waking the lake', 0.02, WIND],
-  terrain: ['raising the ridges', 0.04, WIND],
-  water: ['filling the lake', 0.12, WIND],
-  trees: ['planting the pines', 0.26, RIG],
-  shore: ['setting the shore', 0.42, RIG],
-  sky: ['building the sky', 0.72, HOIST],
-  boat: ['rigging the boat', 0.95, HOIST],
+  modules: ['yükleniyor', 0.0, WIND],
+  gpu: ['sahne başlatılıyor', 0.02, WIND],
+  terrain: ['sırtlar oluşturuluyor', 0.04, WIND],
+  water: ['göl dolduruluyor', 0.12, WIND],
+  trees: ['kıyı örtüsü yerleştiriliyor', 0.26, RIG],
+  shore: ['kıyı hattı ayarlanıyor', 0.42, RIG],
+  sky: ['gökyüzü kuruluyor', 0.72, HOIST],
+  boat: ['tekne hazırlanıyor', 0.95, HOIST],
 };   // the fractions follow a measured load: the sky (LUTs + shader compile) is the long one
 const ORDER = Object.keys(STAGES);
 const FAIL = {
   nowebgpu: null,   // the inline copy
-  error: ['The lake did not load.', 'Reload the page; if it happens again, tell us which browser.'],
+  error: ['Sahne yüklenemedi.', 'Sayfayı yenileyin; sorun sürerse farklı bir tarayıcı deneyin.'],
 };
 const MIN_CARD = 1.0;   // s from the first paint before the invitation may show (paint first: the card's stagger ends at ≈ 0.9 s; there is no studio beat any more)
 const OUT = 1.6;        // s, the dissolve
@@ -245,7 +245,7 @@ export function installLoading({
       // (src/audio.js listens for the same keydown / pointerdown on the window), so nothing here stops it.
       root.dataset.state = 'home';
       const qd = homeApi?.queued;   // a mode tapped while loading: the line says it is entering
-      line(qd ? `Entering ${qd[0].toUpperCase()}${qd.slice(1)}…` : READY_LINE);
+      line(qd ? `${qd[0].toUpperCase()}${qd.slice(1)} başlatılıyor…` : READY_LINE);
       for (const n of root.querySelectorAll('[inert]')) n.removeAttribute('inert');
       dispatchEvent(new CustomEvent('lakeshore:home'));
     } else out();

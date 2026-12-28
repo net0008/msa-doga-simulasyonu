@@ -158,9 +158,9 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
   card.innerHTML = '<span class="hd"><b class="t"></b><span class="lg"></span></span><span class="w"></span><button type="button" class="go"></button><span class="more"></span><i class="say" role="status" aria-live="polite"></i>';
   el.appendChild(card);
   const rc = document.createElement('button'); rc.type = 'button'; rc.className = 'lkc-rc'; rc.hidden = true; rc.innerHTML = RC_SVG;
-  rc.title = 'Back to the boat (Home)'; rc.setAttribute('aria-label', 'Back to the boat');
+  rc.title = 'Tekneye dön (Home)'; rc.setAttribute('aria-label', 'Tekneye dön');
   const zb = (txt, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lkc-zb'; b.textContent = txt; b.setAttribute('aria-label', label); b.title = label; return b; };
-  const zin = zb('+', 'Zoom in'), zout = zb('\u2212', 'Zoom out');
+  const zin = zb('+', 'Yakınlaştır'), zout = zb('\u2212', 'Uzaklaştır');
   const ctl = document.createElement('div'); ctl.className = 'lkc-ctl'; ctl.append(zin, zout, rc); el.appendChild(ctl);   // + and − stacked over the recentre chip (bottom right)
   const hintEl = document.createElement('p'); hintEl.className = 'lkc-hint'; hintEl.setAttribute('role', 'status'); ctl.appendChild(hintEl);   // the usage line's fixed home: beside the foot of the control column, right-aligned to it
   const cardT = card.querySelector('.t'), cardW = card.querySelector('.w'), cardLg = card.querySelector('.lg'), cardGo = card.querySelector('.go'), cardSay = card.querySelector('.say'), cardMore = card.querySelector('.more');
@@ -1282,7 +1282,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     setLens(l) {
       const next = l ?? LENSES.sail; if (next === lens) return;
       lens = next; closeCard(); uxApi?.setLens?.(lens.id); refreshRows(); dirty = true;   // her lens: Sail's one-time line ('Click the water to sail there') goes with Sail's lens
-      rc.title = lens.glyph === 'tessie' ? 'Back to Tessie (Home)' : 'Back to the boat (Home)'; rc.setAttribute('aria-label', lens.glyph === 'tessie' ? 'Back to Tessie' : 'Back to the boat');
+      rc.title = lens.glyph === 'tessie' ? 'Dalgıca dön (Home)' : 'Tekneye dön (Home)'; rc.setAttribute('aria-label', lens.glyph === 'tessie' ? 'Dalgıca dön' : 'Tekneye dön');
     },
     get lens() { return lens; },
     setGlass(a = 1) { glass = clamp(+a || 0, 0.5, 1); el.toggleAttribute('data-glass', glass < 1); dirty = true; },   // the ground at this opacity (the host's CSS blurs the lake behind it)

@@ -39,11 +39,8 @@ export { FONT, UI };   // captainView.js and chartplotter.js import it from here
 // The subtitle faces (type study 2026-10-30; renders/…/subfont-sheet): A Fraunces (SOFT 100, WONK, opsz 60: the default), B Cormorant Garamond 600, C Newsreader,
 // D Spectral 500, E Figtree; `?subfont=b..e` picks another, the tuning (size, tracking, weight) is in tokens.css. Latin subsets in /fonts/sub/, all SIL OFL 1.1.
 export const SUBFONTS = ['a', 'b', 'c', 'd', 'e'];
-const SUBFACE = (n, f, w) => `@font-face{font-family:'Velia Sub ${n}';font-style:normal;font-weight:${w};font-display:swap;src:url(/fonts/sub/${f}.woff2) format('woff2')}`;
 const CSS = `
-${SUBFACE('A', 'fraunces-soft', '400 700')}${SUBFACE('B', 'cormorant-garamond-600', '600')}${SUBFACE('C', 'newsreader', '400 700')}${SUBFACE('D', 'spectral-500', '500')}${SUBFACE('E', 'figtree', '300 900')}
-@font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2')}
-@font-face{font-family:'Jost';font-style:italic;font-weight:300 500;font-display:swap;src:url(/fonts/jost-italic-latin.woff2) format('woff2')}
+/* Jost loaded via Google Fonts latin-ext */
 .lk-hint{position:fixed;left:var(--lk-mx);bottom:var(--lk-my);z-index:var(--lk-z-hud);pointer-events:none;user-select:none;
   font:var(--lk-regular) var(--lk-fs-label)/1.2 var(--lk-ui);color:var(--lk-ink);letter-spacing:var(--lk-track);font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -101,7 +98,8 @@ ${SUBFACE('A', 'fraunces-soft', '400 700')}${SUBFACE('B', 'cormorant-garamond-60
 `;
 
 // The hints. keys: what makes it "used"; the conditions live in update().
-const CAP = (k) => `<span class="cap${k.length > 2 ? ' wide' : ''}" data-k="${k}">${k}</span>`;
+const CAP_TR = { drag: 'sürükle', click: 'tıkla', wheel: 'tekerlek', Space: 'Boşluk', Shift: 'Shift', Esc: 'Esc' };
+const CAP = (k) => { const t = CAP_TR[k] ?? k; return `<span class="cap${t.length > 2 ? ' wide' : ''}" data-k="${k}">${t}</span>`; };
 const CAPS = (...ks) => `<span class="caps">${ks.map(CAP).join('')}</span>`;
 const ROW = (caps, label) => CAPS(...caps) + `<span class="label">${label}</span>`;
 const LINE = (label) => `<span class="label" style="margin-left:0">${label}</span>`;
@@ -124,7 +122,7 @@ const HINTS = {
 };
 // The full list, under H: the same table as the Keys page (keysContent.js), two items to a line.
 export const LIST = LIST_ROWS;
-const CREDIT = '<span class="credit">Map data © OpenStreetMap contributors</span>';   // ODbL attribution (the towns)
+const CREDIT = '<span class="credit">Harita verisi © OpenStreetMap katkıda bulunanları</span>';   // ODbL attribution (the towns)
 // The pro rows (in the list only once trim is mastered, or while pro is on: Settings, ?pro=1). Settings (sailing: pro) turns pro mode
 // on (feat/pro-sailing): the sail controls the crew keeps in basic mode; the untaught crew keys after.
 export const PRO_LIST = PRO_ROWS;
@@ -143,7 +141,7 @@ const MOUSE = {
 // Touch-phrased lines (owner, 2026-10-31: iOS still showed key caps): the finger's words, never a cap. The sail and helm lines
 // come from words.js PHRASES.touch ("drag a winch down", "drag the wheel"); the rest are whole sentences. Shown when the
 // input modality is touch (pointer.js: a finger last, or a coarse device before any input).
-const TOUCH_TEXT = { chart: 'Lost? Tap the chart, top right', wind: 'Want a different breeze? Tap Wind, top bar', look: 'Have a look round: drag with two fingers, pinch to come closer' };
+const TOUCH_TEXT = { chart: 'Yönünü mü şaşırdın? Sağ üstteki haritaya dokun', wind: 'Farklı bir rüzgâr mı istersin? Üst çubuktan Rüzgâr’a dokun', look: 'Çevrene bak: iki parmakla sürükle, yakınlaşmak için kıstır' };
 const TOUCH = {
   pull: LINE(SAY('pull')), ease: LINE(SAY('ease')), irons: LINE(SAY('irons')), steer: LINE(SAY('steer')), tack: LINE(SAY('tack')),
   gybe: LINE(SAY('gybe')), heavy: LINE(SAY('heavy')), groove: LINE(SAY('groove')), gusts: HINTS.gusts.html,
@@ -153,14 +151,14 @@ const TOUCH = {
 // through a tack, the hint line says which way to keep going. Plain words, no term, no voice (it lasts a few seconds).
 // keys: the cap of the side (A port, D starboard); a mouse or a finger: the side in words.
 export const KEEP = {
-  keys: (dir) => ROW([dir < 0 ? 'A' : 'D'], 'keep turning, through the wind'),
-  hand: (dir) => LINE(`keep turning ${dir < 0 ? 'left' : 'right'}, through the wind`),
+  keys: (dir) => ROW([dir < 0 ? 'A' : 'D'], 'rüzgâr hattını geçene kadar dönmeye devam et'),
+  hand: (dir) => LINE(`rüzgâr hattını geçene kadar ${dir < 0 ? 'sola' : 'sağa'} dönmeye devam et`),
 };
 // The settings rows, under H: the assists and "I sail" (the keys work while H is held)
-const netLabel = (sk) => { const v = sk.netAfter; const s = v === Infinity ? 'off' : `${v} s`; return sk.netAuto ? `${s} · as you learn` : s; };
+const netLabel = (sk) => { const v = sk.netAfter; const s = v === Infinity ? 'kapalı' : `${v} sn`; return sk.netAuto ? `${s} · öğrendikçe` : s; };
 const SETTINGS = (sk, pilotOn) => [
-  ROW(['5'], 'the crew\'s net') + `<span class="label soft">· ${netLabel(sk)}</span><span class="dot">·</span>` + CAP('6') + '<span class="label">the pilot</span>' + `<span class="label soft">· ${pilotOn ? 'on' : 'off'}</span>`,
-  ROW(['7'], 'I sail') + `<span class="label soft">· ${sk.iSail ? 'on: the hints are quiet' : 'mutes the hints'}</span>`,
+  ROW(['5'], 'ekip koruması') + `<span class="label soft">· ${netLabel(sk)}</span><span class="dot">·</span>` + CAP('6') + '<span class="label">otopilot</span>' + `<span class="label soft">· ${pilotOn ? 'açık' : 'kapalı'}</span>`,
+  ROW(['7'], 'Kendim kullanırım') + `<span class="label soft">· ${sk.iSail ? 'açık: ipuçları sessiz' : 'ipuçlarını susturur'}</span>`,
 ];
 
 // a page whose bar differs from v1's names its own places (v2's new top bar: v2/ui/topBar.js): setTouchLine('wind', 'Want …')

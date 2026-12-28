@@ -37,7 +37,7 @@ export function airStage(s) {
     f = st.f + (st.next - st.f) * k;
     line = `${st.line} · ${s.done}/${s.total}`;
   }
-  if (s?.retry) line = 'The line dropped. Trying again';
+  if (s?.retry) line = 'Bağlantı kesildi, yeniden deneniyor…';
   return { f, next: st.next, line };
 }
 

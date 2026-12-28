@@ -89,15 +89,15 @@ export function createFlyover({ course, reduced = false, depthAt = null } = {}) 
   let r = 0; for (const p of pts) r = Math.max(r, Math.hypot(p[0] - cx, p[1] - cz));
   const dist = Math.min(FLY.overMaxM, Math.max(120, (r * FLY.overFit) / Math.tan((FLY.fov / 2) * DEG)));
   const [ux, uz] = unit(L.up[0], L.up[1]), pc = Math.cos(FLY.overPitchDeg * DEG), ps = Math.sin(FLY.overPitchDeg * DEG);
-  const laps = course.laps ?? 1, marks = n === 1 ? '1 mark' : `${n} marks`;
+  const laps = course.laps ?? 1, marks = `${n} şamandıra`;
   const shots = [{ kind: 'overview', mark: n ? 1 : null, pos: [cx - ux * dist * pc, dist * ps, cz - uz * dist * pc], target: [cx - ux * dist * FLY.overLift, 0, cz - uz * dist * FLY.overLift], dir: null, axis: [ux * pc, -ps, uz * pc], speed: FLY.overDriftMs * drift,
-    caption: { text: `The course · ${marks}${laps > 1 ? ` · ${laps} laps` : ''}`, sub: 'Any key or tap skips' } }];
+    caption: { text: `Parkur · ${marks}${laps > 1 ? ` · ${laps} tur` : ''}`, sub: 'Herhangi bir tuşla veya dokunuşla geç' } }];
   for (let k = 1; k <= n; k++) {
     const at = stops[k].at, out = k < n ? stops[k + 1].at : F.centre, s = markShot(at, out, depthAt), m = legMark(course, legOf[k - 1]);
     const gate = course.byId?.[stops[k].id]?.kind === 'gate';
-    const text = gate ? `Gate ${m.text} · red to port` : `Mark ${m.text} · round to ${m.rounding === 'starboard' ? 'starboard' : 'port'}`;
+    const text = gate ? `Kapı ${m.text} · kırmızı solda (iskele)` : `Şamandıra ${m.text} · ${m.rounding === 'starboard' ? 'sağdan (sancak)' : 'soldan (iskele)'} dön`;
     shots.push({ kind: 'mark', mark: k, pos: s.pos, target: s.target, axis: [s.dir[0], 0, s.dir[1]], speed: FLY.driftMs * drift,
-      caption: { text, sub: k < n ? `then mark ${k + 1}` : 'then the finish' } });
+      caption: { text, sub: k < n ? `ardından ${k + 1}. şamandıra` : 'ardından bitiş' } });
   }
   // the timing: the overview, the marks' holds shortened to fit the cap
   const fixed = 2 * FLY.dipS + FLY.overS, shotS = n ? Math.max(FLY.minShotS, Math.min(FLY.shotS, (FLY.capS - fixed) / n)) : 0;

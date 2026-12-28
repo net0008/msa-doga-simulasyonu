@@ -41,7 +41,7 @@ import { bestKey } from '../../ui/gliderGame.js';
 // the first standard-mapping gamepad (the glider polls it while you fly), or null
 const firstPad = () => { for (const g of globalThis.navigator?.getGamepads?.() ?? []) if (g?.connected && g.mapping === 'standard') return g; return null; };
 // the wing's drawing in its group; on a live page the group is released (built paced) and `ready` set when it is whole
-function makeRender(c, side) {
+function makeRender(c, side, { urgent = false } = {}) {
   side.render = c.inGroup('glider', () => side.mod.createGliderRender({ device: c.device, reg: c.reg, frameBGL: c.frameBGL, frameStruct: c.frameStruct, sky: c.sky, shadow: c.shadow, hdrTarget: c.hdrTarget, msaa: c.P.msaa, depthFormat: c.depthFormat,
     kayakRender: c.plugins.get('kayaks')?.render ?? null,   // the pilot is the kayakers' figure (none where the kayaks are off: the pilot's stand-in)
     canopyWeather: () => c.flags.lensrain && c.feature('lensRain').on && (c.P.headless || !reducedNow()) ? c.storm?.weather : null,
@@ -54,8 +54,12 @@ function makeRender(c, side) {
   side.smoke = c.inGroup('glider', () => side.mod.createWingSmoke({ device: c.device, reg: c.reg, frameBGL: c.frameBGL, frameStruct: c.frameStruct, sky: c.sky, hdrTarget: c.hdrTarget,
     msaa: c.P.msaa, depthFormat: c.depthFormat }));
   if (!c.pipesDefer) { side.ready = true; return; }
-  c.reg.release('glider').then(
-    () => { side.ready = true; },
+  c.reg.release('glider', { urgent }).then(
+    () => {
+      side.ready = true;
+      // Full high-detail glider-solid streams in seamlessly in the background after fast-start launch.
+      setTimeout(() => { c.reg.release?.('gliderDetail')?.catch(() => {}); }, 1200);
+    },
     (e) => { c.errors.push(`glider pipelines: ${e?.message ?? e}`); side.ready = true; },
   );
 }
@@ -117,11 +121,12 @@ export const GLIDER = {
     attach: (g, c) => {
       if (!c.B || !c.activities?.maker) return;
       const sun = createSun(), towns = regionNamesOf(CURRENT_WATERS), sites = gliderSitesOf(CURRENT_WATERS);
-      if (!c.P.headless) { g.screen = createAirLoading({ host: () => c.sea?.hooks?.layer ?? null, phase: () => airPhase(g, c), courses: courseList, craft: () => g.air?.scene.craft ?? flightSelection(pageSettings()).craft }); c.activities.covered('glider', () => g.screen.start()); }
+      if (!c.P.headless) { g.screen = createAirLoading({ host: () => c.sea?.hooks?.layer ?? null, phase: () => airPhase(g, c), courses: courseList, craft: () => g.air?.scene.craft ?? flightSelection(pageSettings()).craft }); c.activities.covered('glider', () => { g.screen.start(); if (g.render && !g.ready) c.reg.release?.('glider', { urgent: true }); }); }
       c.activities.maker('glider', (mod) => {
         g.mod ??= mod;
         c.towns?.loadLand();   // the air pack's land-use map (the towns' streets, paving and roofs; render/towns.js)
-        if (!g.render) makeRender(c, g);
+        if (!g.render) makeRender(c, g, { urgent: true });
+        else if (!g.ready) c.reg.release?.('glider', { urgent: true });
         // the hill launches' props (render/launchSite.js), added once to the landmarks' drawing; they stay for the page's life
         g.launch ??= c.landmarks && (sites.hills?.length ?? 0) > 0 ? mod.createLaunchProps({ landmarks: c.landmarks, height: (x, z) => c.terrain.field.height(x, z), ramps: sites.hills.flatMap((h) => h.ramps ?? []), wind: c.windField }) : null;
         g.play = mod.createGliderPlayer({ B: c.B, storm: c.storm?.air, height: (x, z) => c.terrain.field.height(x, z), windField: c.windField, windT: () => c.B?.t ?? c.clock.t,
@@ -156,7 +161,14 @@ export const GLIDER = {
     },
     audio: (g, c, audio) => { g.audio = audio; },   // the page's sound door: the crash's voices (audio/gliderCrashSound.js)
     // a held-compiler load (main.js): the wing's chunk and pipelines now, under the home card, so the first pick compiles nothing
-    'pipes.held': (g, c) => { if (!g || g.render || !c.pipesDefer) return; (g.mod ? Promise.resolve(g.mod) : loadAirPack()).then((m) => { g.mod ??= m; if (!g.render) makeRender(c, g); }, (e) => c.errors.push(`glider chunk: ${e?.message ?? e}`)); },
+    'pipes.held': (g, c) => {
+      if (!g || g.render || g.prewarmed || !c.pipesDefer) return;
+      g.prewarmed = true;
+      (g.mod ? Promise.resolve(g.mod) : loadAirPack()).then(
+        (m) => { g.mod ??= m; if (!g.render) makeRender(c, g); },
+        (e) => { g.prewarmed = false; c.errors.push(`glider chunk: ${e?.message ?? e}`); },
+      );
+    },
     'scene.solid2': (g, c, pass, cc, s) => {
       const air = !!(g.play?.active || g.play?.entering);
       if (air !== !!g.inAir) { g.inAir = air; if (air) { c.towns?.loadLand(); c.hook?.ground?.loadDrape(c.eye); } else { c.towns?.dropLand(); c.hook?.ground?.dropDrape(); } }   // the land-use map and the air drape while in air mode only

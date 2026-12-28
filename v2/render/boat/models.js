@@ -15,6 +15,7 @@ import { sceneNodes, meshPrimitives, materialOf } from '../../engine/gltf.js';
 import { oldRingDrop, buildLifeRing } from './lifeRing.js';
 import { hexLinear } from './colour.js';
 import { hullShape } from './hullShape.js';
+import { buildTransomText } from './transomText.js';
 
 export const MAT_FLOATS = 16;
 // the material kinds the WGSL knows (render/boatModels.js): v1's procedural materials ported, the rest plain PBR;
@@ -269,6 +270,8 @@ export function buildBoatModels(glbs, { dims, canvas }) {
     ['hardware', offset(0, H.freeboard, 0)],       // socket 'hardware' at [0, freeboard, 0]
     ['wheel', offset(0, 0, 0)],                    // its own frame (the wheel slot)
   ];
+  // Tekne kıç aynasındaki (transom) "www.modernsoruatlasi.com.tr" yazısı için shell kıç üçgenleri
+  const aftShellTris = [];
   for (const [file, socket] of files) {
     const g = glbs[file];
     if (!g) continue;
@@ -279,6 +282,8 @@ export function buildBoatModels(glbs, { dims, canvas }) {
     for (const n of nodes) {
       if (n.mesh == null) continue;
       const names = chain(n), name = names[0];
+      // Halcyon yazısının hem harflerini (name_letters) hem de krem gölgesini (name_shadow) atla
+      if (name === 'name_letters' || name === 'name_shadow' || names.includes('name_letters') || names.includes('name_shadow')) continue;
       let range = 'always', m = mul4(socket, n.world);
       if (file === 'wheel') range = 'wheel';
       else if (names.includes('traveller_car')) { range = 'traveller'; m = mul4(invRT(trav.world), n.world); }
@@ -289,6 +294,38 @@ export function buildBoatModels(glbs, { dims, canvas }) {
       if (file === 'hardware' && name === 'anchor') { range = 'anchor'; const loc = invRT(byIndex.get(n.parent ?? -1)?.name === 'anchor' ? byIndex.get(n.parent).world : n.world); const local = mul4(loc, n.world); m = mul4(offset(...H.anchorPin), local); }
       for (const prim of meshPrimitives(g, n.mesh)) {
         if (prim.mode !== 4) continue;
+        if (file === 'hull' && name === 'shell') {
+          const P = prim.attributes.POSITION, Nn = prim.attributes.NORMAL;
+          const idx = prim.indices ? prim.indices.array : Uint32Array.from({ length: P.count }, (_, i) => i);
+          const xfv = (i) => {
+            const x = P.array[i * 3], y = P.array[i * 3 + 1], z = P.array[i * 3 + 2];
+            return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+          };
+          for (let t = 0; t < idx.length; t += 3) {
+            const a = xfv(idx[t]), b = xfv(idx[t + 1]), c = xfv(idx[t + 2]);
+            const cz = (a[2] + b[2] + c[2]) / 3;
+            if (cz < 4.2) continue;
+            let nx, ny, nz;
+            if (Nn) {
+              nx = (Nn.array[idx[t] * 3] + Nn.array[idx[t + 1] * 3] + Nn.array[idx[t + 2] * 3]) / 3;
+              ny = (Nn.array[idx[t] * 3 + 1] + Nn.array[idx[t + 1] * 3 + 1] + Nn.array[idx[t + 2] * 3 + 1]) / 3;
+              nz = (Nn.array[idx[t] * 3 + 2] + Nn.array[idx[t + 1] * 3 + 2] + Nn.array[idx[t + 2] * 3 + 2]) / 3;
+              const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+            } else {
+              const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+              nx = uy * vz - uz * vy; ny = uz * vx - ux * vz; nz = ux * vy - uy * vx;
+              const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+            }
+            if (nz > 0.85) {
+              aftShellTris.push({
+                a, b, c, n: [nx, ny, nz],
+                cx: (a[0] + b[0] + c[0]) / 3, cy: (a[1] + b[1] + c[1]) / 3, cz,
+                minX: Math.min(a[0], b[0], c[0]), maxX: Math.max(a[0], b[0], c[0]),
+                minY: Math.min(a[1], b[1], c[1]), maxY: Math.max(a[1], b[1], c[1]),
+              });
+            }
+          }
+        }
         const mat = materialOf(g, prim.material);
         const rec = v1Material(mat, { color: prim.attributes.COLOR_0 ?? null, node: name, canvas: cc, wheel: file === 'wheel' });
         const tex = { base: layerOf(file, rec.tex.base, 'C'), normal: layerOf(file, rec.tex.normal, 'D'), mr: layerOf(file, rec.tex.mr, 'D') };
@@ -306,6 +343,14 @@ export function buildBoatModels(glbs, { dims, canvas }) {
         addPrim(r, prim, m, mid, split, file === 'hardware' ? oldRingDrop(name, H.freeboard) : null, remat);
       }
     }
+  }
+  // Halcyon yerine www.modernsoruatlasi.com.tr kıç aynası yazısını (gölge + altın varak) ekle
+  const sternText = buildTransomText(aftShellTris);
+  if (sternText) {
+    const shadowMat = matId({ name: 'name_shadow', kind: KIND.name, base: [...NAME_LOOK.shadow, 1], metal: 0, rough: 0.35, coat: 0, coatRough: 0, vcol: false, scale: 1, opacity: 1, tex: { base: -1, normal: -1, mr: -1 } }, 'hull');
+    const letterMat = matId({ name: 'name_letters', kind: KIND.name, base: [...NAME_LOOK.gold, 1], metal: NAME_LOOK.metal, rough: NAME_LOOK.rough, coat: 0, coatRough: 0, vcol: false, scale: 1, opacity: 1, tex: { base: -1, normal: -1, mr: -1 } }, 'hull');
+    addPrim('always', sternText.shadow, offset(0, 0, 0), shadowMat);
+    addPrim('always', sternText.letters, offset(0, 0, 0), letterMat);
   }
   // v1's throttle stand-in at HULL.throttle (Boat.js placeholder: lever upright at throttle 0)
   if (H.throttle) {

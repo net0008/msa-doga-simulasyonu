@@ -202,7 +202,7 @@ const chunk = (list, n) => { const out = []; n = Math.max(1, n); for (let k = 0;
 export function createLogBook({
   root = globalThis.document?.body, entries = () => [], chart = null, track = () => [], lastTrack = () => null, position = () => null,
   seamanship = null, words = null, corners = null, tessie = null, voyages = null, facts = [], names = [], notes = () => [],
-  activity = () => 'boat', place = () => null, boatName = 'Halcyon', date = () => '2026-07-04',
+  activity = () => 'boat', place = () => null, boatName = 'MSA', date = () => '2026-07-04',
   onOpen = null, onClose = null, reducedMotion = null,
 } = {}) {
   const doc = globalThis.document;   // the page's document (the book mounts on its body)

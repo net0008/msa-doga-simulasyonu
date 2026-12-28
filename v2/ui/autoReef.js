@@ -31,7 +31,7 @@ export function createReefStore({ storage = globalThis.localStorage } = {}) {
 
 export const nextReef = (v) => REEF_VALUES[(REEF_VALUES.indexOf(v) + 1) % REEF_VALUES.length];
 export const keyReef = (v, level = 0) => (v === 'A' ? Math.max(0, Math.min(2, Math.round(level))) : (v + 1) % 3);
-const IN = ['none in', 'one in', 'two in'];
-export const reefWords = (v, level = 0) => (v === 'A' ? `reef: auto (${IN[Math.max(0, Math.min(2, Math.round(level)))]})` : v === 0 ? 'reef: none' : `reef: ${IN[v]}`);
+const IN = ['açık', '1. camadan', '2. camadan'];
+export const reefWords = (v, level = 0) => (v === 'A' ? `camadan: otomatik (${IN[Math.max(0, Math.min(2, Math.round(level)))]})` : v === 0 ? 'camadan: kapalı' : `camadan: ${IN[v]}`);
 // the cockpit selector's place, 0 … 1 over its four stops: A, 0, 1, 2 at 0, ⅓, ⅔, 1; its lamp lights amber on A (render/cockpit/rig.js)
 export const reefLever = (v) => (v === 'A' ? 0 : (v + 1) / 3);

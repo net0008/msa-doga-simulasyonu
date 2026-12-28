@@ -15,40 +15,33 @@ import { tabList, tabPanel } from '../../src/ui/homePages.js';
 import { SOURCE } from './source.js';
 
 export const ABOUT = Object.freeze({
-  lead: 'A Lake Tahoe sim in your browser. Sail the real lake. Free, no sign-up.',
-  by: 'Made by Zhao Lou at Lucid Lake Studio.',
-  site: 'lucidlakelabs.com',
-  touch: 'Get in touch',
-  touchLine: 'Questions, press, a bug, a kind word: one address.',
-  support: 'Support Velia',
-  privacy: 'Privacy',
-  privacyLine: 'Velia counts anonymous plays to improve the game. No cookies, no personal data.',
-  news: 'What’s new',
+  lead: 'Tarayıcınızda çalışan Salda Gölü 3B doğa ve coğrafya simülatörü. Ücretsiz, kurulum gerektirmez.',
+  by: 'Modern Soru Atlası için hazırlanmıştır.',
+  site: 'modernsoruatlasi.com.tr',
+  srcLine: 'Açık kaynak temel (MIT Lisansı):',
+  touch: 'Platform ve İletişim',
+  touchLine: 'Coğrafya dersi etkinlikleri, etkileşimli haritalar ve 3B stüdyo modülleri için Modern Soru Atlası ana sayfasını ziyaret edebilirsiniz.',
+  privacy: 'Gizlilik',
+  privacyLine: 'Bu simülasyon doğrudan tarayıcınızda çalışır; çerez veya kişisel veri toplamaz.',
+  news: 'Yenilikler',
 });
-const KEPT = ['keys', 'settings', 'news', 'credits', 'about'];   // v2's Help nav; every other page of v1's list is gone from v2's card (Contact and Support live in About; v1 keeps its list)
+const KEPT = ['keys', 'settings', 'news', 'credits', 'about'];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const ic = (paths) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
-const FEEDBACK_IC = '<path d="M12 5c4.7 0 8 2.6 8 5.8s-3.3 5.8-8 5.8c-.9 0-1.8-.1-2.6-.3L5.6 19l.9-3.4C5 14.4 4 12.7 4 10.8 4 7.6 7.3 5 12 5Z"/><path d="M8.8 9.8h6.4M8.8 12.2h4.2"/>';
 
-// Two panels: Velia (the studio, the source on GitHub, Privacy, the version line) and Get in touch (the address, Send feedback, Support Velia). A wide
-// screen shows both as one page (the panels are display: contents in one grid, the tab strip hidden); a compact screen (a phone)
-// shows them as the card's own tabs on the title's line, so neither scrolls (menu cards do not scroll)
 export function aboutHtml({ mark = '', playtest = false, versionLine = '' } = {}) {
-  const velia = `<section class="ab-s ab-v">${mark ? `<span class="ab-mk">${mark}</span>` : ''}<div><p class="ab-lead">${esc(ABOUT.lead).replace('no sign-up', '<span class="ab-nw">no sign-up</span>')}</p><p class="ab-by">${esc(ABOUT.by)} <a href="https://lucidlakelabs.com" target="_blank" rel="noopener">${esc(ABOUT.site)}</a></p><p class="ab-by ab-src">${esc(SOURCE.line)} <a href="${SOURCE.url}" target="_blank" rel="noopener" aria-label="${esc(SOURCE.label)}">${esc(SOURCE.short)}</a></p></div></section>
-<section class="ab-s ab-p"><h3 class="ch3">${esc(ABOUT.privacy)}</h3><p class="note">${esc(ABOUT.privacyLine)}</p>${playtest ? `<p class="note">${EXPORT_NOTE}</p><p><button class="pbtn" type="button" data-act="export-session">Export session ↓</button></p>` : ''}</section>
+  const velia = `<section class="ab-s ab-v">${mark ? `<span class="ab-mk">${mark}</span>` : ''}<div><p class="ab-lead">${esc(ABOUT.lead)}</p><p class="ab-by">${esc(ABOUT.by)} <a href="https://modernsoruatlasi.com.tr" target="_blank" rel="noopener">${esc(ABOUT.site)}</a></p><p class="ab-by ab-src">${esc(ABOUT.srcLine)} <a href="https://github.com/lucid-lake/velia" target="_blank" rel="noopener">Lucid Lake Labs / Velia</a></p></div></section>
+<section class="ab-s ab-p"><h3 class="ch3">${esc(ABOUT.privacy)}</h3><p class="note">${esc(ABOUT.privacyLine)}</p>${playtest ? `<p class="note">${EXPORT_NOTE}</p><p><button class="pbtn" type="button" data-act="export-session">Oturumu dışa aktar ↓</button></p>` : ''}</section>
 <p class="stamp-b">${esc(versionLine)} · <button class="ab-news" type="button" data-go="news">${esc(ABOUT.news)}</button></p>`;
   const touch = `<section class="ab-s ab-t"><h3 class="ch3">${esc(ABOUT.touch)}</h3><p>${esc(ABOUT.touchLine)}</p>
-<div class="addr"><span class="mail">${CONTACT}</span><button class="pbtn" type="button" data-act="copy">copy</button><a class="pbtn" href="mailto:${CONTACT}">write</a></div>
-<p><button class="pbtn" type="button" data-go="feedback">${ic(FEEDBACK_IC)}Send feedback</button></p></section>
-<section class="ab-s ab-su"><h3 class="ch3">${esc(ABOUT.support)}</h3><p class="kofi">${esc(SUPPORT.aboutLine)}</p><p class="kofib">${supportLink('about', `${ic(CUP_ICON)}${esc(SUPPORT.aboutLink)}`, 'pbtn kl')}</p></section>`;
-  return `${tabList('ab', [['velia', 'Velia'], ['touch', ABOUT.touch]], 'About')}<div class="ab">${tabPanel('ab', 'velia', velia, true)}${tabPanel('ab', 'touch', touch)}</div>`;
+<p><a class="pbtn" href="https://modernsoruatlasi.com.tr" target="_blank" rel="noopener">modernsoruatlasi.com.tr</a></p></section>`;
+  return `${tabList('ab', [['velia', 'Hakkında'], ['touch', ABOUT.touch]], 'Hakkında')}<div class="ab">${tabPanel('ab', 'velia', velia, true)}${tabPanel('ab', 'touch', touch)}</div>`;
 }
 
 const ABOUT_CSS = `
 #lk-load[data-pg=about] .lk-card,#lk-load[data-pg=feedback] .lk-card{width:min(calc(var(--cw) + var(--hnw) + var(--F) * 4),calc(100vw - 2 * clamp(24px,5vw,84px)))}
 #lk-load .pg[data-page=about] .kofib .pbtn{white-space:nowrap}
-#lk-load .pg[data-page=about] .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'v v' 't s' 't p' 'st st';column-gap:1.6em;row-gap:.15em}
+#lk-load .pg[data-page=about] .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'v v' 't p' 'st st';column-gap:1.6em;row-gap:.45em}
 #lk-load .pg[data-page=about] .ab > .tp,#lk-load .pg[data-page=about] .ab > .tp[hidden]{display:contents}
 #lk-load .pg[data-page=about] .tabs{display:none}
 #lk-load .pg[data-page=about] .stamp-b{grid-area:st}
@@ -60,7 +53,7 @@ const ABOUT_CSS = `
 #lk-load .pg[data-page=about] .ab-v{display:flex;align-items:center;gap:1em;padding-bottom:.3em;border-bottom:1px solid rgb(var(--lk-cream) / .22)}
 #lk-load .pg[data-page=about] .ab-mk{flex:none;width:3.2em;color:var(--navy)}
 #lk-load .pg[data-page=about] .ab-mk svg{display:block;width:100%;height:auto}
-#lk-load .pg[data-page=about] .ab-lead{font-family:'Velia Sub A',var(--lk-font);font-size:1.12em;line-height:1.4;margin:0 0 .25em}
+#lk-load .pg[data-page=about] .ab-lead{font-family:'Playfair Display',Georgia,serif;font-size:1.12em;line-height:1.4;margin:0 0 .25em}
 #lk-load .pg[data-page=about] .ab-nw{white-space:nowrap}
 #lk-load .pg[data-page=about] .ab-by{margin:0;color:var(--ink2)}
 #lk-load .pg[data-page=about] .ab-src{margin-top:.2em}
@@ -100,6 +93,6 @@ export function mountAbout(root, { versionLine = '', doc = globalThis.document }
   const gone = [...root.querySelectorAll('.hnav .hn')].map((n) => n.dataset.go).filter((k) => !KEPT.includes(k));
   for (const k of gone) for (const n of root.querySelectorAll(`.hnav .hn[data-go=${k}], .pg[data-page=${k}]`)) n.remove();
   const back = root.querySelector('.pg[data-page=feedback] .pg-back');
-  if (back) { back.dataset.go = 'about'; const t = [...back.childNodes].find((n) => n.nodeType === 3); if (t) t.textContent = 'About'; }
+  if (back) { back.dataset.go = 'about'; const t = [...back.childNodes].find((n) => n.nodeType === 3); if (t) t.textContent = 'Hakkında'; }
   return { el: about, removed: gone };
 }

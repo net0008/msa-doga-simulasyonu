@@ -83,10 +83,26 @@ export function createPipelineRegistry(device, { trace = null, trialId = 0, erro
   }
   // one pipeline at a time after the first frame, a macrotask between two (the frame's rAF gets its turn)
   const paced1 = (n, d) => { const r = queue.then(() => create(n, d)); queue = r.then(() => new Promise((ok) => setTimeout(ok, 0)), () => null); return r; };
-  // lanes > 1: a first-come queue with that many compiles in flight (create never rejects: its error rides the result)
+  // lanes > 1: priority-aware queue with that many compiles in flight (urgent groups move ahead of background jobs)
   const jobs = []; let busy = 0;
-  const nextJob = () => { while (busy < lanes && jobs.length) { const j = jobs.shift(); busy++; j().finally(() => { busy--; setTimeout(nextJob, 0); }); } };
-  const paced = (n, d) => (lanes > 1 ? new Promise((res) => { jobs.push(() => create(n, d).then(res)); nextJob(); }) : paced1(n, d));
+  const nextJob = () => { while (busy < lanes && jobs.length) { const j = jobs.shift(); busy++; j.run().finally(() => { busy--; setTimeout(nextJob, 0); }); } };
+  const enqueueJob = (group, urgent, run) => {
+    const item = { group, urgent, run };
+    if (!urgent) { jobs.push(item); return; }
+    let at = 0; while (at < jobs.length && jobs[at].urgent) at++;
+    jobs.splice(at, 0, item);
+  };
+  const promoteGroup = (g) => {
+    if (!jobs.length) return;
+    const head = [], rest = [];
+    for (const j of jobs) {
+      if (j.group === g) { j.urgent = true; head.push(j); }
+      else if (j.urgent) head.push(j);
+      else rest.push(j);
+    }
+    jobs.length = 0; jobs.push(...head, ...rest);
+  };
+  const paced = (n, d, group = 'core', urgent = false) => (lanes > 1 ? new Promise((res) => { enqueueJob(group, urgent, () => create(n, d).then(res)); nextJob(); }) : paced1(n, d));
   const countsWanted = () => [...new Set([active, msaa, ...bg.keys()])].filter((c) => COUNTS.includes(c));   // the load's count, the active one, any built or building
   const groupNames = (g) => [...descs.keys(), ...perCount.keys()].filter((n) => (groupOf.get(n) ?? 'core') === g);
   const builtNow = (n) => (perCount.has(n) ? builtAt.get(n).has(active) : built.has(n));
@@ -165,9 +181,9 @@ export function createPipelineRegistry(device, { trace = null, trialId = 0, erro
     group(g) { const prev = tag; tag = g || 'core'; return prev; },
     // a group's pipelines: before buildAll(), built with the load's; after the first frame, built paced in the background at
     // the active count (and any count already building or built). Resolves { group, n, ms }; a second call shares the first
-    release(g) {
+    release(g, { urgent = false } = {}) {
       if (!defer || released.has(g) && !pendingGroups.has(g) && loadBuilt) return Promise.resolve({ group: g, n: 0, ms: 0 });
-      if (pendingGroups.has(g)) return pendingGroups.get(g);
+      if (pendingGroups.has(g)) { if (urgent) promoteGroup(g); return pendingGroups.get(g); }
       released.add(g);
       if (!loadBuilt) return Promise.resolve({ group: g, n: 0, ms: 0 });   // built by buildAll()
       const t0 = now();
@@ -176,7 +192,7 @@ export function createPipelineRegistry(device, { trace = null, trialId = 0, erro
         if (perCount.has(n)) { for (const c of countsWanted()) if (!builtAt.get(n).has(c)) todo.push([n, perCount.get(n).get(c), c]); }
         else if (!built.has(n)) todo.push([n, descs.get(n), null]);
       }
-      const p = Promise.all(todo.map(([n, d, c]) => paced(n, d).then(async ([, pl, err]) => {
+      const p = Promise.all(todo.map(([n, d, c]) => paced(n, d, g, urgent).then(async ([, pl, err]) => {
         if (err || !pl) { const msg = await failed(n, err); errors.push(msg); throw new Error(msg); }
         if (c == null) built.set(n, pl); else builtAt.get(n).set(c, pl);
       }))).then(() => { const ms = now() - t0; groupMs.set(g, ms); pendingGroups.delete(g); return { group: g, n: todo.length, ms }; },

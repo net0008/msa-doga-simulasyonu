@@ -18,30 +18,28 @@ const side = (r) => (r === 'starboard' ? 'right' : 'left');
 
 // the steps, in race order; n: the step's place in the race; mistake: Club's coach says it too
 export const STEPS = Object.freeze([
-  { id: 'prestart', n: 1, maxS: 12, lit: ['line', 'ghost'], text: () => 'Stay below the white line. Be at the gold boat when the clock hits 0:00.',
+  { id: 'prestart', n: 1, maxS: 12, lit: ['line', 'ghost'], text: () => 'Beyaz çizginin gerisinde kal. Saat 0:00 olduğunda altın teknede ol.',
     when: (s) => !s.flying && s.clock < -8 && s.status === 'prestart' && !s.ocs, done: (s) => s.ocs || s.clock >= 0 },
-  // the flying start (sit.flying): already sailing at the line with a few seconds to spare; nothing to hold
-  { id: 'flying', n: 1, maxS: 8, lit: ['line'], text: () => 'Line ahead: ease off a moment, then go at the gun.',
+  { id: 'flying', n: 1, maxS: 8, lit: ['line'], text: () => 'Çizgi ileride: biraz yavaşla, işaretle birlikte geç.',
     when: (s) => !!s.flying && s.clock < -2 && s.status === 'prestart' && !s.ocs, done: (s) => s.ocs || s.clock >= 0 },
-  { id: 'ocs', n: 1, maxS: 12, urgent: true, mistake: true, repeat: 10, lit: ['line'], text: () => 'Too early: turn back below the line, then cross again.',
+  { id: 'ocs', n: 1, maxS: 12, urgent: true, mistake: true, repeat: 10, lit: ['line'], text: () => 'Erken çıkış: çizginin gerisine dön ve yeniden geç.',
     when: (s) => s.ocs, done: (s) => !s.ocs },
-  { id: 'gun', n: 2, maxS: 6, urgent: true, lit: ['line'], text: () => 'Gun! Cross the line now.',
+  { id: 'gun', n: 2, maxS: 6, urgent: true, lit: ['line'], text: () => 'Start verildi! Şimdi çizgiyi geç.',
     when: (s) => s.clock >= 0 && s.clock < 6 && !s.ocs && s.status !== 'racing', done: (s) => s.status === 'racing' },
-  { id: 'beat', n: 3, maxS: 10, perLeg: true, lit: ['laylines'], text: () => 'The mark is upwind: zig-zag. Tack when its line lights up.',
+  { id: 'beat', n: 3, maxS: 10, perLeg: true, lit: ['laylines'], text: () => 'Şamandıra rüzgârüstünde: zikzak çiz. Çizgi parladığında tramola at.',
     when: (s) => s.status === 'racing' && s.legKind === 'beat' && !!s.lay && !s.inZone, done: (s) => s.tacked || s.inZone },
   { id: 'layline', n: 3, maxS: 8, urgent: true, mistake: true, perLeg: true,
-    lit: (s) => [`layline:${s.lay?.side ?? 'port'}`], text: (s) => `Tack now onto ${s.lay?.side === 'stbd' ? 'starboard' : 'port'} for the mark.`,
+    lit: (s) => [`layline:${s.lay?.side ?? 'port'}`], text: (s) => `Şamandıra için şimdi ${s.lay?.side === 'stbd' ? 'sancağa' : 'iskeleye'} tramola at.`,
     when: (s) => s.status === 'racing' && s.legKind === 'beat' && !!s.lay && s.lay.m < 12 && !s.inZone, done: (s) => s.tacked || s.inZone },
-  { id: 'rounding', n: 4, maxS: 12, urgent: true, perLeg: true, lit: ['zone', 'nextLeg'], text: (s) => `Turn ${side(s.rounding)} round the mark, then head for ${s.next?.id === 'finish' ? 'the finish' : s.next?.num ? `mark ${s.next.num}` : 'the next mark'}.`,
+  { id: 'rounding', n: 4, maxS: 12, urgent: true, perLeg: true, lit: ['zone', 'nextLeg'], text: (s) => `Şamandıranın ${s.rounding === 'starboard' ? 'sağından' : 'solundan'} dön ve ${s.next?.id === 'finish' ? 'bitişe' : s.next?.num ? `${s.next.num}. şamandıraya` : 'sonraki şamandıraya'} yönel.`,
     when: (s) => s.status === 'racing' && s.inZone, done: (s, e) => e.rounded },
-  // the rounding line crossed on the wrong side (owner 2026-11-17; Club, and Beginner past its margin): at once, the gate glowing
-  { id: 'wrongSide', n: 4, maxS: 10, urgent: true, preempt: true, mistake: true, repeat: 12, lit: ['gate'], text: (s) => `Go round mark ${s.target?.num ?? ''} \u2014 keep it on your ${side(s.rounding)}.`.replace('mark  ', 'the mark '),
+  { id: 'wrongSide', n: 4, maxS: 10, urgent: true, preempt: true, mistake: true, repeat: 12, lit: ['gate'], text: (s) => `${s.target?.num ? `${s.target.num}. şamandırayı` : 'Şamandırayı'} ${s.rounding === 'starboard' ? 'sağında' : 'solunda'} bırakarak dön.`,
     when: (s, e) => s.status === 'racing' && (!!s.wrongSide || e.wrongSide), done: (s, e) => e.rounded || (!s.wrongSide && !e.wrongSide) },
-  { id: 'run', n: 5, maxS: 8, perLeg: true, lit: ['nextLeg'], text: (s) => `Ease the sails. Head for ${s.target?.num ? `mark ${s.target.num}` : 'the next mark'}.`,
+  { id: 'run', n: 5, maxS: 8, perLeg: true, lit: ['nextLeg'], text: (s) => `Yelkenleri gevşet ve ${s.target?.num ? `${s.target.num}. şamandıraya` : 'sonraki şamandıraya'} yönel.`,
     when: (s) => s.status === 'racing' && (s.legKind === 'reach' || s.legKind === 'run') && !s.finishLeg && !s.inZone, done: (s) => s.inZone },
-  { id: 'finish', n: 6, maxS: 10, lit: ['finish'], text: () => 'Straight through the finish line!',
+  { id: 'finish', n: 6, maxS: 10, lit: ['finish'], text: () => 'Doğruca bitiş çizgisinden geç!',
     when: (s) => s.status === 'racing' && s.finishLeg, done: (s) => s.status === 'finished' },
-  { id: 'penalty', n: 0, maxS: 6, urgent: true, mistake: true, repeat: 10, lit: [], text: () => 'Penalty: sail one full turn, then race on.',
+  { id: 'penalty', n: 0, maxS: 6, urgent: true, mistake: true, repeat: 10, lit: [], text: () => 'Ceza: bir tam dönüş yap ve yarışa devam et.',
     when: (s, e) => e.penalty, done: () => false },
 ]);
 const BY_ID = Object.fromEntries(STEPS.map((s) => [s.id, s]));
@@ -104,11 +102,11 @@ export function createCoach({ coach = 'all', C = COACH } = {}) {
     if (notes[0]?.now && !hailing && (!cur || !cur.st?.urgent)) cur = null;   // the player's own action: answered at once
     if (!cur && notes.length && !hailing && (notes[0].now || now - lastStart >= C.urgentS)) { const n = notes.shift(); cur = { st: null, at: now, until: now + n.s, text: n.text, lit: [], kind: 'note', id: n.id }; lastStart = now; log.push({ id: n.id, at: +now.toFixed(2), text: n.text }); }
     if (notes.length > 2) notes.splice(0, notes.length - 2);
-    if (hailing) { api.line = { kind: 'officer', id: 'officer', call: hail.call, text: hail.text, sub: 'Race committee', lit: [] }; return api.line; }
+    if (hailing) { api.line = { kind: 'officer', id: 'officer', call: hail.call, text: hail.text, sub: 'Yarış komitesi', lit: [] }; return api.line; }
     if (!cur) { api.line = null; return null; }
     const st = cur.st;
-    api.line = cur.kind === 'note' ? { kind: 'note', id: cur.id, text: cur.text, sub: 'Coach', lit: [] }
-      : { kind: 'coach', id: st.id, text: cur.text, sub: 'Coach', lit: cur.lit };   // one voice per fact (owner 2026-11-16): no step count
+    api.line = cur.kind === 'note' ? { kind: 'note', id: cur.id, text: cur.text, sub: 'Eğitmen', lit: [] }
+      : { kind: 'coach', id: st.id, text: cur.text, sub: 'Eğitmen', lit: cur.lit };
     return api.line;
   }
   const api = { line: null, event, note, moment, officer, busy, update, reset, log, get current() { return cur; }, get pending() { return pend; }, steps: STEPS, byId: BY_ID };

@@ -201,36 +201,36 @@ html.v2-regatta .lk-nav{display:none!important}
 export const mmss = (s) => { const a = Math.max(0, Math.round(Math.abs(s))); return `${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; };
 // the watch's lines (pure: v2/tests/regatta.test.mjs): the clock (a countdown before the gun), the line or the leg, the cue
 export function watchLines(o) {
-  const out = { clk: o.clock < 0 ? mmss(o.clock) : `${mmss(o.clock)}`, l1: '', l2: '', l1amber: false, l1flash: false, l2amber: false, l3: o.wind ? `Wind from ${o.wind.from}, ${o.wind.kn} kn` : '' };
-  if (o.finish != null) { out.l1 = `Finished in ${mmss(o.finish)}`; out.l2 = ''; return out; }
-  if (o.ocs) { out.l1 = `Over the line by ${Math.max(0, Math.round(-o.line.distM))} m`; out.l2 = 'Over early: dip back below the line'; out.l2amber = true; return out; }
+  const out = { clk: o.clock < 0 ? mmss(o.clock) : `${mmss(o.clock)}`, l1: '', l2: '', l1amber: false, l1flash: false, l2amber: false, l3: o.wind ? `Rüzgâr ${o.wind.from}, ${o.wind.kn} kn` : '' };
+  if (o.finish != null) { out.l1 = `Bitiş süresi ${mmss(o.finish)}`; out.l2 = ''; return out; }
+  if (o.ocs) { out.l1 = `Çizgiyi ${Math.max(0, Math.round(-o.line.distM))} m geçti`; out.l2 = 'Erken çıkış: çizginin gerisine dön'; out.l2amber = true; return out; }
   if (o.clock < 0 || o.status === 'behind') {
-    const t = o.line.timeS != null && o.line.timeS < 600 ? ` · ${Math.round(o.line.timeS)} s away` : '';
-    out.l1 = `Line ${Math.max(0, Math.round(o.line.distM))} m${t}`;
+    const t = o.line.timeS != null && o.line.timeS < 600 ? ` · ${Math.round(o.line.timeS)} sn` : '';
+    out.l1 = `Çizgi ${Math.max(0, Math.round(o.line.distM))} m${t}`;
     if (o.traffic) { out.l1 = o.traffic; out.l1amber = true; }
     // a pursuit (step C): her own start, so many seconds after the gun (slotIn: the seconds left to it)
-    if (o.slotIn != null && o.slotIn > 0.5) { out.l2 = `Your start in ${Math.ceil(o.slotIn)} s`; out.l2amber = true; return out; }
+    if (o.slotIn != null && o.slotIn > 0.5) { out.l2 = `Çıkışına ${Math.ceil(o.slotIn)} sn`; out.l2amber = true; return out; }
     // While the start helper deliberately slows down, a steady-speed ETA would
     // wrongly suggest the player has to take over and accelerate.
     if (o.clock < 0 && o.holding) {
-      if (!o.traffic) out.l1 = `Line ${Math.max(0, Math.round(o.line.distM))} m`;
-      out.l2 = 'Helper holding back';
+      if (!o.traffic) out.l1 = `Çizgi ${Math.max(0, Math.round(o.line.distM))} m`;
+      out.l2 = 'Yardımcı bekliyor';
       return out;
     }
     if (o.line.outside) {
-      out.l2 = o.line.outside === 'pin' ? 'Outside pin · aim toward committee' : 'Outside committee · aim toward pin';
+      out.l2 = o.line.outside === 'pin' ? 'Şamandıra dışı · hakeme yönel' : 'Hakem dışı · şamandıraya yönel';
       out.l2amber = true;
       return out;
     }
     if (o.clock < 0 && o.line.burnS != null) {
       const b = Math.round(o.line.burnS);
-      out.l2 = b >= 1 ? `Time to burn ${b} s` : b <= -1 ? `Late by ${-b} s` : 'On time';
+      out.l2 = b >= 1 ? `Kalan süre ${b} sn` : b <= -1 ? `${-b} sn geç` : 'Tam zamanında';
       out.l2amber = true;
       // Ten seconds either side of the gun. Early on the left, late on the right.
       out.arrival = 50 - Math.max(-10, Math.min(10, o.line.burnS)) * 4;
     }
-    else if (o.clock >= 0) { out.l2 = 'Cross the line now'; out.l2amber = true; }
-    else { out.l2 = 'No closing speed'; }
+    else if (o.clock >= 0) { out.l2 = 'Şimdi çizgiyi geç'; out.l2amber = true; }
+    else { out.l2 = 'Yaklaşma hızı yok'; }
     return out;
   }
   // racing (owner 2026-11-16, one voice per fact): line 1 the leg, the mark and the side (marks.js legLine: "Leg 1 of 3 · Mark 1 · round to
@@ -242,11 +242,11 @@ export function watchLines(o) {
   } else if (o.layline) {
     const eta = o.sog > 0.3 ? Math.ceil(o.layline.m / o.sog) : null;
     const distance = `${Math.round(o.layline.m)} m`;
-    out.l2 = eta && eta < 100 ? `Tack line ${eta} s${o.compact ? '' : ' · ' + distance}` : `Tack line in ${distance}`;
+    out.l2 = eta && eta < 100 ? `Tramola çizgisi ${eta} sn${o.compact ? '' : ' · ' + distance}` : `Tramola çizgisi ${distance}`;
     out.l2amber = true;
   } else if (Number.isFinite(o.legMs) && !o.cue && !o.flash) {
     const kn = Math.round(o.legMs / KN * 10) / 10;
-    out.l2 = `Leg VMG ${kn.toFixed(1)} kn`;
+    out.l2 = `Etap hızı (VMG) ${kn.toFixed(1)} kn`;
   }
   // the rounding (owner 2026-11-17): a mark just counted flashes "Mark 1 ✓" (amber) over the leg line; near a mark not counted yet,
   // "Round mark 1 →" says what is missing
@@ -258,23 +258,22 @@ export function watchLines(o) {
 // R4: the ladder's gap for a boat behind the leader (pure): metres on a beat (the TV ladder), seconds after a mark (rules.js liveGap)
 export function ladderGap(g, beat) {
   if (!g || (g.s <= 0 && g.m <= 0)) return '';
-  return beat ? `+${Math.max(0, Math.round(g.m))} m` : `+${Math.max(0, Math.round(g.s))} s`;
+  return beat ? `+${Math.max(0, Math.round(g.m))} m` : `+${Math.max(0, Math.round(g.s))} sn`;
 }
-const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
-export const placeWord = (i, n) => `${ORD[i] ?? `${i + 1}th`} of ${n}`;
+export const placeWord = (i, n) => `${i + 1}. / ${n}`;
 
 export function createRaceUi({ canvas, onHelper = () => {}, onRestart = () => {}, onLevel = () => {}, onHome = () => {}, onHub = null, onShowCourse = () => {}, onCupNext = () => {}, onCupNew = () => {}, onLeave = () => {}, inProgress = () => true, doc = globalThis.document }) {
   if (!doc.getElementById('v2-regatta-css')) { const st = doc.createElement('style'); st.id = 'v2-regatta-css'; st.textContent = CSS; doc.head.appendChild(st); }
   doc.documentElement.classList.add('v2-regatta');
   const root = doc.createElement('div'); root.id = 'rg';
   root.innerHTML = `<div class="coach pl off" role="status" aria-live="polite"><div class="t"></div><div class="o"></div></div>
-<div class="watch pl strip" aria-label="Race watch"><div class="clk">0:45</div><div class="l l1"></div><div class="l l2 a"></div><div class="l l3 w"></div><button type="button" class="lv" aria-haspopup="true">Beginner</button><button type="button" class="help" hidden>Helper</button><div class="acts"><button type="button" class="rst" aria-label="Restart the race" title="Restart the race">\u21BA</button><button type="button" class="lvr" aria-label="Leave race" title="Leave race: sail on freely">Leave</button></div></div>
-<div class="lq pl" role="alertdialog" aria-label="Leave race?" hidden><span>Leave race?</span><button type="button" class="y">Yes</button><button type="button" class="n">No</button></div>
-<div class="pick pl strip" role="dialog" aria-label="Race level" hidden><div class="h">Your level</div><div class="row" role="radiogroup" data-own-keys="arrows">${LEVEL_IDS.map((id) => `<button type="button" role="radio" data-lv="${id}" aria-checked="false">${LEVELS[id].label}</button>`).join('')}</div><div class="d"></div><div class="ll" hidden><button type="button" role="switch" class="llb" aria-checked="false">Laylines: off</button></div></div>
-<div class="res pl" role="dialog" aria-label="Results" hidden><div class="md"></div><div class="mn"></div><div class="pn"></div><div class="tm"></div><div class="gp"></div><div class="tip"><b>Tip</b><span></span></div><div class="cup" hidden><div class="ch2"></div><div class="pod" hidden></div><table></table></div><div class="bt"><button type="button" class="next" hidden>Next race ›</button><button type="button" class="again">Race again</button>${onHub ? '<button type="button" class="hand">New hand</button>' : ''}<button type="button" class="leave" title="Leave race: sail on freely">Leave</button><button type="button" class="home">Home</button></div></div>
-<div class="fleet pl" aria-label="Fleet"><div class="h">Fleet</div><div class="rows"></div></div>
+<div class="watch pl strip" aria-label="Yarış saati"><div class="clk">0:45</div><div class="l l1"></div><div class="l l2 a"></div><div class="l l3 w"></div><button type="button" class="lv" aria-haspopup="true">Başlangıç</button><button type="button" class="help" hidden>Yardımcı</button><div class="acts"><button type="button" class="rst" aria-label="Yarışı yeniden başlat" title="Yarışı yeniden başlat">\u21BA</button><button type="button" class="lvr" aria-label="Yarıştan çık" title="Yarıştan çık: serbest seyir">Çık</button></div></div>
+<div class="lq pl" role="alertdialog" aria-label="Yarıştan çıkılsın mı?" hidden><span>Yarıştan çıkılsın mı?</span><button type="button" class="y">Evet</button><button type="button" class="n">Hayır</button></div>
+<div class="pick pl strip" role="dialog" aria-label="Yarış seviyesi" hidden><div class="h">Seviyen</div><div class="row" role="radiogroup" data-own-keys="arrows">${LEVEL_IDS.map((id) => `<button type="button" role="radio" data-lv="${id}" aria-checked="false">${LEVELS[id].label}</button>`).join('')}</div><div class="d"></div><div class="ll" hidden><button type="button" role="switch" class="llb" aria-checked="false">Yaklaşma çizgisi: kapalı</button></div></div>
+<div class="res pl" role="dialog" aria-label="Sonuçlar" hidden><div class="md"></div><div class="mn"></div><div class="pn"></div><div class="tm"></div><div class="gp"></div><div class="tip"><b>İpucu</b><span></span></div><div class="cup" hidden><div class="ch2"></div><div class="pod" hidden></div><table></table></div><div class="bt"><button type="button" class="next" hidden>Sonraki yarış ›</button><button type="button" class="again">Tekrar yarış</button>${onHub ? '<button type="button" class="hand">Yeni yarış</button>' : ''}<button type="button" class="leave" title="Yarıştan çık: serbest seyir">Çık</button><button type="button" class="home">Ana ekran</button></div></div>
+<div class="fleet pl" aria-label="Filo"><div class="h">Filo</div><div class="rows"></div></div>
 <div class="edge pl strip" hidden><span class="ar">▲</span><span class="et"></span> <span class="s"></span></div>
-<div class="ccard pl" role="dialog" aria-label="Course" hidden><div class="h"><span>Course</span><button type="button" class="x" aria-label="Fold the course card">\u00d7</button></div><div class="art"></div><button type="button" class="fly">Show course</button></div>`;
+<div class="ccard pl" role="dialog" aria-label="Parkur" hidden><div class="h"><span>Parkur</span><button type="button" class="x" aria-label="Parkur kartını kapat">\u00d7</button></div><div class="art"></div><button type="button" class="fly">Parkuru göster</button></div>`;
   doc.body.appendChild(root);
   const $ = (s) => root.querySelector(s);
   const coach = $('.coach'), ct = $('.coach .t'), co = $('.coach .o'), clk = $('.watch .clk'), l1 = $('.watch .l1'), l2 = $('.watch .l2'), l3 = $('.watch .l3'), help = $('.watch .help');
@@ -318,9 +317,9 @@ export function createRaceUi({ canvas, onHelper = () => {}, onRestart = () => {}
   const paintPick = () => {
     for (const b of pick.querySelectorAll('[data-lv]')) b.setAttribute('aria-checked', String(b.dataset.lv === aidsNow.level));
     set(pd, LEVELS[aidsNow.level]?.line ?? ''); ll.hidden = !aidsNow.laylinesOption;
-    llb.setAttribute('aria-checked', String(!!aidsNow.laylines)); set(llb, `Laylines: ${aidsNow.laylines ? 'on' : 'off'}`);
+    llb.setAttribute('aria-checked', String(!!aidsNow.laylines)); set(llb, `Yaklaşma çizgisi: ${aidsNow.laylines ? 'açık' : 'kapalı'}`);
   };
-  function level(a) { aidsNow = a; set(lvBtn, `${LEVELS[a.level]?.label ?? 'Beginner'} \u25BE`); paintPick(); }
+  function level(a) { aidsNow = a; set(lvBtn, `${LEVELS[a.level]?.label ?? 'Başlangıç'} \u25BE`); paintPick(); }
   function picker(show) { pick.hidden = !show; root.classList.toggle('pk', !!show); if (show) paintPick(); }
   lvBtn.addEventListener('click', (e) => { e.stopPropagation(); picker(pick.hidden); });
   for (const b of pick.querySelectorAll('[data-lv]')) b.addEventListener('click', (e) => { e.stopPropagation(); onLevel(b.dataset.lv, b.dataset.lv === 'pro' && aidsNow.level === 'pro' && aidsNow.laylines); picker(false); });
@@ -332,7 +331,7 @@ export function createRaceUi({ canvas, onHelper = () => {}, onRestart = () => {}
   q('.leave').addEventListener('click', (e) => { e.stopPropagation(); leave(); });   // the race is over: no question
   q('.hand')?.addEventListener('click', (e) => { e.stopPropagation(); onHub?.(); });   // the front door: the hub with the next hand
   q('.next').addEventListener('click', (e) => { e.stopPropagation(); if (q('.next').dataset.k === 'new') onCupNew(); else onCupNext(); });   // the Cup: the next race, or a new Cup
-  const MEDAL_WORD = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
+  const MEDAL_WORD = { gold: 'Altın', silver: 'Gümüş', bronze: 'Bronz' };
   const escH = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let cupKey = '';
   function cupPanel(c) {
@@ -340,24 +339,24 @@ export function createRaceUi({ canvas, onHelper = () => {}, onRestart = () => {}
     res.classList.toggle('cupon', !!c);
     if (!c) { box.hidden = true; nb.hidden = true; q('.again').hidden = false; cupKey = ''; return; }
     box.hidden = false; nb.hidden = false; q('.again').hidden = true;   // a Cup race is sailed once: no Race again
-    nb.dataset.k = c.done ? 'new' : 'next'; set(nb, c.done ? 'Start a new Cup' : `Next race \u203a`);
-    set(q('.cup .ch2'), c.done ? `${c.name} \u00b7 final standings` : `${c.name} \u00b7 after race ${c.sailed} of ${c.of}`);
+    nb.dataset.k = c.done ? 'new' : 'next'; set(nb, c.done ? 'Yeni kupa başlat' : `Sonraki yarış \u203a`);
+    set(q('.cup .ch2'), c.done ? `${c.name} \u00b7 final sıralaması` : `${c.name} \u00b7 ${c.sailed} / ${c.of} yarış sonrası`);
     const k = JSON.stringify(c.rows.map((r) => [r.id, r.pts, r.places])) + c.done;
     if (k === cupKey) return; cupKey = k;
     const pod = q('.pod');
     pod.hidden = !c.done;
-    if (c.done) { const top = c.rows.slice(0, 3), at = [1, 0, 2].filter((i) => top[i]); pod.innerHTML = at.map((i) => `<div class="p${i + 1}${top[i].id === 'me' ? ' me' : ''}"><span class="nm2">${escH(top[i].name)}</span><b>${i + 1}</b><span>${top[i].pts} pts</span></div>`).join(''); }
+    if (c.done) { const top = c.rows.slice(0, 3), at = [1, 0, 2].filter((i) => top[i]); pod.innerHTML = at.map((i) => `<div class="p${i + 1}${top[i].id === 'me' ? ' me' : ''}"><span class="nm2">${escH(top[i].name)}</span><b>${i + 1}</b><span>${top[i].pts} puan</span></div>`).join(''); }
     const rows = c.done ? c.rows.filter((r) => r.id === 'me' && r.rank > 3) : c.rows;   // the podium shows the top 3; under it only your own row if you are not on it
-    q('.cup table').innerHTML = rows.map((r) => `<tr class="${r.id === 'me' ? 'me' : ''}"><td class="n">${r.rank}</td><td>${r.chip ? `<i class="ch" style="background:${escH(r.chip)}"></i>` : ''}${escH(r.name)}</td><td class="r">${r.places.map((p) => (p ?? 'DNF')).join(' \u00b7 ')}</td><td class="p">${r.pts}</td></tr>`).join('');
+    q('.cup table').innerHTML = rows.map((r) => `<tr class="${r.id === 'me' ? 'me' : ''}"><td class="n">${r.rank}</td><td>${r.chip ? `<i class="ch" style="background:${escH(r.chip)}"></i>` : ''}${escH(r.name)}</td><td class="r">${r.places.map((p) => (p ?? 'BİT')).join(' \u00b7 ')}</td><td class="p">${r.pts}</td></tr>`).join('');
   }
   function results(m) {
     if (!m) { if (!res.hidden) { res.hidden = true; root.classList.remove('rs'); } return; }
     ask(false); root.classList.add('rs');   // the card alone: the watch, the fleet, the coach and the tags step aside
     const md = q('.md'); md.className = `md ${m.medal ?? 'none'}`; set(md, m.mark ?? (m.finished ? String(m.place) : '\u2013'));
-    set(q('.mn'), m.kicker ?? (m.medal ? `${MEDAL_WORD[m.medal]} medal \u00b7 ${LEVELS[m.level]?.label ?? ''}` : `${LEVELS[m.level]?.label ?? ''}`));
-    set(q('.pn'), m.title ?? (m.finished ? `${m.ord} of ${m.boats}` : 'Did not finish'));
+    set(q('.mn'), m.kicker ?? (m.medal ? `${MEDAL_WORD[m.medal]} madalya \u00b7 ${LEVELS[m.level]?.label ?? ''}` : `${LEVELS[m.level]?.label ?? ''}`));
+    set(q('.pn'), m.title ?? (m.finished ? `${m.ord} / ${m.boats}` : 'Yarış tamamlanamadı'));
     cupPanel(m.cup ?? null);
-    set(q('.tm'), m.tmLine ?? (m.finished ? `Time ${m.time}${m.best ? ` \u00b7 ${m.best}` : ''}` : ''));
+    set(q('.tm'), m.tmLine ?? (m.finished ? `Süre ${m.time}${m.best ? ` \u00b7 ${m.best}` : ''}` : ''));
     set(q('.gp'), m.gap ?? '');
     set(q('.tip span'), m.tip?.text ?? '');
     if (res.hidden) { res.hidden = false; try { q('.again').focus({ preventScroll: true }); } catch { /* */ } }
@@ -392,7 +391,7 @@ export function createRaceUi({ canvas, onHelper = () => {}, onRestart = () => {}
     list.forEach((r, i) => { if (rowEls[i]) set(rowEls[i], r.gap ?? ''); });
     meGap = list[me]?.gap ?? '';
     if (head) { set(fh, head); return; }   // the race type's own chip (a match race's gap, a time trial's split, a pursuit's start)
-    set(fh, portrait ? `${placeWord(me, list.length)}${meGap && !fleetEl.classList.contains('open') ? ` \u00b7 ${meGap}` : ''}` : clock < 0 ? `Fleet \u00b7 ${list.length}` : `Race \u00b7 ${placeWord(me, list.length)}`);
+    set(fh, portrait ? `${placeWord(me, list.length)}${meGap && !fleetEl.classList.contains('open') ? ` \u00b7 ${meGap}` : ''}` : clock < 0 ? `Filo \u00b7 ${list.length}` : `Yarış \u00b7 ${placeWord(me, list.length)}`);
   }
   // the tags: text now, positions resolved once a frame in place() (R4: no tag over a plate, the watch's level chip among them, nor over
   // another tag: a clash moves the lower-priority tag up, then beside the plate, else hides it). Sizes estimated from the text (no

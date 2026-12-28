@@ -17,7 +17,7 @@ export const PHONE_ORDER = Object.freeze(['water-alt', 'ground', 'forest', 'rock
 const STAGE_OF = { core: 'lake', 'water-alt': 'lake', forest: 'forest', rocks: 'forest', ground: 'forest', towns: 'forest', shore: 'forest', boatModels: 'boat', boatDetail: 'boat', boatfx: 'boat' };
 export const stageOfGroup = (g) => (g == null ? 'lake' : STAGE_OF[g] ?? 'sails');
 export const STAGES = Object.freeze(['lake', 'forest', 'boat', 'sails', 'ready']);
-export const STAGE_WORDS = Object.freeze({ lake: 'Filling the lake', forest: 'Raising the forest', boat: 'Rigging the boat', sails: 'Setting the sails', ready: 'Ready' });
+export const STAGE_WORDS = Object.freeze({ lake: 'Göl dolduruluyor', forest: 'Kıyı bitki örtüsü hazırlanıyor', boat: 'Tekne donatılıyor', sails: 'Yelkenler açılıyor', ready: 'Hazır' });
 export const ASSETS = Object.freeze(['lake', 'forest', 'towns']);
 
 export function createBuildGate() {

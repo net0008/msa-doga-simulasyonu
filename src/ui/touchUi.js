@@ -98,9 +98,9 @@ export function createTouchUi({ strip: stripOn = true, pads, state = () => null,
   if (!coarse) return { active: false, update() {}, dispose() {}, el: null };
   if (!stripOn) { touchInit(win); return { active: false, update() {}, dispose() {}, el: null, get helm() { return 0; } }; }   // the helm station's wheel is the phone's helm (helmStation.js)
   touchInit(win); document.documentElement.classList.add('lk-strip');
-  const el = document.createElement('div'); el.className = 'lk-ts'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'helm');
-  el.innerHTML = '<div class="strip rest" role="slider" aria-label="helm" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><i class="rail"></i><i class="mid"></i><i class="nl p"></i><i class="nl s"></i><span class="thumb"></span></div>'
-    + `<button type="button" class="tack" aria-label="Tack"><svg viewBox="0 0 24 24" aria-hidden="true">${TACK_ICON}</svg><span class="w">Tack</span></button>`;
+  const el = document.createElement('div'); el.className = 'lk-ts'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'dümen');
+  el.innerHTML = '<div class="strip rest" role="slider" aria-label="dümen" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><i class="rail"></i><i class="mid"></i><i class="nl p"></i><i class="nl s"></i><span class="thumb"></span></div>'
+    + `<button type="button" class="tack" aria-label="Tramola"><svg viewBox="0 0 24 24" aria-hidden="true">${TACK_ICON}</svg><span class="w">Tramola</span></button>`;
   root.appendChild(el);
   const strip = el.querySelector('.strip'), thumb = el.querySelector('.thumb'), btn = el.querySelector('.tack'), word = btn.querySelector('.w'), icon = btn.querySelector('svg');
   const H = document.documentElement;
@@ -150,7 +150,7 @@ export function createTouchUi({ strip: stripOn = true, pads, state = () => null,
     if (want !== shownOffer) {
       shownOffer = want;
       btn.classList.toggle('in', !!want && !off);
-      if (want) { word.textContent = want === 'tack' ? 'Tack' : 'Gybe'; btn.setAttribute('aria-label', word.textContent); icon.innerHTML = want === 'tack' ? TACK_ICON : GYBE_ICON; }
+      if (want) { word.textContent = want === 'tack' ? 'Tramola' : 'Kavança'; btn.setAttribute('aria-label', word.textContent); icon.innerHTML = want === 'tack' ? TACK_ICON : GYBE_ICON; }
     }
     btn.classList.toggle('go', assist.active);
     const a = assist.active ? assist.step(dt, twa) : 0;

@@ -23,25 +23,25 @@ const C = (id, name, clue, at, rule) => Object.freeze({ id, name, clue, at: Obje
 const GATES = Object.freeze([[[1428, -1032], [1396, -1068]], [[1548, -1139], [1516, -1175]], [[1589, -1205], [1548, -1229]]]);
 const BARGES = [2512, -1823];
 export const HUNTS = Object.freeze([
-  Object.freeze({ id: 'chart-the-bay', cup: 'emerald-bay', name: 'Chart the Bay', corners: Object.freeze([
-    C('teahouse', 'The tea house in the glasses', 'Hold the stone tea house in the binoculars for a second.', [2, 0], { kind: 'sight', holdS: 1, maxM: 1500, coneDeg: 3, y: 12 }),
-    C('falls', 'Eagle Falls', 'Sail within 420 m of the falls at the head of the bay.', [-856, 171], { kind: 'near', r: 420 }),
-    C('stonehouse', 'The stone house', 'Sail within 320 m of Vikingsholm.', [-549, 217], { kind: 'near', r: 320 }),
-    C('round', 'Round the island', 'Sail most of the way round Fannette, within 260 m.', [0, 0], { kind: 'round', r: 260, deg: 300 }),
-    C('ball', 'A Boat Camp ball under sail', 'Pick up a Boat Camp mooring ball with the engine off.', [400, -576], { kind: 'moored', box: [314, 488, -635, -517] }),
-    C('deep', '61 m under the keel', 'Where the water is 61 m deep: her water.', [300, -130], { kind: 'deep', minM: 58, r: 200 }),
-    C('tessie', 'Tessie seen', 'See her neck or her splash, anywhere.', [300, -130], { kind: 'tessie', r: 600 }),
-    C('glass', 'Alongside the glass boat', 'Keep within 30 m of Velia Travel for 10 s.', [-140, 60], { kind: 'follow', r: 30, holdS: 10 }),
+  Object.freeze({ id: 'chart-the-bay', cup: 'emerald-bay', name: 'Koyu Keşfet', corners: Object.freeze([
+    C('teahouse', 'Gözetleme kulesi dürbünde', 'Kıyıdaki gözetleme yapısını dürbünde bir saniye tut.', [2, 0], { kind: 'sight', holdS: 1, maxM: 1500, coneDeg: 3, y: 12 }),
+    C('falls', 'Şelale kıyısı', 'Koyun başındaki dökülme noktasının 420 m yakınına yelken aç.', [-856, 171], { kind: 'near', r: 420 }),
+    C('stonehouse', 'Tarihî taş yapı', 'Kıyıdaki taş yapının 320 m yakınına yelken aç.', [-549, 217], { kind: 'near', r: 320 }),
+    C('round', 'Adanın etrafında', 'Adanın etrafını 260 m içinde büyük ölçüde dolaş.', [0, 0], { kind: 'round', r: 260, deg: 300 }),
+    C('ball', 'Yelkenle bağlanma şamandırası', 'Motor kapalıyken bir bağlanma şamandırasına bağlan.', [400, -576], { kind: 'moored', box: [314, 488, -635, -517] }),
+    C('deep', '61 m derinlik', 'Suyun 61 m derinleştiği derin gözlem bölgesi.', [300, -130], { kind: 'deep', minM: 58, r: 200 }),
+    C('tessie', 'Dalgıç gözlemi', 'Su altı dalgıcını veya yüzey halkasını yakında gözlemle.', [300, -130], { kind: 'tessie', r: 600 }),
+    C('glass', 'Gezi teknesinin yanında', 'Cam Tabanlı Gezi Teknesine 30 m mesafede 10 sn seyret.', [-140, 60], { kind: 'follow', r: 30, holdS: 10 }),
   ]) }),
-  Object.freeze({ id: 'chart-the-mouth', cup: 'the-mouth', name: 'Chart the Mouth', corners: Object.freeze([
-    C('narrows', 'Thread the narrows', 'Sail down the middle of the channel at the narrows.', [1535, -1160], { kind: 'near', r: 30 }),
-    C('buoys', 'All six buoys the right way', 'Through the three channel gates, red to port going out (or red right returning).', [1532, -1157], { kind: 'gates' }),
-    C('barges', 'The barges at night', 'Sail within 300 m of the show barges after dark.', BARGES, { kind: 'night', r: 300, sunBelow: -4 }),
-    C('surf', 'A surf run', 'Run before a strong wind (Strong or more) for 20 s.', [2100, -1500], { kind: 'surf', holdS: 20, level: 4, twaDeg: 140, sog: 3 }),
-    C('emerald', 'Emerald Point close aboard', 'Pass within 150 m of Emerald Point.', [1496, -1281], { kind: 'near', r: 150 }),
-    C('eagle', 'Eagle Point close aboard', 'Pass within 150 m of Eagle Point.', [1878, -1259], { kind: 'near', r: 150 }),
-    C('deep300', '300 m of water', 'Past the mouth, where the lake is 300 m deep.', [2500, -1500], { kind: 'deep', minM: 300 }),
-    C('glasslake', 'The glass boat on the lake', 'Meet Velia Travel out on the open lake, within 300 m.', [2250, -1650], { kind: 'glassLake', r: 300 }),
+  Object.freeze({ id: 'chart-the-mouth', cup: 'the-mouth', name: 'Boğazı Keşfet', corners: Object.freeze([
+    C('narrows', 'Dar geçitten geç', 'Dar boğaz kanalının tam ortasından yelken aç.', [1535, -1160], { kind: 'near', r: 30 }),
+    C('buoys', 'Altı şamandıradan doğru geç', 'Üç kanal kapısından çıkışta kırmızı solda (iskele) olacak şekilde geç.', [1532, -1157], { kind: 'gates' }),
+    C('barges', 'Gece dubalar', 'Karanlıkta gösteri dubalarının 300 m yakınına yelken aç.', BARGES, { kind: 'night', r: 300, sunBelow: -4 }),
+    C('surf', 'Dalga üstü sörf', 'Kuvvetli rüzgâr önünde 20 sn pupa/apaz seyret.', [2100, -1500], { kind: 'surf', holdS: 20, level: 4, twaDeg: 140, sog: 3 }),
+    C('emerald', 'Batı burnu yakın geçişi', 'Koy çıkışı batı burnundan 150 m içinde geç.', [1496, -1281], { kind: 'near', r: 150 }),
+    C('eagle', 'Doğu burnu yakın geçişi', 'Koy çıkışı doğu burnundan 150 m içinde geç.', [1878, -1259], { kind: 'near', r: 150 }),
+    C('deep300', '300 m derinlik', 'Boğazın dışında gölün 300 m derinliğe ulaştığı bölge.', [2500, -1500], { kind: 'deep', minM: 300 }),
+    C('glasslake', 'Açık suda gezi teknesi', 'Cam Tabanlı Gezi Teknesi ile açık suda 300 m içinde buluş.', [2250, -1650], { kind: 'glassLake', r: 300 }),
   ]) }),
 ]);
 const ALL = HUNTS.flatMap((h) => h.corners.map((c) => ({ ...c, hunt: h.id })));
@@ -113,7 +113,7 @@ export function createHunts({ store = null, day = () => '' } = {}) {
     },
     found: (id) => (found[id] != null ? found[id] : null),
     counts: () => huntCounts(found),
-    chart: () => ALL.map((c) => ({ id: c.id, hunt: c.hunt, name: c.name, x: c.at[0], z: c.at[1], found: found[c.id] != null, line: found[c.id] != null ? `Found${found[c.id] ? ` ${found[c.id]}` : ''}.` : c.clue })),
+    chart: () => ALL.map((c) => ({ id: c.id, hunt: c.hunt, name: c.name, x: c.at[0], z: c.at[1], found: found[c.id] != null, line: found[c.id] != null ? `Bulundu${found[c.id] ? ` ${found[c.id]}` : ''}.` : c.clue })),
     pages: () => HUNTS.map((h) => ({ id: h.id, name: h.name, found: h.corners.filter((c) => found[c.id] != null).length, of: h.corners.length,
       rows: h.corners.map((c) => ({ id: c.id, name: c.name, clue: c.clue, foundAt: found[c.id] ?? null })) })),
     onChange(fn) { subs.add(fn); return () => subs.delete(fn); },

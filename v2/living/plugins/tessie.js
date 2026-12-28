@@ -89,8 +89,8 @@ export const TESSIE = {
   },
   at: {
     'compute.water': (t, c, pass, cc) => { if (c.PG.tessie) t.runWater(pass, cc); },   // her creature map after the wake's
-    'scene.solid': (t, c, pass, cc) => { if (c.L.tessie && c.PG.tessie) { if (CURRENT_WATERS.id === 'tahoe-emerald') t.draw(pass, cc); t.drawFx(pass, cc); } },   // Türkiye göllerinde canavar gövdesi gizlenir, yalnızca dalgıç kabarcık ve su altı kamerası çalışır
-    'scene.mirror': (t, c, pass, cc, s) => { if (c.L.tessie && c.PG.tessie && !s.uw) { if (CURRENT_WATERS.id === 'tahoe-emerald') t.drawMirror(pass, cc); t.drawMist(pass, cc); } },
+    'scene.solid': (t, c, pass, cc) => { if (c.L.tessie && c.PG.tessie && TESSIE_SIDE.get(t)?.play?.active) { t.drawFx(pass, cc); } },   // 3B canavar gövdesi hiçbir gölde çizilmez; yalnızca Dalgıç modunda kabarcık/etki çalışır
+    'scene.mirror': (t, c, pass, cc, s) => { if (c.L.tessie && c.PG.tessie && !s.uw && TESSIE_SIDE.get(t)?.play?.active) { t.drawMist(pass, cc); } },
     'fill.living': (t, c, f) => t.fill(c.PG.tessie && c.L.tessie, f.eye, f.focal),   // nothing written while she is not in the water
     attach: (t, c) => {
       const { B } = c;

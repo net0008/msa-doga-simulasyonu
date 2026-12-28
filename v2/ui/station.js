@@ -98,16 +98,15 @@ export function createStation({ rig, state, furl = () => 0, hidden = () => false
   const winch = { jib: { spec: WINCHES.jib, fly: 0 }, main: { spec: WINCHES.main, fly: 0 } };
 
   // ---- DOM (helmStation's) ----
-  const el = document.createElement('div'); el.className = 'lk-helm'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'helm station');
-  el.innerHTML = '<div class="pad wheel" role="slider" tabindex="0" aria-label="Helm" aria-valuemin="-25" aria-valuemax="25" aria-valuenow="0"></div><div class="rd" aria-hidden="true"><span></span><em></em></div>'
-    + ['jib', 'main'].map((s) => `<div class="grp" data-w="${s}"><div class="pad winch" data-w="${s}" role="slider" tabindex="0" aria-label="${s === 'main' ? 'Mainsheet winch' : 'Jib sheet winch'}" aria-valuemin="0" aria-valuemax="90"></div>`
-      + `<div class="stp" data-w="${s}"><button type="button" data-d="-1" aria-label="ease the ${s}">▲</button><button type="button" data-d="1" aria-label="pull the ${s} in">▼</button></div></div>`
-      + `<div class="tape" data-w="${s}">${s.toUpperCase()}</div><div class="ro" data-w="${s}" aria-live="polite"></div>`).join('');
+  const el = document.createElement('div'); el.className = 'lk-helm'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'dümen istasyonu');
+  el.innerHTML = '<div class="pad wheel" role="slider" tabindex="0" aria-label="Dümen" aria-valuemin="-25" aria-valuemax="25" aria-valuenow="0"></div><div class="rd" aria-hidden="true"><span></span><em></em></div>'
+    + ['jib', 'main'].map((s) => `<div class="grp" data-w="${s}"><div class="pad winch" data-w="${s}" role="slider" tabindex="0" aria-label="${s === 'main' ? 'Ana yelken vinci' : 'Flok vinci'}" aria-valuemin="0" aria-valuemax="90"></div>`
+      + `<div class="stp" data-w="${s}"><button type="button" data-d="-1" aria-label="${s === 'main' ? 'ana yelkeni gevşet' : 'floku gevşet'}">▲</button><button type="button" data-d="1" aria-label="${s === 'main' ? 'ana yelkeni çek' : 'floku çek'}">▼</button></div></div>`
+      + `<div class="tape" data-w="${s}">${s === 'main' ? 'ANA' : 'FLOK'}</div><div class="ro" data-w="${s}" aria-live="polite"></div>`).join('');
   root.appendChild(el);
   const $ = (q) => el.querySelector(q);
   const wheelPad = $('.pad.wheel'), rd = $('.rd'), rdT = rd.querySelector('span'), rdE = rd.querySelector('em');
-  // the cockpit: the rudder readout's place and look carry the pilot's two buttons (owner 2026-11-16; ui/autopilot.js fills it)
-  const apHud = document.createElement('div'); apHud.className = 'rd ap'; apHud.setAttribute('role', 'group'); apHud.setAttribute('aria-label', 'autopilot'); el.appendChild(apHud);
+  const apHud = document.createElement('div'); apHud.className = 'rd ap'; apHud.setAttribute('role', 'group'); apHud.setAttribute('aria-label', 'otopilot'); el.appendChild(apHud);
   const pads = { jib: $('.pad.winch[data-w=jib]'), main: $('.pad.winch[data-w=main]') };
   const grps = { jib: $('.grp[data-w=jib]'), main: $('.grp[data-w=main]') };
   const stps = { jib: $('.stp[data-w=jib]'), main: $('.stp[data-w=main]') };

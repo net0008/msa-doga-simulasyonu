@@ -31,9 +31,10 @@ function preferredExts() {
 }
 
 export function createSkipperVoice({ audio = null, storage = globalThis.localStorage, base = '/audio/skipper/', fetchFn = cardFetch,   // on a phone, once the card is live (src/ui/deferLoad.js)
-  enabled = true, blocked = () => false, loadMs = 400, duckDb = -8, duckAttackS = 0.3, duckReleaseS = 1.2, exts = null, timers = globalThis,
+  enabled = false, blocked = () => false, loadMs = 400, duckDb = -8, duckAttackS = 0.3, duckReleaseS = 1.2, exts = null, timers = globalThis,
   prefetch = false, prefetchGapMs = 150, prefetchFirst = Infinity, prefetchRestGapMs = prefetchGapMs } = {}) {
-  let ctx = null, bus = null, on = !!enabled, manifestP = null, req = 0, cur = null, disposed = false;
+  let ctx = null, bus = null, on = false, manifestP = null, req = 0, cur = null, disposed = false;   // Disabled: English voice clips are muted for the Turkish build.
+  void enabled;
   const buffers = new Map();      // hash -> Promise<AudioBuffer | null>
   const bytes = new Map();        // hash -> Promise<{ ext, ab } | null>: prefetched, not yet decoded
   const seen = new Set();
@@ -96,7 +97,7 @@ export function createSkipperVoice({ audio = null, storage = globalThis.localSto
 
   async function say(text) {
     if (!text) return skip('empty');
-    if (!on) return skip('off');
+    return skip('off');   // English voice clips disabled for the Turkish edition.
     if (disposed || !ctx || !bus) return skip('no-gesture');
     if (ctx.state !== 'running') return skip('no-gesture');
     if (audio?.muted) return skip('muted');
@@ -128,7 +129,7 @@ export function createSkipperVoice({ audio = null, storage = globalThis.localSto
 
   return {
     say, stop() { req++; halt(cur); },
-    setEnabled(v) { on = !!v; if (!on) { req++; halt(cur); } return on; },
+    setEnabled() { on = false; req++; halt(cur); return false; },
     dispose() { disposed = true; req++; halt(cur); },
     get enabled() { return on; }, get speaking() { return !!cur; }, get stats() { return { ...stats, skipped: { ...stats.skipped } }; }, get log() { return log; },
     get seen() { return new Set(seen); }, hasSeen: (text) => seen.has(hashText(text)), forget() { seen.clear(); persist(); },

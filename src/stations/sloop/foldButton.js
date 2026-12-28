@@ -91,7 +91,7 @@ export function createFoldButton({ parent, onPress = () => {}, doc = document, r
     el.classList.toggle('up', f);
     if (!box) el.classList.remove('hot');
     el.style.left = `${Math.round(x)}px`; el.style.top = `${Math.round(top)}px`;
-    el.setAttribute('aria-label', f ? 'Raise the cockpit (H)' : 'Lower the cockpit (H)');
+    el.setAttribute('aria-label', f ? 'Kokpiti yükselt (H)' : 'Kokpiti indir (H)');
     el.setAttribute('aria-expanded', String(!f));
     return true;
   }

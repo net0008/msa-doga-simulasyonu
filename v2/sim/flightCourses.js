@@ -38,7 +38,7 @@ const freeze = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) {
 export const COURSES = freeze([
   {
     // the gates step down the line at about 1 in 6 (a real wing's glide with its turns), so the last one is low over the Narrows
-    id: 'narrows', name: 'The Narrows', type: 'ring', line: 'Down the bay, round the tea house, out through the Narrows.', tip: 'Dive between the gates, pull up through them.',
+    id: 'narrows', name: 'Dar Geçit', type: 'ring', line: 'Koy boyunca süzül ve dar geçitten çık.', tip: 'Kapılar arasında hızlan, geçerken yukarı çek.',
     birth: 'fannette', crafts: ['hang', 'para'],
     start: { p: [-640, 454, -610], heading: 140 },
     air: { hour: 12, fromDeg: 200, ms: 2 },
@@ -56,7 +56,7 @@ export const COURSES = freeze([
   },
   {
     // the hang glider's: the wall falls at about 1 in 3.5, steeper than a paraglider flies straight and too tight for a sailplane's turns
-    id: 'pine-skim', name: 'Pine skim', type: 'prox', line: 'The west wall\'s pines, low, down to Vikingsholm\'s beach.', tip: 'Dive toward the pines. Ease off when the points start.',
+    id: 'pine-skim', name: 'Çamlık Sırtı', type: 'prox', line: 'Batı yamacındaki çamların üzerinden alçak uçuş.', tip: 'Ağaçlara yaklaş, puan başladığında yumuşakça dengele.',
     birth: 'fannette', crafts: ['hang'],
     // A brief skim at speed earns bronze. The pilot follows crowns continuously with analog controls.
     bronzePoints: 25,
@@ -69,7 +69,7 @@ export const COURSES = freeze([
     ],
   },
   {
-    id: 'tea-time', name: 'Tea time', type: 'spot', line: 'From 400 m up, land on Fannette\'s flat rock.', tip: 'Come in up the slope, Space to steepen, S to flare.',
+    id: 'tea-time', name: 'Ada İnişi', type: 'spot', line: '400 m yüksekten düz kaya platformuna in.', tip: 'Yamaca karşı yaklaş, fren için Boşluk, süzülüş için S kullan.',
     birth: 'fannette', crafts: ['hang', 'para'],
     start: { p: [-200, 420, -620], heading: 160 },
     air: { hour: 9, fromDeg: 0, ms: 0 },
@@ -78,7 +78,7 @@ export const COURSES = freeze([
   },
   {
     // Lake Tahoe Airport: runway 18's aiming point, 300 m in from its north threshold (towns/format.js RUNWAY), on a still morning
-    id: 'runway-18', name: 'Runway 18', type: 'spot', line: 'Over South Lake Tahoe, land on the airport\'s aiming point.', tip: 'Line up with the runway early, Space to steepen, then S to flare short of the rings.',
+    id: 'runway-18', name: 'Pist 18 İnişi', type: 'spot', line: 'Hedef noktasına kontrollü iniş yap.', tip: 'Hizalan, dikleşmek için Boşluk, yumuşak iniş için S kullan.',
     birth: 'ski-run', crafts: ['hang', 'para'],
     start: { p: [9520, 420, 5020], heading: 195 },
     air: { hour: 10, fromDeg: 193, ms: 0 },

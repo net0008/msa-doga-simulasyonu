@@ -7,8 +7,7 @@
    The first paint gets them inline: tools/loading_shell.py copies this file into index.html's shell (the lk-tokens
    style); a page without the shell gets them from src/ui/tokens.js (ensureTokens). Canvas code reads the same numbers
    from tokens.js (TOKENS), and tests/design.test.mjs keeps the two equal. */
-@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next-latin-400.woff2) format('woff2')}
-@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next-latin-500.woff2) format('woff2')}
+/* Atkinson Hyperlegible Next loaded via Google Fonts latin-ext */
 :root{
   /* type: Jost is the brand voice (the wordmark, titles, page heads); Atkinson Hyperlegible Next carries the UI */
   --lk-font:'Jost',-apple-system,'Helvetica Neue','Segoe UI',sans-serif;
@@ -184,11 +183,11 @@ button.lk-rd:focus-visible{outline:var(--lk-line) solid var(--lk-lit);outline-of
 /* the subtitle itself (owner, 2026-10-30, round 3): a film's subtitle, not a plate. No background at all; white text in a clean humanist sans (Atkinson Hyperlegible Next 500, OFL),
    a thin dark outline (the stroke, painted under the fill) and a soft shadow, so it reads over snow, sky and water alike. 4.2 % of the viewport height (4 to 4.5 %),
    at most 42 characters a line (balanced), two lines at most, centred. Upright: italics only for the speaker's emphasis (em). */
-:root{--lk-sub-font:'Velia Sub A',Georgia,'Times New Roman',serif;--lk-sub-w:520;--lk-sub-track:.006em;--lk-sub-k:.98}
-:root[data-subfont=b]{--lk-sub-font:'Velia Sub B',Georgia,serif;--lk-sub-w:600;--lk-sub-track:.016em;--lk-sub-k:1.2}
-:root[data-subfont=c]{--lk-sub-font:'Velia Sub C',Georgia,serif;--lk-sub-w:520;--lk-sub-track:.008em;--lk-sub-k:1.06}
-:root[data-subfont=d]{--lk-sub-font:'Velia Sub D',Georgia,serif;--lk-sub-w:500;--lk-sub-track:.01em;--lk-sub-k:1.02}
-:root[data-subfont=e]{--lk-sub-font:'Velia Sub E',var(--lk-ui);--lk-sub-w:500;--lk-sub-track:.012em;--lk-sub-k:1}
+:root{--lk-sub-font:'Playfair Display',Georgia,'Times New Roman',serif;--lk-sub-w:520;--lk-sub-track:.006em;--lk-sub-k:.98}
+:root[data-subfont=b]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:600;--lk-sub-track:.016em;--lk-sub-k:1.2}
+:root[data-subfont=c]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:520;--lk-sub-track:.008em;--lk-sub-k:1.06}
+:root[data-subfont=d]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:500;--lk-sub-track:.01em;--lk-sub-k:1.02}
+:root[data-subfont=e]{--lk-sub-font:var(--lk-ui);--lk-sub-w:500;--lk-sub-track:.012em;--lk-sub-k:1}
 :root .lk-hint{--sub-sh:rgb(var(--lk-shade) / .92);font-size:calc(clamp(17px,min(4.2vh,3.4vw),46px) * var(--lk-sub-k));line-height:1.22;max-width:min(42ch,92vw);font-weight:var(--lk-medium)}
 :root .lk-hint > .row{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:0;
   line-height:1.22;gap:.4em;text-align:center;flex-wrap:wrap;justify-content:center;color:#fff;letter-spacing:var(--lk-sub-track);text-wrap:balance;

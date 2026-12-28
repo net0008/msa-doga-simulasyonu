@@ -2,17 +2,17 @@
   "_": "One boat's profile: the home card's plate and sketch, then everything the game reads about the boat: its published dimensions (feet and pounds), the hull and rig numbers that place its parts (metres), the sails, the physics and the engine, the polar it sails to, its models and sockets.",
   "id": "halcyon",
   "craft": "sloop",
-  "name": "Halcyon",
-  "kind": "a 28-foot sailboat",
-  "type": "A 28-ft sailboat: a sloop, one mast and two sails",
-  "short": "28-ft sailboat",
-  "note": "A cruising sloop with a fin keel: stiff, forgiving and quick enough to be fun.",
+  "name": "MSA",
+  "kind": "8,6 metrelik araştırma yelkenlisi",
+  "type": "8,6 m yelkenli: tek direkli, iki yelkenli (slup)",
+  "short": "8,6 m yelkenli",
+  "note": "Omurgalı gezi ve gözlem yelkenlisi: dengeli, affedici ve keşfe uygun hızda.",
   "plate": [
-    ["Length overall", "28 ft 4 in", "8.6 m"],
-    ["Beam", "10 ft 4 in", "3.15 m"],
-    ["Draft", "5 ft 3 in", "1.60 m"],
-    ["Sail area", "364 sq ft", "33.9 m²"],
-    ["Displacement", "8,300 lb", "3,765 kg"]
+    ["Tam boy", "8,6 m", "28 ft 4 in"],
+    ["Genişlik", "3,15 m", "10 ft 4 in"],
+    ["Su çekimi", "1,60 m", "5 ft 3 in"],
+    ["Yelken alanı", "33,9 m²", "364 sq ft"],
+    ["Deplasman", "3.765 kg", "8.300 lb"]
   ],
   "profile": {
     "box": [224, 124],

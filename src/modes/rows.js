@@ -6,11 +6,11 @@
 //   id, label, aliases, card, order, dev   as src/modes/registry.js says (load lives there)
 // Keep each row on one line: tools/loading_shell.py reads id, aliases and card from this file.
 export const MODE_NAMES = [
-  { id: 'cruise', label: 'Cruise', aliases: ['chill'], card: 'cruise', order: 1 },
-  { id: 'sail', label: 'Sail', aliases: ['daysail', 'day-sail', 'day_sail'], card: 'sail', order: 2 },
-  { id: 'regatta', label: 'Regatta', aliases: ['racing', 'race'], card: 'sail', order: 3 },
-  { id: 'school', label: 'School', aliases: ['sailing_school', 'sailing-school'], card: 'sail' },
-  { id: 'fly', label: 'Fly', aliases: [], card: 'sail', dev: true },
+  { id: 'cruise', label: 'Otomatik', aliases: ['chill'], card: 'cruise', order: 1 },
+  { id: 'sail', label: 'Serbest keşif', aliases: ['daysail', 'day-sail', 'day_sail'], card: 'sail', order: 2 },
+  { id: 'regatta', label: 'Yarış', aliases: ['racing', 'race'], card: 'sail', order: 3 },
+  { id: 'school', label: 'Okul', aliases: ['sailing_school', 'sailing-school'], card: 'sail' },
+  { id: 'fly', label: 'Uçuş', aliases: [], card: 'sail', dev: true },
 ];
 
 export const CARDS = ['sail', 'cruise'];   // the card looks the pages know (src/ui/loading-shell.html, tokens.css lk-m-*)

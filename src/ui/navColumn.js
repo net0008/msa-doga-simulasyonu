@@ -44,18 +44,16 @@ export const NAV = {
 // nothing. The six share one box ('888': 3 tabular digits; a speed is '9.4' or '12'), so their numbers right-align on one edge
 // and their units stand in one column, as on a real instrument stack.
 export const ROWS = {
-  cog: { label: 'COG', unit: '°', ghost: '888' },
-  tws: { label: 'TWS', unit: 'kn', ghost: '888' },
-  twa: { label: 'TWA', unit: '°', ghost: '888' },
-  vmg: { label: 'VMG', unit: 'kn', ghost: '888' },
-  heel: { label: 'HEEL', unit: '°', ghost: '888' },
-  rud: { label: 'RUD', unit: '°', ghost: '888' },
-  // the passage block (DTW '12.3' and XTE '0.02' keep their own, wider box). No ETA row (owner, 2026-11-12): the bar's clock
-  // already shows game time, and TTG says how long
-  dtw: { label: 'DTW', unit: 'nm', ghost: '88.8' },
-  btw: { label: 'BTW', unit: '°', ghost: '888' },
-  ttg: { label: 'TTG', unit: 'min', ghost: '888' },
-  xte: { label: 'XTE', unit: 'nm', ghost: '8.88' },
+  cog: { label: 'ROTA', unit: '°', ghost: '888' },
+  tws: { label: 'RÜZ', unit: 'kn', ghost: '888' },
+  twa: { label: 'AÇI', unit: '°', ghost: '888' },
+  vmg: { label: 'NET', unit: 'kn', ghost: '888' },
+  heel: { label: 'YAT', unit: '°', ghost: '888' },
+  rud: { label: 'DÜM', unit: '°', ghost: '888' },
+  dtw: { label: 'MES', unit: 'nm', ghost: '88.8' },
+  btw: { label: 'KER', unit: '°', ghost: '888' },
+  ttg: { label: 'SÜR', unit: 'dk', ghost: '888' },
+  xte: { label: 'SAP', unit: 'nm', ghost: '8.88' },
 };
 // the passage block's rows by mode: Sail and School all five; Regatta the next mark, its distance, bearing and time to go; Cruise
 // the three a passenger asks (where, how far, how long)

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
@@ -11,30 +11,29 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/brand/app/velia-icon-180.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Velia" />
+  <meta name="apple-mobile-web-app-title" content="Salda Gölü 3B" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Lake Tahoe Sim · Velia · Sail the real lake in your browser</title>
-  <!-- the share card, as v1's (v2 becomes the public page at velia.lucidlakelabs.com; v1 moves to /classic/). og:image is
-       absolute: crawlers do not resolve a relative one. v2's build keeps the robots noindex above; the site build
-       (tools/build/site.mjs) drops it for the public root. -->
-  <meta name="description" content="A Lake Tahoe simulator in your browser: real terrain, wind and water. Sail, or swim as Tahoe Tessie, the lake monster. Free, no sign-up." />
+  <title>Türkiye 3B Doğa Simülatörü · Salda Gölü · Modern Soru Atlası</title>
+  <!-- the share card -->
+  <meta name="description" content="Tarayıcıda gerçek arazi, rüzgâr ve batimetri ile Salda Gölü 3B doğa simülasyonu. Yelken, su altı gözlem ve yamaç paraşütü deneyimi." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Velia" />
-  <meta property="og:title" content="Velia: Lake Tahoe Sim" />
-  <meta property="og:description" content="The real Lake Tahoe, in your browser. Sail it now. Free, no sign-up." />
-  <meta property="og:url" content="https://velia.lucidlakelabs.com/" />
-  <meta property="og:image" content="https://velia.lucidlakelabs.com/brand/social/velia-share-3.jpg" />
+  <meta property="og:site_name" content="Modern Soru Atlası" />
+  <meta property="og:title" content="Türkiye 3B Doğa Simülatörü: Salda Gölü" />
+  <meta property="og:description" content="Gerçek arazi, rüzgâr ve batimetri ile Salda Gölü 3B simülasyonu." />
+  <meta property="og:url" content="https://modernsoruatlasi.com.tr/cografya-3d-studyosu/turkiye-doga-simulatoru" />
+  <meta property="og:image" content="/brand/stills/load-sandharbor-1280.webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Velia: Lake Tahoe Sim. Emerald Bay on Lake Tahoe from the forested slope above: deep blue water, Fannette Island, a few sailboats and the open lake under summer clouds, with the words The real Lake Tahoe, in your browser." />
+  <meta property="og:image:alt" content="Türkiye 3B Doğa Simülatörü — Salda Gölü." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Velia: Lake Tahoe Sim" />
-  <meta name="twitter:description" content="The real Lake Tahoe, in your browser. Sail it now. Free, no sign-up." />
-  <meta name="twitter:image" content="https://velia.lucidlakelabs.com/brand/social/velia-share-3.jpg" />
+  <meta name="twitter:title" content="Türkiye 3B Doğa Simülatörü: Salda Gölü" />
+  <meta name="twitter:description" content="Gerçek arazi, rüzgâr ve batimetri ile Salda Gölü 3B simülasyonu." />
+  <meta name="twitter:image" content="/brand/stills/load-sandharbor-1280.webp" />
   <!-- lk-load:head — the loading page, the game's hero (design). The same block sits in demos/loading.html; tests/loading.test.mjs keeps them equal. -->
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Dancing+Script:wght@500;600&family=Jost:ital,wght@0,300..600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" />
   <script>
     (function () {
       // site data blocked (a browser set to block cookies and site data): reading localStorage or sessionStorage throws, and every
@@ -49,23 +48,23 @@
         (window.__veliaMemStore = window.__veliaMemStore || {})[k] = true;   // a reload empties it (v2/main.js reloadForPick: the pick rides in the address)
       });
       var q = location.search, H = document.documentElement;
-      var S = 'glassboat', W = 'first', R = {"ids":["glassboat","emerald","fireworks","tessie","milkyway","rainbow","skirun","lakeside","zephyr","sandharbor","tahoecity","glidecove","glidepara","glidecockpit","skyturn","skylift","lightning"],"ph":["glassboat","emerald","skirun","lakeside","zephyr","sandharbor","tahoecity"],"sig":{"fannette":"emerald","narrows":"fireworks","ski-run":"skirun","harbour":"lakeside","zephyr-cove":"zephyr","sand-harbor":"sandharbor","tahoe-city":"tahoecity"},"al":{"lakeside":"harbour","tessie":"fannette","vikingsholm":"fannette","lake":"sand-harbor","incline":"zephyr-cove","zephyr-deep":"zephyr-cove"},"first":"fannette"};
+      var S = 'sandharbor', W = 'first', R = {"ids":["sandharbor","glidepara","tahoecity","glidecove","skylift"],"ph":["sandharbor","tahoecity","glidepara"],"sig":{"fannette":"sandharbor","beyaz-kiyi":"sandharbor","derin-canak":"tahoecity","narrows":"glidepara","ski-run":"glidepara","harbour":"tahoecity","zephyr-cove":"glidecove","sand-harbor":"sandharbor","tahoe-city":"tahoecity"},"al":{"lakeside":"harbour","tessie":"fannette","vikingsholm":"fannette","lake":"sand-harbor","incline":"zephyr-cove","zephyr-deep":"zephyr-cove"},"first":"fannette"};
       try {
         var ua = navigator.userAgent || '', sc = window.screen || {}, cn = navigator.connection || {}, co = false, qd = '';
         try { co = matchMedia('(pointer:coarse)').matches; } catch (e) { /* no matchMedia */ }
         try { qd = decodeURIComponent(q); } catch (e) { qd = q; }
         var ph = /iPhone|iPod|Android.+Mobile|Mobile Safari|Windows Phone/i.test(ua) || ((navigator.maxTouchPoints > 0 || co) && Math.min(sc.width || 9999, sc.height || 9999) < 500) || /[?&]profile=[^&]*form:phone/.test(qd);
         var ok = ph ? R.ph : R.ids;
-        if (ph && (cn.saveData || /(^|-)2g$|^3g$/.test(cn.effectiveType || ''))) ok = ['glassboat'];
+        if (ph && (cn.saveData || /(^|-)2g$|^3g$/.test(cn.effectiveType || ''))) ok = ['sandharbor'];
         var P = null, SS = null, KEY = 'velia.stillsSession.v1', seen = false, saved = '';
         try { SS = sessionStorage; P = JSON.parse(SS.getItem('velia.pickOnLoad') || 'null'); seen = !!SS.getItem(KEY); } catch (e) { /* blocked: every plain load is a first one */ }
         try { saved = (JSON.parse(localStorage.getItem('lakeshore.settings.v1') || 'null') || {}).birthplace || ''; } catch (e) { /* none */ }
         var bm = /[?&]birth=([^&#]*)/.exec(qd), carried = (P && P.pick) || (bm ? bm[1] : '');
         var om = /[?&]still=([^&#]*)/.exec(qd), ov = om ? om[1] : '';
         var sig = function (start, as) {
-          if (as === 'tessie') return ok.indexOf('tessie') >= 0 ? 'tessie' : 'glassboat';
+          if (as === 'tessie') return ok.indexOf('tahoecity') >= 0 ? 'tahoecity' : 'sandharbor';
           var id = R.sig[R.al[start] || start];
-          return id && ok.indexOf(id) >= 0 ? id : 'glassboat';
+          return id && ok.indexOf(id) >= 0 ? id : 'sandharbor';
         };
         if (ov && ov !== 'pick' && R.ids.indexOf(ov) >= 0) { S = ov; W = 'override'; }
         else if (navigator.webdriver && ov !== 'pick') { W = 'auto'; }
@@ -101,8 +100,7 @@
        The first paint gets them inline: tools/loading_shell.py copies this file into index.html's shell (the lk-tokens
        style); a page without the shell gets them from src/ui/tokens.js (ensureTokens). Canvas code reads the same numbers
        from tokens.js (TOKENS), and tests/design.test.mjs keeps the two equal. */
-    @font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next-latin-400.woff2) format('woff2')}
-    @font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/atkinson-hyperlegible-next-latin-500.woff2) format('woff2')}
+    /* Google Fonts latin-ext loads Atkinson Hyperlegible Next and Jost with Turkish glyphs */
     :root{
       /* type: Jost is the brand voice (the wordmark, titles, page heads); Atkinson Hyperlegible Next carries the UI */
       --lk-font:'Jost',-apple-system,'Helvetica Neue','Segoe UI',sans-serif;
@@ -262,11 +260,11 @@
     /* the subtitle itself (owner, 2026-10-30, round 3): a film's subtitle, not a plate. No background at all; white text in a clean humanist sans (Atkinson Hyperlegible Next 500, OFL),
        a thin dark outline (the stroke, painted under the fill) and a soft shadow, so it reads over snow, sky and water alike. 4.2 % of the viewport height (4 to 4.5 %),
        at most 42 characters a line (balanced), two lines at most, centred. Upright: italics only for the speaker's emphasis (em). */
-    :root{--lk-sub-font:'Velia Sub A',Georgia,'Times New Roman',serif;--lk-sub-w:520;--lk-sub-track:.006em;--lk-sub-k:.98}
-    :root[data-subfont=b]{--lk-sub-font:'Velia Sub B',Georgia,serif;--lk-sub-w:600;--lk-sub-track:.016em;--lk-sub-k:1.2}
-    :root[data-subfont=c]{--lk-sub-font:'Velia Sub C',Georgia,serif;--lk-sub-w:520;--lk-sub-track:.008em;--lk-sub-k:1.06}
-    :root[data-subfont=d]{--lk-sub-font:'Velia Sub D',Georgia,serif;--lk-sub-w:500;--lk-sub-track:.01em;--lk-sub-k:1.02}
-    :root[data-subfont=e]{--lk-sub-font:'Velia Sub E',var(--lk-ui);--lk-sub-w:500;--lk-sub-track:.012em;--lk-sub-k:1}
+    :root{--lk-sub-font:'Playfair Display',Georgia,'Times New Roman',serif;--lk-sub-w:520;--lk-sub-track:.006em;--lk-sub-k:.98}
+    :root[data-subfont=b]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:600;--lk-sub-track:.016em;--lk-sub-k:1.2}
+    :root[data-subfont=c]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:520;--lk-sub-track:.008em;--lk-sub-k:1.06}
+    :root[data-subfont=d]{--lk-sub-font:'Playfair Display',Georgia,serif;--lk-sub-w:500;--lk-sub-track:.01em;--lk-sub-k:1.02}
+    :root[data-subfont=e]{--lk-sub-font:var(--lk-ui);--lk-sub-w:500;--lk-sub-track:.012em;--lk-sub-k:1}
     :root .lk-hint{--sub-sh:rgb(var(--lk-shade) / .92);font-size:calc(clamp(17px,min(4.2vh,3.4vw),46px) * var(--lk-sub-k));line-height:1.22;max-width:min(42ch,92vw);font-weight:var(--lk-medium)}
     :root .lk-hint > .row{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;padding:0;
       line-height:1.22;gap:.4em;text-align:center;flex-wrap:wrap;justify-content:center;color:#fff;letter-spacing:var(--lk-sub-track);text-wrap:balance;
@@ -327,7 +325,7 @@
     @media (prefers-reduced-motion:reduce){:root{--lk-rise:0px}}
   </style>
   <style>
-    @font-face{font-family:'Jost';font-style:normal;font-weight:300 500;font-display:block;src:url(/fonts/jost-latin.woff2) format('woff2')}
+    /* Jost loaded via Google Fonts latin-ext */
     @property --p{syntax:'<number>';inherits:true;initial-value:0}
     /* the page's own geometry: the column's left edge, its foot, the voyage's width; the cream, the ease and the rest are the tokens above */
     :root{--lk-col:clamp(32px,7.4vw,140px);--lk-top:clamp(36px,9vh,110px);--lk-foot:clamp(40px,9vh,100px);--lk-vw:clamp(220px,22vw,380px)}
@@ -409,7 +407,7 @@
     .lk-corner button:hover,.lk-corner button:focus-visible{background:rgb(var(--lk-brand-navy) / .55);border-color:rgb(var(--lk-cream) / .9);outline:none}
     .lk-sound .n{font-size:17px;line-height:1;transition:color .12s}
     #lk-load[data-sound=on] .lk-sound .n{color:rgb(var(--lk-amber))}   /* amber: the one state colour */
-    #lk-load[data-sound=on] .lk-sound .t::after{content:' on'}
+    #lk-load[data-sound=on] .lk-sound .t::after{content:' açık'}
     .lk-skip i{font-style:normal;font-size:1.3em;line-height:.7;opacity:.85}
     .lk-skip[data-on] i{display:none}
     .lk-skip[data-on] .t::before{content:'▸ '}
@@ -991,13 +989,11 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg])[data-art-low] .lk-card::after{display:none}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-card > .lk-sheet,html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-card > .lk-links{z-index:1}
 #lk-load .lk-hero{display:none}
-@font-face{font-family:'Velia Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-400.woff2) format('woff2')}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-hero{display:block;order:2;margin:8px 0 0;color:var(--navy)}
 /* the header, one type set (owner, 2026-11-24): three faces across the block, the brand's two and the UI's.
    VELIA and the slogan's second line in Jost (the wordmark's face: tracked capitals, so the two caps lines bracket the script), the first
-   line in the copperplate script (Pinyon Script, the slogan's pick A, 2026-11-19), the rows under it in Atkinson. "Free · no sign-up" left
-   the card. One rhythm: 8 px VELIA to the script, 6 to the wave, 8 to the caps, 20 to the rows (the ledger's own margin) */
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-hero .hs1{display:block;font:400 calc(var(--lk-panel) * .102)/1.05 'Velia Script','Snell Roundhand',Georgia,serif;font-style:italic;font-synthesis:none;letter-spacing:.01em;white-space:nowrap}
+   line in Dancing Script (Turkish latin-ext support), the rows under it in Atkinson. */
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-hero .hs1{display:block;font:500 calc(var(--lk-panel) * .102)/1.05 'Dancing Script','Playfair Display',Georgia,serif;font-style:normal;font-synthesis:none;letter-spacing:.01em;white-space:nowrap}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-hero .hs2{display:block;font:var(--lk-brand) calc(var(--lk-panel) * .039)/1 var(--lk-font);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;opacity:.9}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-hero .hw{display:block;width:calc(var(--lk-panel) * .45);height:9px;margin:6px 0 8px 2px;fill:none;stroke:var(--brass);stroke-width:1;stroke-linecap:round;opacity:.9;overflow:visible}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-by{display:none!important}
@@ -1067,7 +1063,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.cl:hover{background:none}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.cl[hidden]{display:none}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .ct{display:flex;align-items:center;justify-content:space-between;height:36px}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .cap{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;color:rgb(28 35 64 / .8)}
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .cap{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;color:rgb(28 35 64 / .8)}
 html:not([data-map-card=box],[data-f-phone-card=on])[data-hand=touch] #lk-load:not([data-pg]) .lk-ledger .cl .ct{height:48px}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .css{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}   /* fitLists */
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .cs{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;
@@ -1085,7 +1081,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .md[data-free]{border-style:dashed}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .cs[aria-checked=true] .md{border:1.5px solid rgb(28 35 64);background:rgb(var(--lk-amber));box-shadow:0 0 0 1px rgb(28 35 64 / .25)}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .nm i{font:italic 400 13px/1.1 var(--lk-font);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.86}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .rs{display:flex;align-items:center;gap:7px;font:400 14px/1 var(--lk-ui);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .cl .mw{flex:none;width:11px;height:11px;box-sizing:border-box;border-radius:50%;border:1.5px solid rgb(28 35 64 / .7)}
@@ -1114,7 +1110,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on])[data-hand=touch] #lk-load:not([data-pg]) .lk-ledger .sl .st{height:46px}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .pn{width:auto;height:20px;justify-self:center}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .nm{display:flex;flex-direction:column;gap:4px;min-width:0}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .nm i{font:italic 400 13px/1.1 var(--lk-font);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.86}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .sl .tg{display:inline-block;width:auto;vertical-align:-1px;margin-left:.15em}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr[data-lr=cond]{order:7;text-shadow:0 0 3px var(--ivory),0 0 6px var(--ivory)}
@@ -1129,7 +1125,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .vb + .vb::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgb(28 35 64 / .16)}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .vb .nm{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;max-width:100%}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-plan[data-legend="1"] .lk-ledger .lr.vs .vb .nm i{display:none}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .vb .nm b{font:500 15px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .vb .nm b{font:500 13.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .vb .nm i{font:italic 400 15px/1.1 var(--lk-font);letter-spacing:.01em;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;opacity:.86}
@@ -1154,7 +1150,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .b .w,html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .b .w2{stroke-width:1.2}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .nf{stroke:#1c2340;stroke-width:1}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .m{fill:none;stroke:#1c2340;stroke-width:1.6;overflow:visible}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .ini{fill:#1c2340;font:500 15px var(--lk-font);font-variant:small-caps;letter-spacing:0}
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .vg .ini{fill:#1c2340;font:500 13.5px var(--lk-font);text-transform:uppercase;letter-spacing:0}
 /* the chosen: the cartouche filled amber with its ring at full ink; the scene's paper turns amber with it and its gold turns navy, so
    no line drowns in the fill */
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger :is(.vb,.lk-craft)[aria-checked=true] .vg .cart{fill:rgb(var(--lk-amber));stroke:#1c2340;stroke-width:1.2}
@@ -1181,7 +1177,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .lgcap{display:none}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-plan[data-legend="2"] .lk-ledger .lr.vs .lgcap{display:block;grid-column:1 / -1;margin:6px 0 2px;
   font:italic 400 15px/1.2 var(--lk-font);color:var(--navy);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .lgcap b{font:500 15px/1 var(--lk-font);font-style:normal;font-variant:small-caps;letter-spacing:.09em}
+html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-ledger .lr.vs .lgcap b{font:500 13.5px/1 var(--lk-font);font-style:normal;text-transform:uppercase;letter-spacing:.08em}
 /* the option row: the chosen activity's options (Sail's modes, the glider's crafts) as one segmented control under the legend, so they
    read as choices of that activity, not more activities: a rounded box on a navy hairline, three equal cells parted by hairlines, each a
    small borderless icon over its word, the chosen cell amber; a caret on its top edge under the chosen activity's column ties it to it */
@@ -1192,7 +1188,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
   display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto!important;min-height:0!important;
   margin:0!important;padding:0 2px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
   cursor:pointer;white-space:nowrap;color:rgb(28 35 64 / .8)!important;
-  font:500 13px/1 var(--lk-font)!important;font-variant:small-caps!important;letter-spacing:.06em!important;text-transform:none!important}
+  font:500 12px/1 var(--lk-font)!important;text-transform:uppercase!important;letter-spacing:.06em!important}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan .lk-pick + .lk-pick,html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan > .tcap .lk-craft + .lk-craft{border-left:1px solid rgb(28 35 64 / .25)!important}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft) > span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk-sheet .lk-row.plan :is(.lk-pick,.lk-craft) svg.op{display:block;flex:none;width:30px;height:20px;overflow:visible;fill:none;stroke:none}
@@ -1241,7 +1237,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 :is(#lk-load,.lk-view) .cc button:focus-visible{outline:2px solid rgb(var(--ink));outline-offset:2px;border-radius:6px}
 :is(#lk-load,.lk-view) .cc svg{display:block;width:auto;height:auto;fill:none}
 :is(#lk-load,.lk-view) .cc h3{all:unset;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;margin:0 0 6px}
-:is(#lk-load,.lk-view) .cc h3>span{flex:none;font:500 14px/1.2 var(--lk-font);font-variant:small-caps;letter-spacing:.09em}
+:is(#lk-load,.lk-view) .cc h3>span{flex:none;font:500 12.5px/1.2 var(--lk-font);text-transform:uppercase;letter-spacing:.08em}
 :is(#lk-load,.lk-view) .cc h3 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/1.2 var(--lk-ui);font-variant-numeric:tabular-nums;opacity:.86}
 :is(#lk-load,.lk-view) .cc section+section,:is(#lk-load,.lk-view) .cc .grp+.grp{border-top:1px solid var(--rule);padding-top:10px}
 :is(#lk-load,.lk-view) .cc .sky{position:relative;height:108px}
@@ -1260,7 +1256,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 :is(#lk-load,.lk-view) .cc .mks{position:absolute;left:0;right:0;top:78px;height:28px}
 :is(#lk-load,.lk-view) .cc .sky.bare{height:94px}:is(#lk-load,.lk-view) .cc .sky.bare .arc{top:-14px}:is(#lk-load,.lk-view) .cc .sky.bare .mks{top:64px}
 :is(#lk-load,.lk-view) .cc .mk{position:absolute;top:0;height:28px;display:flex;align-items:center;padding:0 3px;white-space:nowrap;
-  font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;color:rgb(var(--ink) / .8)}
+  font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;color:rgb(var(--ink) / .8)}
 :is(#lk-load,.lk-view) .cc .mk:hover{color:rgb(var(--ink))}
 :is(#lk-load,.lk-view) .cc .mk[aria-checked=true]{color:rgb(var(--ink))}
 :is(#lk-load,.lk-view) .cc .mk[aria-checked=true]::before{content:'';flex:none;width:6px;height:6px;margin-right:5px;border-radius:50%;background:rgb(var(--amb));
@@ -1279,7 +1275,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 :is(#lk-load,.lk-view) .cc button.rb:focus-visible{border-radius:50%}
 :is(#lk-load,.lk-view) .cc .wxs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 :is(#lk-load,.lk-view) .cc .wx{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
-:is(#lk-load,.lk-view) .cc .wx .nm{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;opacity:.8}
+:is(#lk-load,.lk-view) .cc .wx .nm{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
 :is(#lk-load,.lk-view) .cc .wx[aria-checked=true] .nm{opacity:1}
 :is(#lk-load,.lk-view) .cc .wx:focus-visible{outline:none}:is(#lk-load,.lk-view) .cc .wx:focus-visible .rb{outline:2px solid rgb(var(--ink));outline-offset:2px}
 :is(#lk-load,.lk-view) .cc .wnd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
@@ -1291,7 +1287,7 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 :is(#lk-load,.lk-view) .cc .lv{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;column-gap:8px;height:28px;padding:0 4px 0 0;color:rgb(var(--ink) / .8)}
 :is(#lk-load,.lk-view) .cc .lv .fb{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%}
 :is(#lk-load,.lk-view) .cc .lv .fb svg{width:20px;height:20px}
-:is(#lk-load,.lk-view) .cc .lv .nm{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+:is(#lk-load,.lk-view) .cc .lv .nm{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:clip}
 :is(#lk-load,.lk-view) .cc .lv .rg{font:400 13px/1 var(--lk-ui);font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap}
 :is(#lk-load,.lk-view) .cc .lv:hover{color:rgb(var(--ink))}
 :is(#lk-load,.lk-view) .cc .lv[aria-checked=true]{color:rgb(var(--ink))}
@@ -1683,9 +1679,6 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         ['Overcast', 'Kapalı'],
         ['Rain', 'Yağmurlu'],
         ['Fog', 'Sisli'],
-        ['Jan', 'Oca'], ['Feb', 'Şub'], ['Mar', 'Mar'], ['Apr', 'Nis'],
-        ['May', 'May'], ['Jun', 'Haz'], ['Jul', 'Tem'], ['Aug', 'Ağu'],
-        ['Sep', 'Eyl'], ['Oct', 'Eki'], ['Nov', 'Kas'], ['Dec', 'Ara'],
       ];
       const EXACT_TR = {
         'steer': 'Dümen',
@@ -1745,7 +1738,6 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
         'reef': 'Camadan',
         'leeward': 'Rüzgâr altı',
         'windward': 'Rüzgâr üstü',
-        'full': 'Tam Ekran',
         'photo': 'Fotoğraf',
         'chase': 'Takip',
       };
@@ -1789,24 +1781,22 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
 </head>
 <body>
   <canvas id="c"></canvas>
-  <div id="veil">Velia v2</div>
-  <div id="label"><b>Velia v2 · M3</b><br />the sloop on Tahoe · <span id="label-hour">--:--</span> · <span id="label-wind">wind --</span><br /><span id="label-boat">--</span> · A/D helm · W/S sheets · drag to look</div>
+  <div id="veil">Salda Gölü 3B</div>
+  <div id="label"><b>Salda Gölü 3B</b><br />gözlem teknesi · <span id="label-hour">--:--</span> · <span id="label-wind">rüzgâr --</span><br /><span id="label-boat">--</span> · A/D dümen · W/S ıskota · bakmak için sürükle</div>
   <div id="nogpu" hidden role="main" aria-labelledby="nogpu-h">
     <div class="gate">
-      <p class="gate-word" aria-label="Velia">Velia</p>
-      <p class="gate-by">by Lucid Lake Studio</p>
-      <h1 id="nogpu-h" data-head>This browser can’t draw the lake</h1>
-      <p data-msg>Velia draws the lake with WebGPU, the web’s new graphics engine. This browser doesn’t have it yet.</p>
-      <button class="gate-go" type="button" data-reload hidden>Reload</button>
-      <a class="gate-go" href="/classic/" data-classic>Play the classic version</a>
-      <p class="gate-go-n">The classic Velia runs in more browsers.</p>
+      <p class="gate-word" aria-label="Salda Gölü 3B">Salda Gölü 3B</p>
+      <p class="gate-by">Modern Soru Atlası</p>
+      <h1 id="nogpu-h" data-head>Bu tarayıcı 3B sahneyi çizemiyor</h1>
+      <p data-msg>Bu tarayıcı güncel 3B grafik hızlandırmasını henüz desteklemiyor.</p>
+      <button class="gate-go" type="button" data-reload hidden>Yeniden Yükle</button>
       <div class="gate-works">
-        <p>Or open Velia in</p>
+        <p>Şu tarayıcılardan biriyle açabilirsiniz:</p>
         <ul>
-          <li>Chrome or Edge on Windows, Mac or Chromebook</li>
-          <li>Chrome on Android 12 or later</li>
-          <li>Safari 26 on Mac, iPhone or iPad</li>
-          <li>Firefox 141+ on Windows, 147+ on Mac</li>
+          <li>Windows, macOS veya Chromebook üzerinde güncel Chrome ya da Edge</li>
+          <li>Android 12 ve üzeri cihazlarda güncel Chrome</li>
+          <li>macOS, iPhone veya iPad üzerinde güncel Safari</li>
+          <li>Windows veya macOS üzerinde güncel Firefox</li>
         </ul>
       </div>
       <small data-why></small>
@@ -1814,35 +1804,35 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
   </div>
   <!-- lk-load:body -->
   <div id="lk-load" data-state="company">
-    <div class="lk-bg"><img class="lk-still" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" sizes="(max-width:640px),(max-aspect-ratio:4/5) 420px, max(100vw, 177.8vh)" onload="this.classList.add('on')" /><script>(function () { var i = document.currentScript.previousElementSibling, P = "/brand/stills/load-" + (document.documentElement.dataset.still || "glassboat") + "-"; i.srcset = P + "960.webp 960w, " + P + "1280.webp 1280w, " + P + "1920.webp 1920w"; i.src = P + "1920.webp"; })();</script></div>
+    <div class="lk-bg"><img class="lk-still" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" sizes="(max-width:640px),(max-aspect-ratio:4/5) 420px, max(100vw, 177.8vh)" onload="this.classList.add('on')" /><script>(function () { var i = document.currentScript.previousElementSibling, P = "/brand/stills/load-" + (document.documentElement.dataset.still || "sandharbor") + "-"; i.srcset = P + "960.webp 960w, " + P + "1280.webp 1280w, " + P + "1920.webp 1920w"; i.src = P + "1920.webp"; })();</script></div>
     <div class="lk-wash"></div>
     <div class="lk-film" aria-hidden="true">
       <p class="lk-fcap"><b></b><span></span></p>
       <div class="lk-brand"><div class="lk-bword">Modern Soru Atlası</div><p class="lk-bsim">Türkiye 3B Doğa Simülatörü</p><p class="lk-bslogan">Salda Gölü · Gerçek Arazi ve Batimetri</p></div>
     </div>
-    <div class="lk-prog" role="progressbar" aria-label="Loading the lake" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="lk-line"><i class="lk-sailed"></i><span class="lk-psloop" aria-hidden="true"><svg viewBox="0 0 140 130"><defs><clipPath id="lk-twc"><rect x="-440" y="-80" width="440" height="193"/></clipPath></defs><path class="k" d="M-6 116h-14M-40 119h-22M-90 116h-18M-150 119h-22M-215 116h-18M-285 119h-22M-350 116h-18M-410 119h-14"/><g clip-path="url(#lk-twc)"><g class="lk-tw"><g transform="translate(-26 -55) scale(-12 12)"><path class="tb" style="stroke-width:.5" d="M10.6 14C10.3 10.5 9 7.6 7.2 6C5.8 4.8 3.6 4.7 2.2 5.6C1.2 6.3 1.3 7.4 2.6 7.6C4 7.8 5.3 8.3 5.9 9.6C6.5 11 6.8 12.6 6.9 14ZM12.4 14C13.2 9.8 15 8.4 16.6 8.4C18.4 8.4 20 10 20.8 14ZM23 14C23.6 11.2 24.6 10.2 25.6 10.2C26.8 10.2 27.6 11.4 28 14Z"/><path class="k" style="stroke-width:.22" d="M18 10l1.6 2.6M19 9.6l1.4 3M26.4 11l.9 2"/><circle class="gd" cx="14.6" cy="9.4" r=".75"/><circle class="gd" cx="16.6" cy="8.7" r=".8"/><circle class="gd" cx="18.6" cy="9.4" r=".75"/><circle class="gd" cx="25" cy="10.6" r=".65"/><circle class="gd" cx="26.6" cy="10.9" r=".6"/><circle cx="4.2" cy="6.3" r=".45" fill="rgb(var(--lk-cream))"/></g></g></g><g transform="scale(-1 1) translate(-140 0)"><path class="s" d="M 78 2 L 78 100 L 140 100 Q 124 54 78 2 Z"/><path class="s" d="M 70 22 L 8 100 L 58 100 Q 66 64 70 22 Z"/><path class="k" d="M78 30 L106 30M78 56 L124 56M78 80 L134 80M58 48 L44 52M60 72 L28 78"/><path class="h" d="M 0 108 H 140 L 134 124 H 24 Q 10 124 0 108 Z"/><path class="g" d="M8 114 H134"/></g><g class="lk-kyk" transform="translate(180 113) scale(1.3) translate(-180 -113)"><path class="h" d="M180 108 Q230 102 282 106 Q270 118 236 119 Q198 119 180 108 Z"/><path class="g" d="M192 110 Q232 106 270 108"/><path class="s" d="M224 106 L227 80 Q232 74 238 80 L240 106 Z"/><circle class="s" cx="233" cy="65" r="9"/><g class="lk-kp"><path class="k" style="opacity:1;stroke-width:3.1" d="M196 116 L272 64"/><path class="s" style="stroke-width:3.1" d="M186 124 Q188 110 199 110 Q202 119 193 126 Z"/><path class="s" style="stroke-width:3.1" d="M269 69 Q271 55 283 55 Q282 64 269 69 Z"/><path class="k" style="opacity:1" d="M230 86 L226 95M237 84 L242 85"/></g></g><g class="lk-gl" transform="translate(-400 -24)"><path class="s" d="M0 0L-152-26-168-18Q-126-6-80 8L-58 32-32 31Z"/><path class="k" d="M-50-4-96 3M-104-15-136-10"/><path class="g" d="M-152-26 0 0-32 31"/><path class="k" style="opacity:1" d="M-47 3-62 62M-30 74-20 96"/><path class="s" d="M-14 60-108 65Q-120 73-108 81L-14 88Z"/><circle class="s" cx="-6" cy="72" r="11"/><path class="k" style="opacity:1;stroke-width:4" d="M-47 3-42 90-14 100Z"/></g></svg></span></div>
+    <div class="lk-prog" role="progressbar" aria-label="Salda Gölü yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="lk-line"><i class="lk-sailed"></i><span class="lk-psloop" aria-hidden="true"><svg viewBox="0 0 140 130"><path class="k" d="M-6 116h-14M-40 119h-22M-90 116h-18M-150 119h-22M-215 116h-18M-285 119h-22M-350 116h-18M-410 119h-14"/><g transform="scale(-1 1) translate(-140 0)"><path class="s" d="M 78 2 L 78 100 L 140 100 Q 124 54 78 2 Z"/><path class="s" d="M 70 22 L 8 100 L 58 100 Q 66 64 70 22 Z"/><path class="k" d="M78 30 L106 30M78 56 L124 56M78 80 L134 80M58 48 L44 52M60 72 L28 78"/><path class="h" d="M 0 108 H 140 L 134 124 H 24 Q 10 124 0 108 Z"/><path class="g" d="M8 114 H134"/></g><g class="lk-kyk" transform="translate(180 113) scale(1.3) translate(-180 -113)"><path class="h" d="M180 108 Q230 102 282 106 Q270 118 236 119 Q198 119 180 108 Z"/><path class="g" d="M192 110 Q232 106 270 108"/><path class="s" d="M224 106 L227 80 Q232 74 238 80 L240 106 Z"/><circle class="s" cx="233" cy="65" r="9"/><g class="lk-kp"><path class="k" style="opacity:1;stroke-width:3.1" d="M196 116 L272 64"/><path class="s" style="stroke-width:3.1" d="M186 124 Q188 110 199 110 Q202 119 193 126 Z"/><path class="s" style="stroke-width:3.1" d="M269 69 Q271 55 283 55 Q282 64 269 69 Z"/><path class="k" style="opacity:1" d="M230 86 L226 95M237 84 L242 85"/></g></g><g class="lk-gl" transform="translate(-400 -24)"><path class="s" d="M0 0L-152-26-168-18Q-126-6-80 8L-58 32-32 31Z"/><path class="k" d="M-50-4-96 3M-104-15-136-10"/><path class="g" d="M-152-26 0 0-32 31"/><path class="k" style="opacity:1" d="M-47 3-62 62M-30 74-20 96"/><path class="s" d="M-14 60-108 65Q-120 73-108 81L-14 88Z"/><circle class="s" cx="-6" cy="72" r="11"/><path class="k" style="opacity:1;stroke-width:4" d="M-47 3-42 90-14 100Z"/></g></svg></span></div>
       <p class="lk-psay" aria-live="polite">Sahne hazırlanıyor…</p>
     </div>
-    <div class="lk-corner"><button class="lk-sound" type="button" aria-pressed="false" aria-label="Sound on"><span class="n">♪</span><span class="t">sound</span></button><button class="lk-skip" type="button" aria-label="Skip the film"><span class="t">Skip</span><i aria-hidden="true">›</i></button></div>
-    <div class="lk-strip" role="group" aria-label="Float plan" hidden><span class="lk-smode" role="radiogroup" data-own-keys="arrows" aria-label="Plan"><button class="lk-sp" type="button" role="radio" data-mode="cruise" aria-checked="false">Cruise</button><button class="lk-sp" type="button" role="radio" data-mode="sail" aria-checked="true">Sail</button><button class="lk-sp" type="button" role="radio" data-mode="regatta" aria-checked="false">Regatta</button></span><button class="lk-sgo" type="button" title="enter the mode picked">ENTER</button><button class="lk-smenu" type="button" aria-label="Menu: the full card">Menu</button></div>
-    <div class="lk-company" role="img" aria-label="Lucid Lake"><div class="lk-ll"><svg viewBox="-20 0 1768 250"><svg x="0" y="16" width="212" height="226" viewBox="-10 10 160 170"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="#F6F1E7" stroke="#F6F1E7" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="#F6F1E7" stroke-width="12" stroke-linecap="round"/><rect x="-4" y="100" width="148" height="5" rx="3" fill="#F6F1E7"/><mask id="lp"><rect x="-20" y="110" width="180" height="10" fill="white"/><rect x="-20" y="124" width="180" height="9" fill="white"/><rect x="-20" y="137" width="180" height="7" fill="white"/><rect x="-20" y="148" width="180" height="5" fill="white"/><rect x="-20" y="157" width="180" height="3" fill="white"/></mask><g mask="url(#lp)"><g transform="translate(0 172.0) scale(1 -0.6)"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="#F6F1E7" stroke="#F6F1E7" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="#F6F1E7" stroke-width="12" stroke-linecap="round"/></g></g></svg><g transform="translate(250 0)"><path transform="translate(0 0)" d="M 15 36 V 200 H 95" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(146 0)" d="M 15 80 V 140 A 60 60 0 0 0 135 140 M 135 80 V 200" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(332 0)" d="M 128 98 A 60 60 0 1 0 128 182" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(503 0)" d="M 15 80 V 200" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="518" cy="40" r="16.0" fill="#F6F1E7"/><path transform="translate(569 0)" d="M 75 80 A 60 60 0 1 0 75.1 80 M 135 36 V 200" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(825 0)" d="M 15 36 V 200 H 95" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(971 0)" d="M 75 80 A 60 60 0 1 0 75.1 80 M 135 80 V 200" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(1157 0)" d="M 15 36 V 200 M 105 86 L 22 156 M 52 132 L 112 200" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(1313 0)" d="M 17 140 H 133 A 60 60 0 1 0 116 184" fill="none" stroke="#F6F1E7" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><img class="lk-g1" alt="" width="1024" height="1024" decoding="async" fetchpriority="high" sizes="min(40vh, 80vw)" srcset="/brand/lucidlake/lucidlake-g1-512.webp 512w, /brand/lucidlake/lucidlake-g1-1024.webp 1024w" src="/brand/lucidlake/lucidlake-g1-1024.webp" onload="this.parentNode.classList.add('g1')" /></div>
+    <div class="lk-corner"><button class="lk-sound" type="button" aria-pressed="false" aria-label="Sesi aç"><span class="n">♪</span><span class="t">ses</span></button><button class="lk-skip" type="button" aria-label="Tanıtımı atla"><span class="t">Geç</span><i aria-hidden="true">›</i></button></div>
+    <div class="lk-strip" role="group" aria-label="Seyir planı" hidden><span class="lk-smode" role="radiogroup" data-own-keys="arrows" aria-label="Mod"><button class="lk-sp" type="button" role="radio" data-mode="cruise" aria-checked="false">Otomatik</button><button class="lk-sp" type="button" role="radio" data-mode="sail" aria-checked="true">Serbest keşif</button><button class="lk-sp" type="button" role="radio" data-mode="regatta" aria-checked="false">Yarış</button></span><button class="lk-sgo" type="button" title="seçili modu başlat">BAŞLA</button><button class="lk-smenu" type="button" aria-label="Menü: tam kart">Menü</button></div>
+    <div class="lk-company" role="img" aria-label="Modern Soru Atlası · Salda Gölü 3B"><div class="lk-ll" style="text-align:center;color:#F6F1E7"><svg viewBox="-10 10 160 170" style="width:96px;height:102px;margin:0 auto"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="#F6F1E7" stroke="#F6F1E7" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="#F6F1E7" stroke-width="12" stroke-linecap="round"/><rect x="-4" y="100" width="148" height="5" rx="3" fill="#F6F1E7"/><mask id="lp"><rect x="-20" y="110" width="180" height="10" fill="white"/><rect x="-20" y="124" width="180" height="9" fill="white"/><rect x="-20" y="137" width="180" height="7" fill="white"/><rect x="-20" y="148" width="180" height="5" fill="white"/><rect x="-20" y="157" width="180" height="3" fill="white"/></mask><g mask="url(#lp)"><g transform="translate(0 172.0) scale(1 -0.6)"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="#F6F1E7" stroke="#F6F1E7" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="#F6F1E7" stroke-width="12" stroke-linecap="round"/></g></g></svg><p style="margin:12px 0 2px;font:500 clamp(18px,2.8vh,26px)/1.15 var(--lk-font);letter-spacing:.18em;text-transform:uppercase">Salda Gölü 3B</p><p style="margin:0;font:400 clamp(11px,1.5vh,14px)/1.2 var(--lk-ui);letter-spacing:.14em;text-transform:uppercase;opacity:.8">Modern Soru Atlası</p></div></div>
     <div class="lk-card">
       <div class="lk-sheet">
         <h1 class="lk-word" aria-label="Modern Soru Atlası">Salda Gölü 3B</h1>
         <p class="lk-hero"><span class="hs2">Türkiye 3B Doğa Simülatörü</span></p>
-        <p class="lk-by"><svg class="lk-mk" aria-hidden="true" viewBox="-10 10 160 160"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="currentColor" stroke="currentColor" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><rect x="-4" y="100" width="148" height="5" rx="3" fill="currentColor"/><mask id="lk-mp"><rect x="-20" y="110" width="180" height="10" fill="white"/><rect x="-20" y="124" width="180" height="9" fill="white"/><rect x="-20" y="137" width="180" height="7" fill="white"/><rect x="-20" y="148" width="180" height="5" fill="white"/><rect x="-20" y="157" width="180" height="3" fill="white"/></mask><g mask="url(#lk-mp)"><g transform="translate(0 172.0) scale(1 -0.6)"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="currentColor" stroke="currentColor" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></g></g></svg><span>by Lucid Lake Studio</span></p>
-        <div class="lk-plan" role="group" aria-label="Float plan">
-          <button class="lk-row lk-sum" type="button" data-go="waters" inert><span class="k">Lake and boat: </span><span class="v" data-v="waters">Emerald Bay · Lake Tahoe</span><span class="dot" aria-hidden="true"> · </span><span class="v b" data-v="vessel">Halcyon · 28 ft</span><i class="ch" aria-hidden="true">›</i></button>
-          <div class="lk-ledger" role="group" aria-label="Voyage"><div class="lr vs" data-lr="vessel" role="radiogroup" data-own-keys="arrows Home End" aria-label="Activity"><button type="button" class="vb" role="radio" data-vb="halcyon" aria-label="Sail, a 28 ft sloop" title="a 28 ft sloop" aria-checked="true" tabindex="0"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-sail"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-sail)"><g class="f"><path class="w" d="M6 28.6h7M17 29.6h12M32 28.6h8"/><path class="s" d="M24 4.5V22.5H33.5Q31.5 12 24 4.5Z"/><path class="s" d="M22.4 8 13.6 22.5H21Q21.8 14 22.4 8Z"/><path class="k" d="M24 11h3.4M24 16.4h6.4M21.6 14.6l-2.4.8"/><path class="s" d="M12.5 23.6H35.5L34 26.8H17Q13.8 26.8 12.5 23.6Z"/><path class="g" d="M15 25.2H33.6"/></g><g class="b"><path class="w" d="M10 29.4h28"/><path class="s" d="M24.6 5V22.4H34Q32 12.2 24.6 5Z"/><path class="s" d="M22.6 8.6 14.4 22.4H21.2Q21.9 14.2 22.6 8.6Z"/><path class="s" d="M12.4 23.8H35.6L34 27H17Q13.8 27 12.4 23.8Z"/></g></g></svg><span class="nm"><b>Yelken</b><i>gözlem teknesi</i></span></button><button type="button" class="vb" role="radio" data-vb="tessie" aria-label="Tessie, the lake monster" title="the lake monster" aria-checked="false" tabindex="-1"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-tessie"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-tessie)"><g class="f"><path class="w" d="M5 27.8h9M18 28.8h11M33 27.8h9"/><g transform="translate(44.7 2.8) scale(-1.42 1.42)"><path class="s" d="M10.6 14C10.3 10.5 9 7.6 7.2 6C5.8 4.8 3.6 4.7 2.2 5.6C1.2 6.3 1.3 7.4 2.6 7.6C4 7.8 5.3 8.3 5.9 9.6C6.5 11 6.8 12.6 6.9 14ZM12.4 14C13.2 9.8 15 8.4 16.6 8.4C18.4 8.4 20 10 20.8 14ZM23 14C23.6 11.2 24.6 10.2 25.6 10.2C26.8 10.2 27.6 11.4 28 14Z"/><path class="k" d="M18 10l1.6 2.6M19 9.6l1.4 3M26.4 11l.9 2"/><circle class="e" cx="3.3" cy="6.3" r=".45"/></g><path class="w2" d="M3 22.7h41"/></g><g class="b"><path class="nf" d="M6 23.6C6.6 20.4 8 19 9.6 19S12.6 20.4 13.2 23.6ZM16 23.6C16.7 18.8 18.9 16.8 21.3 16.8S25.9 18.8 26.6 23.6Z"/><path class="s" d="M31.6 23.6C32 17.4 33.2 12.6 35.8 9.8 37.6 7.9 40.5 7.8 41.9 9.4 42.8 10.5 42 11.8 40.5 11.8 38.9 11.8 37.7 12.7 37.2 14.6 36.6 17.2 36.5 20.4 36.5 23.6Z"/><circle class="e" cx="40.1" cy="9.7" r=".8"/><path class="w2" d="M3 23.8h42"/></g></g></svg><span class="nm"><b>Dalgıç</b><i>su altı batimetri</i></span></button><button type="button" class="vb" role="radio" data-vb="glider" aria-label="Glider, silent flight over the lake" title="silent flight over the lake" aria-checked="false" tabindex="-1"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-glider"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-glider)"><g class="f"><path class="k" d="M7 26.4l3-2M12.6 24.6l2.6-1.8M26.6 22.4l3 2.4M31 25.6l2.2 1.6"/><path class="w" d="M2.5 29.5 12 22.6 17 25.8 25 19.6 33.2 26 38 23.6 45.5 29.5"/><path class="s" d="M24 6.2 8.4 14.6C13.6 13.7 18.8 13.5 24 14.3 29.2 13.5 34.4 13.7 39.6 14.6Z"/><path class="g" d="M8.4 14.6 24 6.2 39.6 14.6"/><path class="k" d="M24 6.2V14.3M16 11.4l-1 2.6M32 11.4l1 2.6"/><path class="s" d="M24 14.3 20.8 20.6H27.2Z"/><path class="s" d="M21.4 19.2H27.6Q28.6 19.8 27.6 20.4H21.4Z"/></g><g class="b"><path class="w" d="M3 29.6 12.6 23 17.6 26 25.6 20 34.6 27 39 25 45 29.6"/><path class="s" d="M24 6 7.6 15C13.2 13.9 18.6 13.7 24 14.5 29.4 13.7 34.8 13.9 40.4 15Z"/><path class="s" d="M24 14.5 20.4 21.4H27.6Z"/><path class="n" d="M24 6.4V14.4"/></g></g></svg><span class="nm"><b>Yamaç Paraşütü</b><i>termal uçuş</i></span></button><p class="lgcap" aria-hidden="true"></p></div><div class="lr lbl" data-lr="vessel1" role="note" aria-label="Boat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.1 2.3 L11.1 16.4 M13.05 4.1 L20.4 15.2 L13.05 15.2 Z M9.15 6.2 L3.9 15.2 L9.15 15.2 Z M3 18.5 L21 18.5"/></svg><span class="v"></span><i aria-hidden="true"></i></div><div class="lr cl" data-lr="course" role="group" aria-label="Courses" hidden></div><div class="lr sl" data-lr="place" role="group" aria-label="Where she starts" hidden></div><button class="lr" type="button" data-lr="cond" aria-label="Conditions" aria-haspopup="true" aria-expanded="false" aria-controls="lk-cond"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="v">Saat · hava · rüzgâr</span><i class="ch" aria-hidden="true">›</i></button></div>
+        <p class="lk-by"><svg class="lk-mk" aria-hidden="true" viewBox="-10 10 160 160"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="currentColor" stroke="currentColor" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><rect x="-4" y="100" width="148" height="5" rx="3" fill="currentColor"/><mask id="lk-mp"><rect x="-20" y="110" width="180" height="10" fill="white"/><rect x="-20" y="124" width="180" height="9" fill="white"/><rect x="-20" y="137" width="180" height="7" fill="white"/><rect x="-20" y="148" width="180" height="5" fill="white"/><rect x="-20" y="157" width="180" height="3" fill="white"/></mask><g mask="url(#lk-mp)"><g transform="translate(0 172.0) scale(1 -0.6)"><path d="M 0 96 L 18 74 L 30 80 L 30 32 Q 30 18 44 22 L 68 50 Q 74 46 80 52 L 128 96 Z" fill="currentColor" stroke="currentColor" stroke-width="6.0" stroke-linejoin="round"/><path d="M 36 92 V 30" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></g></g></svg><span>Modern Soru Atlası</span></p>
+        <div class="lk-plan" role="group" aria-label="Seyir planı">
+          <button class="lk-row lk-sum" type="button" data-go="waters" inert><span class="k">Göl ve tekne: </span><span class="v" data-v="waters">Salda Gölü · Burdur</span><span class="dot" aria-hidden="true"> · </span><span class="v b" data-v="vessel">MSA gözlem teknesi</span><i class="ch" aria-hidden="true">›</i></button>
+          <div class="lk-ledger" role="group" aria-label="Keşif"><div class="lr vs" data-lr="vessel" role="radiogroup" data-own-keys="arrows Home End" aria-label="Etkinlik"><button type="button" class="vb" role="radio" data-vb="halcyon" aria-label="Yelken, gözlem teknesi" title="gözlem teknesi" aria-checked="true" tabindex="0"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-sail"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-sail)"><g class="f"><path class="w" d="M6 28.6h7M17 29.6h12M32 28.6h8"/><path class="s" d="M24 4.5V22.5H33.5Q31.5 12 24 4.5Z"/><path class="s" d="M22.4 8 13.6 22.5H21Q21.8 14 22.4 8Z"/><path class="k" d="M24 11h3.4M24 16.4h6.4M21.6 14.6l-2.4.8"/><path class="s" d="M12.5 23.6H35.5L34 26.8H17Q13.8 26.8 12.5 23.6Z"/><path class="g" d="M15 25.2H33.6"/></g><g class="b"><path class="w" d="M10 29.4h28"/><path class="s" d="M24.6 5V22.4H34Q32 12.2 24.6 5Z"/><path class="s" d="M22.6 8.6 14.4 22.4H21.2Q21.9 14.2 22.6 8.6Z"/><path class="s" d="M12.4 23.8H35.6L34 27H17Q13.8 27 12.4 23.8Z"/></g></g></svg><span class="nm"><b>Yelken</b><i>gözlem teknesi</i></span></button><button type="button" class="vb" role="radio" data-vb="tessie" aria-label="Dalgıç, su altı batimetri gözlemi" title="su altı batimetri gözlemi" aria-checked="false" tabindex="-1"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-tessie"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-tessie)"><g class="f"><path class="w2" d="M4 9.2Q10 7 16 9.2T28 9.2T44 9.2"/><path class="w" d="M6 22.2Q15 26 24 27T42 22.2"/><path class="k" d="M9 19Q16.5 22.2 24 23T39 19M12 15.8Q18 18.2 24 18.8T36 15.8"/><path class="g" d="M24 10.2V16.8"/><circle class="s" cx="24" cy="15.2" r="2.6"/><circle class="nf" cx="24" cy="15.2" r="0.9"/><path class="g" d="M18.6 13.8Q24 18.8 29.4 13.8"/></g><g class="b"><path class="w2" d="M4 9.6Q11 7 18 9.6T32 9.6T44 9.6"/><path class="w" d="M6 23Q15 27 24 27.6T42 23"/><path class="n" d="M11 19Q17.5 22.2 24 22.8T37 19"/><circle class="nf" cx="24" cy="14.8" r="2.4"/><path class="n" d="M17.5 14Q24 19.6 30.5 14"/></g></g></svg><span class="nm"><b>Dalgıç</b><i>su altı batimetri</i></span></button><button type="button" class="vb" role="radio" data-vb="glider" aria-label="Yamaç Paraşütü, göl üzerinde termal uçuş" title="termal uçuş" aria-checked="false" tabindex="-1"><svg class="vg" viewBox="0 0 48 32" aria-hidden="true"><defs><clipPath id="lgc-glider"><ellipse cx="24" cy="16" rx="21.4" ry="13.6"/></clipPath></defs><ellipse class="cart" cx="24" cy="16" rx="23.2" ry="15.2"/><ellipse class="cart2" cx="24" cy="16" rx="21.4" ry="13.6"/><g clip-path="url(#lgc-glider)"><g class="f"><path class="k" d="M7 26.4l3-2M12.6 24.6l2.6-1.8M26.6 22.4l3 2.4M31 25.6l2.2 1.6"/><path class="w" d="M2.5 29.5 12 22.6 17 25.8 25 19.6 33.2 26 38 23.6 45.5 29.5"/><path class="s" d="M24 6.2 8.4 14.6C13.6 13.7 18.8 13.5 24 14.3 29.2 13.5 34.4 13.7 39.6 14.6Z"/><path class="g" d="M8.4 14.6 24 6.2 39.6 14.6"/><path class="k" d="M24 6.2V14.3M16 11.4l-1 2.6M32 11.4l1 2.6"/><path class="s" d="M24 14.3 20.8 20.6H27.2Z"/><path class="s" d="M21.4 19.2H27.6Q28.6 19.8 27.6 20.4H21.4Z"/></g><g class="b"><path class="w" d="M3 29.6 12.6 23 17.6 26 25.6 20 34.6 27 39 25 45 29.6"/><path class="s" d="M24 6 7.6 15C13.2 13.9 18.6 13.7 24 14.5 29.4 13.7 34.8 13.9 40.4 15Z"/><path class="s" d="M24 14.5 20.4 21.4H27.6Z"/><path class="n" d="M24 6.4V14.4"/></g></g></svg><span class="nm"><b>Yamaç Paraşütü</b><i>termal uçuş</i></span></button><p class="lgcap" aria-hidden="true"></p></div><div class="lr lbl" data-lr="vessel1" role="note" aria-label="Tekne" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.1 2.3 L11.1 16.4 M13.05 4.1 L20.4 15.2 L13.05 15.2 Z M9.15 6.2 L3.9 15.2 L9.15 15.2 Z M3 18.5 L21 18.5"/></svg><span class="v"></span><i aria-hidden="true"></i></div><div class="lr cl" data-lr="course" role="group" aria-label="Parkurlar" hidden></div><div class="lr sl" data-lr="place" role="group" aria-label="Başlangıç noktası" hidden></div><button class="lr" type="button" data-lr="cond" aria-label="Koşullar" aria-haspopup="true" aria-expanded="false" aria-controls="lk-cond"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="v">Saat · hava · rüzgâr</span><i class="ch" aria-hidden="true">›</i></button></div>
           <div class="lk-row plan"><span class="k" id="lk-plan-k">Plan</span><span class="v picks" role="radiogroup" data-own-keys="arrows" aria-labelledby="lk-plan-k"><button class="lk-pick" type="button" role="radio" data-mode="sail" aria-checked="true">Serbest keşif</button><button class="lk-pick" type="button" role="radio" data-mode="cruise" aria-checked="false">Otomatik</button><i class="lk-sep" aria-hidden="true">·</i><i class="lk-sep" aria-hidden="true">·</i><button class="lk-pick" type="button" role="radio" data-mode="regatta" aria-checked="false">Yarış</button></span><i class="ch" aria-hidden="true"></i></div>
         </div>
         <div class="lk-status">
           <p class="lk-failed" hidden></p>
-          <noscript><p class="lk-failed">Velia needs JavaScript. Turn it on, then reload.</p></noscript>
-          <p class="lk-invite" role="status" aria-live="polite"><span class="lk-say">Checking the wind…</span></p>
+          <noscript><p class="lk-failed">Bu simülasyon JavaScript gerektirir. Lütfen etkinleştirip sayfayı yenileyin.</p></noscript>
+          <p class="lk-invite" role="status" aria-live="polite"><span class="lk-say">Rüzgâr ölçülüyor…</span></p>
         </div>
-        <p class="lk-fail">Your browser can’t run Velia.<br />Try desktop Chrome, Edge, Safari or Firefox.<small>The lake will wait.</small></p>
+        <p class="lk-fail">Tarayıcınız bu 3B sahneyi çalıştıramadı.<br />Güncel Chrome, Edge, Safari veya Firefox deneyin.<small>Salda Gölü sizi bekliyor.</small></p>
       </div>
       <div class="lk-voyage">
         <div class="lk-stage" role="status"></div>
@@ -1850,18 +1840,16 @@ html:not([data-map-card=box],[data-f-phone-card=on]) #lk-load:not([data-pg]) .lk
       <nav class="lk-links" aria-label="Sayfalar" inert>
         <button class="lk-link lk-go" type="button" aria-label="Yola Çık"><span class="pq">Yola Çık</span></button><button class="lk-link" type="button" data-go="chart">Harita</button><button class="lk-link" type="button" data-go="logbook">Keşif Günlüğü</button><button class="lk-link lk-pb" type="button" data-go="photobook">Galeri</button><button class="lk-link" type="button" data-go="keys">Tuşlar</button><button class="lk-link" type="button" data-go="settings">Ayarlar</button>
       <div class="lk-foot">
-        <div class="lk-supc"><a class="lk-sup" href="https://ko-fi.com/lucidlake" target="_blank" rel="noopener" data-support="card"><svg class="lk-cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10h11.5v4.2a5 5 0 0 1-5 5h-1.5a5 5 0 0 1-5-5Z"/><path d="M16 11.5h1.4a2.6 2.6 0 0 1 0 5.2H15.6"/><path class="st" d="M8.6 3.6c-.9 1.1.9 2.1 0 3.4M12 3.6c-.9 1.1.9 2.1 0 3.4"/></svg><span>Support Velia</span></a><small class="lk-supl">A coffee keeps the lake open.</small></div>
-        <a class="lk-gh" href="https://github.com/lucid-lake/velia" target="_blank" rel="noopener" aria-label="Velia on GitHub"><svg class="lk-ghm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a>
-        <button class="lk-ver" type="button" data-go="news" data-from="home" data-short="v0.10" aria-label="What’s new in v0.10">Version 0.10<span class="lk-date"> · 3 December</span></button>
-        <button class="lk-news" type="button" data-go="about" data-from="home" aria-label="About"><span class="t">About <i aria-hidden="true">›</i></span></button>
+        <button class="lk-ver" type="button" data-go="news" data-from="home" data-short="v1.0" aria-label="Yenilikler">Sürüm 1.0<span class="lk-date"> · Aralık 2026</span></button>
+        <button class="lk-news" type="button" data-go="about" data-from="home" aria-label="Hakkında"><span class="t">Hakkında <i aria-hidden="true">›</i></span></button>
       </div>
       </nav>
     </div>
     <div class="lk-plabel" aria-hidden="true"><b>Salda Gölü · Burdur / Yeşilova</b><span>37°33′ K · 29°40′ D</span></div><script>(function () { try { var l = document.currentScript.previousElementSibling, p = JSON.parse(l.dataset.places)[document.documentElement.dataset.still]; if (p) { l.querySelector("b").textContent = p[0]; l.querySelector("span").textContent = p[1]; } } catch (e) { /* the default caption stays */ } })();</script>
     <script>(function () { try { var p = document.currentScript.previousElementSibling, m = JSON.parse(p.dataset.places || '{}')[document.documentElement.dataset.still]; if (m) { p.firstChild.textContent = m[0]; p.lastChild.textContent = m[1]; } } catch (e) { /* the lake's own caption stays */ } })();</script>
     <div class="lk-veil"></div>
-    <div class="lk-tab" role="status"><span class="lk-k"><span class="cap">any key</span> for the float plan</span><span class="lk-t">tap for the float plan</span></div>
-    <div class="lk-osm">Map data © OpenStreetMap contributors</div>
+    <div class="lk-tab" role="status"><span class="lk-k">Seyir planı için <span class="cap">herhangi bir tuş</span></span><span class="lk-t">seyir planı için dokun</span></div>
+    <div class="lk-osm">Harita verisi © OpenStreetMap katkıcıları</div>
   </div>
   <!-- lk-load:body:end -->
   <!-- the sea-sickness watermark (owner 2026-11-14: "add it to the loading page as a watermark"): every load, no tap,

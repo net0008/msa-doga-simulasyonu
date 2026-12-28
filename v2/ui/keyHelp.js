@@ -91,8 +91,8 @@ export const savePanel = (storage, panel) => { try { storage?.setItem(HELP.store
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // the buttons' glyphs: the fold tab's 2.2 px cream stroke; × for the open panel, H and a small bar chart (the stats) closed
 const GLYPH = { x: '<path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/>', h: '<path d="M3 2v8M9 2v8M3 6h6"/>', stats: '<path d="M2.5 10V7.5M6 10V2M9.5 10V5"/>' };
-const LABEL = { open: 'Close the keys panel (H)', closed: 'Open the keys panel (H)', stats: 'System stats' };
-const TIP = { help: 'Keys', stats: 'System stats' };   // the two buttons' hover pills (src/ui/tips.js): "Keys · H", "System stats"
+const LABEL = { open: 'Tuşlar panelini kapat (H)', closed: 'Tuşlar panelini aç (H)', stats: 'Sistem istatistikleri' };
+const TIP = { help: 'Tuşlar', stats: 'Sistem istatistikleri' };   // the two buttons' hover pills (src/ui/tips.js): "Tuşlar · H", "Sistem istatistikleri"
 // the mouse cap (the double-click row): a small mouse outline before its count, in the caps' stroke
 const MOUSE = '<svg class="ms" viewBox="0 0 10 14" aria-hidden="true"><rect x="1.2" y="1.2" width="7.6" height="11.6" rx="3.8"/><path d="M5 1.2v4.2"/></svg>';
 const CSS = `
@@ -131,7 +131,7 @@ button.lk-help-tab.st{top:calc(var(--lk-help-top) - ${2 * (HELP.tab.gap + HELP.t
   background:rgb(var(--st-paper));-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgb(var(--st-ink) / .28);border-right:0;border-radius:14px 0 0 14px;
   box-shadow:0 6px 24px rgb(8 12 28 / .55);color:rgb(var(--st-ink));font:400 14px/1.2 var(--lk-ui);letter-spacing:.02em;text-transform:none}
 .lk-help.stats h3{all:unset;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;min-width:0;margin:0 0 8px}
-.lk-help.stats h3>span,.lk-help.stats .nm,.lk-help.stats dt{font:500 14px/1.2 var(--lk-font);font-variant:small-caps;letter-spacing:.09em}
+.lk-help.stats h3>span,.lk-help.stats .nm,.lk-help.stats dt{font:500 12.5px/1.2 var(--lk-font);text-transform:uppercase;letter-spacing:.08em}
 .lk-help.stats h3 b{max-width:100%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/1.2 var(--lk-ui);font-variant-numeric:tabular-nums;opacity:.86}
 .lk-help.stats .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lk-help.stats .qb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -181,7 +181,7 @@ export function createKeyHelp({ focus = null, facts = () => ({}), hidden = () =>
     ensureTokens();
     tips ??= doc === globalThis.document ? sharedTips(doc) : null;   // the page's one hover pill (the cockpit's and the top bar's); none for a test's own document
     if (!doc.getElementById('lk-help-css')) { const st = doc.createElement('style'); st.id = 'lk-help-css'; st.textContent = CSS; doc.head.appendChild(st); }
-    el = doc.createElement('div'); el.className = 'lk-help'; el.id = 'lk-help'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Keys');
+    el = doc.createElement('div'); el.className = 'lk-help'; el.id = 'lk-help'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Tuşlar');
     el.innerHTML = '<dl></dl>'; dl = el.firstChild;
     tab = button('lk-help', () => api.toggle());
     tab.setAttribute('data-tip-key', 'H');   // the pill names the key: "Keys · H"

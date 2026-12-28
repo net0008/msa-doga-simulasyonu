@@ -90,12 +90,12 @@ export function skyHtml({ times = [], attr, fireworks = null, moon = [] } = {}) 
   const marks = times.filter((r) => Number.isFinite(MARK_HOURS[r.id]));
   const ms = marks.map((r) => radio(`${attr('time', r.id)} data-mk="${esc(r.id)}"`, r.name, `<span>${esc(MARK_NAMES[r.id] ?? r.name)}</span>`, 'mk'))
     .join('');
-  const fw = fireworks ? `<button type="button" class="fw" ${attr('time', 'fireworks')} aria-label="Jump to the fireworks, ${esc(fireworks.time)}"`
-    + ` data-tip="Jump to the fireworks">${esc(fireworks.label)}</button>` : '';
-  const mn = moon.length ? `<div class="moon" role="radiogroup" data-own-keys="arrows" aria-label="Moon">${moon.map((r, i) => radio(attr('moon', r.id),
+  const fw = fireworks ? `<button type="button" class="fw" ${attr('time', 'fireworks')} aria-label="Gece gösterisine git, ${esc(fireworks.time)}"`
+    + ` data-tip="Gece gösterisine git">${esc(fireworks.label)}</button>` : '';
+  const mn = moon.length ? `<div class="moon" role="radiogroup" data-own-keys="arrows" aria-label="Ay">${moon.map((r, i) => radio(attr('moon', r.id),
     r.name, iconSvg(i ? MOON_ICONS.full : MOON_ICONS.phase), 'rb')).join('')}</div>` : '';
   return `<div class="sky${fw || mn ? '' : ' bare'}"><svg class="arc" aria-hidden="true" focusable="false"></svg>${fw}${mn}`
-    + `<div class="mks" role="radiogroup" data-own-keys="arrows" aria-label="Time of day">${ms}</div></div>`;
+    + `<div class="mks" role="radiogroup" data-own-keys="arrows" aria-label="Günün Saati">${ms}</div></div>`;
 }
 const WX_TR = Object.freeze({ clear: 'Açık', fair: 'Az Bulutlu', storm: 'Fırtına', wave: 'Dalgalı' });
 const WIND_TR = Object.freeze({ Light: 'Hafif', Moderate: 'Orta', Fresh: 'Sert', Strong: 'Kuvvetli' });
@@ -122,7 +122,7 @@ const ROSE = '<circle cx="38" cy="40" r="25" fill="none" stroke="currentColor" s
     const a = i * Math.PI / 4, r0 = i % 2 ? 21.5 : 18.5, s = Math.sin(a), c = Math.cos(a);
     return `<path d="M${f1(38 + s * r0)} ${f1(40 - c * r0)}L${f1(38 + s * 25)} ${f1(40 - c * 25)}" class="pt"/>`;
   }).join('')
-  + '<path d="M38 9.6 35.4 15H40.6Z" fill="currentColor"/><text x="38" y="7.6" text-anchor="middle" class="n">N</text>';
+  + '<path d="M38 9.6 35.4 15H40.6Z" fill="currentColor"/><text x="38" y="7.6" text-anchor="middle" class="n">K</text>';
 
 // ---- the drawings ----
 // the sky: the horizon, the hours, the arc, the sun now, the fireworks' burst, the marks under their hours; the names spread so none
@@ -186,7 +186,7 @@ ${S} button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight
 ${S} button:focus-visible{outline:2px solid rgb(var(--ink));outline-offset:2px;border-radius:6px}
 ${S} svg{display:block;width:auto;height:auto;fill:none}
 ${S} h3{all:unset;display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;margin:0 0 6px}
-${S} h3>span{flex:none;font:500 14px/1.2 var(--lk-font);font-variant:small-caps;letter-spacing:.09em}
+${S} h3>span{flex:none;font:500 12.5px/1.2 var(--lk-font);text-transform:uppercase;letter-spacing:.08em}
 ${S} h3 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/1.2 var(--lk-ui);font-variant-numeric:tabular-nums;opacity:.86}
 ${S} section+section,${S} .grp+.grp{border-top:1px solid var(--rule);padding-top:10px}
 ${S} .sky{position:relative;height:108px}
@@ -205,7 +205,7 @@ ${S} .arc .fwb circle{fill:rgb(var(--amb));stroke:none}
 ${S} .mks{position:absolute;left:0;right:0;top:78px;height:28px}
 ${S} .sky.bare{height:94px}${S} .sky.bare .arc{top:-14px}${S} .sky.bare .mks{top:64px}
 ${S} .mk{position:absolute;top:0;height:28px;display:flex;align-items:center;padding:0 3px;white-space:nowrap;
-  font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;color:rgb(var(--ink) / .8)}
+  font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;color:rgb(var(--ink) / .8)}
 ${S} .mk:hover{color:rgb(var(--ink))}
 ${S} .mk[aria-checked=true]{color:rgb(var(--ink))}
 ${S} .mk[aria-checked=true]::before{content:'';flex:none;width:6px;height:6px;margin-right:5px;border-radius:50%;background:rgb(var(--amb));
@@ -224,7 +224,7 @@ ${S} button.rb[role=radio][aria-checked=true],${S} .wx[aria-checked=true] .rb{ba
 ${S} button.rb:focus-visible{border-radius:50%}
 ${S} .wxs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 ${S} .wx{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
-${S} .wx .nm{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;opacity:.8}
+${S} .wx .nm{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
 ${S} .wx[aria-checked=true] .nm{opacity:1}
 ${S} .wx:focus-visible{outline:none}${S} .wx:focus-visible .rb{outline:2px solid rgb(var(--ink));outline-offset:2px}
 ${S} .wnd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
@@ -236,7 +236,7 @@ ${S} .lvs{display:flex;flex-direction:column}
 ${S} .lv{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;column-gap:8px;height:28px;padding:0 4px 0 0;color:rgb(var(--ink) / .8)}
 ${S} .lv .fb{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%}
 ${S} .lv .fb svg{width:20px;height:20px}
-${S} .lv .nm{font:500 14px/1 var(--lk-font);font-variant:small-caps;letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+${S} .lv .nm{font:500 12.5px/1 var(--lk-font);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:clip}
 ${S} .lv .rg{font:400 13px/1 var(--lk-ui);font-variant-numeric:tabular-nums;opacity:.9;white-space:nowrap}
 ${S} .lv:hover{color:rgb(var(--ink))}
 ${S} .lv[aria-checked=true]{color:rgb(var(--ink))}

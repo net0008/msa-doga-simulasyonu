@@ -51,7 +51,7 @@ export const REVENGE = Object.freeze({
   rollK: 1.3,                                  // the tail sweep's roll moment, × the boat's displacement × GM (B.shove)
   gloom: 0.22,                                 // the darkening's most (alpha of black over the water round the boat)
   dip: 0.45,                                   // the wind and water's sound under the drone (× their level)
-  lines: { chase: 'She’s coming back. Sail!', escape: 'That was close.' },
+  lines: { chase: 'Akıntı güçlendi, gözlem alanından uzaklaş.', escape: 'Bu oldukça yakındı.' },
   rise: 0.8, fall: 3,                          // s the drone and gloom take to rise and to fade
 });
 const DEG = Math.PI / 180;

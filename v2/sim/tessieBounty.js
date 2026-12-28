@@ -50,16 +50,16 @@ export const BOUNTY = Object.freeze({
 // the types in the tab's order; live: a target on the water today (the rest wait for their boats: the Regatta's, the anchorages',
 // the paddle-wheeler's route)
 export const TYPES = Object.freeze([
-  Object.freeze({ id: 'sail', name: 'Lake sailboats', live: true }),
-  Object.freeze({ id: 'halcyon', name: 'Your Halcyon', live: true }),
-  Object.freeze({ id: 'glass', name: 'The glass boat', live: true }),
-  Object.freeze({ id: 'kayak', name: 'Kayak pairs', live: true, splash: true }),
-  Object.freeze({ id: 'rival', name: 'Regatta rivals', live: false }),   // kept for the save's shape; in no set (phase 6b): rivals sail only in races, where she is never played
-  Object.freeze({ id: 'still', name: 'Boats at anchor', live: true }),     // phase 6: knocked down at anchor (v2/sim/anchoredBoats.js knock)
-  Object.freeze({ id: 'paddle', name: 'The paddle-wheeler', live: true, splash: true }),   // phase 6: her decks splashed (a 300 t hull is never knocked down)
-  Object.freeze({ id: 'runabout', name: 'Runabouts', live: true }),
-  Object.freeze({ id: 'jetski', name: 'Jet skis', live: true, splash: true }),
-  Object.freeze({ id: 'sup', name: 'Paddleboards', live: true, splash: true }),   // splashed: the paddler kneels
+  Object.freeze({ id: 'sail', name: 'Göl yelkenlileri', live: true }),
+  Object.freeze({ id: 'halcyon', name: 'MSA Gözlem Teknesi', live: true }),
+  Object.freeze({ id: 'glass', name: 'Cam tabanlı gezi teknesi', live: true }),
+  Object.freeze({ id: 'kayak', name: 'Kanolar', live: true, splash: true }),
+  Object.freeze({ id: 'rival', name: 'Yarış tekneleri', live: false }),
+  Object.freeze({ id: 'still', name: 'Demirdeki tekneler', live: true }),
+  Object.freeze({ id: 'paddle', name: 'Gezi vapuru', live: true, splash: true }),
+  Object.freeze({ id: 'runabout', name: 'Sürat tekneleri', live: true }),
+  Object.freeze({ id: 'jetski', name: 'Su araçları', live: true, splash: true }),
+  Object.freeze({ id: 'sup', name: 'Kürek sörfleri', live: true, splash: true }),
 ]);
 // a hit's kind (v2/sim/tessieHits.js) → its bounty type: each type under its own name (a Regatta rival too, whenever a hit names one),
 // but the runabouts are 'power' on the water and the boats at anchor 'anchored' (a 'still' hull is a moored decoration, never hit)
@@ -69,19 +69,15 @@ export const splashType = (id) => !!TYPES.find((t) => t.id === id)?.splash;
 // the sets (phase 6): a row group each in her Logbook tab; a complete set earns BOUNTY.set once and its legend line once on the
 // skipper's line (its lean kind: v2/ui/leanSkipper.js)
 export const SETS = Object.freeze([
-  // phase 6b: no Regatta rival row (a rival sails only in a race, where she is never played: the set could never complete)
-  Object.freeze({ id: 'emerald', name: 'Emerald Bay', types: Object.freeze(['halcyon', 'sail', 'glass', 'kayak']), kind: 'tip.tessie.legend.emerald', legend: "They're talking about you at the tea house." }),
-  Object.freeze({ id: 'south', name: 'South Lake', types: Object.freeze(['paddle', 'still', 'kayak', 'runabout', 'jetski']), kind: 'tip.tessie.legend.south', legend: 'The paddle-wheeler changed its route.' }),
+  Object.freeze({ id: 'emerald', name: 'Koy Gözlemi', types: Object.freeze(['halcyon', 'sail', 'glass', 'kayak']), kind: 'tip.tessie.legend.emerald', legend: 'Kıyıdaki gözlem istasyonu tüm kayıtları doğruladı.' }),
+  Object.freeze({ id: 'south', name: 'Güney Kıyısı', types: Object.freeze(['paddle', 'still', 'kayak', 'runabout', 'jetski']), kind: 'tip.tessie.legend.south', legend: 'Tüm güney kıyısı su araçları incelendi.' }),
 ]);
-// the hunts: four goals that live only in her Book (never on screen in play), each judged from the hit just scored and the save
-// after it; each completes once, earns BOUNTY.hunt and says its line once on the skipper's line (its lean kind: v2/ui/leanSkipper.js).
-// hit: { kind, hidden, splash, marked } as scoreInto read it; of and count: a hunt with a count shows its progress in the Book
 const kindsWrecked = (s) => TYPES.filter((t) => (s.byType[t.id]?.wrecked ?? 0) > 0).length;
 export const HUNTS = Object.freeze([
-  Object.freeze({ id: 'unseen', name: 'Knock a sailboat down from HIDDEN', kind: 'tip.tessie.hunt.unseen', line: 'Unseen, from below. The lake will talk.', done: (hit) => hit.kind === 'sail' && hit.hidden && !hit.splash }),
-  Object.freeze({ id: 'lured', name: 'Splash a kayak pair a Lure called', kind: 'tip.tessie.hunt.lured', line: 'They paddled over to look. They paddled home wet.', done: (hit) => hit.kind === 'kayak' && hit.splash && hit.marked === 'lure' }),
-  Object.freeze({ id: 'pinged', name: 'Wreck a boat a Sonar ping found', kind: 'tip.tessie.hunt.pinged', line: 'The ping found it. She did the rest.', done: (hit) => !hit.splash && hit.marked === 'sonar' }),
-  Object.freeze({ id: 'roam', name: 'Wreck three kinds of boat', kind: 'tip.tessie.hunt.roam', line: 'Three kinds of hull. Every marina knows her now.', of: 3, count: kindsWrecked, done: (hit, s) => kindsWrecked(s) >= 3 }),
+  Object.freeze({ id: 'unseen', name: 'Derinden sessiz yelkenli gözlemi', kind: 'tip.tessie.hunt.unseen', line: 'Derinden yaklaşıp başarıyla gözlemledin.', done: (hit) => hit.kind === 'sail' && hit.hidden && !hit.splash }),
+  Object.freeze({ id: 'lured', name: 'Akustik işaretle kano gözlemi', kind: 'tip.tessie.hunt.lured', line: 'Kanolar merakla yaklaştı ve gözlem tamamlandı.', done: (hit) => hit.kind === 'kayak' && hit.splash && hit.marked === 'lure' }),
+  Object.freeze({ id: 'pinged', name: 'Sonar taramasıyla tekne bul', kind: 'tip.tessie.hunt.pinged', line: 'Sonar tekneyi belirledi, gözlem tamamlandı.', done: (hit) => !hit.splash && hit.marked === 'sonar' }),
+  Object.freeze({ id: 'roam', name: 'Üç farklı türde tekne gözlemle', kind: 'tip.tessie.hunt.roam', line: 'Üç farklı su aracı başarıyla kataloglandı.', of: 3, count: kindsWrecked, done: (hit, s) => kindsWrecked(s) >= 3 }),
 ]);
 // a set's progress in a save: { got (types with a wreck or a splash), of, done (earned) }
 // a set slot's count: the South Lake set's runabout slot counts only a runabout from a South Lake start (the Emerald Bay, Sand Harbor and Tahoe City boats never complete it)
@@ -92,8 +88,8 @@ export function setProgress(s, set) {
 }
 // the five skills in their slots' order: the unlock order too (skills v2: three actives, then two passives)
 export const SKILL_ORDER = Object.freeze(['dash', 'sonar', 'lure', 'nimble', 'pounce']);
-export const SKILL_NAMES = Object.freeze({ dash: 'Dash', sonar: 'Sonar', lure: 'Lure', nimble: 'Nimble', pounce: 'Pounce' });
-export const SKILL_PLURALS = Object.freeze({ dash: 'Dashes', sonar: 'Sonars', lure: 'Lures', nimble: 'Nimbles', pounce: 'Pounces' });
+export const SKILL_NAMES = Object.freeze({ dash: 'Hızlan', sonar: 'Sonar', lure: 'Akustik İşaret', nimble: 'Çeviklik', pounce: 'Hızlı Yaklaşma' });
+export const SKILL_PLURALS = Object.freeze({ dash: 'Hızlanma', sonar: 'Sonar taraması', lure: 'Akustik işaret', nimble: 'Çeviklik', pounce: 'Hızlı yaklaşma' });
 // the passives: they work on their own (no key action; their slots are round, marked AUTO)
 export const PASSIVE = Object.freeze(['nimble', 'pounce']);
 export const isPassive = (id) => PASSIVE.includes(id);

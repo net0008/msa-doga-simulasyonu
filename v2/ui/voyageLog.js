@@ -15,7 +15,7 @@
 const KN = 0.514444, D = 180 / Math.PI;
 export const VOYAGE = Object.freeze({ key: 'voyages', v: 1, maxVoyages: 24, maxRows: 48, trackS: 6, maxTrack: 240, jumpM: 400, makeWay: 0.4,
   placeHold: 10, placeGap: 45, nearM: 450, offM: 2600, tackHold: 4, tackGap: 90, quietS: 900, idleEnd: 20, minS: 60, saveGap: 20 });
-const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const COMPASS = ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'];
 export const compass8 = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 const cap1 = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
 
@@ -30,10 +30,10 @@ export function placeOf(x, z, names = [], { nearM = VOYAGE.nearM, offM = VOYAGE.
     if (d < bd) { bd = d; best = n; }
   }
   if (best && bd < offM) {
-    if (best.kind === 'water') return { key: best.text, text: bd < nearM ? best.text : `near ${best.text}` };
-    return { key: best.text, text: bd < nearM ? `off ${best.text}` : `${(bd / 1000).toFixed(1)} km off ${best.text}` };
+    if (best.kind === 'water') return { key: best.text, text: bd < nearM ? best.text : `${best.text} yakını` };
+    return { key: best.text, text: bd < nearM ? `${best.text} açıkları` : `${best.text} (${(bd / 1000).toFixed(1)} km açıkta)` };
   }
-  const r = region ? region.text : 'open water';
+  const r = region ? region.text : 'açık su';
   return { key: r, text: r };
 }
 export const placeName = (x, z, names, o) => placeOf(x, z, names, o).text;
@@ -77,7 +77,7 @@ export function createVoyageLog({
     cur = { n: saved.next++, date: date(), start: Number.isFinite(h) ? +h.toFixed(4) : null, t0: t, t1: t, rows: [], track: [[Math.round(s.x), Math.round(s.z)]], lastTrackT: t, dist: 0, best: 0, dur: 0, finds: [], lastRowT: t };
     lastPlace = placeOf(s.x, s.z, names).key; cand = null; side = Math.sign(s.trueWind?.angle ?? 0); sideCand = side; wasAnchored = !!anchored(); ema = s.sog ?? 0;
     foundIds = foundNow(); cornerIds = cornersNow();
-    row(s, 'Cast off.', { course: false });
+    row(s, 'Yola çıkıldı.', { course: false });
   }
   function end() {
     if (!cur) return;
@@ -111,10 +111,10 @@ export function createVoyageLog({
     const sd = Math.sign(s.trueWind?.angle ?? 0), twa = Math.abs(s.trueWind?.angle ?? 0);
     if (sd && sd !== side) { if (sd !== sideCand) { sideCand = sd; sideT = t; } else if (t - sideT >= K.tackHold) { side = sd; const tack = twa < 100 / D;
       // a tack is written once the logbook has her first one (its own row says "First tack."), so the log never tacks before its first
-      if (t - lastTack >= K.tackGap && (!tack || foundIds?.has('tack'))) { lastTack = t; row(s, tack ? 'Tacked.' : 'Gybed.'); } } }
+      if (t - lastTack >= K.tackGap && (!tack || foundIds?.has('tack'))) { lastTack = t; row(s, tack ? 'Tramola atıldı.' : 'Kavança atıldı.'); } } }
     else sideCand = side;
     // the anchor
-    const an = !!anchored(); if (an !== wasAnchored) { wasAnchored = an; row(s, an ? 'Anchored.' : 'Weighed anchor.'); }
+    const an = !!anchored(); if (an !== wasAnchored) { wasAnchored = an; row(s, an ? 'Demir atıldı.' : 'Demir alındı.'); }
     // the finds and the corners, once a second
     if (t - checkT >= 1) {
       checkT = t;
