@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "proj": "+proj=tmerc +lat_0=36.544 +lon_0=29.115 +k=1 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs",
+  "origin": {
+    "lat": 36.544,
+    "lon": 29.115
+  },
+  "y0": 0,
+  "height": {
+    "offset": -600,
+    "step": 0.05
+  },
+  "distance": {
+    "step": 0.5
+  },
+  "levels": [
+    {
+      "name": "island",
+      "step": 2,
+      "x0": -191,
+      "z0": -191,
+      "w": 192,
+      "h": 192,
+      "height": "island-h.lsh",
+      "distance": "island-d.lsh",
+      "dk": 1,
+      "dw": 192,
+      "dh": 192
+    },
+    {
+      "name": "bay",
+      "step": 8,
+      "x0": -2044,
+      "z0": -1532,
+      "w": 512,
+      "h": 384,
+      "height": "bay-h.lsh",
+      "distance": "bay-d.lsh",
+      "dk": 1,
+      "dw": 512,
+      "dh": 384,
+      "cover": "bay-c.lsh",
+      "ck": 1,
+      "cw": 512,
+      "ch": 384
+    },
+    {
+      "name": "basin",
+      "step": 20,
+      "x0": -6390,
+      "z0": -5110,
+      "w": 640,
+      "h": 512,
+      "height": "basin-h.lsh",
+      "distance": "basin-d.lsh",
+      "dk": 1,
+      "dw": 640,
+      "dh": 512,
+      "cover": "basin-c.lsh",
+      "ck": 1,
+      "cw": 640,
+      "ch": 512
+    },
+    {
+      "name": "lake",
+      "step": 48,
+      "x0": -12264,
+      "z0": -12264,
+      "w": 512,
+      "h": 512,
+      "height": "lake-h.lsh",
+      "distance": "lake-d.lsh",
+      "dk": 1,
+      "dw": 512,
+      "dh": 512,
+      "cover": "lake-c.lsh",
+      "ck": 1,
+      "cw": 512,
+      "ch": 512
+    },
+    {
+      "name": "ring",
+      "step": 128,
+      "x0": -24512,
+      "z0": -24512,
+      "w": 384,
+      "h": 384,
+      "height": "ring-v2-h.lsh",
+      "distance": "ring-d.lsh",
+      "dk": 1,
+      "dw": 384,
+      "dh": 384
+    }
+  ]
+}

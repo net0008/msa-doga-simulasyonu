@@ -92,6 +92,8 @@ export const SETS = Object.freeze({
   // rental shack on the beach), placed from the 2022 aerial photo (tools/v2-buildings-pack.mjs ZEPHYR_EXTRA), loaded only for a start or
   // a move inside its box; last in the table (after tahoecity), so every other set keeps its place in the page's list (and its hashed colours)
   zephyr: Object.freeze({ id: 'zephyr', file: 'buildings-zephyr.vbd.gz', box: Object.freeze([10000, 15600, -8400, -4400]) }),
+  // istanbul: İstanbul Boğazı kıyıları ve yamaçlarındaki gerçek yapılar (istanbul-10km.city.parquet -> VBD1)
+  istanbul: Object.freeze({ id: 'istanbul', file: 'buildings-istanbul.vbd.gz', always: false, waters: 'istanbul-bogazi' }),
 });
 // Tahoe City Marina's water (world x0, x1, z0, z1): its docks and boats are the tahoecity set's; the shared shore pack leaves it
 export const TC_MARINA_BOX = Object.freeze([-3330, -3020, -24260, -24030]);
@@ -110,8 +112,9 @@ export function inTcPier(x, z, P = TC_PIER) {
 }
 export const inBox = (b, x, z) => x >= b[0] && x <= b[1] && z >= b[2] && z <= b[3];
 // the sets a start at (x, z) loads (pure)
-export function setsFor(x, z) {
-  return Object.values(SETS).filter((s) => s.always || (s.box && Number.isFinite(x) && Number.isFinite(z) && (inBox(s.box, x, z) || (s.also ?? []).some((b) => inBox(b, x, z))))).map((s) => s.id);
+export function setsFor(x, z, watersId = null) {
+  if (watersId === 'istanbul-bogazi') return ['istanbul'];
+  return Object.values(SETS).filter((s) => !s.waters && (s.always || (s.box && Number.isFinite(x) && Number.isFinite(z) && (inBox(s.box, x, z) || (s.also ?? []).some((b) => inBox(b, x, z)))))).map((s) => s.id);
 }
 
 // the palettes (sRGB): the walls in the TRPA's approved colours only (Colors of the Lake Tahoe Landscape, 2013: every chip an

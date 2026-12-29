@@ -3,6 +3,8 @@
   "default": "salda-golu",
   "waters": [
     { "id": "salda-golu", "file": "salda-golu.json", "ready": true },
+    { "id": "oludeniz-babadag", "file": "oludeniz-babadag.json", "ready": true },
+    { "id": "istanbul-bogazi", "file": "istanbul-bogazi.json", "ready": true },
     { "id": "tahoe-emerald", "file": "tahoe-emerald.json", "ready": true }
   ],
   "soon": "More waters charted soon"

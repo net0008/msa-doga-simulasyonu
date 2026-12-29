@@ -548,9 +548,9 @@ async function boot() {
   // marina's boats, one instanced draw grounded on the drawn terrain by a compute pass; their sets load after the first frame (a
   // capture: before it), the south's only for a start or a move inside its box (the owner's rule: a birthplace outside the bay
   // loads its region's detail only when it is picked), with the south's own night lights
-  const buildings = !isTurkiye && feature('buildings').on ? inGroup('towns', () => createBuildings({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, terrain, hdrTarget, msaa: P.msaa, depthFormat, errors, lite: feature('buildingsTier').tier === 'lite', onYard: (cells) => { yards.b = cells; pushYard(); } })) : null;
+  const buildings = (!isTurkiye || CURRENT_WATERS.id === 'istanbul-bogazi') && feature('buildings').on ? inGroup('towns', () => createBuildings({ device, reg, frameBGL, frameStruct, sky, shadow: tshadow, terrain, hdrTarget, msaa: P.msaa, depthFormat, errors, lite: feature('buildingsTier').tier === 'lite', onYard: (cells) => { yards.b = cells; pushYard(); } })) : null;
   let buildingsLoad = null;
-  const { load: loadBuildings, approach } = createTownStream({ buildings, towns, night });
+  const { load: loadBuildings, approach } = createTownStream({ buildings, towns, night, watersId: CURRENT_WATERS.id });
   const lakeBoth = feature('lakeHalf').tier === 'both';
   const streamHalf = () => {
     if (!buildingsLoad) return;

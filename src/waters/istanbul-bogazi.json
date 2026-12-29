@@ -1,0 +1,96 @@
+{
+  "id": "istanbul-bogazi",
+  "hero": "Ria tipi kıyı oluşumu, Haliç ve iki kıta arasında uzanan İstanbul Boğazı.",
+  "sim": "Türkiye Doğa Simülatörü",
+  "what": "Kabataş – Üsküdar hattında yelken aç; ria kıyısını, Boğaz rüzgârını ve derinliği gözlemle.",
+  "title": "İstanbul Boğazı · 3B Keşif",
+  "description": "İstanbul Boğazı, Haliç, Kız Kulesi açıkları ve Çamlıca tepeleri üzerinde gerçek arazi verisiyle 3B keşif.",
+  "place": "Boğaz Orta",
+  "region": "İstanbul Boğazı",
+  "lat": 41.0270,
+  "lon": 28.9920,
+  "soundingsUnit": "metre",
+  "wind": "Kuzeydoğudan esen poyraz ve Boğaz kanalı boyunca yönlenen rüzgâr.",
+  "goal": {
+    "text": "Kız Kulesi açığından Beşiktaş – Ortaköy hattına ilerle",
+    "arrival": "İstanbul Boğazı'nın ria tipi kıyı yapısını ve kanal derinliğini gözlemledin."
+  },
+  "chart": {
+    "box": [520, 480],
+    "metresPerUnit": 3.2,
+    "destination": { "name": "Beşiktaş – Ortaköy", "at": [2350, -1780] },
+    "course": { "from": [336, -167], "to": [2350, -1780] },
+    "contoursM": [10, 30, 60, 100],
+    "northDeg": 0
+  },
+  "day": {
+    "utcOffsetH": 3,
+    "highlight": {
+      "date": "2026-05-25",
+      "name": "ilkbahar sonu",
+      "season": { "name": "ilkbahar", "snowLine": 2600, "fullM": 80, "aspectM": 60, "maxSlope": 1.1, "grassDry": 0.25, "bloom": 0.75 }
+    },
+    "normal": {
+      "date": "2026-05-25",
+      "name": "ilkbahar sonu",
+      "season": { "name": "ilkbahar", "snowLine": 2600, "fullM": 80, "aspectM": 60, "maxSlope": 1.1, "grassDry": 0.25, "bloom": 0.75 }
+    }
+  },
+  "terrain": {
+    "dir": "terrain/istanbul-bogazi",
+    "full": "istanbul-bogazi.json",
+    "phone": "istanbul-bogazi-phone.json",
+    "surfaceM": 0,
+    "root": 81920,
+    "fine": { "x0": -191, "x1": 191, "z0": -191, "z1": 191, "leaf": 32 },
+    "bayCentre": [0, 0],
+    "lakeCentre": [0, 0]
+  },
+  "treeline": 1500,
+  "points": { "bosphorus": [41.0270, 28.9920], "camlica": [41.0278, 29.0690] },
+  "island": { "searchM": 100, "radiusM": 80 },
+  "bay": { "lengthM": 1800, "maxDepthM": 110, "beachHalfWidthM": 70, "mouthInM": 200, "mouthOutM": 240 },
+  "windBay": { "x0": -900, "x1": 900, "dx": 150, "z0": -900, "z1": 900, "dz": 150, "deep": -15, "factor": 0.96, "levelAt": [336, -167] },
+  "start": { "x": 336, "z": -167, "headingDeg": 42, "speed": 1.8 },
+  "regions": [
+    {
+      "id": "istanbul-bogazi-guney",
+      "name": "İstanbul Boğazı",
+      "centre": [336, -167],
+      "radiusM": 3200,
+      "area": null,
+      "neighbours": [],
+      "birthplaces": [
+        { "id": "bogaz-orta", "name": "Kabataş – Üsküdar Hattı", "x": 336, "z": -167, "look": [2350, -1780], "why": "İki kıta arasında uzanan ria tipi Boğaz kanalında kuzeye yelken aç." },
+        { "id": "kiz-kulesi-acigi", "name": "Kız Kulesi Açığı", "x": 714, "z": 667, "look": [-588, 1167], "why": "Sarayburnu, Haliç girişi ve Üsküdar kıyısını Boğaz ağzından incele." }
+      ],
+      "kayaks": [],
+      "launchSpots": [],
+      "boats": [],
+      "traffic": [],
+      "glider": {
+        "launches": [
+          { "id": "camlica-tepesi", "name": "Çamlıca Tepesi Kalkış Alanı", "slope": [6200, -80], "facingDeg": 270 }
+        ],
+        "fields": [
+          { "id": "uskudar-sahil", "name": "Üsküdar Kıyı İniş Alanı", "kind": "field", "centre": [1950, 80], "into": 270, "lengthM": 420, "widthM": 80 }
+        ],
+        "hills": []
+      }
+    }
+  ],
+  "stillRows": [
+    {"id": "sandharbor", "name": "Kabataş – Üsküdar", "lat": 41.0285, "lon": 28.9960, "start": "bogaz-orta", "signature": true, "phone": true, "theme": "gündüz", "photobook": {"tab": "sand", "slug": "bogaz-orta-gunduz", "title": "İstanbul Boğazı gündüz görünümü"}},
+    {"id": "tahoecity", "name": "Kız Kulesi Açığı", "lat": 41.0210, "lon": 29.0005, "start": "kiz-kulesi-acigi", "signature": true, "phone": true, "theme": "akşam", "photobook": {"tab": "tahoe", "slug": "sarayburnu-aksam", "title": "Sarayburnu ve Haliç girişinde gün batımı"}},
+    {"id": "glidepara", "name": "Çamlıca Tepesi", "lat": 41.0278, "lon": 29.0690, "signature": false, "phone": true, "theme": "yamaç paraşütü", "photobook": {"tab": "south", "slug": "camlica-bogaz", "title": "Çamlıca yamaçlarından Boğaz panoraması"}},
+    {"id": "glidecove", "name": "Beşiktaş – Ortaköy", "lat": 41.0430, "lon": 29.0200, "signature": false, "phone": false, "theme": "yamaç paraşütü", "photobook": {"tab": "zephyr", "slug": "ortakoy-termal", "title": "Boğaz koridoru boyunca süzülüş"}},
+    {"id": "skylift", "name": "Sabah Boğazı", "lat": 41.0220, "lon": 28.9720, "signature": false, "phone": false, "theme": "sabah", "photobook": {"tab": "emerald", "slug": "halic-sabah", "title": "Sabah dinginliğinde Haliç ve Boğaz"}}
+  ],
+  "stills": {},
+  "charts": {
+    "logbook": { "x0": -6500, "x1": 6500, "z0": -6500, "z1": 6500 },
+    "plotter": { "x0": -6500, "x1": 6500, "z0": -6500, "z1": 6500 }
+  },
+  "landmarks": { "enabled": false },
+  "features": { "towns": false, "landmarks": false, "buildings": true, "moorings": false, "anchoredBoats": false, "boats": false }
+}

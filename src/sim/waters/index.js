@@ -5,9 +5,16 @@
 import index from '../../waters/index.json' with { type: 'json' };
 import tahoeEmerald from '../../waters/tahoe-emerald.json' with { type: 'json' };
 import saldaGolu from '../../waters/salda-golu.json' with { type: 'json' };
+import oludenizBabadag from '../../waters/oludeniz-babadag.json' with { type: 'json' };
+import istanbulBogazi from '../../waters/istanbul-bogazi.json' with { type: 'json' };
 import { FLAGS, toFlags } from '../core/flags.js';
 
-const FILES = { 'tahoe-emerald.json': tahoeEmerald, 'salda-golu.json': saldaGolu };   // a new lake: its file here and a line in index.json
+const FILES = {
+  'tahoe-emerald.json': tahoeEmerald,
+  'salda-golu.json': saldaGolu,
+  'oludeniz-babadag.json': oludenizBabadag,
+  'istanbul-bogazi.json': istanbulBogazi,
+};   // a new lake: its file here and a line in index.json
 
 export const WATERS = index.waters.map((w) => ({ ...FILES[w.file], id: w.id, ready: !!w.ready && !!FILES[w.file] }));
 export const WATERS_SOON = index.soon;

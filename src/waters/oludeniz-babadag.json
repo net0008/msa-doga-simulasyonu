@@ -1,0 +1,96 @@
+{
+  "id": "oludeniz-babadag",
+  "hero": "Ölüdeniz lagünü, Kumburnu kıyı oku ve 1969 m yüksekliğindeki Babadağ.",
+  "sim": "Türkiye Doğa Simülatörü",
+  "what": "Belcekız kıyısından Akdeniz açığına yelken aç veya Babadağ yamacından termal süzülüş yap.",
+  "title": "Ölüdeniz – Babadağ · 3B Keşif",
+  "description": "Ölüdeniz lagünü, Kumburnu kıyı oku, Belcekız plajı ve Babadağ yükseltisi üzerinde gerçek arazi verisiyle 3B keşif.",
+  "place": "Belcekız Açığı",
+  "region": "Ölüdeniz – Babadağ",
+  "lat": 36.5440,
+  "lon": 29.1150,
+  "soundingsUnit": "metre",
+  "wind": "Akdeniz deniz meltemi ve Babadağ yamaçlarında yükselen termal hava akımı.",
+  "goal": {
+    "text": "Belcekız kıyısından açık denize ve Babadağ ufkuna ilerle",
+    "arrival": "Lagün kıyısı, açık deniz derinliği ve Babadağ rölyefini gözlemledin."
+  },
+  "chart": {
+    "box": [520, 480],
+    "metresPerUnit": 3.2,
+    "destination": { "name": "Kumburnu Açığı", "at": [-620, 860] },
+    "course": { "from": [-180, 260], "to": [-620, 860] },
+    "contoursM": [10, 30, 60, 100],
+    "northDeg": 0
+  },
+  "day": {
+    "utcOffsetH": 3,
+    "highlight": {
+      "date": "2026-06-21",
+      "name": "yaz gündönümü",
+      "season": { "name": "yaz", "snowLine": 2800, "fullM": 80, "aspectM": 60, "maxSlope": 1.1, "grassDry": 0.45, "bloom": 0.65 }
+    },
+    "normal": {
+      "date": "2026-06-21",
+      "name": "yaz gündönümü",
+      "season": { "name": "yaz", "snowLine": 2800, "fullM": 80, "aspectM": 60, "maxSlope": 1.1, "grassDry": 0.45, "bloom": 0.65 }
+    }
+  },
+  "terrain": {
+    "dir": "terrain/oludeniz-babadag",
+    "full": "oludeniz-babadag.json",
+    "phone": "oludeniz-babadag-phone.json",
+    "surfaceM": 0,
+    "root": 81920,
+    "fine": { "x0": -191, "x1": 191, "z0": -191, "z1": 191, "leaf": 32 },
+    "bayCentre": [0, 0],
+    "lakeCentre": [0, 0]
+  },
+  "treeline": 1650,
+  "points": { "belcekiz": [36.5440, 29.1150], "babadag": [36.5290, 29.1815] },
+  "island": { "searchM": 100, "radiusM": 80 },
+  "bay": { "lengthM": 1800, "maxDepthM": 140, "beachHalfWidthM": 90, "mouthInM": 200, "mouthOutM": 240 },
+  "windBay": { "x0": -900, "x1": 900, "dx": 150, "z0": -900, "z1": 900, "dz": 150, "deep": -15, "factor": 0.98, "levelAt": [0, 0] },
+  "start": { "x": -180, "z": 260, "headingDeg": 55, "speed": 1.8 },
+  "regions": [
+    {
+      "id": "oludeniz-belcekiz",
+      "name": "Belcekız ve Ölüdeniz",
+      "centre": [0, 0],
+      "radiusM": 3200,
+      "area": null,
+      "neighbours": [],
+      "birthplaces": [
+        { "id": "belcekiz-acigi", "name": "Belcekız Açığı", "x": -180, "z": 260, "look": [850, -278], "why": "Belcekız kıyısından Kumburnu kıyı okuna ve Babadağ silüetine doğru yelken aç." },
+        { "id": "kumburnu-acigi", "name": "Akdeniz Açığı", "x": -620, "z": 860, "look": [358, -500], "why": "Akdeniz açık sularından Babadağ ve Ölüdeniz kıyısını geniş açıdan gözlemle." }
+      ],
+      "kayaks": [],
+      "launchSpots": [],
+      "boats": [],
+      "traffic": [],
+      "glider": {
+        "launches": [
+          { "id": "babadag-1700", "name": "Babadağ 1700m Kalkış Pisti", "slope": [4650, 950], "facingDeg": 285 }
+        ],
+        "fields": [
+          { "id": "belcekiz-plaji", "name": "Belcekız Plajı İniş Alanı", "kind": "field", "centre": [760, -240], "into": 290, "lengthM": 480, "widthM": 90 }
+        ],
+        "hills": []
+      }
+    }
+  ],
+  "stillRows": [
+    {"id": "sandharbor", "name": "Belcekız Açığı", "lat": 36.5440, "lon": 29.1150, "start": "belcekiz-acigi", "signature": true, "phone": true, "theme": "gündüz", "photobook": {"tab": "sand", "slug": "belcekiz-turkuaz", "title": "Belcekız turkuaz kıyıları ve Kumburnu oku"}},
+    {"id": "tahoecity", "name": "Akdeniz Açığı", "lat": 36.5360, "lon": 29.1080, "start": "kumburnu-acigi", "signature": true, "phone": true, "theme": "akşam", "photobook": {"tab": "tahoe", "slug": "akdeniz-gunes", "title": "Akdeniz ufkunda akşam güneşi ve Babadağ"}},
+    {"id": "glidepara", "name": "Babadağ 1700m", "lat": 36.5350, "lon": 29.1680, "signature": false, "phone": true, "theme": "yamaç paraşütü", "photobook": {"tab": "south", "slug": "babadag-parasut", "title": "Babadağ yamacından Ölüdeniz lagününe süzülüş"}},
+    {"id": "glidecove", "name": "Babadağ Sırtı", "lat": 36.5290, "lon": 29.1815, "signature": false, "phone": false, "theme": "yamaç paraşütü", "photobook": {"tab": "zephyr", "slug": "babadag-termal", "title": "Babadağ üzerinde termal hava akımı"}},
+    {"id": "skylift", "name": "Sabah Ufku", "lat": 36.5485, "lon": 29.1190, "signature": false, "phone": false, "theme": "sabah", "photobook": {"tab": "emerald", "slug": "oludeniz-sabah", "title": "Sabah durgunluğunda Ölüdeniz kıyıları"}}
+  ],
+  "stills": {},
+  "charts": {
+    "logbook": { "x0": -6500, "x1": 6500, "z0": -6500, "z1": 6500 },
+    "plotter": { "x0": -6500, "x1": 6500, "z0": -6500, "z1": 6500 }
+  },
+  "landmarks": { "enabled": false },
+  "features": { "towns": false, "landmarks": false, "buildings": false, "moorings": false, "anchoredBoats": false, "boats": false }
+}

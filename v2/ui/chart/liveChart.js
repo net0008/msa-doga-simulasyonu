@@ -52,6 +52,8 @@ import { CURRENT_WATERS } from '../../../src/sim/waters/current.js';
 const IS_TURKIYE = CURRENT_WATERS.id !== 'tahoe-emerald';
 import { GROUND, SHEETS, PALETTE, GROUND_INK, EXTENT, WIDE, FAR, groundSteps, groundSize, groundLum, inkFor } from './ground.js';
 import { drawSaldaOverlay } from './saldaOverlay.js';
+import { drawOludenizOverlay } from './oludenizOverlay.js';
+import { drawIstanbulOverlay } from './istanbulOverlay.js';
 import { createNameGround, createCtlKeep, rimOf, routeLinePx, sameGround } from './nameRoom.js';
 import { createGroundPix } from './groundPix.js';   // a name's ground (its ink, an even spot) and the controls' room
 import { GROUND_BAKE } from './groundData.js';
@@ -538,7 +540,9 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     drawn.patches = patches;
     drawn.sheets = sheets;
     drawn.rivers = IS_TURKIYE ? 0 : drawRivers(g, v, RIVERS, { w, h, glass });   // the rivers and marshes over the ground, under the sailor layers and the names
-    if (IS_TURKIYE) drawSaldaOverlay(g, v, { glass });
+    if (CURRENT_WATERS.id === 'salda-golu') drawSaldaOverlay(g, v, { glass });
+    else if (CURRENT_WATERS.id === 'oludeniz-babadag') drawOludenizOverlay(g, v, { glass });
+    else if (CURRENT_WATERS.id === 'istanbul-bogazi') drawIstanbulOverlay(g, v, { glass });
     drawn.sailor = IS_TURKIYE ? 0 : sailor.ground(g, v, w, h, glass, { ins, W, H });   // the sailor layers over the ground (their 5 mph words clear of the caption lines), under the runs, the names and the pins
 
     // the resorts' runs and lifts (close enough to read), under the state line, the names and the pins
@@ -552,7 +556,7 @@ export function createChart({ hint = null, el, size = 'play', mode = 'play', ser
     drawn.stateLine = farLine;
     if (kind === 'none' && sheets.length) kind = 'sheet';
     drawn.ground = kind;
-    if (kind === 'none') { g.font = `400 15px ${UI}`; g.textAlign = 'center'; g.fillStyle = rgba(NAVY, 0.8); g.fillText(IS_TURKIYE ? 'Salda Gölü haritası çiziliyor…' : 'charting…', w / 2, h / 2); }
+    if (kind === 'none') { g.font = `400 15px ${UI}`; g.textAlign = 'center'; g.fillStyle = rgba(NAVY, 0.8); g.fillText(IS_TURKIYE ? `${CURRENT_WATERS.region} haritası çiziliyor…` : 'charting…', w / 2, h / 2); }
   }
   // the ground layer, kept: the rasters are drawn into a layer GROUND_MARGIN css px wider than the view on every side and
   // copied 1:1 (at whole device pixels), so a follow or a drag inside the margin moves the copy and draws no raster. They are

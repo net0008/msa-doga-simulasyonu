@@ -60,6 +60,20 @@ const TURKIYE_TERRAIN_FILES = [
   'salda-golu/island-h.lsz', 'salda-golu/island-d.lsz',
   'salda-golu/lake-h.lsz', 'salda-golu/lake-c.lsz', 'salda-golu/lake-d.lsz',
   'salda-golu/ring-v2-h.lsz', 'salda-golu/ring-h.lsz', 'salda-golu/ring-d.lsz',
+  'oludeniz-babadag/oludeniz-babadag.json',
+  'oludeniz-babadag/oludeniz-babadag-phone.json',
+  'oludeniz-babadag/basin-h.lsz', 'oludeniz-babadag/basin-c.lsz', 'oludeniz-babadag/basin-d.lsz',
+  'oludeniz-babadag/bay-h.lsz', 'oludeniz-babadag/bay-c.lsz', 'oludeniz-babadag/bay-d.lsz',
+  'oludeniz-babadag/island-h.lsz', 'oludeniz-babadag/island-d.lsz',
+  'oludeniz-babadag/lake-h.lsz', 'oludeniz-babadag/lake-c.lsz', 'oludeniz-babadag/lake-d.lsz',
+  'oludeniz-babadag/ring-v2-h.lsz', 'oludeniz-babadag/ring-h.lsz', 'oludeniz-babadag/ring-d.lsz',
+  'istanbul-bogazi/istanbul-bogazi.json',
+  'istanbul-bogazi/istanbul-bogazi-phone.json',
+  'istanbul-bogazi/basin-h.lsz', 'istanbul-bogazi/basin-c.lsz', 'istanbul-bogazi/basin-d.lsz',
+  'istanbul-bogazi/bay-h.lsz', 'istanbul-bogazi/bay-c.lsz', 'istanbul-bogazi/bay-d.lsz',
+  'istanbul-bogazi/island-h.lsz', 'istanbul-bogazi/island-d.lsz',
+  'istanbul-bogazi/lake-h.lsz', 'istanbul-bogazi/lake-c.lsz', 'istanbul-bogazi/lake-d.lsz',
+  'istanbul-bogazi/ring-v2-h.lsz', 'istanbul-bogazi/ring-h.lsz', 'istanbul-bogazi/ring-d.lsz',
 ];
 const terrainFiles = () => ['tahoe.json', 'tahoe-phone.json', ...shippedFiles(...manifests()), ...shoreFiles(manifests()[0]), ...TURKIYE_TERRAIN_FILES];
 // the regions' detail levels (src/waters/*.json regions[].level: terrain/south/ …): every file of each, served and shipped under its
